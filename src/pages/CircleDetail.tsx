@@ -22,7 +22,8 @@ import Globalnav from "../components/utility/Globalnav";
 import Footer from "../components/utility/Footer";
 import Toast from "../components/utility/Toast";
 import RatingStars from "../components/class/RatingStars";
-import { circleCategoryClass, getCircleNotices, getCircleReviews, mockCircles } from "../components/circle/mockCircles";
+import { circleCategoryClass, getCircleNotices, getCircleReviews, mockCircles, type Circle } from "../components/circle/mockCircles";
+import { getCircleById } from "../services/circleService";
 import "../styles/class/Class.css";
 import "../styles/class/ClassDetail.css";
 import "../styles/circle/CircleCard.css";
@@ -31,16 +32,50 @@ import "../styles/circle/CircleDetail.css";
 const facultyColors = ["#4fb8f5", "var(--color-label-club)", "#d9d9d9", "var(--color-label-job)", "var(--color-label-life)"];
 
 function CircleDetail() {
-  const { path } = useUniversity();
+  const { path, university } = useUniversity();
   const { circleId } = useParams<{ circleId: string }>();
   const navigate = useNavigate();
   const location = useLocation();
-  const circle = mockCircles.find((item) => item.id === circleId);
+  const mockCircle = mockCircles.find((item) => item.id === circleId);
+  const [circle, setCircle] = useState<Circle | undefined>(mockCircle);
+  const [circleLoading, setCircleLoading] = useState(Boolean(circleId && /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(circleId)));
+  const [circleLoadError, setCircleLoadError] = useState<string | null>(null);
   // 編集ページ・口コミ投稿ページから router state で渡されるトーストメッセージ
   const [toast, setToast] = useState<string | null>(() => {
     const state = location.state as { toast?: string } | null;
     return state?.toast ?? null;
   });
+
+  useEffect(() => {
+    const isDatabaseId = Boolean(circleId && /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(circleId));
+    if (!isDatabaseId) {
+      setCircle(mockCircle);
+      setCircleLoading(false);
+      setCircleLoadError(null);
+      return;
+    }
+    if (!university?.id || !circleId) return;
+
+    let cancelled = false;
+    setCircleLoading(true);
+    setCircleLoadError(null);
+    void getCircleById(circleId, university.id)
+      .then(({ circle: savedCircle }) => {
+        if (!cancelled) setCircle(savedCircle);
+      })
+      .catch((error: unknown) => {
+        if (!cancelled) {
+          setCircle(undefined);
+          setCircleLoadError(error instanceof Error ? error.message : "サークル情報を読み込めませんでした。");
+        }
+      })
+      .finally(() => {
+        if (!cancelled) setCircleLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [circleId, mockCircle, university?.id]);
 
   useEffect(() => {
     if ((location.state as { toast?: string } | null)?.toast) {
@@ -55,7 +90,9 @@ function CircleDetail() {
         <Globalnav />
         <main className="classPageLayout">
           <div className="classDetailNotFound">
-            <p className="classStatus">該当するサークルが見つかりませんでした（ID：{circleId}）。</p>
+            <p className="classStatus">
+              {circleLoading ? "サークル情報を読み込んでいます…" : circleLoadError ?? `該当するサークルが見つかりませんでした（ID：${circleId}）。`}
+            </p>
             <Link to={path("/circles/search")} className="classDetailBackLink">
               サークル検索へ戻る
             </Link>

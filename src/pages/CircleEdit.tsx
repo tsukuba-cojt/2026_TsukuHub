@@ -20,10 +20,10 @@ import LeaveConfirmModal from "../components/timetableShare/LeaveConfirmModal";
 import { useLeaveConfirm } from "../components/timetableShare/useLeaveConfirm";
 import { useUniversity } from "../components/university/universityContextValue";
 import { getCircleAcademicGroups } from "../data/circleAcademicOptions";
+import { getCircleById, saveCircleEditorContent } from "../services/circleService";
 import {
   circleCategories,
   mockCircles,
-  updateCircle,
   type Circle,
   type CircleCategory,
   type CircleNotice,
@@ -38,6 +38,8 @@ import "../styles/circle/CircleEdit.css";
 
 // 画像はデモデータ上 data URL で保持するため、大きすぎるファイルは弾く
 const IMAGE_MAX_BYTES = 5 * 1024 * 1024;
+const isDatabaseId = (value: string | undefined): value is string =>
+  Boolean(value && /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(value));
 
 type CircleEditForm = {
   image: string;
@@ -115,10 +117,16 @@ function CircleEdit() {
   const { circleId } = useParams<{ circleId: string }>();
   const navigate = useNavigate();
   const leave = useLeaveConfirm();
-  const circle = mockCircles.find((item) => item.id === circleId);
-
-  const [initialForm] = useState(() => (circle ? toForm(circle) : null));
+  const mockCircle = mockCircles.find((item) => item.id === circleId);
+  const [circle, setCircle] = useState<Circle | undefined>(mockCircle);
+  const [initialForm, setInitialForm] = useState(() => (mockCircle ? toForm(mockCircle) : null));
   const [form, setForm] = useState(initialForm);
+  const [imageStoragePath, setImageStoragePath] = useState<string | null>(null);
+  const [circleVersion, setCircleVersion] = useState<number | null>(null);
+  const [loadingCircle, setLoadingCircle] = useState(isDatabaseId(circleId));
+  const [circleLoadError, setCircleLoadError] = useState<string | null>(null);
+  const [saveError, setSaveError] = useState<string | null>(null);
+  const [isSaving, setIsSaving] = useState(false);
   const [tagDraft, setTagDraft] = useState("");
   const [atmosphereTagDraft, setAtmosphereTagDraft] = useState("");
   const [errors, setErrors] = useState<FormErrors>({});
@@ -128,6 +136,44 @@ function CircleEdit() {
 
   const isDirty = noticeDraft !== null || Boolean(tagDraft || atmosphereTagDraft) || JSON.stringify(form) !== JSON.stringify(initialForm);
   const detailPath = path(`/circles/${circleId}`);
+
+  useEffect(() => {
+    if (!isDatabaseId(circleId)) {
+      setCircle(mockCircle);
+      const nextForm = mockCircle ? toForm(mockCircle) : null;
+      setInitialForm(nextForm);
+      setForm(nextForm);
+      setImageStoragePath(null);
+      setCircleVersion(null);
+      setLoadingCircle(false);
+      setCircleLoadError(null);
+      return;
+    }
+    if (!university?.id) return;
+
+    let cancelled = false;
+    setLoadingCircle(true);
+    setCircleLoadError(null);
+    void getCircleById(circleId, university.id)
+      .then(({ circle: savedCircle, imageStoragePath: savedImageStoragePath, version }) => {
+        if (cancelled) return;
+        const nextForm = toForm(savedCircle);
+        setCircle(savedCircle);
+        setInitialForm(nextForm);
+        setForm(nextForm);
+        setImageStoragePath(savedImageStoragePath);
+        setCircleVersion(version);
+      })
+      .catch((error: unknown) => {
+        if (!cancelled) setCircleLoadError(error instanceof Error ? error.message : "サークル情報を読み込めませんでした。");
+      })
+      .finally(() => {
+        if (!cancelled) setLoadingCircle(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [circleId, mockCircle, university?.id]);
 
   // 未保存の変更があるときは、ページ内リンク（パンくず・戻る・グローバルナビ）とリロード/タブを閉じる操作で確認する
   const requestLeave = leave.request;
@@ -161,10 +207,18 @@ function CircleEdit() {
     };
   }, [isDirty, requestLeave]);
 
+  if (loadingCircle) {
+    return (
+      <CircleSubPage circle={undefined} circleId={circleId} label="編集" loading>
+        {null}
+      </CircleSubPage>
+    );
+  }
+
   if (!circle || !form) {
     return (
-      <CircleSubPage circle={undefined} circleId={circleId} label="編集">
-        {null}
+      <CircleSubPage circle={undefined} circleId={circleId} label="編集" message={circleLoadError}>
+        {circleLoadError && <p className="reviewFormError" role="alert">{circleLoadError}</p>}
       </CircleSubPage>
     );
   }
@@ -235,7 +289,7 @@ function CircleEdit() {
     else navigate(detailPath);
   };
 
-  const handleSave = () => {
+  const handleSave = async () => {
     const nextErrors: FormErrors = {};
     const tagsResult = addCircleTags(form.tags, tagDraft);
     const atmosphereTagsResult = addCircleTags(form.atmosphereTags, atmosphereTagDraft);
@@ -249,7 +303,7 @@ function CircleEdit() {
     }
     if (form.gradeMembers.some((item) => item.count !== "" && (!/^\d+$/.test(item.count) || !Number.isSafeInteger(Number(item.count)))) ||
         form.facultyRatios.some((item) => (item.name.trim() || item.percent !== "") &&
-          (!item.name.trim() || item.percent === "" || !Number.isFinite(Number(item.percent)) || Number(item.percent) < 0 || Number(item.percent) > 100)) ||
+          (!item.name.trim() || item.percent === "" || !Number.isFinite(Number(item.percent)) || Number(item.percent) < 0 || Number(item.percent) > 100 || Math.round(Number(item.percent) * 100) / 100 !== Number(item.percent))) ||
         form.facultyRatios.reduce((sum, item) => sum + Number(item.percent), 0) > 100) {
       nextErrors.distribution = "学年の人数は0以上の整数、学類・院のコースは名称と割合（0〜100%）を入力してください。割合の合計は100%以下にしてください。";
     }
@@ -264,7 +318,7 @@ function CircleEdit() {
     if (Object.keys(nextErrors).length > 0) return;
 
     const { prefix, suffix } = splitMembers(circle.members);
-    updateCircle({
+    const updatedCircle: Circle = {
       ...circle,
       name: form.name.trim(),
       category: form.category,
@@ -284,8 +338,52 @@ function CircleEdit() {
         links: form.links.filter((item) => item.label.trim() && item.url.trim()).map((item) => ({ label: item.label.trim(), url: item.url.trim(), text: item.url.trim() === circle.detail.links.find((link) => link.url === item.url.trim())?.url ? item.text : item.url.trim() })),
         notices: form.notices,
       },
-    });
-    navigate(detailPath, { state: { toast: "サークル情報を保存しました" } });
+    };
+
+    if (!university?.id) {
+      setSaveError("大学情報を取得できないため、保存できませんでした。画面を読み込み直してください。");
+      return;
+    }
+
+    setIsSaving(true);
+    setSaveError(null);
+    try {
+      const savedCircleId = await saveCircleEditorContent({
+        circleId: isDatabaseId(circle.id) ? circle.id : null,
+        expectedVersion: isDatabaseId(circle.id) ? circleVersion : null,
+        universityId: university.id,
+        name: updatedCircle.name,
+        category: updatedCircle.category,
+        description: updatedCircle.description,
+        membersCount: Number(form.membersCount),
+        activityDays: form.activityDays.trim(),
+        activityTime: form.activityTime.trim(),
+        activityPlace: form.activityPlace.trim(),
+        atmosphereDescription: form.atmosphereDescription.trim(),
+        additionalInfo: circle.detail.additionalInfo,
+        image: form.image,
+        imageStoragePath,
+        tags: tagsResult.tags,
+        atmosphereTags: atmosphereTagsResult.tags,
+        gradeMembers: form.gradeMembers.map((item) => ({
+          program: item.program,
+          grade: item.grade,
+          count: Number(item.count || "0"),
+        })),
+        facultyRatios: form.facultyRatios
+          .filter((item) => item.name.trim())
+          .map((item) => ({ program: item.program, name: item.name.trim(), percent: Number(item.percent) })),
+        links: form.links
+          .filter((item) => item.label.trim() && item.url.trim())
+          .map((item) => ({ label: item.label.trim(), url: item.url.trim() })),
+        notices: form.notices,
+      });
+      navigate(path(`/circles/${savedCircleId}`), { state: { toast: "サークル情報を保存しました" } });
+    } catch (error) {
+      setSaveError(error instanceof Error ? error.message : "サークル情報を保存できませんでした。");
+    } finally {
+      setIsSaving(false);
+    }
   };
 
   const errorCount = Object.values(errors).filter(Boolean).length;
@@ -311,7 +409,7 @@ function CircleEdit() {
                   <input
                     ref={fileInputRef}
                     type="file"
-                    accept="image/*"
+                    accept="image/jpeg,image/png,image/webp,image/gif"
                     className="circleEditFileInput"
                     onChange={handleImageChange}
                   />
@@ -708,12 +806,13 @@ function CircleEdit() {
         {errorCount > 0 && (
           <p className="reviewFormError circleEditSummaryError">入力内容に不備があります。赤字の項目を確認してください。</p>
         )}
+        {saveError && <p className="reviewFormError circleEditSummaryError" role="alert">{saveError}</p>}
         <div className="ttShareActions">
           <button type="button" className="ttShareOutlineBtn" onClick={handleCancel}>
             キャンセル
           </button>
-          <button type="button" className="ttSharePrimaryBtn" onClick={handleSave}>
-            保存する
+          <button type="button" className="ttSharePrimaryBtn" onClick={() => void handleSave()} disabled={isSaving}>
+            {isSaving ? "保存中…" : "保存する"}
           </button>
         </div>
       </div>
