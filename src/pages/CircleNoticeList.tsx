@@ -1,10 +1,12 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useParams } from "react-router-dom";
 import { Megaphone } from "lucide-react";
 import CircleSubPage from "../components/circle/CircleSubPage";
 import ListingPagination from "../components/career/ListingPagination";
 import ListingResultBar from "../components/career/ListingResultBar";
-import { getCircleNotices, mockCircles } from "../components/circle/mockCircles";
+import { getCircleNotices, mockCircles, type Circle } from "../components/circle/mockCircles";
+import { useUniversity } from "../components/university/universityContextValue";
+import { getCircleById } from "../services/circleService";
 import { paginateItems } from "../lib/listingSearch";
 
 type NoticeSortKey = "newest" | "oldest";
@@ -15,10 +17,45 @@ const sortOptions: { key: NoticeSortKey; label: string }[] = [
 ];
 
 function CircleNoticeList() {
+  const { university } = useUniversity();
   const { circleId } = useParams<{ circleId: string }>();
-  const circle = mockCircles.find((item) => item.id === circleId);
+  const mockCircle = mockCircles.find((item) => item.id === circleId);
+  const isDatabaseId = Boolean(circleId && /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(circleId));
+  const [circle, setCircle] = useState<Circle | undefined>(mockCircle);
+  const [circleLoading, setCircleLoading] = useState(isDatabaseId);
+  const [circleLoadError, setCircleLoadError] = useState<string | null>(null);
   const [sort, setSort] = useState<NoticeSortKey>("newest");
   const [page, setPage] = useState(1);
+
+  useEffect(() => {
+    if (!isDatabaseId || !circleId) {
+      setCircle(mockCircle);
+      setCircleLoading(false);
+      setCircleLoadError(null);
+      return;
+    }
+    if (!university?.id) return;
+
+    let cancelled = false;
+    setCircleLoading(true);
+    setCircleLoadError(null);
+    void getCircleById(circleId, university.id)
+      .then(({ circle: savedCircle }) => {
+        if (!cancelled) setCircle(savedCircle);
+      })
+      .catch((error: unknown) => {
+        if (!cancelled) {
+          setCircle(undefined);
+          setCircleLoadError(error instanceof Error ? error.message : "サークル情報を読み込めませんでした。");
+        }
+      })
+      .finally(() => {
+        if (!cancelled) setCircleLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [circleId, isDatabaseId, mockCircle, university?.id]);
 
   const notices = useMemo(() => {
     const items = circle ? getCircleNotices(circle) : [];
@@ -27,7 +64,8 @@ function CircleNoticeList() {
   const paged = useMemo(() => paginateItems(notices, page), [notices, page]);
 
   return (
-    <CircleSubPage circle={circle} circleId={circleId} label="お知らせ一覧">
+    <CircleSubPage circle={circle} circleId={circleId} label="お知らせ一覧" loading={circleLoading} message={circleLoadError}>
+      {circleLoadError && <p className="reviewFormError" role="alert">{circleLoadError}</p>}
       <section className="sidebarCard circleDetailCard circleSubPageCard">
         <div className="circleDetailCardHead">
           <h1>

@@ -17,10 +17,12 @@ type CircleSubPageProps = {
   circleId: string | undefined;
   label: string;
   children: ReactNode;
+  loading?: boolean;
+  message?: string | null;
 };
 
 // サークル詳細配下の一覧ページ（お知らせ一覧・口コミ一覧）の共通レイアウト
-export default function CircleSubPage({ circle, circleId, label, children }: CircleSubPageProps) {
+export default function CircleSubPage({ circle, circleId, label, children, loading = false, message }: CircleSubPageProps) {
   const { path } = useUniversity();
 
   if (!circle) {
@@ -29,7 +31,9 @@ export default function CircleSubPage({ circle, circleId, label, children }: Cir
         <Globalnav />
         <main className="classPageLayout">
           <div className="classDetailNotFound">
-            <p className="classStatus">該当するサークルが見つかりませんでした（ID：{circleId}）。</p>
+            <p className="classStatus">
+              {loading ? "サークル情報を読み込んでいます…" : message ?? `該当するサークルが見つかりませんでした（ID：${circleId}）。`}
+            </p>
             <Link to={path("/circles/search")} className="classDetailBackLink">
               サークル検索へ戻る
             </Link>

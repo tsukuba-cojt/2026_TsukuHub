@@ -10,6 +10,59 @@ Supabase Dashboard の SQL Editor で、`migrations` 内のSQLをファイル名
 
 最後のmigrationは、筑波大学・大阪大学、大学別機能、掲載対象、全体管理者許可リスト、大学別RLSを作成し、既存データを筑波大学へ移行します。
 
+## サークル管理テーブル
+
+既存のマイグレーション適用済みDBに対して、SQL Editorで
+[`migrations/20261124090000_circle_management.sql`](migrations/20261124090000_circle_management.sql)
+を全文実行します。ファイル全体が1トランザクションで、8テーブル・制約・インデックス・RLS・検証用トリガーを作成します。一度だけ適用してください。既存テーブルを削除・上書きするSQLは含みません。
+
+前提は `public.universities`、`public.profiles`、`auth.users` と、既存の `is_global_admin()`、`can_access_university(uuid)`、`set_updated_at()` です。
+編集画面を接続するには、続けて
+[`migrations/20261124100000_circle_editor_persistence.sql`](migrations/20261124100000_circle_editor_persistence.sql)
+をSQL Editorで一度実行します。こちらは画面全体を一括保存するRPCと、サークル画像用Storageバケット／ポリシーを設定します。適用後にフロントエンドを再起動・デプロイしてください。
+学類マスタは任意で投入できます。マスタにない名称も表示用スナップショットとして保存されます。
+
+新規サークルには10学年の0人の行が自動作成されます。最初のownerは同じトランザクションで明示的に登録してください。下記はSQL Editor用の作成例です。メールアドレス・サークル情報を実データに置き換えて実行します。
+
+```sql
+begin;
+do $$
+declare
+  target_university uuid;
+  owner_user uuid;
+  new_circle uuid;
+begin
+  select id into strict target_university from public.universities where slug = 'tsukuba';
+  select u.id into strict owner_user
+    from auth.users u join public.profiles p on p.id = u.id
+    where u.email = 'REPLACE_WITH_OWNER_EMAIL'
+      and (p.university_id = target_university or p.role = 'global_admin');
+
+  insert into public.circles(university_id, name, category, description, members_count)
+  values (target_university, 'サークル名', 'culture', 'サークルの紹介文', 0)
+  returning id into new_circle;
+
+  insert into public.circle_editors(circle_id, user_id, role)
+  values (new_circle, owner_user, 'owner');
+end;
+$$;
+commit;
+```
+
+新規作成・削除、公認状態・公開状態の変更と所属マスタ編集は全体管理者、通常の編集はowner/editor、編集者の追加・削除はownerに限定します。編集画面でモックID（`c1` など）を初回保存すると、全体管理者が大学所属の新規レコードを作り、自分をownerとして登録します。既存UUIDの編集にはowner/editorまたは全体管理者の権限が必要です。
+
+割合合計・タグ数・10学年・ownerの存在は、トランザクション終了時に検証します。SQL Editorで子行を置換するときも、`begin` / `commit` で囲みます。
+子行の変更でも親のversionが進みます。保存RPCは親をロックしてexpected_versionを照合し、サークル本体と全子行を一つのトランザクションで置き換えます。競合時は上書きせず、編集画面を再読み込みしてから保存し直してください。
+
+回帰テストは、マイグレーションを適用したローカルSupabaseに対して `tests/circle_management.sql` をpostgres権限で実行します。テストデータは最後にロールバックされます。
+Dockerが使えない場合の補助検証は、別途一時ディレクトリに導入した `@electric-sql/pglite` のパスを渡して実行できます。こちらは既存Auth機能を簡略化した隔離環境であり、完全なSupabase環境での確認とは区別します。
+
+```powershell
+node supabase/tests/check-circle-management.mjs <PGliteパッケージの絶対パス>
+```
+
+設計の詳細は [`docs/circle-data-model.md`](../docs/circle-data-model.md) を参照してください。
+
 誤分類報告の保存で `42501` が発生する場合は、既存の `class_miscategorized_report` テーブルに対して
 `migrations/20261113193000_class_miscategorized_report_insert_policy.sql` をSQL Editorで実行します。
 ログインユーザー本人の登録メールによるINSERTを許可します。
