@@ -81,9 +81,8 @@
 
 /* Category title: y=131 from card top */
 .categoryCard h3 {
-  margin: 0;
-  margin-top: auto;
-  padding-top: 30px;
+  margin: 26px 0 10px;
+  padding: 0;
   font-family: var(--font-family-base);
   font-weight: 700;
   font-size: 16px;
@@ -100,6 +99,7 @@
   font-size: 11px;
   line-height: 17px;
   text-align: center;
+  white-space: pre-line; /* data の \n で改行（デザイン通りの位置で折り返す） */
   color: var(--color-text-primary);
 }
 
@@ -151,7 +151,7 @@
 
   .categoryCard h3 {
     font-size: 13px;
-    padding-top: 20px;
+    margin: 20px 0 8px;
     white-space: nowrap;
   }
 
@@ -184,7 +184,7 @@
 
   .categoryCard h3 {
     font-size: 13px;
-    padding-top: 16px;
+    margin: 16px 0 6px;
   }
 
   .categoryCard p {
