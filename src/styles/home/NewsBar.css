@@ -5,7 +5,8 @@
 }
 
 .newsBar {
-  max-width: 1327px;
+  /* 下の3パネル（.homepageLayout: max-width 1327px − 左右padding 56px）と端を揃える */
+  max-width: 1215px;
   margin: 0 auto;
   height: 50px;
   display: flex;
@@ -60,9 +61,25 @@
   white-space: nowrap;
 }
 
+/* .homepageLayout の左右 padding（1200px 以下は 28px）に合わせる */
+@media (max-width: 1200px) {
+  .newsBarWrap {
+    padding-inline: 28px;
+  }
+
+  .newsBar {
+    max-width: none;
+  }
+}
+
+/* 1024px 以下の .homepageLayout は width: min(100% - 32px, 960px)（responsive.css） */
 @media (max-width: 1024px) {
   .newsBarWrap {
-    padding: 24px 28px 0;
+    padding: 24px 16px 0;
+  }
+
+  .newsBar {
+    max-width: 960px;
   }
 
   .newsText {
