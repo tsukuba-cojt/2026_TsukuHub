@@ -12,7 +12,7 @@ function LifeTopHero() {
           生活・便利情報
         </h1>
         <p className="classTopHeroDesc">
-          学食や住まいなど、筑波での生活に役立つ情報をまとめています
+          学食や住まいなど、筑波での生活に役立つ情報をまとめて。
         </p>
       </div>
     </section>

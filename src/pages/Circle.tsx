@@ -50,7 +50,9 @@ function Circle() {
         <div className="circlePageHeading">
           <p className="classBreadcrumb">
             <Link to={path()} className="classBreadcrumbLink">ホーム</Link>{" "}
-            &gt; サークル・課外活動 &gt; サークル検索
+            &gt;{" "}
+            <Link to={path("/circles")} className="classBreadcrumbLink">サークル・課外活動</Link>{" "}
+            &gt; サークル検索
           </p>
           <Link to={path("/circles/manage")} className="circleManagementLink">サークル管理者</Link>
         </div>
