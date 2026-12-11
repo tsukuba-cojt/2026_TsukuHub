@@ -27,10 +27,10 @@ import ClassDetail from "./pages/ClassDetail";
 import ClassReviewForm from "./pages/ClassReviewForm";
 import Circle from "./pages/Circle";
 import CircleDetail from "./pages/CircleDetail";
+import CircleManagement from "./pages/CircleManagement";
 import CircleNoticeList from "./pages/CircleNoticeList";
 import CircleReviewList from "./pages/CircleReviewList";
 import CircleReviewForm from "./pages/CircleReviewForm";
-import CircleEdit from "./pages/CircleEdit";
 import GraduationCheck from "./pages/GraduationCheck";
 import GraduationCheckTest from "./pages/GraduationCheckTest";
 import { graduationCheckTestEnabled } from "./features/graduationCheck/testMode";
@@ -132,6 +132,7 @@ function App() {
           <Route path="/:universitySlug" element={<UniversityProvider><UniversityLayout /></UniversityProvider>}>
             <Route index element={<UniversityLanding />} />
             <Route element={<RequireActiveUniversity />}>
+              <Route path="circles/manage" element={<CircleManagement />} />
               <Route path="login" element={<Login />} />
               <Route path="signup" element={<Signup />} />
               <Route path="auth/confirm" element={<Confirm />} />
@@ -152,8 +153,6 @@ function App() {
               <Route path="circles/:circleId/notices" element={<CircleNoticeList />} />
               <Route path="circles/:circleId/reviews" element={<CircleReviewList />} />
               <Route path="circles/:circleId/review" element={<CircleReviewForm />} />
-              {/* TODO: 団体責任者のみアクセス可（権限制御は後日実装） */}
-              <Route path="circles/:circleId/edit" element={<CircleEdit />} />
 
               <Route element={<FeatureGate feature="news" />}>
                 <Route path="news" element={<NewsList />} />

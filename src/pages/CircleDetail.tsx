@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import {
+  BadgeCheck,
   Bookmark,
   Calendar,
   ChevronRight,
@@ -9,20 +10,20 @@ import {
   Megaphone,
   MessageCircleMore,
   PenLine,
-  Pencil,
   Smile,
   Sparkle,
   SquareArrowOutUpRight,
-  SquarePen,
   User,
   UsersRound,
+  Wallet,
 } from "lucide-react";
 import { useUniversity } from "../components/university/universityContextValue";
 import Globalnav from "../components/utility/Globalnav";
 import Footer from "../components/utility/Footer";
 import Toast from "../components/utility/Toast";
 import RatingStars from "../components/class/RatingStars";
-import { circleCategoryClass, getCircleNotices, getCircleReviews, mockCircles } from "../components/circle/mockCircles";
+import { circleCategoryClass } from "../components/circle/circleDisplay";
+import { useCircleData } from "../components/circle/useCircleData";
 import "../styles/class/Class.css";
 import "../styles/class/ClassDetail.css";
 import "../styles/circle/CircleCard.css";
@@ -35,7 +36,7 @@ function CircleDetail() {
   const { circleId } = useParams<{ circleId: string }>();
   const navigate = useNavigate();
   const location = useLocation();
-  const circle = mockCircles.find((item) => item.id === circleId);
+  const { circle, message, needsLogin } = useCircleData(circleId);
   // 編集ページ・口コミ投稿ページから router state で渡されるトーストメッセージ
   const [toast, setToast] = useState<string | null>(() => {
     const state = location.state as { toast?: string } | null;
@@ -55,7 +56,8 @@ function CircleDetail() {
         <Globalnav />
         <main className="classPageLayout">
           <div className="classDetailNotFound">
-            <p className="classStatus">該当するサークルが見つかりませんでした（ID：{circleId}）。</p>
+            <p className="classStatus">{message ?? "該当するサークルが見つかりませんでした。"}</p>
+            {needsLogin && <p><Link to={path("/login")}>ログイン</Link></p>}
             <Link to={path("/circles/search")} className="classDetailBackLink">
               サークル検索へ戻る
             </Link>
@@ -73,12 +75,9 @@ function CircleDetail() {
   );
   const facultyRatios = detail.facultyRatios.filter((item) => item.percent > 0);
   const ratioTotal = facultyRatios.reduce((sum, item) => sum + item.percent, 0);
-  const notices = getCircleNotices(circle);
-  const reviews = getCircleReviews(circle);
+  const { notices, reviews } = detail;
   const reviewCount = reviews.length;
   const averageRating = reviewCount ? reviews.reduce((sum, review) => sum + review.rating, 0) / reviewCount : 0;
-  // TODO: 団体責任者のみ表示（権限制御は後日実装）
-  const canEdit = true;
 
   return (
     <div className="classPage">
@@ -101,6 +100,7 @@ function CircleDetail() {
               <div className="circleDetailImage">{circle.image && <img src={circle.image} alt="" />}</div>
               <div className="circleDetailSummary">
                 <span className={`circleCategoryBadge ${circleCategoryClass[circle.category]}`}>{circle.category}</span>
+                {circle.isDraft && <span className="circleCategoryBadge">下書き</span>}
                 <h1>{circle.name}</h1>
                 <p className="circleDetailDescription">{circle.description}</p>
                 <div className="circleCardTags">
@@ -130,31 +130,23 @@ function CircleDetail() {
                       {membersSuffix}
                     </dd>
                   </div>
+                  <div>
+                    <BadgeCheck aria-hidden="true" />
+                    <dt>公認区分</dt>
+                    <dd>{circle.organizationType}</dd>
+                  </div>
+                  <div>
+                    <Wallet aria-hidden="true" />
+                    <dt>会費</dt>
+                    <dd>{circle.fee}</dd>
+                  </div>
                 </dl>
               </div>
             </div>
             <div className="classDetailActions">
-              {canEdit && (
-                <button
-                  type="button"
-                  className="classDetailActionBtn"
-                  onClick={() => navigate(path(`/circles/${circle.id}/edit`))}
-                >
-                  <Pencil aria-hidden="true" />
-                  編集
-                </button>
-              )}
               <button type="button" className="classDetailActionBtn">
                 <Bookmark aria-hidden="true" />
                 ブックマーク
-              </button>
-              <button
-                type="button"
-                className="classDetailActionBtn isPrimary"
-                onClick={() => navigate(path(`/circles/${circle.id}/review`))}
-              >
-                <SquarePen aria-hidden="true" />
-                口コミを投稿
               </button>
             </div>
           </section>
@@ -172,6 +164,7 @@ function CircleDetail() {
                     <ChevronRight aria-hidden="true" />
                   </Link>
                 </div>
+                {notices.length === 0 && <p>まだお知らせはありません。</p>}
                 <ul className="circleDetailNotices">
                   {notices.slice(0, 3).map((notice) => (
                     <li key={`${notice.date}-${notice.title}`}>
@@ -315,6 +308,8 @@ function CircleDetail() {
                   口コミ一覧
                 </h2>
               </div>
+              {reviewCount === 0 && <p>まだ口コミはありません。</p>}
+              {reviewCount > 0 && <>
               <div className="sidebarScoreRow circleDetailScore">
                 <strong className="circleNumber">{averageRating.toFixed(1)}</strong>
                 <RatingStars rating={averageRating} />
@@ -342,6 +337,7 @@ function CircleDetail() {
                 一覧を見る
                 <ChevronRight aria-hidden="true" />
               </Link>
+              </>}
             </section>
           </div>
         </div>

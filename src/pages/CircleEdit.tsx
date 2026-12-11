@@ -41,7 +41,7 @@ const IMAGE_MAX_BYTES = 5 * 1024 * 1024;
 
 type CircleEditForm = {
   image: string;
-  category: CircleCategory;
+  category: Circle["category"];
   name: string;
   description: string;
   tags: CircleTag[];
