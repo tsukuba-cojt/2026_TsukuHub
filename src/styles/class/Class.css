@@ -26,6 +26,46 @@
   text-decoration: underline;
 }
 
+/* ── ページ見出し（講義検索・みんなの時間割） ───────────
+   卒業要件チェック（GraduationCheck.css の .gradCheckHeading 周り）と
+   同じ見た目にそろえるための共通スタイル。 */
+.classPageHeading {
+  margin: 16px 6px 24px;
+}
+
+.classPageTitle {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 0 10px;
+  color: var(--color-text-primary);
+  font-size: 34px;
+  font-weight: 900;
+}
+
+.classPageTitle svg {
+  width: 40px;
+  height: 40px;
+  color: var(--color-primary);
+}
+
+.classPageBetaBadge {
+  border: 1px solid var(--color-primary);
+  border-radius: 999px;
+  padding: 2px 12px;
+  background: #fff;
+  color: var(--color-primary);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.classPageLead {
+  margin: 0;
+  color: var(--color-text-primary);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
 .classCourseList {
   display: flex;
   flex-direction: column;

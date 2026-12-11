@@ -29,6 +29,7 @@ import {
   timetableModuleOrder,
 } from "../types/timetable";
 import { timetableFilterOptions } from "../features/timetable/filterOptions";
+import "../styles/class/Class.css";
 import "../styles/class/Timetable.css";
 import { useUniversity } from "../components/university/universityContextValue";
 
@@ -183,20 +184,25 @@ function Timetable() {
     <div className="timetablePage">
       <Globalnav />
       <main className="timetablePageLayout">
-        <p className="timetableBreadcrumb">
-          <Link to={path()}>ホーム</Link> &gt;{" "}
-          <Link to={path("/class/top")}>授業・履修</Link> &gt;{" "}
-          {selected ? "時間割詳細" : "みんなの時間割"}
+        <p className="classBreadcrumb">
+          <Link to={path()} className="classBreadcrumbLink">
+            ホーム
+          </Link>{" "}
+          &gt;{" "}
+          <Link to={path("/class/top")} className="classBreadcrumbLink">
+            授業・履修
+          </Link>{" "}
+          &gt; {selected ? "時間割詳細" : "みんなの時間割"}
         </p>
 
-        <div className="timetableHero">
+        <div className="classPageHeading timetableHero">
           <div>
-            <h1>
+            <h1 className="classPageTitle">
               <CalendarDays aria-hidden="true" />
               みんなの時間割
-              <span>β版</span>
+              <span className="classPageBetaBadge">β版</span>
             </h1>
-            <p>みんなの時間割を参考に、あなたの履修計画を立てよう</p>
+            <p className="classPageLead">みんなの時間割を参考に、あなたの履修計画を立てよう</p>
           </div>
           <Link to={path("/timetable/share")} className="timetableShareBtn">
             <Upload aria-hidden="true" />

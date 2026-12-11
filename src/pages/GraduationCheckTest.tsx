@@ -3,7 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import {
   ChevronDown,
   CircleQuestionMark,
-  GraduationCap,
+  ClipboardList,
 } from "lucide-react";
 import Globalnav from "../components/utility/Globalnav";
 import Footer from "../components/utility/Footer";
@@ -195,7 +195,7 @@ function GraduationCheckTest() {
         {/* 見出しエリア */}
         <div className="gradCheckHeading">
           <h1 className="gradCheckTitle">
-            <GraduationCap aria-hidden="true" />
+            <ClipboardList aria-hidden="true" />
             卒業要件チェック
             <span className="gradCheckBetaBadge">β版</span>
           </h1>

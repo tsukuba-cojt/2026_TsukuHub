@@ -1,4 +1,4 @@
-import { ClipboardList, Search, UsersRound } from "lucide-react";
+import { CalendarDays, ClipboardList, Search } from "lucide-react";
 
 // 「授業・履修」の3機能の共有定義。
 // GlobalNav のドロップダウンと授業・履修トップページ（/class/top）の両方から参照する。
@@ -25,7 +25,7 @@ export const classMenuItems = [
     colorClass: "isGreen",
   },
   {
-    icon: UsersRound,
+    icon: CalendarDays,
     label: "みんなの時間割",
     linkLabel: "時間割を見る",
     ctaLabel: "時間割を見てみる",

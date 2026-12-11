@@ -5,6 +5,7 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import {
   Check,
   ChevronRight,
+  ClipboardList,
   GraduationCap,
   RefreshCw,
   Star,
@@ -330,7 +331,7 @@ function GraduationCheckResult() {
         {/* 見出しエリア（アップロードページと共通） */}
         <div className="gradCheckHeading">
           <h1 className="gradCheckTitle">
-            <GraduationCap aria-hidden="true" />
+            <ClipboardList aria-hidden="true" />
             卒業要件チェック
             <span className="gradCheckBetaBadge">β版</span>
           </h1>

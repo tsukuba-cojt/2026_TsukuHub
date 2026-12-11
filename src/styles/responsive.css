@@ -599,7 +599,8 @@
 
   .careerHero h1,
   .classTopHeroTitle,
-  .gradCheckTitle {
+  .gradCheckTitle,
+  .classPageTitle {
     align-items: flex-start;
     font-size: 28px;
     line-height: 1.35;
