@@ -1,22 +1,17 @@
-import { useState } from "react";
 import { Search, SlidersHorizontal, X } from "lucide-react";
-import { circleCategories, circleTags, type CircleTag } from "./mockCircles";
+import type { CircleFilters } from "../../services/circleService";
 import peopleIcon from "../../assets/home/CategoryCard/People.svg";
 import "../../styles/class/ClassSearchPanel.css";
 import "../../styles/circle/CircleSearchPanel.css";
 
-const FREQUENCY_OPTIONS = ["週1回", "週2〜3回", "週4回以上", "不定期"];
+const categories = [
+  ["culture", "文化系"], ["sports", "体育系"], ["academic", "学術系"],
+  ["volunteer", "ボランティア系"], ["uncategorized", "未分類"],
+];
 
-function CircleSearchPanel() {
-  const [selectedTags, setSelectedTags] = useState<CircleTag[]>([]);
-
-  const toggleTag = (tag: CircleTag) => {
-    setSelectedTags((prev) =>
-      prev.includes(tag)
-        ? prev.filter((t) => t !== tag)
-        : circleTags.filter((t) => prev.includes(t) || t === tag)
-    );
-  };
+function CircleSearchPanel({ filters, tags, onChange }: {
+  filters: CircleFilters; tags: string[]; onChange: (filters: CircleFilters) => void;
+}) {
 
   return (
     <section className="classSearchPanel circleSearchPanel">
@@ -32,53 +27,46 @@ function CircleSearchPanel() {
         <label className="classField circleFieldText">
           <span>サークル名で検索</span>
           <div className="classInputShell">
-            <input placeholder="例：バレー" />
+            <input placeholder="例：バレー" value={filters.name} onChange={(e) => onChange({ ...filters, name: e.target.value })} />
             <Search aria-hidden="true" />
           </div>
         </label>
 
         <label className="classField circleFieldSelect">
           <span>カテゴリ</span>
-          <select defaultValue="all">
-            <option value="all">すべて</option>
-            {circleCategories.map((category) => (
-              <option key={category} value={category}>
-                {category}
+          <select value={filters.category} onChange={(e) => onChange({ ...filters, category: e.target.value as CircleFilters["category"] })}>
+            <option value="">すべて</option>
+            {categories.map(([value, label]) => (
+              <option key={value} value={value}>
+                {label}
               </option>
             ))}
           </select>
         </label>
 
         <label className="classField circleFieldSelect">
-          <span>活動頻度</span>
-          <select defaultValue="all">
-            <option value="all">すべて</option>
-            {FREQUENCY_OPTIONS.map((frequency) => (
-              <option key={frequency} value={frequency}>
-                {frequency}
-              </option>
-            ))}
-          </select>
+          <span>活動日</span>
+          <input placeholder="例：水曜" value={filters.activity} onChange={(e) => onChange({ ...filters, activity: e.target.value })} />
         </label>
 
-        <button className="classClearButton circleClearButton" type="button">
+        <button className="classClearButton circleClearButton" type="button" onClick={() => onChange({ name: "", category: "", activity: "", tags: [] })}>
           <SlidersHorizontal aria-hidden="true" />
           フィルターをクリア
         </button>
       </form>
 
-      <div className="circleTagBar">
-        <span className="circleTagBarLabel">おすすめのタグ</span>
+      {tags.length > 0 && <div className="circleTagBar">
+        <span className="circleTagBarLabel">特徴タグ</span>
         <div className="circleTagList">
-          {circleTags.map((tag) => {
-            const selected = selectedTags.includes(tag);
+          {tags.map((tag) => {
+            const selected = filters.tags.includes(tag);
             return (
               <button
                 type="button"
                 className={`circleTagChip${selected ? " isSelected" : ""}`}
                 key={tag}
                 aria-pressed={selected}
-                onClick={() => toggleTag(tag)}
+                onClick={() => onChange({ ...filters, tags: selected ? filters.tags.filter((item) => item !== tag) : [...filters.tags, tag] })}
               >
                 {tag}
                 {selected && <X aria-hidden="true" />}
@@ -89,13 +77,13 @@ function CircleSearchPanel() {
         <button
           type="button"
           className="circleTagClear"
-          disabled={selectedTags.length === 0}
-          onClick={() => setSelectedTags([])}
+          disabled={filters.tags.length === 0}
+          onClick={() => onChange({ ...filters, tags: [] })}
         >
           タグをクリア
           <X aria-hidden="true" />
         </button>
-      </div>
+      </div>}
     </section>
   );
 }

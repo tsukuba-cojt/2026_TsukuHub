@@ -16,7 +16,7 @@ import {
 import Globalnav from "../components/utility/Globalnav";
 import Footer from "../components/utility/Footer";
 import RatingStarsInput from "../components/class/RatingStarsInput";
-import { mockCircles } from "../components/circle/mockCircles";
+import { useCircleData } from "../components/circle/useCircleData";
 import { createCircleReview } from "../services/circleReviewService";
 import commentIcon from "../assets/class/Comment.svg";
 import "../styles/class/Class.css";
@@ -51,7 +51,7 @@ function CircleReviewForm() {
   const { university, path } = useUniversity();
   const { circleId } = useParams<{ circleId: string }>();
   const navigate = useNavigate();
-  const circle = mockCircles.find((item) => item.id === circleId);
+  const { circle, message, needsLogin } = useCircleData(circleId);
 
   // フォーム状態
   const [rating, setRating] = useState(0);
@@ -153,8 +153,9 @@ function CircleReviewForm() {
         {!circle && (
           <div className="classDetailNotFound">
             <p className="classStatus">
-              該当するサークルが見つかりませんでした（ID：{circleId}）。
+              {message ?? "該当するサークルが見つかりませんでした。"}
             </p>
+            {needsLogin && <p><Link to={path("/login")}>ログイン</Link></p>}
             <Link to={path("/circles/search")} className="classDetailBackLink">
               サークル検索へ戻る
             </Link>

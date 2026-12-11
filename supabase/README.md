@@ -1,5 +1,99 @@
 # Supabase setup
 
+## サークル用の既存マイグレーション
+
+ユーザーが実行済みの2本のSQLを、コミット `9730661`（`feature/connect_db`）から内容を変えずにこのブランチへ追加しました。
+既存の学食関連マイグレーションと日時が衝突するため、ファイル名だけ変更しています。
+
+| 元のファイル名 | このブランチでのファイル名 | 内容 |
+| --- | --- | --- |
+| `20261124090000_circle_management.sql` | [20261124092000_circle_management.sql](migrations/20261124092000_circle_management.sql) | 8テーブル、整合性制約、トリガー、RLS |
+| `20261124100000_circle_editor_persistence.sql` | [20261124093000_circle_editor_persistence.sql](migrations/20261124093000_circle_editor_persistence.sql) | 編集保存RPC、画像用Storageバケット・ポリシー |
+
+**元の2本を実行済みのDBでは、名前を変えたファイルを再実行しないでください。**
+このブランチへの追加は定義を確認できるようにするためで、DBへの追加適用は行っていません。
+新規DBへ適用する場合は、既存の大学・認証のマイグレーション適用後に、上表の順で実行します。
+
+元の2本には `circle_initial_research`、`circles.research_key`、`circles.activity_status`、代表者確認用カラムは含まれません。
+元のサークル用マイグレーションではownerが最低1件必要でした。追補のowner任意化マイグレーション適用後は、ownerなしで情報を登録できます。
+学年別人数は0人の10行が自動作成され、子行の変更でも親のversionが進みます。
+今回の追加分との違いは、[サークル設計書](../docs/circle-data-model.md#既存dbの定義と今回の追加)を参照してください。
+
+## サークル用アカウントの発行と情報登録
+
+追加するSQLは [20261209100000_circle_account_provisioning.sql](migrations/20261209100000_circle_account_provisioning.sql) と [20261211100000_circle_owner_optional.sql](migrations/20261211100000_circle_owner_optional.sql) です。
+上記2本と既存の大学・認証マイグレーションが適用済みのDBへ、アカウント発行SQL、owner任意化SQLの順に一度ずつ適用します。
+実DBへの適用・実アカウント発行は、この作業では行っていません。
+
+このSQLは不明値のNULL保存、調査キー・活動状況、非公開の発行対応表、発行予約関数、Auth作成時の紐付け、保存RPCの変更を追加します。
+サークル情報の初回登録にアカウント発行は不要です。ownerは任意で、アカウントは後日必要になった団体から発行できます。
+学年分布の10行も維持し、未確認人数はNULLで保存します。既存データの0は変更しません。
+代表者確認機能・調査履歴テーブルは追加しません。
+
+ログインは学食スタッフと同じ「アカウント名＋パスワード」です。
+例：`tsukuba-01002`。利用者のメールアドレスやメール認証は不要です。
+Auth内部では `tsukuba-01002@circle.tsukuhub.com` のような識別子を使い、確認メール・招待メールは送りません。
+サークル検索の「サークル管理者」からログインできます。ログインすると、編集権限が紐付けられた担当サークルが表示されます。
+
+**マイグレーションだけでは、アカウント・パスワードは生成されません。**
+運営用端末で、まず発行予定のアカウント名を確認します。このコマンドはネットワーク接続・アカウント作成・秘密情報の出力を行いません。
+
+```powershell
+node src/script/provision-circle-accounts.mjs --source "C:\Users\xgzz9\Downloads\tsukuba_circles_2026_researched.json"
+```
+
+実際の発行時は、サーバー専用のURL・サービスロールキーを環境変数へ設定してから、`--apply` を付けます。
+ブラウザ用のVITE変数にサービスキーを設定しないでください。
+
+```powershell
+$env:SUPABASE_URL = "https://YOUR_PROJECT.supabase.co"
+$env:SUPABASE_SERVICE_ROLE_KEY = "YOUR_SERVER_SERVICE_ROLE_KEY"
+node src/script/provision-circle-accounts.mjs --source "C:\Users\xgzz9\Downloads\tsukuba_circles_2026_researched.json" --apply
+```
+
+上のURLとキーは説明用の仮値です。実際のプロジェクトのProject URLとサーバー用キーに置き換え、同じPowerShellで実行します。
+Project URLは `https://<プロジェクト参照ID>.supabase.co` 形式で、DashboardのURLやPostgreSQL接続文字列ではありません。
+新しいsecretキーは `SUPABASE_SECRET_KEY` に設定することもできます。publishable/anonキーは発行には使えません。
+キーはチャットやログへ貼り付けないでください。[Supabase APIキーの説明](https://supabase.com/docs/guides/getting-started/api-keys)
+
+接続だけを確認するコマンド（アカウント発行・予約・データ変更なし）:
+
+```powershell
+node src/script/provision-circle-accounts.mjs --check-connection
+```
+
+`connection: ok` と `provisioning_table: ok` が返れば、通信・キーのアクセス・追加テーブルの確認は成功です。
+`Invalid API key` やHTTP 401が出た場合は、追加マイグレーションを適用したプロジェクトをDashboardで開き、有効なサーバー用キーとProject URLを同じプロジェクトから取得してください。
+`SUPABASE_SECRET_KEY` が設定されていると、`SUPABASE_SERVICE_ROLE_KEY` より優先されます。`service_role` キーを使う場合は、同じPowerShellで `Remove-Item Env:SUPABASE_SECRET_KEY -ErrorAction SilentlyContinue` を実行してください。
+`fetch failed` はDB制約のエラーとは区別し、診断版はDNSのENOTFOUND、タイムアウト、TLS証明書などの原因コードを表示します。
+URL・DNS・VPN・プロキシ設定を確認し、接続確認が通ってから発行コマンドを再実行します。
+TLS検証の無効化は行いません。接続設定が違う端末での症状は、ローカルの単体テストだけでは再現できません。
+
+発行時に [Auth Admin API](https://supabase.com/docs/reference/javascript/auth-admin-createuser) を使います。
+パスワードをSQLでAuthテーブルへ直接挿入する処理は設けていません。
+専用アカウントの例外判定には、利用者が変更できないapp_metadataと非公開予約の両方を使います。
+通常の学生登録と学食スタッフの既存登録ルールは維持します。
+
+発行結果はGit管理対象外の `.tmp/circle-account-credentials.json` に保存します。
+このファイルにはパスワードがあるため、運営だけで保管し、団体には該当するアカウント名・パスワードだけを渡します。
+`--out` で別の非公開ファイルを指定できます。標準出力には作成数・再利用数・保存先のみを表示します。
+同じファイルで再実行すれば既存アカウントを再利用し、パスワードはリセットしません。
+通信中断時も作成時のnonceを照合して再開します。元のパスワードを確認できない既存ユーザーは取得不能と報告し、勝手に再発行しません。
+内部識別子に受信箱はないため、パスワードを失った場合の再設定は運営が対応します。通常のメールによる再設定は使いません。
+
+サークル情報を登録する場合は、[owner任意化マイグレーション](migrations/20261211100000_circle_owner_optional.sql)適用後に[登録用SQL](imports/tsukuba_circles_2026.sql)を実行します。アカウント発行前でも情報のみ登録できます。アカウント発行とowner紐付けは必要に応じて後日行います。再投入は同一キーをスキップします。
+元JSON・報告書は初回調査の記録としてファイルで保持します。
+
+隔離PostgreSQL環境での検証コマンド:
+
+```powershell
+node supabase/tests/check-circle-account-provisioning.mjs <PGliteパッケージのパス> <調査JSONのパス>
+```
+
+Authの管理APIへの実通信や実際のログインは含まない補助検証です。
+
+## 既存DBのセットアップ
+
 Supabase Dashboard の SQL Editor で、`migrations` 内のSQLをファイル名順に実行します。
 
 1. `20260729090000_career_platform.sql`
