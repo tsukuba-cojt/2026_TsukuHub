@@ -4,7 +4,7 @@ import { Megaphone } from "lucide-react";
 import CircleSubPage from "../components/circle/CircleSubPage";
 import ListingPagination from "../components/career/ListingPagination";
 import ListingResultBar from "../components/career/ListingResultBar";
-import { getCircleNotices, mockCircles } from "../components/circle/mockCircles";
+import { useCircleData } from "../components/circle/useCircleData";
 import { paginateItems } from "../lib/listingSearch";
 
 type NoticeSortKey = "newest" | "oldest";
@@ -16,18 +16,18 @@ const sortOptions: { key: NoticeSortKey; label: string }[] = [
 
 function CircleNoticeList() {
   const { circleId } = useParams<{ circleId: string }>();
-  const circle = mockCircles.find((item) => item.id === circleId);
+  const { circle, message, needsLogin } = useCircleData(circleId);
   const [sort, setSort] = useState<NoticeSortKey>("newest");
   const [page, setPage] = useState(1);
 
   const notices = useMemo(() => {
-    const items = circle ? getCircleNotices(circle) : [];
+    const items = circle?.detail.notices ?? [];
     return sort === "newest" ? items : [...items].reverse();
   }, [circle, sort]);
   const paged = useMemo(() => paginateItems(notices, page), [notices, page]);
 
   return (
-    <CircleSubPage circle={circle} circleId={circleId} label="お知らせ一覧">
+    <CircleSubPage circle={circle} circleId={circleId} label="お知らせ一覧" message={message} needsLogin={needsLogin}>
       <section className="sidebarCard circleDetailCard circleSubPageCard">
         <div className="circleDetailCardHead">
           <h1>

@@ -5,7 +5,7 @@ import CircleSubPage from "../components/circle/CircleSubPage";
 import ListingPagination from "../components/career/ListingPagination";
 import ListingResultBar from "../components/career/ListingResultBar";
 import RatingStars from "../components/class/RatingStars";
-import { getCircleReviews, mockCircles } from "../components/circle/mockCircles";
+import { useCircleData } from "../components/circle/useCircleData";
 import { paginateItems } from "../lib/listingSearch";
 
 type ReviewSortKey = "newest" | "highest" | "lowest";
@@ -18,11 +18,11 @@ const sortOptions: { key: ReviewSortKey; label: string }[] = [
 
 function CircleReviewList() {
   const { circleId } = useParams<{ circleId: string }>();
-  const circle = mockCircles.find((item) => item.id === circleId);
+  const { circle, message, needsLogin } = useCircleData(circleId);
   const [sort, setSort] = useState<ReviewSortKey>("newest");
   const [page, setPage] = useState(1);
 
-  const allReviews = useMemo(() => (circle ? getCircleReviews(circle) : []), [circle]);
+  const allReviews = useMemo(() => circle?.detail.reviews ?? [], [circle]);
   const reviews = useMemo(() => {
     if (sort === "highest") return [...allReviews].sort((a, b) => b.rating - a.rating);
     if (sort === "lowest") return [...allReviews].sort((a, b) => a.rating - b.rating);
@@ -34,7 +34,7 @@ function CircleReviewList() {
   const averageRating = reviewCount ? allReviews.reduce((sum, review) => sum + review.rating, 0) / reviewCount : 0;
 
   return (
-    <CircleSubPage circle={circle} circleId={circleId} label="口コミ一覧">
+    <CircleSubPage circle={circle} circleId={circleId} label="口コミ一覧" message={message} needsLogin={needsLogin}>
       <section className="sidebarCard circleDetailCard circleSubPageCard">
         <div className="circleDetailCardHead">
           <h1>

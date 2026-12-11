@@ -1,0 +1,13 @@
+.staffPortal { max-width: 680px; margin: 0 auto; padding: 24px 16px 80px; color: #18332b; font-family: sans-serif; font-size: 17px; line-height: 1.7; }
+.staffPortal header { margin-bottom: 24px; }
+.staffPortal h1 { font-size: clamp(25px, 6vw, 34px); }
+.staffPortal h2 { font-size: 23px; }
+.staffPortal section, .staffPortal form { background: white; border: 1px solid #d7e5de; border-radius: 18px; padding: 20px; margin-block: 20px; }
+.staffPortal label { display: block; font-weight: 600; margin-block: 14px; }
+.staffPortal input:not([type=checkbox]), .staffPortal select { display: block; box-sizing: border-box; width: 100%; min-height: 52px; border: 1px solid #a5b9af; border-radius: 8px; padding: 10px; font: inherit; margin-top: 6px; }
+.staffPortal button { min-height: 48px; border-radius: 10px; padding: 10px 16px; border: 1px solid #a5b9af; background: white; color: #18332b; font: inherit; cursor: pointer; }
+.staffPortal button:disabled { opacity: .5; cursor: default; }
+.staffPortal .staffPrimary { display: block; width: 100%; background: #126943; color: white; border: 0; font-weight: bold; margin-top: 18px; min-height: 58px; }
+.staffError { color: #9e2424; padding: 16px; background: #fff1f1; border-radius: 10px; }
+.staffMessage { color: #115b3b; padding: 16px; background: #e8f8ee; border-radius: 10px; }
+.staffPortal :focus-visible { outline: 3px solid #3168d4; outline-offset: 3px; }

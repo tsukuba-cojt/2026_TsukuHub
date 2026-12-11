@@ -79,6 +79,7 @@ const KNOWN_STATIC_PATHS: ReadonlySet<string> = new Set([
   "/career/alumni",
   "/career/stories",
   "/circles/search",
+  "/circles/manage",
   "/life",
   "/life/cafeteria",
   "/cafeteria-staff",

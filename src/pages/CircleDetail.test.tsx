@@ -7,6 +7,9 @@ import CircleDetail from "./CircleDetail";
 
 vi.mock("../components/utility/Globalnav", () => ({ default: () => null }));
 vi.mock("../components/utility/Footer", () => ({ default: () => null }));
+vi.mock("../components/circle/useCircleData", () => ({
+  useCircleData: () => ({ circle: mockCircles[0] }),
+}));
 
 const original = structuredClone(mockCircles[0]);
 afterEach(() => { mockCircles[0] = structuredClone(original); });
