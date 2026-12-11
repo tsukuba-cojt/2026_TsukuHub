@@ -1,3 +1,7 @@
+.cafeteriaPage {
+  max-width: 100vw;
+}
+
 .cafeteriaHero {
   display: flex;
   align-items: flex-start;
@@ -153,13 +157,14 @@
 
 .cafeteriaMain {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
   gap: 38px;
   margin-top: 34px;
 }
 
 .cafeteriaMap {
   position: relative;
+  container-type: inline-size;
   min-height: 360px;
   overflow: hidden;
   border: 1px solid #c9c9c9;
@@ -174,8 +179,14 @@
   font-family: var(--font-family-base);
 }
 
+.cafeteriaMapCanvas .leaflet-control-zoom.leaflet-bar a {
+  width: 44px;
+  height: 44px;
+  font-size: 24px;
+  line-height: 44px;
+}
+
 .cafeteriaMapPin {
-  position: relative;
   background: none;
   border: none;
 }
@@ -208,7 +219,10 @@
 }
 
 .cafeteriaMapPopup .leaflet-popup-content {
-  margin: 10px 12px;
+  /* ズームボタンと閉じるボタンの余白を残す。 */
+  max-width: calc(100cqw - 128px);
+  margin: 10px 26px 10px 12px;
+  overscroll-behavior: contain;
 }
 
 .cafeteriaMapPopupList {
@@ -226,6 +240,7 @@
   justify-content: space-between;
   gap: 12px;
   width: 100%;
+  min-height: 44px;
   padding: 6px 8px;
   border: none;
   border-radius: 8px;
@@ -235,6 +250,7 @@
   font-size: 13px;
   font-weight: 700;
   text-align: left;
+  overflow-wrap: anywhere;
   cursor: pointer;
 }
 
@@ -250,6 +266,7 @@
 
 .cafeteriaDetail {
   position: relative;
+  container: cafeteria-detail / inline-size;
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -275,85 +292,107 @@
 
 .cafeteriaDetailHeader {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas: "heading meta score" "tags tags score";
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) auto;
   align-items: start;
+  gap: 16px;
+}
+
+.cafeteriaDetailHeading {
+  grid-area: heading;
+  display: flex;
+  align-items: flex-start;
   gap: 10px;
 }
 
 .cafeteriaDetailPin {
   display: block;
-  width: auto;
-  height: 44px;
+  flex: none;
+  width: 26px;
+  height: auto;
 }
 
 .cafeteriaDetailHeading h2 {
   margin: 0;
   color: var(--color-text-primary);
-  font-size: 24px;
+  font-size: clamp(23px, 4cqw, 30px);
   font-weight: 900;
   line-height: 1.3;
+  overflow-wrap: anywhere;
 }
 
 .cafeteriaDetailMeta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 24px;
-  margin-top: 6px;
-  color: var(--color-text-secondary);
-  font-size: 10px;
+  grid-area: meta;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 6px 12px;
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: var(--radius-card);
+  background: var(--color-footer-bg);
+  color: var(--color-text-primary);
+  font-size: 15px;
   line-height: 1.5;
 }
 
-.cafeteriaDetailMeta p {
-  margin: 0;
-}
-
-.cafeteriaDetailLocation {
+.cafeteriaDetailMeta dt {
+  padding-top: 2px;
+  color: var(--color-text-secondary);
+  font-size: 12px;
   font-weight: 700;
 }
 
-/* 縦は見出し行いっぱいに伸ばし、下に余白を確保する。
-   口コミ投稿ボタンはこの下端を基準に置くため、ボタン下端＝決済手段の行の下端になる */
+.cafeteriaDetailMeta dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+
+.cafeteriaDetailMeta dd span {
+  display: block;
+}
+
+.cafeteriaDetailMeta a {
+  color: var(--color-primary-dark);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .cafeteriaDetailScore {
-  position: relative;
+  grid-area: score;
   display: flex;
   flex-direction: column;
-  align-self: stretch;
   align-items: center;
   gap: 2px;
-  padding-bottom: 8px;
   color: var(--color-text-secondary);
 }
 
 .cafeteriaDetailScoreLabel {
-  font-size: 8px;
+  font-size: 11px;
 }
 
 .cafeteriaDetailScoreValue {
   color: var(--color-text-primary);
-  font-size: 20px;
+  font-size: 24px;
   line-height: 1.1;
 }
 
 .cafeteriaDetailScore .ratingStars {
-  font-size: 9px;
+  font-size: 12px;
 }
 
 .cafeteriaDetailScoreCount {
-  font-size: 9px;
+  font-size: 11px;
 }
 
-/* ボタンはおすすめ度の下に重ねて配置し、レイアウトの高さには含めない
-   （決済手段・混雑グラフの位置を下げないため） */
 .cafeteriaReviewPostBtn {
-  position: absolute;
-  top: 100%;
-  left: 50%;
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 34px;
-  height: 34px;
+  width: 44px;
+  height: 44px;
+  margin-top: 6px;
   padding: 0;
   border: none;
   border-radius: 50%;
@@ -361,12 +400,11 @@
   color: #fff;
   box-shadow: var(--shadow-btn-soft);
   cursor: pointer;
-  transform: translateX(-50%);
   transition: transform 0.15s ease;
 }
 
 .cafeteriaReviewPostBtn:hover {
-  transform: translate(-50%, -1px);
+  transform: translateY(-1px);
 }
 
 .cafeteriaReviewPostBtn:focus-visible {
@@ -392,12 +430,12 @@
 }
 
 .cafeteriaDetailTags {
+  grid-area: tags;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 8px 20px;
-  /* 右側はおすすめ度下の口コミ投稿ボタンと重ならないよう空ける */
-  padding: 0 72px 0 54px;
+  padding-left: 36px;
 }
 
 .tag.cafeteriaCategoryBadge {
@@ -601,8 +639,8 @@
   gap: 4px;
   width: fit-content;
   color: var(--color-text-primary);
-  font-size: 11px;
-  font-weight: 500;
+  font-size: 14px;
+  font-weight: 700;
   list-style: none;
   cursor: pointer;
 }
@@ -636,99 +674,109 @@
 }
 
 .cafeteriaMenu {
-  display: flex;
-  gap: 8px;
+  display: grid;
+  grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 16px;
   margin-top: 10px;
 }
 
-.cafeteriaMainMenu {
-  display: flex;
-  flex-shrink: 0;
-  align-items: center;
-  justify-content: center;
-  width: 130px;
-  height: 150px;
-  border-radius: 4px;
-  background: #d9d9d9;
-  color: #fff;
-  font-size: 13px;
-  font-weight: 700;
+.cafeteriaMenu > :only-child {
+  grid-column: 1 / -1;
 }
 
-.cafeteriaMainMenu.hasList {
-  flex-direction: column;
-  align-items: stretch;
-  justify-content: flex-start;
-  width: 190px;
-  padding: 8px 10px;
-  overflow-y: auto;
+.cafeteriaMainMenu {
+  padding: 16px;
   border: 1px solid #e3eaf5;
-  background: #f8f9fd;
+  border-radius: var(--radius-card);
+  background: var(--color-footer-bg);
   color: var(--color-text-primary);
 }
 
-.cafeteriaMainMenuTitle {
-  margin: 0 0 4px;
-  font-size: 11px;
-  font-weight: 700;
+.cafeteriaMainMenu h3 {
+  margin: 0;
+  font-size: 17px;
 }
 
 .cafeteriaMainMenu ul {
-  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11.5rem), 1fr));
+  column-gap: 14px;
+  margin: 10px 0 0;
   padding: 0;
   list-style: none;
 }
 
 .cafeteriaMainMenu li {
   display: flex;
+  align-items: baseline;
   justify-content: space-between;
-  gap: 6px;
-  font-size: 9px;
-  font-weight: 500;
+  gap: 10px;
+  padding: 7px 0;
+  border-top: 1px solid #dce4ef;
+  font-size: 15px;
   line-height: 1.5;
+  overflow-wrap: anywhere;
 }
 
-.cafeteriaMainMenu li .cafeteriaNumber {
+.cafeteriaMainMenu li strong {
   flex-shrink: 0;
-  font-family: var(--font-family-base);
+  font-variant-numeric: tabular-nums;
+}
+
+.cafeteriaMenuPhoto {
+  min-width: 0;
+  margin: 0;
+}
+
+.cafeteriaMenuPhoto a {
+  position: relative;
+  display: block;
+  border: 1px solid #e3eaf5;
+  border-radius: var(--radius-card);
+  background: var(--color-footer-bg);
+  cursor: zoom-in;
+}
+
+.cafeteriaMenuPhoto img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  max-height: 360px;
+  border-radius: inherit;
+  object-fit: contain;
+}
+
+.cafeteriaMenuPhoto a svg {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  width: 28px;
+  height: 28px;
+  padding: 5px;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--color-text-primary);
+  box-shadow: var(--shadow-card);
+}
+
+.cafeteriaMenuPhoto figcaption {
+  margin-top: 6px;
+  font-size: 14px;
   font-weight: 700;
 }
 
-.cafeteriaMenuPhotosWrap {
-  position: relative;
-  flex: 1;
-  min-width: 0;
-}
-
-.cafeteriaMenuPhotosWrap::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  width: 48px;
-  background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, #fff 100%);
-  pointer-events: none;
-}
-
-.cafeteriaMenuPhotos {
-  display: grid;
-  grid-auto-columns: 44px;
-  grid-auto-flow: column;
-  grid-template-rows: repeat(3, 44px);
-  gap: 9px;
-  height: 150px;
-  padding-right: 48px;
-  overflow-x: auto;
-  scrollbar-width: thin;
-}
-
-.cafeteriaMenuPhotos img {
+.cafeteriaMenuUpdated {
   display: block;
-  width: 44px;
-  height: 44px;
-  border-radius: 4px;
-  object-fit: cover;
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.cafeteriaMenuEmpty {
+  margin: 10px 0 0;
+  color: var(--color-text-secondary);
+  font-size: 14px;
 }
 
 .cafeteriaReviews {
@@ -962,6 +1010,31 @@
   transition: left 0.1s linear, width 0.2s ease;
 }
 
+@container cafeteria-detail (max-width: 30rem) {
+  .cafeteriaDetailHeader {
+    grid-template-areas: "heading" "meta" "score" "tags";
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .cafeteriaDetailScore {
+    flex-flow: row wrap;
+    gap: 6px;
+  }
+
+  .cafeteriaReviewPostBtn {
+    margin: 0 0 0 auto;
+  }
+
+  .cafeteriaDetailTags {
+    padding-left: 0;
+  }
+
+  .cafeteriaMenu {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 @media (max-width: 1100px) {
   .cafeteriaMain {
     grid-template-columns: 1fr;
@@ -969,7 +1042,7 @@
   }
 
   .cafeteriaMap {
-    min-height: 260px;
+    min-height: clamp(320px, 50svh, 420px);
   }
 }
 
@@ -1003,59 +1076,59 @@
     padding: 24px 18px 20px;
   }
 
-  .cafeteriaDetailHeader {
-    grid-template-columns: auto minmax(0, 1fr);
-  }
-
-  .cafeteriaDetailScore {
-    grid-column: 1 / -1;
-    flex-direction: row;
-    flex-wrap: wrap;
-    justify-content: flex-start;
-    align-items: center;
-    gap: 8px;
-    padding-bottom: 0;
-    padding-left: 54px;
-  }
-
-  .cafeteriaReviewPostBtn {
-    position: relative;
-    top: auto;
-    left: auto;
-    margin-left: auto;
-    transform: none;
-  }
-
-  .cafeteriaReviewPostBtn:hover {
-    transform: translateY(-1px);
-  }
-
   .cafeteriaReviewPostBtn .comingSoonTip {
     right: 0;
     left: auto;
   }
 
-  .cafeteriaDetailTags,
   .cafeteriaChartStatus,
   .cafeteriaChart {
     padding-left: 0;
     margin-left: 0;
   }
 
-  .cafeteriaDetailTags {
-    padding-right: 0;
+  .cafeteriaCarousel {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr) 44px;
+    align-items: center;
+    column-gap: 12px;
   }
 
-  .cafeteriaMainMenu.hasList {
-    width: 160px;
+  .cafeteriaCardScroller {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    gap: 12px;
+    padding-inline: 4px;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 4px;
   }
 
   .cafeteriaCard {
-    flex-basis: 260px;
+    flex-basis: 100%;
+    min-width: 0;
     padding: 18px 20px 16px;
+    scroll-snap-align: start;
   }
 
   .cafeteriaCardHead h3 {
     font-size: 17px;
+    overflow-wrap: anywhere;
+  }
+
+  .cafeteriaCarouselArrow {
+    position: static;
+    grid-row: 2;
+    width: 44px;
+    height: 44px;
+    transform: none;
+  }
+
+  .cafeteriaCarouselArrow.isPrev { grid-column: 1; }
+  .cafeteriaCarouselArrow.isNext { grid-column: 3; }
+
+  .cafeteriaScrollIndicator {
+    grid-column: 2;
+    grid-row: 2;
+    margin-top: 0;
   }
 }
