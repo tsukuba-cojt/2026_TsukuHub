@@ -323,14 +323,8 @@
     gap: 32px;
   }
 
-  .heroContent,
-  .heroSearch {
+  .heroContent {
     width: 100%;
-  }
-
-  .heroIllust {
-    width: min(520px, 100%);
-    margin-inline: auto;
   }
 
   .categorySection,
@@ -543,8 +537,7 @@
     gap: 24px;
   }
 
-  .heroContent,
-  .heroSearch {
+  .heroContent {
     width: 100%;
   }
 
@@ -555,16 +548,6 @@
 
   .heroDescription {
     font-size: 14px;
-  }
-
-  .heroSearchInput {
-    padding-right: 86px;
-    font-size: 13px;
-  }
-
-  .heroSearchBtn {
-    width: 74px;
-    font-size: 13px;
   }
 
   .categorySectionInner {
