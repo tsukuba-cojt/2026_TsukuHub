@@ -64,7 +64,7 @@ function LifeCafeteria() {
   const selected = results.find((cafeteria) => cafeteria.id === selectedId) ?? results[0] ?? null;
 
   return (
-    <div className="classPage">
+    <div className="classPage cafeteriaPage">
       <Globalnav />
       <main className="classPageLayout">
         <p className="classBreadcrumb">

@@ -23,6 +23,7 @@ type CafeteriaCardListProps = {
 function CafeteriaCardList({ cafeterias, selectedId, onSelect }: CafeteriaCardListProps) {
   const scrollerRef = useRef<HTMLDivElement>(null);
   const cardRefs = useRef(new Map<string, HTMLElement>());
+  const selectedIndex = cafeterias.findIndex((cafeteria) => cafeteria.id === selectedId);
   const [scrollState, setScrollState] = useState<ScrollState>({
     atStart: true,
     atEnd: true,
@@ -61,7 +62,7 @@ function CafeteriaCardList({ cafeterias, selectedId, onSelect }: CafeteriaCardLi
     } else if (cardEnd > scroller.scrollLeft + scroller.clientWidth) {
       scroller.scrollTo({ left: cardEnd - scroller.clientWidth + SCROLL_PADDING, behavior: "smooth" });
     }
-  }, [selectedId, cafeterias]);
+  }, [selectedId, selectedIndex]);
 
   const scrollByPage = (direction: 1 | -1) => {
     const scroller = scrollerRef.current;
@@ -141,12 +142,14 @@ function CafeteriaCardList({ cafeterias, selectedId, onSelect }: CafeteriaCardLi
             <ChevronRight aria-hidden="true" />
           </button>
         )}
-      </div>
 
-      <div className="cafeteriaScrollIndicator" aria-hidden="true">
-        <span
-          style={{ width: `${scrollState.thumbWidth}%`, left: `${scrollState.thumbLeft}%` }}
-        />
+        {!(scrollState.atStart && scrollState.atEnd) && (
+          <div className="cafeteriaScrollIndicator" aria-hidden="true">
+            <span
+              style={{ width: `${scrollState.thumbWidth}%`, left: `${scrollState.thumbLeft}%` }}
+            />
+          </div>
+        )}
       </div>
     </section>
   );

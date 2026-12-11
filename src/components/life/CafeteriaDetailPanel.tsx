@@ -1,4 +1,4 @@
-import { ExternalLink, Info, SquarePen } from "lucide-react";
+import { ExternalLink, Info, SquarePen, ZoomIn } from "lucide-react";
 import mapPinIcon from "../../assets/utility/Map.svg";
 import { Link } from "react-router-dom";
 import RatingStars from "../class/RatingStars";
@@ -15,11 +15,11 @@ import "../../styles/utility/ComingSoon.css";
 import "../../styles/life/Cafeteria.css";
 
 const AXIS_HOURS = [8, 10, 12, 14, 16];
-const PHOTO_TILE_COUNT = 27;
 // 混雑状況（現在の状況テキスト＋グラフ）の表示切り替え。true に戻せば再表示される
 const SHOW_CONGESTION = false;
-const PHOTO_PLACEHOLDER =
-  "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='1' height='1'><rect width='1' height='1' fill='%23d9d9d9'/></svg>";
+const menuUpdateFormat = new Intl.DateTimeFormat("ja-JP", {
+  timeZone: "Asia/Tokyo", month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit",
+});
 
 type CongestionLevel = "isLow" | "isMid" | "isHigh";
 
@@ -112,44 +112,41 @@ function CongestionChart({ cafeteria, now }: { cafeteria: Cafeteria; now: Date }
 }
 
 function MenuSection({ cafeteria }: { cafeteria: Cafeteria }) {
-  if (cafeteria.menuPhotoUrl) return <div className="cafeteriaMenu">
-    <p className="cafeteriaMainMenuTitle">本日のメニュー</p>
-    {cafeteria.menuUpdatedAt && <p>更新：{new Intl.DateTimeFormat("ja-JP", { timeZone: "Asia/Tokyo", month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" }).format(new Date(cafeteria.menuUpdatedAt))}</p>}
-    <a href={cafeteria.menuPhotoUrl} target="_blank" rel="noreferrer" aria-label={`${cafeteria.name}のメニュー写真を拡大`}><img src={cafeteria.menuPhotoUrl} alt={`${cafeteria.name}の本日のメニュー`} style={{ display: "block", width: "100%", height: "auto", borderRadius: 12 }} /></a>
-  </div>;
-  const photoNames = Array.from({ length: PHOTO_TILE_COUNT }, (_, index) =>
-    cafeteria.mainMenu
-      ? cafeteria.mainMenu[index % cafeteria.mainMenu.length].name
-      : `メニュー写真${index + 1}`,
+  const { mainMenu = [], menuPhotoUrl, menuUpdatedAt } = cafeteria;
+  if (!mainMenu.length && !menuPhotoUrl) {
+    return <p className="cafeteriaMenuEmpty">メニューはまだ掲載されていません。</p>;
+  }
+  const updated = menuUpdatedAt && (
+    <time className="cafeteriaMenuUpdated" dateTime={menuUpdatedAt}>
+      {menuUpdateFormat.format(new Date(menuUpdatedAt))} 更新
+    </time>
   );
 
   return (
     <div className="cafeteriaMenu">
-      <div className={`cafeteriaMainMenu${cafeteria.mainMenu ? " hasList" : ""}`}>
-        {cafeteria.mainMenu ? (
-          <>
-            <p className="cafeteriaMainMenuTitle">{cafeteria.menuUpdatedAt ? "本日のメニュー" : "メインメニュー"}</p>
-            {cafeteria.menuUpdatedAt && <p>更新：{new Intl.DateTimeFormat("ja-JP", { timeZone: "Asia/Tokyo", month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" }).format(new Date(cafeteria.menuUpdatedAt))}</p>}
-            <ul>
-              {cafeteria.mainMenu.map((item) => (
-                <li key={item.name}>
-                  <span>{item.name}{item.sold_out && "（売り切れ）"}</span>
-                  <span className="cafeteriaNumber">{item.price}</span>
-                </li>
-              ))}
-            </ul>
-          </>
-        ) : (
-          <span>メインメニュー</span>
-        )}
-      </div>
-      <div className="cafeteriaMenuPhotosWrap">
-        <div className="cafeteriaMenuPhotos" tabIndex={0} aria-label="メニュー写真（横にスクロールできます）">
-          {photoNames.map((name, index) => (
-            <img src={PHOTO_PLACEHOLDER} alt={name} key={`${name}-${index}`} />
-          ))}
+      {mainMenu.length > 0 && (
+        <div className="cafeteriaMainMenu">
+          <h3>{updated && !menuPhotoUrl ? "本日のメニュー" : "メインメニュー"}</h3>
+          {!menuPhotoUrl && updated}
+          <ul>
+            {mainMenu.map((item) => (
+              <li key={item.name}>
+                <span>{item.name}{item.sold_out && "（売り切れ）"}</span>
+                <strong>{item.price}</strong>
+              </li>
+            ))}
+          </ul>
         </div>
-      </div>
+      )}
+      {menuPhotoUrl && (
+        <figure className="cafeteriaMenuPhoto">
+          <a href={menuPhotoUrl} target="_blank" rel="noreferrer" aria-label={`${cafeteria.name}のメニュー写真を拡大`}>
+            <img src={menuPhotoUrl} alt={`${cafeteria.name}の本日のメニュー`} />
+            <ZoomIn aria-hidden="true" />
+          </a>
+          <figcaption>本日のメニュー{updated}</figcaption>
+        </figure>
+      )}
     </div>
   );
 }
@@ -174,21 +171,22 @@ function CafeteriaDetailPanel({ cafeteria, now }: CafeteriaDetailPanelProps) {
   return (
     <section className="cafeteriaDetail" aria-label={`${cafeteria.name}の詳細`}>
       <div className="cafeteriaDetailHeader">
-        <img className="cafeteriaDetailPin" src={mapPinIcon} alt="" />
         <div className="cafeteriaDetailHeading">
+          <img className="cafeteriaDetailPin" src={mapPinIcon} alt="" />
           <h2>{cafeteria.name}</h2>
-          <div className="cafeteriaDetailMeta">
-            <div>
-              <p className="cafeteriaDetailLocation">{cafeteria.location}</p>
-              {cafeteria.phone && <p>{cafeteria.phone}</p>}
-            </div>
-            <div>
-              {cafeteria.hours.lines.map((line) => (
-                <p key={line}>{line}</p>
-              ))}
-            </div>
-          </div>
         </div>
+        <dl className="cafeteriaDetailMeta">
+          <dt>場所</dt>
+          <dd>{cafeteria.location}</dd>
+          {cafeteria.phone && (
+            <>
+              <dt>電話番号</dt>
+              <dd><a href={`tel:${cafeteria.phone}`}>{cafeteria.phone}</a></dd>
+            </>
+          )}
+          <dt>営業時間</dt>
+          <dd>{cafeteria.hours.lines.map((line) => <span key={line}>{line}</span>)}</dd>
+        </dl>
         <div className="cafeteriaDetailScore">
           <span className="cafeteriaDetailScoreLabel">おすすめ度</span>
           <span className="cafeteriaDetailScoreValue cafeteriaNumber">
@@ -209,17 +207,16 @@ function CafeteriaDetailPanel({ cafeteria, now }: CafeteriaDetailPanelProps) {
             </span>
           </Link>
         </div>
-      </div>
-
-      <div className="cafeteriaDetailTags">
-        <CafeteriaCategoryBadge category={cafeteria.category} />
-        <PaymentIcons payments={cafeteria.payments} showUnavailable />
-        {cautions.map((note) => (
-          <span className="cafeteriaCaution" key={note.text}>
-            <Info aria-hidden="true" />
-            {note.text}
-          </span>
-        ))}
+        <div className="cafeteriaDetailTags">
+          <CafeteriaCategoryBadge category={cafeteria.category} />
+          <PaymentIcons payments={cafeteria.payments} showUnavailable />
+          {cautions.map((note) => (
+            <span className="cafeteriaCaution" key={note.text}>
+              <Info aria-hidden="true" />
+              {note.text}
+            </span>
+          ))}
+        </div>
       </div>
 
       {SHOW_CONGESTION && (
