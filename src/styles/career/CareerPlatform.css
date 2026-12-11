@@ -1,5 +1,7 @@
 .careerPlatform { min-height: 100vh; color: var(--color-text-primary); background: var(--color-bg-gradient); }
 .careerShell { width: min(1120px, calc(100% - 48px)); margin: 0 auto; padding: 28px 0 88px; }
+/* 一覧ページ（基礎知識・長期インターン・卒業生の体験記）は、パンくずの高さを講義・履修ページ（.classPageLayout）にそろえる */
+.careerListShell { padding-top: 14px; }
 .careerBreadcrumb, .careerBack { display: flex; align-items: center; gap: 6px; color: var(--color-text-secondary); font-size: 12px; font-weight: 700; }
 .careerBreadcrumb { flex-wrap: wrap; }
 .careerBreadcrumb span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

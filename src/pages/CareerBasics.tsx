@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import CareerArticleCard from "../components/career/CareerArticleCard";
-import CareerPageHeader from "../components/career/CareerPageHeader";
+import CareerListHeading from "../components/career/CareerListHeading";
+import { BookOpenCheck } from "lucide-react";
 import ListingPagination from "../components/career/ListingPagination";
 import ListingResultBar from "../components/career/ListingResultBar";
 import ListingSearchPanel from "../components/career/ListingSearchPanel";
@@ -62,10 +63,10 @@ export default function CareerBasics() {
   return (
     <div className="careerPlatform">
       <Globalnav />
-      <main className="careerShell">
-        <CareerPageHeader eyebrow="CAREER BASICS" title="就活・長期インターンの基礎知識">
+      <main className="careerShell careerListShell">
+        <CareerListHeading icon={BookOpenCheck} crumb="基礎知識" title="就活・長期インターンの基礎知識">
           就活の全体像から、応募書類や面接まで。キーワードやテーマから一つずつ確認できます。
-        </CareerPageHeader>
+        </CareerListHeading>
 
         {articles.length === 0 ? (
           <div className="careerState">

@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
 import AlumniSearchPanel from "../components/career/AlumniSearchPanel";
 import AlumniStoryCard from "../components/career/AlumniStoryCard";
-import CareerPageHeader from "../components/career/CareerPageHeader";
+import CareerListHeading from "../components/career/CareerListHeading";
+import { GraduationCap } from "lucide-react";
 import Footer from "../components/utility/Footer";
 import Globalnav from "../components/utility/Globalnav";
 import {
@@ -62,13 +63,10 @@ export default function CareerAlumni() {
   return (
     <div className="careerPlatform">
       <Globalnav />
-      <main className="careerShell">
-        <CareerPageHeader
-          eyebrow="ALUMNI STORIES"
-          title="卒業生のキャリア・体験記"
-        >
+      <main className="careerShell careerListShell">
+        <CareerListHeading icon={GraduationCap} crumb="卒業生の体験記" title="卒業生のキャリア・体験記">
           進路に正解は一つではありません。キーワードや職種から、考え方や行動のヒントを探せます。
-        </CareerPageHeader>
+        </CareerListHeading>
 
         {stories.length === 0 ? (
           <div className="careerState">

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useAuth } from "../components/auth/authContextValue";
-import CareerPageHeader from "../components/career/CareerPageHeader";
+import CareerListHeading from "../components/career/CareerListHeading";
+import { BriefcaseBusiness } from "lucide-react";
 import InternshipListingCard from "../components/career/InternshipListingCard";
 import ListingPagination from "../components/career/ListingPagination";
 import ListingResultBar from "../components/career/ListingResultBar";
@@ -86,10 +87,10 @@ export default function CareerInternships() {
   return (
     <div className="careerPlatform">
       <Globalnav />
-      <main className="careerShell">
-        <CareerPageHeader eyebrow="LONG-TERM INTERNSHIPS" title="おすすめの長期インターン">
+      <main className="careerShell careerListShell">
+        <CareerListHeading icon={BriefcaseBusiness} crumb="長期インターン情報" title="おすすめの長期インターン">
           {university?.short_name}生におすすめの求人を、キーワードや職種から探せます。
-        </CareerPageHeader>
+        </CareerListHeading>
 
         {loading ? (
           <div className="careerState">求人を読み込んでいます...</div>
