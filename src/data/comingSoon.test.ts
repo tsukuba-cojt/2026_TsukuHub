@@ -11,7 +11,7 @@ const featureCheck = (enabled: UniversityFeatureKey[]) =>
 
 describe("isUniversityComingSoon", () => {
   it("固定の未実装項目は大学に関係なく準備中にする", () => {
-    expect(isUniversityComingSoon("/circles", featureCheck([]))).toBe(true);
+    expect(isUniversityComingSoon("/global", featureCheck([]))).toBe(true);
   });
 
   it("大学側で停止している機能を準備中にする", () => {

@@ -21,7 +21,11 @@ function Circle() {
           <Link to={path()} className="classBreadcrumbLink">
             ホーム
           </Link>{" "}
-          &gt; サークル・課外活動 &gt; サークル検索
+          &gt;{" "}
+          <Link to={path("/circles")} className="classBreadcrumbLink">
+            サークル・課外活動
+          </Link>{" "}
+          &gt; サークル検索
         </p>
 
         <CircleSearchPanel />

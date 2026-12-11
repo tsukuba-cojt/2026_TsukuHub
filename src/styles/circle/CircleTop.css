@@ -1,0 +1,12 @@
+/* サークル・課外活動トップページ（/circles）
+   レイアウト・カードは ClassTop.css をそのまま使い、
+   ここではヒーローアイコンのイメージカラー（--color-label-club）と、
+   仮置きアイコン（灰色の丸）のみ定義する。 */
+.circleTopHero .classTopHeroTitle svg {
+  color: var(--color-label-club);
+}
+
+/* アイコンイラストの代わりの灰色の丸。isGreen の淡緑背景を上書きする */
+.circleCategories .classTopFeatureCard .classTopFeatureIcon.circleTopIconPlaceholder {
+  background: #d9dde3;
+}

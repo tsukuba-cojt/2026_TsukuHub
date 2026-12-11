@@ -17,7 +17,6 @@ export const COMING_SOON_NOTICE = "準備中です";
 
 /** 未実装のためリンクを無効化するパス */
 const COMING_SOON_PATHS: ReadonlySet<string> = new Set([
-  "/circles", // サークル・課外活動（スマホ用メニュー）
   "/life/sharing", // 生活・便利情報 > 譲り合い（/life の機能カード）
   "/global", // 留学・国際交流（グロナビ・カテゴリカード）
 ]);
@@ -78,6 +77,7 @@ const KNOWN_STATIC_PATHS: ReadonlySet<string> = new Set([
   "/career/internships",
   "/career/alumni",
   "/career/stories",
+  "/circles",
   "/circles/search",
   "/life",
   "/life/cafeteria",

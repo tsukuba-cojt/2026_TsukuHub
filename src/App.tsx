@@ -50,6 +50,7 @@ import CareerAlumni from "./pages/CareerAlumni";
 import CareerAlumniDetail from "./pages/CareerAlumniDetail";
 import CareerArticleDetail from "./pages/CareerArticleDetail";
 import Life from "./pages/Life";
+import CircleTop from "./pages/CircleTop";
 import LifeCafeteria from "./pages/LifeCafeteria";
 import CafeteriaReviewForm from "./pages/CafeteriaReviewForm";
 import CafeteriaStaff from "./pages/CafeteriaStaff";
@@ -147,6 +148,7 @@ function App() {
               <Route path="life" element={<Life />} />
               <Route path="life/cafeteria" element={<LifeCafeteria />} />
               <Route path="life/cafeteria/:cafeteriaId/review" element={<CafeteriaReviewForm />} />
+              <Route path="circles" element={<CircleTop />} />
               <Route path="circles/search" element={<Circle />} />
               <Route path="circles/:circleId" element={<CircleDetail />} />
               <Route path="circles/:circleId/notices" element={<CircleNoticeList />} />
