@@ -392,6 +392,11 @@
   color: var(--color-label-event);
 }
 
+/* アイコン未定の項目（circleMenuItems）に仮置きする灰色の丸 */
+.navDropdownIconCircle.isPlaceholder {
+  background: #d9dde3;
+}
+
 .navDropdownCardLabel {
   font-size: 14px;
   font-weight: 800;
