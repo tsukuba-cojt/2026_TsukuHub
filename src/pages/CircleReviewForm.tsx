@@ -51,7 +51,7 @@ function CircleReviewForm() {
   const { university, path } = useUniversity();
   const { circleId } = useParams<{ circleId: string }>();
   const navigate = useNavigate();
-  const { circle, message, needsLogin } = useCircleData(circleId);
+  const { circle, message } = useCircleData(circleId);
 
   // フォーム状態
   const [rating, setRating] = useState(0);
@@ -155,7 +155,6 @@ function CircleReviewForm() {
             <p className="classStatus">
               {message ?? "該当するサークルが見つかりませんでした。"}
             </p>
-            {needsLogin && <p><Link to={path("/login")}>ログイン</Link></p>}
             <Link to={path("/circles/search")} className="classDetailBackLink">
               サークル検索へ戻る
             </Link>

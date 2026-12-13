@@ -11,3 +11,23 @@
 .staffError { color: #9e2424; padding: 16px; background: #fff1f1; border-radius: 10px; }
 .staffMessage { color: #115b3b; padding: 16px; background: #e8f8ee; border-radius: 10px; }
 .staffPortal :focus-visible { outline: 3px solid #3168d4; outline-offset: 3px; }
+
+.staffPortalLink {
+  margin-inline-start: auto;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 20px;
+  border: 1px solid #1f6bff;
+  border-radius: 12px;
+  background: white;
+  color: #1f6bff;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.staffPortalLink:hover { background: #edf4ff; }
+.staffPortalLink:focus-visible { outline: 3px solid #1f6bff; outline-offset: 3px; }

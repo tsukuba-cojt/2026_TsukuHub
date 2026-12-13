@@ -69,7 +69,10 @@ export default function CircleManagement() {
         <button type="button" onClick={() => setRetry((value) => value + 1)}>再読み込み</button>
       </section>}
 
-      {showLogin && <StaffLoginForm accountEmail={circleAccountEmail} disabled={busy} onAttempt={() => setAuthError("")} />}
+      {showLogin && <>
+        <p>サークル情報を編集するには、サークル管理者用アカウントでログインしてください。</p>
+        <StaffLoginForm accountEmail={circleAccountEmail} disabled={busy} onAttempt={() => setAuthError("")} />
+      </>}
 
       {!checking && !loadFailed && (circles.length > 0 || isCircleAccount) && <section>
         <h2>{assignedCircle ? "サークル情報" : "担当サークル"}</h2>

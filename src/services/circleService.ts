@@ -51,11 +51,11 @@ function toListItem(row: SummaryRow): CircleListItem {
   };
 }
 
-export async function listCircles(universityId: string, filters: CircleFilters, sort: CircleSort, offset: number, signal: AbortSignal) {
+export async function listCircles(universityId: string, filters: CircleFilters, sort: CircleSort, offset: number, signal: AbortSignal, client = supabase) {
   // Each alias matches a different required tag. The main embed still returns all card tags.
   const tagAliases = filters.tags.map((_, index) => `tag_filter_${index}`);
   const columns = [listColumns, ...tagAliases.map((alias) => `${alias}:circle_tags!inner()`)].join(",");
-  const query = supabase.from("circles").select(columns, { count: "exact" })
+  const query = client.from("circles").select(columns, { count: "exact" })
     .eq("university_id", universityId).in("status", visibleStatuses);
 
   if (filters.name.trim()) query.ilike("name", contains(filters.name));
@@ -71,9 +71,9 @@ export async function listCircles(universityId: string, filters: CircleFilters, 
   return { items: data.map(toListItem), total: count ?? 0 };
 }
 
-export async function getCircle(universityId: string, id: string, signal: AbortSignal): Promise<(Circle & CircleListItem) | undefined> {
+export async function getCircle(universityId: string, id: string, signal: AbortSignal, client = supabase): Promise<(Circle & CircleListItem) | undefined> {
   if (!/^[\da-f]{8}(?:-[\da-f]{4}){3}-[\da-f]{12}$/i.test(id)) return undefined;
-  const { data, error } = await supabase.from("circles").select(`${listColumns},
+  const { data, error } = await client.from("circles").select(`${listColumns},
     organization_type,activity_time,activity_place,fee_description,atmosphere_description,additional_info,
     circle_grade_members(grade,program,count),circle_affiliation_ratios(program,name_snapshot,percent,position),
     circle_links(label,url,position),circle_notices(notice_date,title,body)`)

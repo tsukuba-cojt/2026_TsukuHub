@@ -133,6 +133,10 @@ function App() {
             <Route index element={<UniversityLanding />} />
             <Route element={<RequireActiveUniversity />}>
               <Route path="circles/manage" element={<CircleManagement />} />
+              <Route path="circles/search" element={<Circle />} />
+              <Route path="circles/:circleId" element={<CircleDetail />} />
+              <Route path="circles/:circleId/notices" element={<CircleNoticeList />} />
+              <Route path="circles/:circleId/reviews" element={<CircleReviewList />} />
               <Route path="login" element={<Login />} />
               <Route path="signup" element={<Signup />} />
               <Route path="auth/confirm" element={<Confirm />} />
@@ -148,11 +152,6 @@ function App() {
               <Route path="life" element={<Life />} />
               <Route path="life/cafeteria" element={<LifeCafeteria />} />
               <Route path="life/cafeteria/:cafeteriaId/review" element={<CafeteriaReviewForm />} />
-              <Route path="circles/search" element={<Circle />} />
-              <Route path="circles/:circleId" element={<CircleDetail />} />
-              <Route path="circles/:circleId/notices" element={<CircleNoticeList />} />
-              <Route path="circles/:circleId/reviews" element={<CircleReviewList />} />
-              <Route path="circles/:circleId/review" element={<CircleReviewForm />} />
 
               <Route element={<FeatureGate feature="news" />}>
                 <Route path="news" element={<NewsList />} />
@@ -183,6 +182,7 @@ function App() {
             </Route>
 
             <Route element={<RequireUniversityAccess />}>
+              <Route path="circles/:circleId/review" element={<CircleReviewForm />} />
               <Route element={<FeatureGate feature="internships" />}>
                 <Route path="career/internships/:internshipId" element={<CareerInternshipDetail />} />
               </Route>

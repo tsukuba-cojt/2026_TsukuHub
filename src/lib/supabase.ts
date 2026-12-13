@@ -16,6 +16,10 @@ export const supabase = createClient(supabaseUrl, supabaseKey, {
   },
 });
 
+export const publicSupabase = createClient(supabaseUrl, supabaseKey, {
+  accessToken: async () => null,
+});
+
 let recoveryClientCount = 0;
 
 export function createPasswordRecoveryAuth() {

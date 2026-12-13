@@ -15,25 +15,46 @@
 新規DBへ適用する場合は、既存の大学・認証のマイグレーション適用後に、上表の順で実行します。
 
 元の2本には `circle_initial_research`、`circles.research_key`、`circles.activity_status`、代表者確認用カラムは含まれません。
-元のサークル用マイグレーションではownerが最低1件必要でした。追補のowner任意化マイグレーション適用後は、ownerなしで情報を登録できます。
+元の2本だけを適用した状態では、カテゴリ・公認区分・紹介文・人数は必須で、ownerが最低1件必要です。
 学年別人数は0人の10行が自動作成され、子行の変更でも親のversionが進みます。
 今回の追加分との違いは、[サークル設計書](../docs/circle-data-model.md#既存dbの定義と今回の追加)を参照してください。
 
+## サークル情報の登録と公開
+
+上記2本と既存の大学・認証マイグレーションが適用済みのDBへ、以下を順に適用します。
+
+1. [20261209100000_circle_account_provisioning.sql](migrations/20261209100000_circle_account_provisioning.sql) で不明値のNULL保存、調査キー、活動状況、発行対応表を追加します。後続のSQLがこの定義を参照します。
+2. [20261211100000_circle_owner_optional.sql](migrations/20261211100000_circle_owner_optional.sql) でownerを任意にします。適用後はサークル別アカウントとownerの紐付けが0件でも、運営がサークル情報を登録・更新できます。
+3. [20261214100000_public_circle_read.sql](migrations/20261214100000_public_circle_read.sql) で、有効な大学の `published` のサークル情報を未ログインでも閲覧できるようにします。
+
+筑波大学の初回登録には [登録用SQL](imports/tsukuba_circles_2026.sql) を使います。サークルごとのアカウント発行は不要です。登録SQLは通常の団体を `draft`、解散確認済みの団体を `archived` で登録します。公開する団体は内容確認後に `published` に変更します。再取込では同一キーの既存データをスキップします。元JSONと報告書は初回調査の記録として保管します。[初回投入手順](imports/README.md)
+
+### 未ログインで検索結果が0件の場合
+
+対象プロジェクトのSQL Editorで、大学の状態とサークルの公開状態別の件数を確認します。別の大学を確認する場合は `tsukuba` を対象大学のslugに置き換えます。
+
+```sql
+select u.slug, u.status as university_status,
+       count(c.id) as total,
+       count(*) filter (where c.status = 'published') as published,
+       count(*) filter (where c.status = 'draft') as draft,
+       count(*) filter (where c.status = 'archived') as archived
+from public.universities u
+left join public.circles c on c.university_id = u.id
+where u.slug = 'tsukuba'
+group by u.slug, u.status;
+```
+
+`total` が0件なら取込先の大学・プロジェクトを確認します。`draft` があり `published` が0件なら、掲載対象の団体を `published` に変更します。大学が `active` で `published` が1件以上あるのに匿名検索が0件、または `42501` で失敗する場合は、アプリの接続先と公開閲覧マイグレーションの適用状況を確認します。
+
 ## サークル用アカウントの発行と情報登録
 
-追加するSQLは [20261209100000_circle_account_provisioning.sql](migrations/20261209100000_circle_account_provisioning.sql) と [20261211100000_circle_owner_optional.sql](migrations/20261211100000_circle_owner_optional.sql) です。
-上記2本と既存の大学・認証マイグレーションが適用済みのDBへ、アカウント発行SQL、owner任意化SQLの順に一度ずつ適用します。
-実DBへの適用・実アカウント発行は、この作業では行っていません。
+サークル別アカウントを使う運用でのみ、以下の発行手順を使います。現行の管理画面はSupabase Authでログインし、`circle_editors` の紐付けに基づいて担当団体を表示します。共通のID・PWによる入場制限は別途実装が必要です。
 
-このSQLは不明値のNULL保存、調査キー・活動状況、非公開の発行対応表、発行予約関数、Auth作成時の紐付け、保存RPCの変更を追加します。
-サークル情報の初回登録にアカウント発行は不要です。ownerは任意で、アカウントは後日必要になった団体から発行できます。
-学年分布の10行も維持し、未確認人数はNULLで保存します。既存データの0は変更しません。
-代表者確認機能・調査履歴テーブルは追加しません。
-
-ログインは学食スタッフと同じ「アカウント名＋パスワード」です。
+専用アカウントのログインは学食スタッフと同じ「アカウント名＋パスワード」です。
 例：`tsukuba-01002`。利用者のメールアドレスやメール認証は不要です。
 Auth内部では `tsukuba-01002@circle.tsukuhub.com` のような識別子を使い、確認メール・招待メールは送りません。
-サークル検索の「サークル管理者」からログインできます。ログインすると、編集権限が紐付けられた担当サークルが表示されます。
+変換関数は `src/lib/circleAccount.mjs` です。
 
 **マイグレーションだけでは、アカウント・パスワードは生成されません。**
 運営用端末で、まず発行予定のアカウント名を確認します。このコマンドはネットワーク接続・アカウント作成・秘密情報の出力を行いません。
@@ -51,24 +72,6 @@ $env:SUPABASE_SERVICE_ROLE_KEY = "YOUR_SERVER_SERVICE_ROLE_KEY"
 node src/script/provision-circle-accounts.mjs --source "C:\Users\xgzz9\Downloads\tsukuba_circles_2026_researched.json" --apply
 ```
 
-上のURLとキーは説明用の仮値です。実際のプロジェクトのProject URLとサーバー用キーに置き換え、同じPowerShellで実行します。
-Project URLは `https://<プロジェクト参照ID>.supabase.co` 形式で、DashboardのURLやPostgreSQL接続文字列ではありません。
-新しいsecretキーは `SUPABASE_SECRET_KEY` に設定することもできます。publishable/anonキーは発行には使えません。
-キーはチャットやログへ貼り付けないでください。[Supabase APIキーの説明](https://supabase.com/docs/guides/getting-started/api-keys)
-
-接続だけを確認するコマンド（アカウント発行・予約・データ変更なし）:
-
-```powershell
-node src/script/provision-circle-accounts.mjs --check-connection
-```
-
-`connection: ok` と `provisioning_table: ok` が返れば、通信・キーのアクセス・追加テーブルの確認は成功です。
-`Invalid API key` やHTTP 401が出た場合は、追加マイグレーションを適用したプロジェクトをDashboardで開き、有効なサーバー用キーとProject URLを同じプロジェクトから取得してください。
-`SUPABASE_SECRET_KEY` が設定されていると、`SUPABASE_SERVICE_ROLE_KEY` より優先されます。`service_role` キーを使う場合は、同じPowerShellで `Remove-Item Env:SUPABASE_SECRET_KEY -ErrorAction SilentlyContinue` を実行してください。
-`fetch failed` はDB制約のエラーとは区別し、診断版はDNSのENOTFOUND、タイムアウト、TLS証明書などの原因コードを表示します。
-URL・DNS・VPN・プロキシ設定を確認し、接続確認が通ってから発行コマンドを再実行します。
-TLS検証の無効化は行いません。接続設定が違う端末での症状は、ローカルの単体テストだけでは再現できません。
-
 発行時に [Auth Admin API](https://supabase.com/docs/reference/javascript/auth-admin-createuser) を使います。
 パスワードをSQLでAuthテーブルへ直接挿入する処理は設けていません。
 専用アカウントの例外判定には、利用者が変更できないapp_metadataと非公開予約の両方を使います。
@@ -79,10 +82,8 @@ TLS検証の無効化は行いません。接続設定が違う端末での症�
 `--out` で別の非公開ファイルを指定できます。標準出力には作成数・再利用数・保存先のみを表示します。
 同じファイルで再実行すれば既存アカウントを再利用し、パスワードはリセットしません。
 通信中断時も作成時のnonceを照合して再開します。元のパスワードを確認できない既存ユーザーは取得不能と報告し、勝手に再発行しません。
-内部識別子に受信箱はないため、パスワードを失った場合の再設定は運営が対応します。通常のメールによる再設定は使いません。
 
-サークル情報を登録する場合は、[owner任意化マイグレーション](migrations/20261211100000_circle_owner_optional.sql)適用後に[登録用SQL](imports/tsukuba_circles_2026.sql)を実行します。アカウント発行前でも情報のみ登録できます。アカウント発行とowner紐付けは必要に応じて後日行います。再投入は同一キーをスキップします。
-元JSON・報告書は初回調査の記録としてファイルで保持します。
+発行済みアカウントに既存団体を担当させる場合は、別途 `circle_editors` でowner権限を紐付けます。
 
 隔離PostgreSQL環境での検証コマンド:
 

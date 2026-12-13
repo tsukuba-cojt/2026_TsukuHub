@@ -15,6 +15,7 @@ import { searchCafeterias, type CafeteriaFilters } from "../lib/cafeteriaSearch"
 import "../styles/class/Class.css";
 import "../styles/class/ClassTop.css";
 import "../styles/life/Cafeteria.css";
+import "../styles/utility/StaffPortal.css";
 
 const DEFAULT_FILTERS: CafeteriaFilters = {
   category: "all",
@@ -88,7 +89,7 @@ function LifeCafeteria() {
               キャンパス内の食堂をエリアごとにチェック。混雑の傾向や口コミから快適なランチタイムを
             </p>
           </div>
-          <Link to="/cafeteria-staff" className="cafeteriaStaffLink">学食スタッフ</Link>
+          <Link to="/cafeteria-staff" className="staffPortalLink">学食スタッフ</Link>
         </section>
 
         <CafeteriaFilterBar filters={filters} onChange={setFilters} />

@@ -10,17 +10,8 @@
   gap: 8px 16px;
 }
 
-.circleManagementLink {
-  color: var(--color-text-primary);
-  border: 1px solid #d3deef;
-  border-radius: 8px;
-  padding: 8px 14px;
-  text-decoration: none;
-  font-weight: 600;
-}
-
-.circleManagementLink:hover {
-  background: #edf4ff;
+.circlePageHeading + .circleSearchPanel {
+  margin-block-start: 20px;
 }
 
 .circleCardList {

@@ -30,7 +30,9 @@ try {
       raw_user_meta_data jsonb default '{}', raw_app_meta_data jsonb default '{}');
     create table public.universities(id uuid primary key, slug text unique, status text, signup_enabled boolean);
     insert into public.universities values
-      ('00000000-0000-4000-8000-000000000001', 'tsukuba', 'active', true);
+      ('00000000-0000-4000-8000-000000000001', 'tsukuba', 'active', true),
+      ('00000000-0000-4000-8000-000000000002', 'suspended', 'suspended', false);
+    grant select on public.universities to anon, authenticated;
     create table public.profiles(id uuid primary key references auth.users(id), name text, grade integer,
       major text, category text, university_id uuid references public.universities(id), role text default 'student');
     create table public.platform_admin_allowlist(email text primary key, enabled boolean);
@@ -76,6 +78,7 @@ try {
   const before = await row('select to_jsonb(c) as data from public.circles c where id=$1', [existing]);
   await db.exec(await readFile(new URL('../migrations/20261209100000_circle_account_provisioning.sql', import.meta.url), 'utf8'));
   await db.exec(await readFile(new URL('../migrations/20261211100000_circle_owner_optional.sql', import.meta.url), 'utf8'));
+  await db.exec(await readFile(new URL('../migrations/20261214100000_public_circle_read.sql', import.meta.url), 'utf8'));
   const after = await row('select to_jsonb(c) as data from public.circles c where id=$1', [existing]);
   for (const [key, value] of Object.entries(before.data)) assert.deepEqual(after.data[key], value);
   check((await row('select count(*)::int n from auth.users')).n === 1, 'Migration must not issue accounts');
@@ -147,12 +150,53 @@ try {
     await db.exec('set local role authenticated');
     await db.query(`update public.circles set organization_type='recognized' where id=$1`, [created.id]);
   }, /circle_admin_fields_require_global_admin/);
+  await transaction(async () => {
+    await db.query(`select set_config('request.jwt.claim.sub',$1,true)`, [dedicated]);
+    await db.exec('set local role authenticated');
+    const result = await row(`select public.save_circle_editor_content($1,$2,$3,
+      '{"name":"Updated by owner"}','[]','[]','[]','[]','[]') as id`, [created.id, data.version, data.university_id]);
+    check(result.id === created.id, 'A signed-in owner can save through the editor RPC');
+  });
   await db.query('delete from public.circle_editors where circle_id=$1', [created.id]);
   check((await row('select count(*)::int n from public.circle_editors where circle_id=$1', [created.id])).n === 0,
     'An owner can be removed without adding a replacement');
   await expectError(() => db.query(`insert into public.circle_editors(circle_id,user_id,role) values ($1,$2,'owner')`,
     [existing, dedicated]), /circle_account_scope_mismatch/);
   await expectError(() => db.exec('set local role authenticated; select * from public.circle_account_provisions'), /permission denied/);
+
+  await db.exec(`
+    insert into public.circles(university_id, name, status) values
+      ('00000000-0000-4000-8000-000000000001', 'Public circle', 'published'),
+      ('00000000-0000-4000-8000-000000000001', 'Archived circle', 'archived'),
+      ('00000000-0000-4000-8000-000000000002', 'Suspended university circle', 'published');
+    insert into public.circle_tags(circle_id, kind, name, position)
+      select id, 'feature', 'public-search', 0 from public.circles;
+    insert into public.circle_notices(circle_id, notice_date, title)
+      select id, current_date, name from public.circles;
+  `);
+  await transaction(async () => {
+    await db.exec('set local role anon');
+    const { rows } = await db.query(`
+      select c.name, t.name as tag, n.title, g.grade, a.name_snapshot, l.url
+      from public.circles c
+      join public.circle_tags t on t.circle_id = c.id
+      join public.circle_notices n on n.circle_id = c.id
+      join public.circle_grade_members g on g.circle_id = c.id and g.program = 'undergraduate' and g.grade = 1
+      left join public.circle_affiliation_ratios a on a.circle_id = c.id
+      left join public.circle_links l on l.circle_id = c.id
+      where t.kind = 'feature' and t.name = 'public-search'
+      order by c.members_count desc nulls last, c.name, c.id
+    `);
+    check(rows.length === 1 && rows[0].name === 'Public circle' && rows[0].title === 'Public circle',
+      'Guests can search and read published circle details at active universities');
+    check((await row('select count(circle_id)::int n from public.circle_notices')).n === 1,
+      'Direct guest access to notices follows the parent circle visibility');
+  });
+  await expectError(() => db.exec('set local role anon; select research_key from public.circles'), /permission denied/);
+  await expectError(() => db.exec('set local role anon; select circle_id from public.circle_editors'), /permission denied/);
+  await expectError(() => db.exec("set local role anon; update public.circles set name = 'Unauthorized'"), /permission denied/);
+  await expectError(() => db.exec(`set local role anon;
+    select public.save_circle_editor_content(null,null,null,'{}','[]','[]','[]','[]','[]')`), /permission denied/);
 
   if (process.argv[3]) {
     const file = JSON.parse((await readFile(process.argv[3], 'utf8')).replace(/^\uFEFF/, ''));
