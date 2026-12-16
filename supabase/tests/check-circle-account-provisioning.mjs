@@ -76,6 +76,7 @@ try {
   const before = await row('select to_jsonb(c) as data from public.circles c where id=$1', [existing]);
   await db.exec(await readFile(new URL('../migrations/20261209100000_circle_account_provisioning.sql', import.meta.url), 'utf8'));
   await db.exec(await readFile(new URL('../migrations/20261211100000_circle_owner_optional.sql', import.meta.url), 'utf8'));
+  await db.exec(await readFile(new URL('../migrations/20261216130000_public_circle_read_access.sql', import.meta.url), 'utf8'));
   const after = await row('select to_jsonb(c) as data from public.circles c where id=$1', [existing]);
   for (const [key, value] of Object.entries(before.data)) assert.deepEqual(after.data[key], value);
   check((await row('select count(*)::int n from auth.users')).n === 1, 'Migration must not issue accounts');
@@ -142,6 +143,32 @@ try {
     'Provisioned account can still be linked as owner');
   check((await row('select count(*)::int n from public.circle_grade_members where circle_id=$1 and count is null', [created.id])).n === 10,
     'Unknown grades remain NULL while ten-row invariant is preserved');
+  const published = await row(`insert into public.circles(university_id,name,status)
+    values ('00000000-0000-4000-8000-000000000001','Public circle','published') returning id`);
+  await transaction(async () => {
+    await db.exec('set local role anon');
+    const circles = await db.query('select id, name from public.circles');
+    assert.deepEqual(circles.rows.map(({ id }) => id), [published.id]);
+    const grades = await db.query('select circle_id, grade from public.circle_grade_members');
+    check(grades.rows.length === 10 && grades.rows.every(({ circle_id }) => circle_id === published.id),
+      'Guests see the published circle and only its child rows');
+  });
+  await expectError(() => db.exec('set local role anon; select research_key from public.circles'), /permission denied/);
+  await expectError(() => db.exec('set local role anon; select * from public.circle_editors'), /permission denied/);
+  await expectError(() => db.exec("set local role anon; update public.circles set name = 'Changed'"), /permission denied/);
+  await db.query("insert into public.circle_editors(circle_id,user_id,role) values ($1,$2,'editor')", [published.id, student.id]);
+  await transaction(async () => {
+    await db.query("select set_config('request.jwt.claim.sub',$1,true)", [student.id]);
+    await db.exec('set local role authenticated');
+    const updated = await db.query("update public.circles set name = 'Student edit' where id = $1 returning id", [published.id]);
+    check(updated.rows.length === 0, 'An assigned ordinary student cannot edit a circle');
+  });
+  await transaction(async () => {
+    await db.query("select set_config('request.jwt.claim.sub',$1,true)", [dedicated]);
+    await db.exec('set local role authenticated');
+    const updated = await db.query('update public.circles set name = name where id = $1 returning id', [created.id]);
+    check(updated.rows.length === 1, 'A dedicated account can edit its assigned circle');
+  });
   await expectError(async () => {
     await db.query(`select set_config('request.jwt.claim.sub',$1,true)`, [dedicated]);
     await db.exec('set local role authenticated');

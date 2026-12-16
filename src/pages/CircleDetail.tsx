@@ -36,7 +36,7 @@ function CircleDetail() {
   const { circleId } = useParams<{ circleId: string }>();
   const navigate = useNavigate();
   const location = useLocation();
-  const { circle, message, needsLogin } = useCircleData(circleId);
+  const { circle, message } = useCircleData(circleId);
   // 編集ページ・口コミ投稿ページから router state で渡されるトーストメッセージ
   const [toast, setToast] = useState<string | null>(() => {
     const state = location.state as { toast?: string } | null;
@@ -57,7 +57,6 @@ function CircleDetail() {
         <main className="classPageLayout">
           <div className="classDetailNotFound">
             <p className="classStatus">{message ?? "該当するサークルが見つかりませんでした。"}</p>
-            {needsLogin && <p><Link to={path("/login")}>ログイン</Link></p>}
             <Link to={path("/circles/search")} className="classDetailBackLink">
               サークル検索へ戻る
             </Link>

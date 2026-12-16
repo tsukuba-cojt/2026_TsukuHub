@@ -27,7 +27,7 @@ function Circle() {
 
   const pageOffset = (page - 1) * LISTING_PAGE_SIZE;
   const batchOffset = Math.floor(pageOffset / CIRCLE_BATCH_SIZE) * CIRCLE_BATCH_SIZE;
-  const { data, previousData, message, needsLogin } = useCircleList(appliedFilters, sort, batchOffset);
+  const { data, previousData, message } = useCircleList(appliedFilters, sort, batchOffset);
   const total = data?.total ?? previousData?.total;
   const totalPages = Math.max(1, Math.ceil((total ?? 0) / LISTING_PAGE_SIZE));
   const startInBatch = pageOffset - batchOffset;
@@ -55,21 +55,19 @@ function Circle() {
           <Link to={path("/circles/manage")} className="circleManagementLink">サークル管理者</Link>
         </div>
 
-        {!needsLogin && <>
-          <CircleSearchPanel filters={filters} tags={tagOptions} onChange={(next) => { setFilters(next); setPage(1); }} />
-          <div className="classSortBar circleSortBar">
-            <p>{!searching && total !== undefined && <>検索結果 <span className="circleNumber">{total}</span>件</>}</p>
-            <label>
-              <span>並び替え</span>
-              <select value={sort} onChange={(e) => { setSort(e.target.value as CircleSort); setPage(1); }}>
-                <option value="members">人数順</option>
-                <option value="name">名前順</option>
-              </select>
-            </label>
-          </div>
-        </>}
+        <CircleSearchPanel filters={filters} tags={tagOptions} onChange={(next) => { setFilters(next); setPage(1); }} />
+        <div className="classSortBar circleSortBar">
+          <p>{!searching && total !== undefined && <>検索結果 <span className="circleNumber">{total}</span>件</>}</p>
+          <label>
+            <span>並び替え</span>
+            <select value={sort} onChange={(e) => { setSort(e.target.value as CircleSort); setPage(1); }}>
+              <option value="members">人数順</option>
+              <option value="name">名前順</option>
+            </select>
+          </label>
+        </div>
         {(searching || message) && <p className="classStatus" role="status">
-          {searching ? "サークル情報を読み込み中です。" : message} {needsLogin && <Link to={path("/login")}>ログイン</Link>}
+          {searching ? "サークル情報を読み込み中です。" : message}
         </p>}
         {!searching && !message && (
           pageItems.length > 0 ? <div className="circleCardList">

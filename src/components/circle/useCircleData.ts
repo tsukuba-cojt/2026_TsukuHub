@@ -38,30 +38,28 @@ function useCircleAccess() {
   const { university, loading: universityLoading } = useUniversity();
   const universityId = university?.id;
   const loading = authLoading || universityLoading;
-  const scope = !loading && user && universityId ? JSON.stringify([universityId, user.id, role]) : undefined;
-  return { universityId, scope, loading, needsLogin: !loading && !user };
+  const scope = !loading && universityId ? JSON.stringify([universityId, user?.id, role]) : undefined;
+  return { universityId, scope, loading };
 }
 
-function requestMessage(loading: boolean, needsLogin: boolean, failed: boolean | undefined) {
-  const message = loading ? "サークル情報を読み込み中です。"
-    : needsLogin ? "サークル情報を見るにはログインしてください。"
+function requestMessage(loading: boolean, failed: boolean | undefined) {
+  return loading ? "サークル情報を読み込み中です。"
     : failed ? "サークル情報を取得できませんでした。時間をおいて再度お試しください。"
     : undefined;
-  return { message, needsLogin };
 }
 
 export function useCircleData(circleId?: string) {
-  const { universityId, scope, loading, needsLogin } = useCircleAccess();
+  const { universityId, scope, loading } = useCircleAccess();
   const load = useCallback((signal: AbortSignal) => universityId && circleId
     ? getCircle(universityId, circleId, signal) : Promise.resolve(undefined), [universityId, circleId]);
   const detail = useCircleRequest(load, scope && circleId ? JSON.stringify([scope, circleId]) : undefined);
-  return { circle: detail.data, ...requestMessage(loading || detail.loading, needsLogin, detail.failed) };
+  return { circle: detail.data, message: requestMessage(loading || detail.loading, detail.failed) };
 }
 
 export function useCircleList(filters: CircleFilters, sort: CircleSort, offset: number) {
-  const { universityId, scope, loading, needsLogin } = useCircleAccess();
+  const { universityId, scope, loading } = useCircleAccess();
   const load = useCallback((signal: AbortSignal) => universityId
     ? listCircles(universityId, filters, sort, offset, signal) : Promise.resolve(undefined), [universityId, filters, sort, offset]);
   const list = useCircleRequest(load, scope ? JSON.stringify([scope, filters, sort]) : undefined, offset);
-  return { ...list, ...requestMessage(loading || list.loading, needsLogin, list.failed) };
+  return { ...list, message: requestMessage(loading || list.loading, list.failed) };
 }

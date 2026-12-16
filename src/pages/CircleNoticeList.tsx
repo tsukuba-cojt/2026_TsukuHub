@@ -16,7 +16,7 @@ const sortOptions: { key: NoticeSortKey; label: string }[] = [
 
 function CircleNoticeList() {
   const { circleId } = useParams<{ circleId: string }>();
-  const { circle, message, needsLogin } = useCircleData(circleId);
+  const { circle, message } = useCircleData(circleId);
   const [sort, setSort] = useState<NoticeSortKey>("newest");
   const [page, setPage] = useState(1);
 
@@ -27,7 +27,7 @@ function CircleNoticeList() {
   const paged = useMemo(() => paginateItems(notices, page), [notices, page]);
 
   return (
-    <CircleSubPage circle={circle} circleId={circleId} label="お知らせ一覧" message={message} needsLogin={needsLogin}>
+    <CircleSubPage circle={circle} circleId={circleId} label="お知らせ一覧" message={message}>
       <section className="sidebarCard circleDetailCard circleSubPageCard">
         <div className="circleDetailCardHead">
           <h1>

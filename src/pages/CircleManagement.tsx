@@ -21,7 +21,9 @@ export default function CircleManagement() {
   const [authError, setAuthError] = useState("");
   const [retry, setRetry] = useState(0);
   const [result, setResult] = useState<{ key: string; circles?: AssignedCircles }>();
-  const key = !authLoading && userId && universityId ? `${universityId}/${userId}/${retry}` : undefined;
+  const key = !authLoading && isCircleAccount && userId && universityId
+    ? `${universityId}/${userId}/${retry}`
+    : undefined;
   const current = key && result?.key === key ? result : undefined;
 
   useEffect(() => {
@@ -52,7 +54,7 @@ export default function CircleManagement() {
   const loadFailed = current !== undefined && current.circles === undefined;
   const circles = current?.circles ?? [];
   const assignedCircle = circles.length === 1 ? circles[0] : undefined;
-  const showLogin = !checking && !isCircleAccount && circles.length === 0 && !loadFailed;
+  const showLogin = !checking && !isCircleAccount;
 
   return (
     <main className="staffPortal circleManagement">
@@ -69,9 +71,12 @@ export default function CircleManagement() {
         <button type="button" onClick={() => setRetry((value) => value + 1)}>再読み込み</button>
       </section>}
 
-      {showLogin && <StaffLoginForm accountEmail={circleAccountEmail} disabled={busy} onAttempt={() => setAuthError("")} />}
+      {showLogin && <>
+        <p>サークル情報を編集するには、サークル専用アカウントでログインしてください。</p>
+        <StaffLoginForm accountEmail={circleAccountEmail} disabled={busy} onAttempt={() => setAuthError("")} />
+      </>}
 
-      {!checking && !loadFailed && (circles.length > 0 || isCircleAccount) && <section>
+      {!checking && !loadFailed && isCircleAccount && <section>
         <h2>{assignedCircle ? "サークル情報" : "担当サークル"}</h2>
         {circles.length === 0 ? <p>この大学で編集権限のあるサークルが見つかりません。運営に担当サークルを確認してください。</p> : <>
           <p id="circle-edit-availability">編集画面は準備中です。</p>

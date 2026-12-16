@@ -180,15 +180,15 @@ function App() {
               <Route element={<FeatureGate feature="class_reviews" />}>
                 <Route path="class/:courseCode/review" element={<ClassReviewForm />} />
               </Route>
+              <Route element={<FeatureGate feature="graduation_checker" />}>
+                <Route path="graduation-checker" element={graduationCheckTestEnabled ? <GraduationCheckTest /> : <GraduationCheck />} />
+                <Route path="graduation-checker/result" element={<GraduationCheckResult />} />
+              </Route>
             </Route>
 
             <Route element={<RequireUniversityAccess />}>
               <Route element={<FeatureGate feature="internships" />}>
                 <Route path="career/internships/:internshipId" element={<CareerInternshipDetail />} />
-              </Route>
-              <Route element={<FeatureGate feature="graduation_checker" />}>
-                <Route path="graduation-checker" element={graduationCheckTestEnabled ? <GraduationCheckTest /> : <GraduationCheck />} />
-                <Route path="graduation-checker/result" element={<GraduationCheckResult />} />
               </Route>
               <Route element={<FeatureGate feature="timetable" />}>
                 <Route path="timetable" element={<Timetable />} />
