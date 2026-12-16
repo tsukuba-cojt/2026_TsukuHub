@@ -42,31 +42,15 @@
 }
 
 .footerLogoText {
-  font-family: var(--font-family-logo);
+  font-family: var(--font-family-brand);
   font-weight: 700;
   font-size: 36px;
+  letter-spacing: -1px;
   color: var(--color-text-primary);
-  -webkit-text-stroke: 0.5px var(--color-text-primary);
   text-shadow: 0px 0px 5.5px rgba(27, 73, 104, 0.1);
   line-height: 1;
   position: relative;
   align-self: flex-start;
-}
-
-.footerSparkleBlue {
-  position: absolute;
-  width: 17px;
-  height: 17px;
-  top: -12px;
-  right: -25px;
-}
-
-.footerSparkleYellow {
-  position: absolute;
-  width: 10px;
-  height: 10px;
-  top: 2px;
-  right: -36px;
 }
 
 .footerTagline {

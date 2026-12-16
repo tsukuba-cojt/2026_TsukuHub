@@ -4,8 +4,6 @@ import "../../styles/utility/Footer.css";
 import { externalServicesByUniversity } from "../../data/externalServices";
 import { useUniversity } from "../university/universityContextValue";
 import logoBlue from "../../assets/utility/header_footer/logo-blue.svg";
-import sparkleIcon from "../../assets/utility/header_footer/icon-sparkle.svg";
-import sparkleIconBlue from "../../assets/utility/header_footer/icon-sparkle-blue.svg";
 import snsXIcon from "../../assets/utility/header_footer/icon-sns-x.svg";
 import snsInstagramIcon from "../../assets/utility/header_footer/icon-sns-instagram.svg";
 import snsLineIcon from "../../assets/utility/header_footer/icon-sns-line.svg";
@@ -29,19 +27,6 @@ function Footer() {
             <div className="footerLogoTextGroup">
               <span className="footerLogoText">
                 TsukuHub
-                {/* ロゴタイプ右上のスパークル: 青(大)+黄(小) */}
-                <img
-                  src={sparkleIconBlue}
-                  alt=""
-                  className="footerSparkleBlue"
-                  aria-hidden="true"
-                />
-                <img
-                  src={sparkleIcon}
-                  alt=""
-                  className="footerSparkleYellow"
-                  aria-hidden="true"
-                />
               </span>
               <p className="footerTagline">
                 {university?.short_name ?? "大学"}生のためのキャンパスライフを、もっと便利に、もっと楽しく。

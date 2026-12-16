@@ -23,8 +23,6 @@ import UserInfoModal from "./UserInfoModal";
 import UserAvatar from "./UserAvatar";
 import "../../styles/utility/Header.css";
 import logoBlue from "../../assets/utility/header_footer/logo-blue.svg";
-import sparkleIcon from "../../assets/utility/header_footer/icon-sparkle.svg";
-import sparkleBlueIcon from "../../assets/utility/header_footer/icon-sparkle-blue.svg";
 
 const mobileNavItems = [
   { icon: House, label: "ホーム", path: "/" },
@@ -151,13 +149,6 @@ export default function Header() {
       <div className="header-container">
         <div className="header-left">
           <Link to={path()} className="logo-link">
-            {/* Sparkle blue — アイコン左下 */}
-            <img
-              src={sparkleBlueIcon}
-              alt=""
-              className="logo-sparkle-blue"
-              aria-hidden="true"
-            />
             <img
               src={logoBlue}
               alt="TsukuHub Logo"
@@ -166,13 +157,6 @@ export default function Header() {
             <div className="logo-text-group">
               <span className="logo-text">
                 TsukuHub
-                {/* Sparkle yellow — ロゴタイプ右上 */}
-                <img
-                  src={sparkleIcon}
-                  alt=""
-                  className="logo-sparkle-yellow"
-                  aria-hidden="true"
-                />
               </span>
               <span className="tagline">{university?.tagline ?? "大学生のためのキャンパス情報ポータル"}</span>
             </div>
