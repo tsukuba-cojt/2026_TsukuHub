@@ -35,6 +35,8 @@ export type Course = {
   unit: number;
   /** 総合評価 */
   grade: Grade;
+  /** TWINSの成績CSVに記載された科目区分 */
+  transcriptCourseCategory?: string;
   /** 開講年度 */
   year: number;
   /** 同じ開講年度の静的授業カタログで「同一」とされる別科目番号 */

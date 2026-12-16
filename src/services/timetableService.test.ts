@@ -64,7 +64,7 @@ describe("graduation check timetable persistence", () => {
     const histories = await buildTimetableHistoriesFromGraduationReport({
       report: checkGraduation([
         { id: "TEST023", name: "科目1", unit: 1, grade: "F", year: 2023 },
-        { id: "TEST024", name: "科目2", unit: 2, grade: "A+", year: 2024 },
+        { id: "TEST024", name: "科目2", unit: 2, grade: "A+", year: 2024, transcriptCourseCategory: "C0" },
       ], "coins-ss-26"),
       department: "情報科学類", major: "主専攻", admissionYear: 2023,
       sharePublic, universityId: "university-1",
@@ -78,9 +78,14 @@ describe("graduation check timetable persistence", () => {
       target_university: "university-1",
       publish_timetable: sharePublic,
       target_submission_id: submissionId,
-      submissions: ["A+", "F"].map((grade) => expect.objectContaining({
-        courses: [expect.objectContaining({ grade, module_key: "other" })],
-      })),
+      submissions: [
+        expect.objectContaining({
+          courses: [expect.objectContaining({ grade: "A+", transcript_course_category: "C0", module_key: "other" })],
+        }),
+        expect.objectContaining({
+          courses: [expect.objectContaining({ grade: "F", transcript_course_category: null, module_key: "other" })],
+        }),
+      ],
     });
     expect(mocks.from).not.toHaveBeenCalled();
     mocks.rpc.mockResolvedValueOnce({ error: new Error("保存失敗") });
@@ -164,6 +169,7 @@ describe("graduation check timetable persistence", () => {
           courseName: "年度確認科目",
           credits: 2,
           grade: "A",
+          transcriptCourseCategory: "B",
           academicYear: 2023,
           semester: "春A",
           schedule: "月1",
@@ -188,6 +194,8 @@ describe("graduation check timetable persistence", () => {
       expect.objectContaining({
         history_id: "history-1",
         course_code: "TEST023",
+        transcript_course_category: "B",
+        category: "related",
         academic_year: 2023,
       }),
     ]);

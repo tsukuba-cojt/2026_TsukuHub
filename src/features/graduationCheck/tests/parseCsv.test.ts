@@ -27,11 +27,16 @@ describe("parseGradesCsv", () => {
   test("ダブルクォート付きCSVも読める", () => {
     const csv = [
       CSV_HEADER,
-      `"202300000","筑波 太郎","GC51234","データ構造","2.0","-","-","A","-","2023","-"`,
+      `"202300000","筑波 太郎","GC51234","データ構造","2.0","-","-","A"," C0 ","2023","-"`,
     ].join("\n");
     const { courses, errors } = parseGradesCsv(csv);
     expect(errors).toHaveLength(0);
-    expect(courses[0]).toMatchObject({ id: "GC51234", name: "データ構造" });
+    expect(courses[0]).toMatchObject({
+      id: "GC51234",
+      name: "データ構造",
+      grade: "A",
+      transcriptCourseCategory: "C0",
+    });
   });
 
   test("科目番号が空の認定単位も未分類判定用に保持する", () => {

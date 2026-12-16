@@ -52,6 +52,7 @@ type TimetableHistoryCourseRow = {
   course_name: string;
   credits: number;
   grade?: Course["grade"] | null;
+  transcript_course_category?: string | null;
   academic_year: number;
   semester: string;
   schedule: string;
@@ -136,6 +137,7 @@ const toTimetableCourse = (
     courseName: meta?.course_name?.trim() || course.name,
     credits: numberOrZero(meta?.credits ?? course.unit),
     grade: course.grade,
+    transcriptCourseCategory: course.transcriptCourseCategory,
     academicYear: course.year,
     semester,
     schedule,
@@ -242,6 +244,7 @@ const courseToRows = (historyId: string | undefined, course: TimetableCourse) =>
       course_name: course.courseName,
       credits: course.credits,
       grade: course.grade ?? null,
+      transcript_course_category: course.transcriptCourseCategory ?? null,
       academic_year: course.academicYear,
       semester: course.semester,
       schedule: course.schedule,
@@ -393,6 +396,7 @@ const fromRows = (row: TimetableHistoryRow): TimetableHistory => {
       courseName: courseRow.course_name,
       credits: courseRow.credits,
       grade: courseRow.grade ?? undefined,
+      transcriptCourseCategory: courseRow.transcript_course_category ?? undefined,
       academicYear: courseRow.academic_year,
       semester: courseRow.semester,
       schedule: courseRow.schedule,
