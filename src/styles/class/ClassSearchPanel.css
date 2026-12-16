@@ -18,6 +18,7 @@
   height: 36px;
   object-fit: contain;
   flex-shrink: 0;
+  color: var(--color-primary);
 }
 
 .classSearchHeading h1 {

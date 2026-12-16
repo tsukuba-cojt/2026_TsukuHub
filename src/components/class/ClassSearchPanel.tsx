@@ -4,6 +4,7 @@ import React from "react";
 import "../../styles/class/ClassSearchPanel.css";
 import "rc-slider/assets/index.css";
 import Slider from "rc-slider";
+import { Search } from "lucide-react";
 
 function SearchIcon() {
   return (
@@ -57,6 +58,14 @@ export default function ClassSearchPanel({ filters, onChange }: Props) {
 
   return (
     <section className="classSearchPanel">
+      <div className="classSearchHeading">
+        <Search className="classSearchHeadingIcon" aria-hidden="true" />
+        <div>
+          <h1>講義検索</h1>
+          <p>条件で授業を絞り込みます</p>
+        </div>
+      </div>
+
       <form className="classSearchForm" onReset={handleReset}>
         <label className="classField classFieldCode">
           <span>授業コード</span>

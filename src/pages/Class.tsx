@@ -1,6 +1,5 @@
 import { useState, useEffect, useMemo } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { Search } from "lucide-react";
 import { filterCourses, pageSize, readSearch, searchQuery } from "../lib/courseSearch";
 import { PageSeo } from "../seo/PageSeo";
 import { listMetadata } from "../seo/metadata";
@@ -84,14 +83,6 @@ function Class() {
           </Link>{" "}
           &gt; 講義検索
         </p>
-
-        <div className="classPageHeading">
-          <h1 className="classPageTitle">
-            <Search aria-hidden="true" />
-            講義検索
-          </h1>
-          <p className="classPageLead">条件で授業を絞り込みます</p>
-        </div>
 
         <ClassSearchPanel
           filters={filters}

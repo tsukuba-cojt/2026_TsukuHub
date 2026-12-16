@@ -16,7 +16,6 @@
   color: transparent;
 }
 
-/* 見出しアイコン（lucide の線アイコン）はサークルのイメージカラーで描く */
 .circleSearchPanel .classSearchHeadingIcon {
   color: var(--color-label-club);
 }
