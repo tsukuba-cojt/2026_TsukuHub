@@ -37,24 +37,21 @@
 .logo-link {
   display: flex;
   align-items: flex-end;
-  gap: 4px;
-  /* 青スパークル(x=0)とアイコン(x=21)のオフセット分 */
-  padding-left: 21px;
+  gap: 16px;
   text-decoration: none;
   position: relative;
 }
 
 .logo-image {
-  width: 42px;
-  height: 59px;
+  width: 40px;
+  height: 76px;
   object-fit: contain;
 }
 
 .logo-text-group {
   display: flex;
   align-items: baseline;
-  gap: 22px;
-  /* ロゴタイプ下端(y≈65)とアイコン下端(y=79)の差 */
+  gap: 12px;
   margin-bottom: 14px;
   position: relative;
 }
@@ -77,6 +74,8 @@
   letter-spacing: 0.05em;
   color: var(--color-text-primary);
   white-space: nowrap;
+  position: relative;
+  top: -2px;
 }
 
 /* Right side */
