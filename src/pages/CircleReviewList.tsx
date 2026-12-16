@@ -18,7 +18,7 @@ const sortOptions: { key: ReviewSortKey; label: string }[] = [
 
 function CircleReviewList() {
   const { circleId } = useParams<{ circleId: string }>();
-  const { circle, message, needsLogin } = useCircleData(circleId);
+  const { circle, message } = useCircleData(circleId);
   const [sort, setSort] = useState<ReviewSortKey>("newest");
   const [page, setPage] = useState(1);
 
@@ -34,7 +34,7 @@ function CircleReviewList() {
   const averageRating = reviewCount ? allReviews.reduce((sum, review) => sum + review.rating, 0) / reviewCount : 0;
 
   return (
-    <CircleSubPage circle={circle} circleId={circleId} label="口コミ一覧" message={message} needsLogin={needsLogin}>
+    <CircleSubPage circle={circle} circleId={circleId} label="口コミ一覧" message={message}>
       <section className="sidebarCard circleDetailCard circleSubPageCard">
         <div className="circleDetailCardHead">
           <h1>

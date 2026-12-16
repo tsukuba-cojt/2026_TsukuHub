@@ -3,6 +3,7 @@ import { Check, CircleQuestionMark, FileSpreadsheet, FileText, X } from "lucide-
 import "../../styles/class/GraduationCheck.css";
 
 type Props = {
+  guest?: boolean;
   testMode?: boolean;
   /** アップロード済みファイル名（未取得時は呼び出し側でダミーを渡す） */
   fileName: string;
@@ -12,19 +13,19 @@ type Props = {
   onChangeFile: () => void;
   /** CSV取得方法モーダル（C）を開く */
   onOpenGuide: () => void;
-  /** 「チェックを開始する」：任意の統計協力チェックの状態を渡す */
-  onStart: (agreedStats: boolean) => void;
+  onStart: (sharePublic: boolean) => void;
 };
 
 const policyItems = [
-  "ログイン中は、復元した時間割を本人履歴として保存します（同じ年度は最新結果に更新）",
-  "CSVの元ファイルは解析後すぐに破棄されます",
-  "氏名・学籍番号・メールアドレスは保存しません",
+  "CSVに含まれる科目を開講年度ごとに分け、学類・専攻・入学年度・科目・単位数・評定・時間割を保存します。",
+  "評定は科目ごとに集計し、10件以上で統計を表示します。個別の評定は公開しません。",
+  "CSVファイル自体やCSV内の氏名・学籍番号・メールアドレスは保存しません。",
 ];
 
 // データ取り扱い確認ポップアップ（B）
 // チェックボックスは開くたびに初期状態OFF（本コンポーネントの再マウントで担保）
 function GraduationCheckConsentModal({
+  guest = false,
   testMode = false,
   fileName,
   isProcessing,
@@ -34,7 +35,12 @@ function GraduationCheckConsentModal({
   onStart,
 }: Props) {
   const [agreedRequired, setAgreedRequired] = useState(false);
-  const [agreedStats, setAgreedStats] = useState(false);
+  const [sharePublic, setSharePublic] = useState(false);
+  const notices = testMode
+    ? ["テストモードでは判定のみ行い、データの保存・統計利用・公開は行いません。"]
+    : [...policyItems, guest
+      ? "未ログインの場合はアカウントに紐付けずに保存します。"
+      : "ログイン中は本人履歴として保存し、同じ年度の履歴を更新します。"];
 
   // モーダル表示中は ESC キーで閉じる（Contact のモーダルと同じパターン）
   useEffect(() => {
@@ -92,7 +98,7 @@ function GraduationCheckConsentModal({
         {/* このチェックでのデータの扱い */}
         <div className="gradCheckPolicyBox">
           <p className="gradCheckPolicyBoxTitle">このチェックでのデータの扱い</p>
-          {(testMode ? ["CSV元ファイル・履修履歴・分類結果をDBに保存しません", "任意チェックをONにしても公開・統計協力は行いません"] : policyItems).map((item) => (
+          {notices.map((item) => (
             <p className="gradCheckPolicyItem" key={item}>
               <Check aria-hidden="true" />
               {item}
@@ -108,25 +114,29 @@ function GraduationCheckConsentModal({
               checked={agreedRequired}
               onChange={(e) => setAgreedRequired(e.target.checked)}
             />
-            CSVを卒業要件の判定に利用することに同意します
+            {testMode
+              ? "CSVを卒業要件の判定に利用することに同意します"
+              : "CSVによる卒業要件の判定と、成績・時間割の保存および統計利用に同意します"}
             <span className="gradCheckBadgeRequired">必須</span>
           </label>
 
           <div>
-            <label className="gradCheckConsentRow">
-              <input
-                type="checkbox"
-                checked={agreedStats}
-                onChange={(e) => setAgreedStats(e.target.checked)}
-              />
-              匿名の統計・みんなの時間割に協力する
-              <span className="gradCheckBadgeOptional">任意</span>
-            </label>
-            <p className="gradCheckConsentNote">
-              公開されるのは学類・学年・履修科目などの匿名化された時間割情報のみです。
-              <br />
-              個人が特定される情報やCSV元ファイルは公開・保存しません。
-            </p>
+            {!testMode && (
+              <>
+                <label className="gradCheckConsentRow">
+                  <input
+                    type="checkbox"
+                    checked={sharePublic}
+                    onChange={(e) => setSharePublic(e.target.checked)}
+                  />
+                  「みんなの時間割」への掲載に同意します
+                  <span className="gradCheckBadgeOptional">任意</span>
+                </label>
+                <p className="gradCheckConsentNote">
+                  チェックした場合、保存した時間割を掲載します。掲載内容には所属・入学年度・履修科目・取得単位数が含まれます。
+                </p>
+              </>
+            )}
             <button
               type="button"
               className="gradCheckGuideLink"
@@ -147,7 +157,7 @@ function GraduationCheckConsentModal({
             type="button"
             className="gradCheckStartBtn"
             disabled={!agreedRequired || isProcessing}
-            onClick={() => onStart(agreedStats)}
+            onClick={() => onStart(sharePublic)}
           >
             {isProcessing ? "解析しています..." : "チェックを開始する"}
           </button>

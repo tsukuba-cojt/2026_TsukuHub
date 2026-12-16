@@ -13,11 +13,12 @@ export type ClassificationSelection = {
 
 type Props = {
   disableDatabase?: boolean;
+  guest?: boolean;
   report: GraduationCheckReport;
   onClassify: (selections: ClassificationSelection[]) => void;
 };
 
-function UnclassifiedCourseFeedback({ report, onClassify, disableDatabase = false }: Props) {
+function UnclassifiedCourseFeedback({ report, onClassify, disableDatabase = false, guest = false }: Props) {
   const [answers, setAnswers] = useState<Map<Course, CategoryKey>>(new Map());
   const [isLoadingSuggestions, setIsLoadingSuggestions] = useState(false);
   const [suggestionMessage, setSuggestionMessage] = useState<string | null>(null);
@@ -76,21 +77,23 @@ function UnclassifiedCourseFeedback({ report, onClassify, disableDatabase = fals
       <div className="gradResultReqHead">
         <span>未分類科目の分類</span>
       </div>
-      <div className="gradClassificationToolbar">
-        <button
-          type="button"
-          className="gradClassificationAutoBtn"
-          disabled={isLoadingSuggestions}
-          onClick={() => void fillFromHistory()}
-        >
-          {isLoadingSuggestions ? "分類履歴を取得中…" : "自動入力"}
-        </button>
-        {suggestionMessage && (
-          <span className="gradClassificationStatus" role="status">
-            {suggestionMessage}
-          </span>
-        )}
-      </div>
+      {!guest && (
+        <div className="gradClassificationToolbar">
+          <button
+            type="button"
+            className="gradClassificationAutoBtn"
+            disabled={isLoadingSuggestions}
+            onClick={() => void fillFromHistory()}
+          >
+            {isLoadingSuggestions ? "分類履歴を取得中…" : "自動入力"}
+          </button>
+          {suggestionMessage && (
+            <span className="gradClassificationStatus" role="status">
+              {suggestionMessage}
+            </span>
+          )}
+        </div>
+      )}
       <div className="gradClassificationList">
         {courses.map((course, index) => {
           const classification = answers.get(course) ?? "";

@@ -4,11 +4,12 @@ import type { TimetableHistory } from "../types/timetable";
 
 const mocks = vi.hoisted(() => ({
   from: vi.fn(),
+  rpc: vi.fn(),
   getCatalogCoursesByCodes: vi.fn(),
 }));
 
 vi.mock("../lib/supabase", () => ({
-  supabase: { from: mocks.from },
+  supabase: { from: mocks.from, rpc: mocks.rpc },
 }));
 vi.mock("./courseCatalog", () => ({
   getCatalogCoursesByCodes: mocks.getCatalogCoursesByCodes,
@@ -16,6 +17,8 @@ vi.mock("./courseCatalog", () => ({
 
 import {
   buildTimetableHistoriesFromGraduationReport,
+  contributeGuestTimetables,
+  saveGraduationTimetables,
   saveTimetableHistories,
 } from "./timetableService";
 
@@ -25,6 +28,59 @@ beforeEach(() => {
 });
 
 describe("graduation check timetable persistence", () => {
+  test("CSVの全年度を個別に保存し、途中で失敗しても後続の年度を保存する", async () => {
+    const years = [2026, 2025, 2024, 2023];
+    const failedYear = 2025;
+    const report = checkGraduation(
+      years.map((year) => ({
+        id: `TEST${year}`, name: "年度確認科目", unit: 1, grade: "A" as const, year,
+      })),
+      "coins-ss-26",
+    );
+    const histories = await buildTimetableHistoriesFromGraduationReport({
+      report, department: "情報科学類", major: "主専攻", admissionYear: 2023,
+      sharePublic: false, universityId: "university-1",
+    });
+    for (const year of years) {
+      const error = year === failedYear ? new Error("保存失敗") : null;
+      mocks.rpc.mockResolvedValueOnce({ error });
+    }
+
+    const results = await saveGraduationTimetables(histories, "university-1");
+
+    expect(results).toEqual(years.map((academicYear) => ({
+      academicYear,
+      status: academicYear === failedYear ? "failed" : "contributed",
+    })));
+    expect(mocks.rpc.mock.calls.map(([, args]) => args.submissions.map(
+      (submission: { academic_year: number }) => submission.academic_year,
+    ))).toEqual(years.map((year) => [year]));
+  });
+
+  test.each([false, true])("ゲストの成績と時間割を保存する（時間割掲載 %s）", async (sharePublic) => {
+    const histories = await buildTimetableHistoriesFromGraduationReport({
+      report: checkGraduation([
+        { id: "TEST023", name: "科目1", unit: 1, grade: "F", year: 2023 },
+        { id: "TEST024", name: "科目2", unit: 2, grade: "A+", year: 2024 },
+      ], "coins-ss-26"),
+      department: "情報科学類", major: "主専攻", admissionYear: 2023,
+      sharePublic, universityId: "university-1",
+    });
+    await expect(contributeGuestTimetables([{ ...histories[0], ownerId: "user-1" }], "university-1")).rejects.toThrow();
+    expect(mocks.rpc).not.toHaveBeenCalled();
+    mocks.rpc.mockResolvedValueOnce({ error: null });
+    await contributeGuestTimetables(histories, "university-1");
+    expect(mocks.rpc).toHaveBeenCalledWith("contribute_guest_timetables", {
+      target_university: "university-1",
+      publish_timetable: sharePublic,
+      submissions: ["A+", "F"].map((grade) => expect.objectContaining({
+        courses: [expect.objectContaining({ grade, module_key: "other" })],
+      })),
+    });
+    expect(mocks.from).not.toHaveBeenCalled();
+    mocks.rpc.mockResolvedValueOnce({ error: new Error("保存失敗") });
+    await expect(contributeGuestTimetables(histories, "university-1")).rejects.toThrow("保存失敗");
+  });
   test("所属コースを時間割履歴の表示へ残し、主専攻は独立して保存する", async () => {
     const report = checkGraduation([{ id: "EC31011", name: "作物学", unit: 1, grade: "A", year: 2026 }],
       "bioresources-26", { courseKey: "agrobiology" });

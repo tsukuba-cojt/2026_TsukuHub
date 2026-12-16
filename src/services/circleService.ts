@@ -10,7 +10,6 @@ const categoryLabels: Record<CircleCategoryCode, CircleCategory> = {
   culture: "文化系", sports: "体育系", academic: "学術系", volunteer: "ボランティア系",
 };
 const listColumns = "id,name,category,description,members_count,activity_days,image_storage_path,status,circle_tags(kind,name,position)";
-const visibleStatuses = ["published", "draft"];
 export const CIRCLE_BATCH_SIZE = LISTING_PAGE_SIZE * 3;
 
 export type CircleFilters = { name: string; category: CircleCategoryCode | "uncategorized" | ""; activity: string; tags: string[] };
@@ -56,7 +55,7 @@ export async function listCircles(universityId: string, filters: CircleFilters, 
   const tagAliases = filters.tags.map((_, index) => `tag_filter_${index}`);
   const columns = [listColumns, ...tagAliases.map((alias) => `${alias}:circle_tags!inner()`)].join(",");
   const query = supabase.from("circles").select(columns, { count: "exact" })
-    .eq("university_id", universityId).in("status", visibleStatuses);
+    .eq("university_id", universityId).eq("status", "published");
 
   if (filters.name.trim()) query.ilike("name", contains(filters.name));
   if (filters.activity.trim()) query.ilike("activity_days", contains(filters.activity));
@@ -77,7 +76,7 @@ export async function getCircle(universityId: string, id: string, signal: AbortS
     organization_type,activity_time,activity_place,fee_description,atmosphere_description,additional_info,
     circle_grade_members(grade,program,count),circle_affiliation_ratios(program,name_snapshot,percent,position),
     circle_links(label,url,position),circle_notices(notice_date,title,body)`)
-    .eq("university_id", universityId).eq("id", id).in("status", visibleStatuses)
+    .eq("university_id", universityId).eq("id", id).eq("status", "published")
     .abortSignal(signal).maybeSingle().overrideTypes<DetailRow, { merge: false }>();
   if (error) throw error;
   if (!data) return undefined;
