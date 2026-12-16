@@ -9,7 +9,7 @@ import "../../styles/circle/CircleTop.css";
 
 // サークル・課外活動の3機能カード（LifeCategoryGrid と同じ構造・スタイル）。
 // 項目・遷移先は GlobalNav のドロップダウンと共有の circleMenuItems を再利用。
-// アイコンは灰色の丸（.circleTopIconPlaceholder）で仮置きしている。
+// アイコン未定の項目は灰色の丸（.circleTopIconPlaceholder）で仮置きしている。
 export default function CircleCategoryGrid() {
   const { path } = useUniversity();
   return (
@@ -20,7 +20,13 @@ export default function CircleCategoryGrid() {
             className={`classTopFeatureCard ${item.colorClass}${item.path ? "" : " isComingSoon"}`}
             key={item.label}
           >
-            <span className="classTopFeatureIcon circleTopIconPlaceholder" aria-hidden="true" />
+            {item.icon ? (
+              <span className="classTopFeatureIcon">
+                <item.icon aria-hidden="true" />
+              </span>
+            ) : (
+              <span className="classTopFeatureIcon circleTopIconPlaceholder" aria-hidden="true" />
+            )}
             <h2 className="classTopFeatureTitle">{item.label}</h2>
             <p className="classTopFeatureDesc">{item.description}</p>
             {item.path ? (

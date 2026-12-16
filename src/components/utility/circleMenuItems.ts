@@ -1,9 +1,9 @@
-import type { LucideIcon } from "lucide-react";
+import { HeartHandshake, type LucideIcon } from "lucide-react";
 
 // 「サークル・課外活動」の3機能の共有定義。
 // GlobalNav のドロップダウンとサークルトップページ（/circles）の
 // 機能カード（CircleCategoryGrid.tsx）の両方から参照する。
-// icon は未定のため省略しており、表示側で灰色の丸を仮置きする。
+// icon が未定の項目は省略しており、表示側で灰色の丸を仮置きする。
 // path がない項目は仮のカードで、常に「準備中」表示になる。
 // （/circles/<id> はサークル詳細のルートに当たるので、仮のパスは置かない）
 export type CircleMenuItem = {
@@ -18,6 +18,7 @@ export type CircleMenuItem = {
 
 export const circleMenuItems: CircleMenuItem[] = [
   {
+    icon: HeartHandshake,
     label: "サークル検索",
     linkLabel: "サークルを探す",
     ctaLabel: "サークルを探す",
