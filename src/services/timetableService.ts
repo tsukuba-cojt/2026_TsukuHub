@@ -258,6 +258,7 @@ const courseToRows = (historyId: string | undefined, course: TimetableCourse) =>
 export const contributeGuestTimetables = async (
   histories: TimetableHistory[],
   universityId: string,
+  submissionId = crypto.randomUUID(),
 ) => {
   if (!histories.length || histories.some((history) => history.ownerId)) {
     throw new Error("ゲストの時間割のみ送信できます。");
@@ -265,6 +266,7 @@ export const contributeGuestTimetables = async (
   const { error } = await supabase.rpc("contribute_guest_timetables", {
     target_university: universityId,
     publish_timetable: histories.every((history) => history.sharePublic === true),
+    target_submission_id: submissionId,
     submissions: histories.map((history) => ({
       department: history.department,
       major: history.major,
@@ -283,7 +285,7 @@ export const saveTimetableHistories = async (
   histories: TimetableHistory[],
   ownerId: string,
   universityId: string,
-  { useForStatistics = false } = {},
+  { useForStatistics = false, submissionId }: { useForStatistics?: boolean; submissionId?: string } = {},
 ) => {
   const savedIds: string[] = [];
   for (const history of histories) {
@@ -303,6 +305,7 @@ export const saveTimetableHistories = async (
           earned_units: history.earnedUnits,
           share_public: history.sharePublic,
           use_for_statistics: useForStatistics,
+          submission_id: submissionId ?? null,
         },
         {
           onConflict:
@@ -342,16 +345,20 @@ export const saveGraduationTimetables = async (
   histories: TimetableHistory[],
   universityId: string,
   ownerId?: string,
+  submissionId = crypto.randomUUID(),
 ): Promise<GraduationTimetableSaveResult[]> => {
   const results: GraduationTimetableSaveResult[] = [];
   for (const history of histories) {
     let status: GraduationTimetableSaveResult["status"];
     try {
       if (ownerId) {
-        await saveTimetableHistories([history], ownerId, universityId, { useForStatistics: true });
+        await saveTimetableHistories([history], ownerId, universityId, {
+          useForStatistics: true,
+          submissionId,
+        });
         status = "saved";
       } else {
-        await contributeGuestTimetables([history], universityId);
+        await contributeGuestTimetables([history], universityId, submissionId);
         status = "contributed";
       }
     } catch {

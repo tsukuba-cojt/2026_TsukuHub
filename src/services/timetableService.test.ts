@@ -55,6 +55,9 @@ describe("graduation check timetable persistence", () => {
     expect(mocks.rpc.mock.calls.map(([, args]) => args.submissions.map(
       (submission: { academic_year: number }) => submission.academic_year,
     ))).toEqual(years.map((year) => [year]));
+    const submissionIds = mocks.rpc.mock.calls.map(([, args]) => args.target_submission_id);
+    expect(new Set(submissionIds).size).toBe(1);
+    expect(submissionIds[0]).toMatch(/^[\da-f]{8}-(?:[\da-f]{4}-){3}[\da-f]{12}$/);
   });
 
   test.each([false, true])("ゲストの成績と時間割を保存する（時間割掲載 %s）", async (sharePublic) => {
@@ -69,10 +72,12 @@ describe("graduation check timetable persistence", () => {
     await expect(contributeGuestTimetables([{ ...histories[0], ownerId: "user-1" }], "university-1")).rejects.toThrow();
     expect(mocks.rpc).not.toHaveBeenCalled();
     mocks.rpc.mockResolvedValueOnce({ error: null });
-    await contributeGuestTimetables(histories, "university-1");
+    const submissionId = "1b004822-63bf-4f60-9522-78f065881ba2";
+    await contributeGuestTimetables(histories, "university-1", submissionId);
     expect(mocks.rpc).toHaveBeenCalledWith("contribute_guest_timetables", {
       target_university: "university-1",
       publish_timetable: sharePublic,
+      target_submission_id: submissionId,
       submissions: ["A+", "F"].map((grade) => expect.objectContaining({
         courses: [expect.objectContaining({ grade, module_key: "other" })],
       })),
