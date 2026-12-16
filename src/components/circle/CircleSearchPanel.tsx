@@ -1,6 +1,5 @@
-import { Search, SlidersHorizontal, X } from "lucide-react";
+import { HeartHandshake, Search, SlidersHorizontal, X } from "lucide-react";
 import type { CircleFilters } from "../../services/circleService";
-import peopleIcon from "../../assets/home/CategoryCard/People.svg";
 import "../../styles/class/ClassSearchPanel.css";
 import "../../styles/circle/CircleSearchPanel.css";
 
@@ -16,7 +15,7 @@ function CircleSearchPanel({ filters, tags, onChange }: {
   return (
     <section className="classSearchPanel circleSearchPanel">
       <div className="classSearchHeading">
-        <img src={peopleIcon} alt="" className="classSearchHeadingIcon" />
+        <HeartHandshake className="classSearchHeadingIcon" aria-hidden="true" />
         <div>
           <h1>サークル検索</h1>
           <p>キーワード・条件から興味のあるサークルを検索</p>
