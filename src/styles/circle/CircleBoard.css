@@ -2,28 +2,19 @@
    白パネル・見出しは ClassGuide.css の .classGuidePanel を使い、
    ここではアイコン色（--color-label-club）と掲示板固有の要素だけ定義する。 */
 
-.circleBoard {
-  margin-top: 36px; /* 右上の「投稿する」ボタンがカードと重ならない余白 */
-}
-
-.circleBoardPanel {
-  position: relative;
-}
-
 .circleBoardPanel .classGuidePanelHead {
   margin-bottom: 16px;
-  padding-right: 96px; /* 投稿ボタンの分 */
 }
 
 .circleBoardPanel .classGuidePanelTitle svg {
   color: var(--color-label-club);
 }
 
-/* ── 投稿ボタン（パネル右上の角に重ねる） ── */
+/* ── 投稿ボタン（見出しの右端・白パネルの内側） ── */
 .circleBoardPostBtn {
-  position: absolute;
-  top: -18px;
-  right: 24px;
+  position: relative;
+  flex-shrink: 0;
+  margin: -17px 0; /* 見出し行の高さを広げない（パネルの上余白 26px の内側に収まる） */
   padding: 0;
   border: 0;
   background: none;
@@ -61,18 +52,18 @@
   outline-offset: 3px;
 }
 
+/* 「投稿する」ラベル。見た目は共通の .comingSoonTip（ComingSoon.css）をそのまま使い、
+   ここでは位置とホバー・フォーカス時の表示だけ指定する */
 .circleBoardPostLabel {
-  position: absolute;
-  top: -6px;
-  right: 46px;
-  padding: 3px 9px;
-  border-radius: 4px;
-  background: #fff;
-  box-shadow: var(--shadow-card);
-  color: var(--color-text-primary);
-  font-size: 9px;
-  font-weight: 700;
-  white-space: nowrap;
+  top: 50%;
+  right: calc(100% + 8px);
+  transform: translateY(-50%);
+}
+
+.circleBoardPostBtn:hover .circleBoardPostLabel,
+.circleBoardPostBtn:focus-visible .circleBoardPostLabel {
+  opacity: 1;
+  visibility: visible;
 }
 
 /* ── フィルターチップ（CircleSearchPanel の .circleTagChip と同じ形） ── */
@@ -110,7 +101,7 @@
 .circleBoardSort {
   display: flex;
   justify-content: flex-end;
-  margin: 6px 0 8px;
+  margin: 6px 0 0;
 }
 
 .circleBoardSort label {
@@ -140,10 +131,13 @@
 }
 
 /* ── 投稿一覧（高さ固定・内部スクロール） ── */
+/* カードの影（--shadow-card のぼかし約17px）がスクロール領域の端で切れないよう、
+   領域を左右・下に 18px 広げ、内側に同じだけ余白を取る。
+   上は「最新順」に重ならないよう広げず、余白 12px だけ取る */
 .circleBoardList {
-  height: 300px;
-  margin-right: -10px;
-  padding: 4px 10px 4px 2px;
+  height: calc(300px + 30px);
+  margin: 0 -18px -18px;
+  padding: 12px 18px 18px;
   overflow-y: auto;
   overscroll-behavior: contain;
 }
@@ -167,15 +161,16 @@
   display: grid;
   grid-template-columns: 112px minmax(0, 1fr);
   gap: 14px;
-  padding: 8px 40px 8px 8px;
+  padding: 12px 40px 12px 12px;
   border: 1px solid rgba(148, 172, 209, 0.2);
   border-radius: 10px;
   background: #fff;
   box-shadow: var(--shadow-card);
 }
 
+/* サムネイルはカードの高さいっぱいに伸ばし、上下の余白をそろえる */
 .circleBoardThumb {
-  aspect-ratio: 3 / 2;
+  min-height: 72px;
   border-radius: 6px;
   background: #e3e3e3;
   overflow: hidden;
@@ -245,8 +240,8 @@
 
 .circleBoardBookmark {
   position: absolute;
-  top: 8px;
-  right: 10px;
+  top: 12px;
+  right: 12px;
   display: grid;
   place-items: center;
   width: 24px;
@@ -273,8 +268,8 @@
 
 .circleBoardCardDate {
   position: absolute;
-  right: 10px;
-  bottom: 8px;
+  right: 12px;
+  bottom: 12px;
   color: var(--color-text-placeholder);
   font-size: 9px;
 }
@@ -283,9 +278,9 @@
    配色は TopicSection.css の .topicThumb.tag* / FeatureTag.css と同じ値 ── */
 .circleBoardBadge {
   width: fit-content;
-  padding: 1px 8px;
+  padding: 1px 10px;
   border: 1px solid color-mix(in srgb, currentColor 35%, transparent);
-  border-radius: 4px;
+  border-radius: 999px; /* 楕円（ピル型） */
   font-size: 9px;
   font-weight: 700;
   line-height: 1.5;
@@ -304,7 +299,7 @@
   }
 
   .circleBoardPostBtn {
-    right: 14px;
+    margin: -12px 0;
   }
 
   .circleBoardPostIcon {
@@ -317,12 +312,8 @@
     height: 24px;
   }
 
-  .circleBoardPostLabel {
-    right: 40px;
-  }
-
   .circleBoardList {
-    height: 420px;
+    height: calc(420px + 30px);
   }
 
   .circleBoardGrid {

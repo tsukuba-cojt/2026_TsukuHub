@@ -6,6 +6,7 @@ import {
   mockCircleBoardPosts,
   type CircleBoardCategory,
 } from "./mockCircleBoardPosts";
+import "../../styles/utility/ComingSoon.css";
 import "../../styles/class/ClassGuide.css";
 import "../../styles/circle/CircleBoard.css";
 
@@ -50,15 +51,15 @@ export default function CircleBoardSection() {
             <Megaphone aria-hidden="true" />
             サークル掲示板
           </h2>
+          {/* TODO: 投稿ページができたらリンクに置き換える（現状は見た目のみ） */}
+          <button type="button" className="circleBoardPostBtn" aria-label="掲示板に投稿する">
+            <span className="comingSoonTip circleBoardPostLabel" aria-hidden="true">投稿する</span>
+            <span className="circleBoardPostIcon">
+              <SquarePen aria-hidden="true" />
+            </span>
+          </button>
         </div>
 
-        {/* TODO: 投稿ページができたらリンクに置き換える（現状は見た目のみ） */}
-        <button type="button" className="circleBoardPostBtn" aria-label="掲示板に投稿する">
-          <span className="circleBoardPostLabel" aria-hidden="true">投稿する</span>
-          <span className="circleBoardPostIcon">
-            <SquarePen aria-hidden="true" />
-          </span>
-        </button>
 
         <div className="circleBoardFilters" role="group" aria-label="カテゴリで絞り込む">
           {filterOptions.map((option) => (
