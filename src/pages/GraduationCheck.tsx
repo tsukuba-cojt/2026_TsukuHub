@@ -26,7 +26,7 @@ import {
 } from "../features/graduationCheck";
 import {
   buildTimetableHistoriesFromGraduationReport,
-  saveTimetableHistories,
+  saveGraduationTimetables,
 } from "../services/timetableService";
 import type {
   SupportedDepartment,
@@ -144,7 +144,7 @@ function GraduationCheck() {
   //
   // 行単位のパースエラーがあっても中断せず、読めた科目だけで判定して結果を出す。
   // エラーは結果ページへ渡し、警告として表示させる（1件も読めなかった場合のみ中断）。
-  const handleStart = async (agreedStats: boolean) => {
+  const handleStart = async (sharePublic: boolean) => {
     if (!file || requirementId === null || processingRef.current) return;
     trackGraduationStep("graduation_check_started", analyticsFlowId);
     processingRef.current = true;
@@ -170,25 +170,16 @@ function GraduationCheck() {
         department: departmentLabel,
         major: majorLabel,
         admissionYear: Number(admissionYear),
-        sharePublic: agreedStats,
+        sharePublic,
         ownerId: user?.id,
         universityId: university?.id ?? "",
       });
 
-      let timetableSaveStatus: "saved" | "guest" | "failed" = user
-        ? "saved"
-        : "guest";
-      if (user) {
-        try {
-          await saveTimetableHistories(
-            timetableHistories,
-            user.id,
-            university?.id ?? ""
-          );
-        } catch {
-          timetableSaveStatus = "failed";
-        }
-      }
+      const timetableSaveResults = await saveGraduationTimetables(
+        timetableHistories,
+        university?.id ?? "",
+        user?.id,
+      );
 
       navigate(path("/graduation-checker/result"), {
         state: {
@@ -197,11 +188,10 @@ function GraduationCheck() {
           department: departmentLabel,
           major: majorLabel,
           admissionYear,
-          agreedStats,
           csvErrors: errors,
           report,
           timetableHistories,
-          timetableSaveStatus,
+          timetableSaveResults,
         },
       });
     } catch (error) {
@@ -389,6 +379,7 @@ function GraduationCheck() {
       {/* B：データ取り扱い確認ポップアップ */}
       {isConsentOpen && (
         <GraduationCheckConsentModal
+          guest={!user}
           fileName={file?.name ?? "成績データ.csv"}
           isProcessing={isProcessing}
           onClose={() => setIsConsentOpen(false)}

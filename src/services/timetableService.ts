@@ -52,6 +52,7 @@ type TimetableHistoryCourseRow = {
   course_name: string;
   credits: number;
   grade?: Course["grade"] | null;
+  transcript_course_category?: string | null;
   academic_year: number;
   semester: string;
   schedule: string;
@@ -136,6 +137,7 @@ const toTimetableCourse = (
     courseName: meta?.course_name?.trim() || course.name,
     credits: numberOrZero(meta?.credits ?? course.unit),
     grade: course.grade,
+    transcriptCourseCategory: course.transcriptCourseCategory,
     academicYear: course.year,
     semester,
     schedule,
@@ -228,7 +230,7 @@ export const buildTimetableHistoriesFromGraduationReport = async ({
     });
 };
 
-const courseToRows = (historyId: string, course: TimetableCourse) => {
+const courseToRows = (historyId: string | undefined, course: TimetableCourse) => {
   const modules = course.modules.length > 0 ? course.modules : (["other"] as TimetableModuleKey[]);
   const slots =
     course.slots.length > 0
@@ -237,11 +239,12 @@ const courseToRows = (historyId: string, course: TimetableCourse) => {
 
   return modules.flatMap((moduleKey) =>
     slots.map((slot) => ({
-      history_id: historyId,
+      ...(historyId ? { history_id: historyId } : {}),
       course_code: course.courseCode,
       course_name: course.courseName,
       credits: course.credits,
       grade: course.grade ?? null,
+      transcript_course_category: course.transcriptCourseCategory ?? null,
       academic_year: course.academicYear,
       semester: course.semester,
       schedule: course.schedule,
@@ -255,10 +258,37 @@ const courseToRows = (historyId: string, course: TimetableCourse) => {
   );
 };
 
+export const contributeGuestTimetables = async (
+  histories: TimetableHistory[],
+  universityId: string,
+  submissionId = crypto.randomUUID(),
+) => {
+  if (!histories.length || histories.some((history) => history.ownerId)) {
+    throw new Error("ゲストの時間割のみ送信できます。");
+  }
+  const { error } = await supabase.rpc("contribute_guest_timetables", {
+    target_university: universityId,
+    publish_timetable: histories.every((history) => history.sharePublic === true),
+    target_submission_id: submissionId,
+    submissions: histories.map((history) => ({
+      department: history.department,
+      major: history.major,
+      admission_year: history.admissionYear,
+      academic_year: history.academicYear,
+      student_year_label: history.studentYearLabel,
+      track_label: history.trackLabel,
+      earned_units: history.earnedUnits,
+      courses: history.courses.flatMap((course) => courseToRows(undefined, course)),
+    })),
+  });
+  if (error) throw error;
+};
+
 export const saveTimetableHistories = async (
   histories: TimetableHistory[],
   ownerId: string,
   universityId: string,
+  { useForStatistics = false, submissionId }: { useForStatistics?: boolean; submissionId?: string } = {},
 ) => {
   const savedIds: string[] = [];
   for (const history of histories) {
@@ -277,6 +307,8 @@ export const saveTimetableHistories = async (
           track_label: history.trackLabel,
           earned_units: history.earnedUnits,
           share_public: history.sharePublic,
+          use_for_statistics: useForStatistics,
+          submission_id: submissionId ?? null,
         },
         {
           onConflict:
@@ -307,6 +339,39 @@ export const saveTimetableHistories = async (
   return savedIds;
 };
 
+export type GraduationTimetableSaveResult = {
+  academicYear: number;
+  status: "saved" | "contributed" | "failed";
+};
+
+export const saveGraduationTimetables = async (
+  histories: TimetableHistory[],
+  universityId: string,
+  ownerId?: string,
+  submissionId = crypto.randomUUID(),
+): Promise<GraduationTimetableSaveResult[]> => {
+  const results: GraduationTimetableSaveResult[] = [];
+  for (const history of histories) {
+    let status: GraduationTimetableSaveResult["status"];
+    try {
+      if (ownerId) {
+        await saveTimetableHistories([history], ownerId, universityId, {
+          useForStatistics: true,
+          submissionId,
+        });
+        status = "saved";
+      } else {
+        await contributeGuestTimetables([history], universityId, submissionId);
+        status = "contributed";
+      }
+    } catch {
+      status = "failed";
+    }
+    results.push({ academicYear: history.academicYear, status });
+  }
+  return results;
+};
+
 const fromRows = (row: TimetableHistoryRow): TimetableHistory => {
   const merged = new Map<string, TimetableCourse>();
   for (const courseRow of row.timetable_history_courses ?? []) {
@@ -331,6 +396,7 @@ const fromRows = (row: TimetableHistoryRow): TimetableHistory => {
       courseName: courseRow.course_name,
       credits: courseRow.credits,
       grade: courseRow.grade ?? undefined,
+      transcriptCourseCategory: courseRow.transcript_course_category ?? undefined,
       academicYear: courseRow.academic_year,
       semester: courseRow.semester,
       schedule: courseRow.schedule,

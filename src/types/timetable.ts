@@ -31,6 +31,7 @@ export type TimetableCourse = {
   courseName: string;
   credits: number;
   grade?: Grade;
+  transcriptCourseCategory?: string;
   academicYear: number;
   semester: string;
   schedule: string;

@@ -15,6 +15,7 @@ import {
 import { classMenuItems } from "./classMenuItems";
 import { careerMenuItems } from "./careerMenuItems";
 import { lifeMenuItems } from "./lifeMenuItems";
+import { circleMenuItems } from "./circleMenuItems";
 import { COMING_SOON_NOTICE, isUniversityComingSoon } from "../../data/comingSoon";
 import { useUniversity } from "../university/universityContextValue";
 import { resolveTenantPath } from "../../lib/tenantNavigation";
@@ -28,7 +29,7 @@ const navItems = [
   { icon: House, label: "ホーム", path: "/" },
   { icon: BriefcaseBusiness, label: "キャリア・インターン", path: "/career" },
   { icon: BookOpen, label: "講義・履修", path: "/class/top" },
-  { icon: UsersRound, label: "サークル・課外活動", path: "/circles/search" },
+  { icon: UsersRound, label: "サークル・課外活動", path: "/circles" },
   { icon: Utensils, label: "生活・便利情報", path: "/life" },
   { icon: Globe, label: "留学・国際交流", path: "/global" },
 ];
@@ -45,6 +46,12 @@ const dropdownMenus = {
     description:
       "授業の検索や履修計画、卒業要件の確認まで。筑波大生の学びをサポートする機能がそろっています。",
     items: classMenuItems,
+  },
+  "/circles": {
+    title: "サークル・課外活動",
+    description:
+      "気になる活動や団体が見つかる。新歓やイベントのお知らせもチェックしてみよう。",
+    items: circleMenuItems,
   },
   "/life": {
     title: "生活・便利情報",
@@ -192,12 +199,12 @@ function Globalnav() {
                     </div>
                     <ul className="navDropdownColumns">
                       {dropdown.items.map((menu) => {
-                        const menuComingSoon = isUniversityComingSoon(menu.path, isFeatureEnabled);
+                        const menuComingSoon = !menu.path || isUniversityComingSoon(menu.path, isFeatureEnabled);
                         const cardContent = <>
                             <span
-                              className={`navDropdownIconCircle ${menu.colorClass}`}
+                              className={`navDropdownIconCircle ${menu.colorClass}${menu.icon ? "" : " isPlaceholder"}`}
                             >
-                              <menu.icon aria-hidden="true" />
+                              {menu.icon && <menu.icon aria-hidden="true" />}
                             </span>
                             <span
                               className={`navDropdownCardLabel ${menu.colorClass}`}

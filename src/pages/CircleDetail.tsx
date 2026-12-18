@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import {
+  BadgeCheck,
   Bookmark,
   Calendar,
   ChevronRight,
@@ -9,20 +10,20 @@ import {
   Megaphone,
   MessageCircleMore,
   PenLine,
-  Pencil,
   Smile,
   Sparkle,
   SquareArrowOutUpRight,
-  SquarePen,
   User,
   UsersRound,
+  Wallet,
 } from "lucide-react";
 import { useUniversity } from "../components/university/universityContextValue";
 import Globalnav from "../components/utility/Globalnav";
 import Footer from "../components/utility/Footer";
 import Toast from "../components/utility/Toast";
 import RatingStars from "../components/class/RatingStars";
-import { circleCategoryClass, getCircleNotices, getCircleReviews, mockCircles } from "../components/circle/mockCircles";
+import { circleCategoryClass } from "../components/circle/circleDisplay";
+import { useCircleData } from "../components/circle/useCircleData";
 import "../styles/class/Class.css";
 import "../styles/class/ClassDetail.css";
 import "../styles/circle/CircleCard.css";
@@ -35,7 +36,7 @@ function CircleDetail() {
   const { circleId } = useParams<{ circleId: string }>();
   const navigate = useNavigate();
   const location = useLocation();
-  const circle = mockCircles.find((item) => item.id === circleId);
+  const { circle, message } = useCircleData(circleId);
   // 編集ページ・口コミ投稿ページから router state で渡されるトーストメッセージ
   const [toast, setToast] = useState<string | null>(() => {
     const state = location.state as { toast?: string } | null;
@@ -55,7 +56,7 @@ function CircleDetail() {
         <Globalnav />
         <main className="classPageLayout">
           <div className="classDetailNotFound">
-            <p className="classStatus">該当するサークルが見つかりませんでした（ID：{circleId}）。</p>
+            <p className="classStatus">{message ?? "該当するサークルが見つかりませんでした。"}</p>
             <Link to={path("/circles/search")} className="classDetailBackLink">
               サークル検索へ戻る
             </Link>
@@ -68,14 +69,14 @@ function CircleDetail() {
 
   const { detail } = circle;
   const [membersPrefix, membersCount, membersSuffix] = circle.members.split(/(\d+)/);
-  const gradeMembers = detail.gradeMembers.filter((item) => item.count > 0).sort((a, b) => b.grade - a.grade);
-  const totalMembers = gradeMembers.reduce((sum, item) => sum + item.count, 0);
-  const notices = getCircleNotices(circle);
-  const reviews = getCircleReviews(circle);
+  const gradeMembers = detail.gradeMembers.filter((item) => item.count > 0).sort((a, b) =>
+    Number(a.program === "graduate") - Number(b.program === "graduate") || a.grade - b.grade,
+  );
+  const facultyRatios = detail.facultyRatios.filter((item) => item.percent > 0);
+  const ratioTotal = facultyRatios.reduce((sum, item) => sum + item.percent, 0);
+  const { notices, reviews } = detail;
   const reviewCount = reviews.length;
   const averageRating = reviewCount ? reviews.reduce((sum, review) => sum + review.rating, 0) / reviewCount : 0;
-  // TODO: 団体責任者のみ表示（権限制御は後日実装）
-  const canEdit = true;
 
   return (
     <div className="classPage">
@@ -98,6 +99,7 @@ function CircleDetail() {
               <div className="circleDetailImage">{circle.image && <img src={circle.image} alt="" />}</div>
               <div className="circleDetailSummary">
                 <span className={`circleCategoryBadge ${circleCategoryClass[circle.category]}`}>{circle.category}</span>
+                {circle.isDraft && <span className="circleCategoryBadge">下書き</span>}
                 <h1>{circle.name}</h1>
                 <p className="circleDetailDescription">{circle.description}</p>
                 <div className="circleCardTags">
@@ -127,31 +129,23 @@ function CircleDetail() {
                       {membersSuffix}
                     </dd>
                   </div>
+                  <div>
+                    <BadgeCheck aria-hidden="true" />
+                    <dt>公認区分</dt>
+                    <dd>{circle.organizationType}</dd>
+                  </div>
+                  <div>
+                    <Wallet aria-hidden="true" />
+                    <dt>会費</dt>
+                    <dd>{circle.fee}</dd>
+                  </div>
                 </dl>
               </div>
             </div>
             <div className="classDetailActions">
-              {canEdit && (
-                <button
-                  type="button"
-                  className="classDetailActionBtn"
-                  onClick={() => navigate(path(`/circles/${circle.id}/edit`))}
-                >
-                  <Pencil aria-hidden="true" />
-                  編集
-                </button>
-              )}
               <button type="button" className="classDetailActionBtn">
                 <Bookmark aria-hidden="true" />
                 ブックマーク
-              </button>
-              <button
-                type="button"
-                className="classDetailActionBtn isPrimary"
-                onClick={() => navigate(path(`/circles/${circle.id}/review`))}
-              >
-                <SquarePen aria-hidden="true" />
-                口コミを投稿
               </button>
             </div>
           </section>
@@ -169,6 +163,7 @@ function CircleDetail() {
                     <ChevronRight aria-hidden="true" />
                   </Link>
                 </div>
+                {notices.length === 0 && <p>まだお知らせはありません。</p>}
                 <ul className="circleDetailNotices">
                   {notices.slice(0, 3).map((notice) => (
                     <li key={`${notice.date}-${notice.title}`}>
@@ -201,10 +196,12 @@ function CircleDetail() {
                           <th>活動日</th>
                           <td>
                             {detail.activityDays}
-                            <br />
-                            <span className="circleNumber">{detail.activityTime}</span>
                           </td>
                         </tr>
+                        {detail.activityTime.trim() && <tr>
+                          <th>活動時間</th>
+                          <td className="circleNumber">{detail.activityTime}</td>
+                        </tr>}
                         <tr>
                           <th>活動場所</th>
                           <td>{detail.activityPlace}</td>
@@ -219,57 +216,60 @@ function CircleDetail() {
                       構成人数
                     </h3>
                     <p className="circleDetailTotal">
-                      合計<strong className="circleNumber">{totalMembers}</strong>名
+                      {membersPrefix}<strong className="circleNumber">{membersCount}</strong>{membersSuffix}
                     </p>
-                    <p className="circleDetailGrades">
+                    {gradeMembers.length > 0 && <p className="circleDetailGrades">
                       (
                       {gradeMembers.map((item, index) => (
-                        <span key={item.grade}>
+                        <span key={`${item.program ?? "undergraduate"}-${item.grade}`}>
                           {index > 0 && " / "}
-                          <span className="circleNumber">{item.grade}</span>年
+                          {item.program === "graduate" ? "院" : "学類"}<span className="circleNumber">{item.grade}</span>年
                           <span className="circleNumber">{item.count}</span>名
                         </span>
                       ))}
                       )
-                    </p>
-                    <p className="circleDetailSubhead">所属学類の割合</p>
+                    </p>}
+                    {facultyRatios.length > 0 && <>
+                    <p className="circleDetailSubhead">所属学類・院のコースの割合</p>
                     <div className="circleDetailRatioBar">
-                      {detail.facultyRatios.map((ratio, index) => (
+                      {facultyRatios.map((ratio, index) => (
                         <span
-                          key={ratio.name}
+                          key={`${ratio.program}-${ratio.name}-${index}`}
                           style={{ width: `${ratio.percent}%`, background: facultyColors[index % facultyColors.length] }}
                         />
                       ))}
+                      {ratioTotal < 100 && <span style={{ width: `${100 - ratioTotal}%`, background: "#e3eaf5" }} title="未入力の割合" />}
                     </div>
                     <ul className="circleDetailLegend">
-                      {detail.facultyRatios.map((ratio, index) => (
-                        <li key={ratio.name} style={{ width: `${ratio.percent}%` }}>
+                      {facultyRatios.map((ratio, index) => (
+                        <li key={`${ratio.program}-${ratio.name}-${index}`}>
                           <span>
                             <i style={{ background: facultyColors[index % facultyColors.length] }} />
-                            {ratio.name}
+                            {ratio.program === "graduate" && "院："}{ratio.name}
                           </span>
                           <strong className="circleNumber">{ratio.percent}%</strong>
                         </li>
                       ))}
                     </ul>
+                    </>}
                   </div>
 
-                  <div className="circleDetailBlock">
+                  {(detail.atmosphereTags.length > 0 || detail.atmosphereDescription.trim()) && <div className="circleDetailBlock">
                     <h3>
                       <Smile aria-hidden="true" />
                       雰囲気
                     </h3>
-                    <div className="circleCardTags circleDetailMoodTags">
+                    {detail.atmosphereTags.length > 0 && <div className="circleCardTags circleDetailMoodTags">
                       {detail.atmosphereTags.map((tag) => (
                         <span className="circleCardTag" key={tag}>
                           {tag}
                         </span>
                       ))}
-                    </div>
-                    <p className="circleDetailMoodText">{detail.atmosphereDescription}</p>
-                  </div>
+                    </div>}
+                    {detail.atmosphereDescription.trim() && <p className="circleDetailMoodText">{detail.atmosphereDescription}</p>}
+                  </div>}
 
-                  <div className="circleDetailBlock">
+                  {detail.links.length > 0 && <div className="circleDetailBlock">
                     <h3>
                       <LinkIcon aria-hidden="true" />
                       外部リンク・SNS
@@ -285,7 +285,7 @@ function CircleDetail() {
                         </li>
                       ))}
                     </ul>
-                  </div>
+                  </div>}
                 </div>
 
                 {detail.additionalInfo && (
@@ -307,6 +307,8 @@ function CircleDetail() {
                   口コミ一覧
                 </h2>
               </div>
+              {reviewCount === 0 && <p>まだ口コミはありません。</p>}
+              {reviewCount > 0 && <>
               <div className="sidebarScoreRow circleDetailScore">
                 <strong className="circleNumber">{averageRating.toFixed(1)}</strong>
                 <RatingStars rating={averageRating} />
@@ -334,6 +336,7 @@ function CircleDetail() {
                 一覧を見る
                 <ChevronRight aria-hidden="true" />
               </Link>
+              </>}
             </section>
           </div>
         </div>
