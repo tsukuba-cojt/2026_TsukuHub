@@ -100,6 +100,7 @@ const KNOWN_DYNAMIC_PATHS: readonly RegExp[] = [
   /^\/career\/internships\/[^/]+$/,
   /^\/career\/alumni\/[^/]+$/,
   /^\/circles\/[^/]+$/,
+  /^\/circles\/[^/]+\/edit$/,
   /^\/circles\/[^/]+\/notices$/,
   /^\/circles\/[^/]+\/reviews$/,
   /^\/life\/cafeteria\/[^/]+\/review$/,

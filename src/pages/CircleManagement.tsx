@@ -1,47 +1,65 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
-import { useAuth } from "../components/auth/authContextValue";
+import { Link, useLocation } from "react-router-dom";
 import StaffLoginForm from "../components/auth/StaffLoginForm";
 import { useUniversity } from "../components/university/universityContextValue";
-import { circleAccountEmail } from "../lib/circleAccount.mjs";
-import { supabase } from "../lib/supabase";
-import { listAssignedCircles } from "../services/circleManagementService";
+import {
+  getStoredCircleSession,
+  listAssignedCircles,
+  signInCircleManagement,
+  signOutCircleManagement,
+  storeCircleSession,
+} from "../services/circleManagementService";
 import "../styles/circle/CircleManagement.css";
 
 const publicationLabels = { draft: "下書き", published: "公開済み", archived: "アーカイブ" };
-type AssignedCircles = Awaited<ReturnType<typeof listAssignedCircles>>;
+type AssignedCircles = NonNullable<Awaited<ReturnType<typeof listAssignedCircles>>>;
 
 export default function CircleManagement() {
-  const { user, loading: authLoading } = useAuth();
-  const { university, path } = useUniversity();
-  const userId = user?.id;
-  const universityId = university?.id;
-  const isCircleAccount = user?.app_metadata.account_type === "circle";
+  const { university, loading: universityLoading, path } = useUniversity();
+  const { state } = useLocation();
+  const universitySlug = university?.slug;
+  const [token, setToken] = useState(getStoredCircleSession);
   const [busy, setBusy] = useState(false);
   const [authError, setAuthError] = useState("");
   const [retry, setRetry] = useState(0);
   const [result, setResult] = useState<{ key: string; circles?: AssignedCircles }>();
-  const key = !authLoading && isCircleAccount && userId && universityId
-    ? `${universityId}/${userId}/${retry}`
-    : undefined;
+  const key = token && universitySlug ? `${universitySlug}/${token}/${retry}` : undefined;
   const current = key && result?.key === key ? result : undefined;
 
   useEffect(() => {
-    if (!key || !universityId || !userId) return;
+    if (!key || !universitySlug || !token) return;
     const controller = new AbortController();
-    void listAssignedCircles(universityId, userId, controller.signal).then(
-      (circles) => { if (!controller.signal.aborted) setResult({ key, circles }); },
+    void listAssignedCircles(universitySlug, token, controller.signal).then(
+      (circles) => {
+        if (controller.signal.aborted) return;
+        if (circles === null) {
+          storeCircleSession(null);
+          setToken(null);
+          setAuthError("セッションの有効期限が切れました。もう一度ログインしてください。");
+        } else {
+          setResult({ key, circles });
+        }
+      },
       () => { if (!controller.signal.aborted) setResult({ key }); },
     );
     return () => controller.abort();
-  }, [key, universityId, userId]);
+  }, [key, universitySlug, token]);
+
+  async function login(accountName: string, password: string) {
+    if (!universitySlug) return;
+    const newToken = await signInCircleManagement(universitySlug, accountName, password);
+    storeCircleSession(newToken);
+    setToken(newToken);
+  }
 
   async function logout() {
+    if (!token) return;
     setBusy(true);
     setAuthError("");
     try {
-      const { error } = await supabase.auth.signOut({ scope: "local" });
-      if (error) throw error;
+      await signOutCircleManagement(token);
+      storeCircleSession(null);
+      setToken(null);
       setResult(undefined);
     } catch {
       setAuthError("ログアウトできませんでした。もう一度お試しください。");
@@ -50,21 +68,22 @@ export default function CircleManagement() {
     }
   }
 
-  const checking = authLoading || Boolean(key && !current);
+  const checking = universityLoading || Boolean(key && !current);
   const loadFailed = current !== undefined && current.circles === undefined;
   const circles = current?.circles ?? [];
   const assignedCircle = circles.length === 1 ? circles[0] : undefined;
-  const showLogin = !checking && !isCircleAccount;
+  const showLogin = !checking && !token && Boolean(universitySlug);
 
   return (
     <main className="staffPortal circleManagement">
       <header>
         <p>TsukuHub サークル管理者用</p>
         <h1>{assignedCircle?.name ?? "サークル管理"}</h1>
-        {user && <button type="button" disabled={busy} onClick={() => void logout()}>ログアウト</button>}
+        {token && <button type="button" disabled={busy || checking} onClick={() => void logout()}>ログアウト</button>}
       </header>
 
       {authError && <p className="staffError" role="alert">{authError}</p>}
+      {state?.circleSaved === true && <p role="status">サークル情報を保存しました。</p>}
       {checking && <p role="status">担当サークルを確認中です。</p>}
       {loadFailed && <section>
         <p role="alert">担当サークルを取得できませんでした。</p>
@@ -73,13 +92,12 @@ export default function CircleManagement() {
 
       {showLogin && <>
         <p>サークル情報を編集するには、サークル専用アカウントでログインしてください。</p>
-        <StaffLoginForm accountEmail={circleAccountEmail} disabled={busy} onAttempt={() => setAuthError("")} />
+        <StaffLoginForm onLogin={login} disabled={busy} onAttempt={() => setAuthError("")} />
       </>}
 
-      {!checking && !loadFailed && isCircleAccount && <section>
+      {!checking && !loadFailed && token && universitySlug && <section>
         <h2>{assignedCircle ? "サークル情報" : "担当サークル"}</h2>
         {circles.length === 0 ? <p>この大学で編集権限のあるサークルが見つかりません。運営に担当サークルを確認してください。</p> : <>
-          <p id="circle-edit-availability">編集画面は準備中です。</p>
           {assignedCircle ? <CircleManagementEntry circle={assignedCircle} showName={false} /> : (
             <ul className="circleManagementList">
               {circles.map((circle) => <li key={circle.id}><CircleManagementEntry circle={circle} showName /></li>)}
@@ -93,9 +111,10 @@ export default function CircleManagement() {
 }
 
 function CircleManagementEntry({ circle, showName }: { circle: AssignedCircles[number]; showName: boolean }) {
+  const { path } = useUniversity();
   return <>
     {showName && <h3>{circle.name}</h3>}
     <p>{publicationLabels[circle.status]} · {circle.role === "owner" ? "管理者" : "編集者"}</p>
-    <button className="staffPrimary" type="button" disabled aria-describedby="circle-edit-availability">編集画面へ</button>
+    <Link className="circleManagementEdit" to={path(`/circles/${circle.id}/edit`)}>編集画面へ</Link>
   </>;
 }

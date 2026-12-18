@@ -3,12 +3,14 @@ import { supabase } from "../../lib/supabase";
 import "../../styles/utility/StaffPortal.css";
 
 type Props = {
-  accountEmail: (accountName: string) => string;
   disabled?: boolean;
   onAttempt?: () => void;
-};
+} & (
+  | { accountEmail: (accountName: string) => string; onLogin?: never }
+  | { onLogin: (accountName: string, password: string) => Promise<void>; accountEmail?: never }
+);
 
-export default function StaffLoginForm({ accountEmail, disabled, onAttempt }: Props) {
+export default function StaffLoginForm({ accountEmail, disabled, onAttempt, onLogin }: Props) {
   const [accountName, setAccountName] = useState("");
   const [password, setPassword] = useState("");
   const [submitting, setSubmitting] = useState(false);
@@ -21,8 +23,12 @@ export default function StaffLoginForm({ accountEmail, disabled, onAttempt }: Pr
     setError("");
     onAttempt?.();
     try {
-      const { error } = await supabase.auth.signInWithPassword({ email: accountEmail(accountName), password });
-      if (error) throw error;
+      if (onLogin) {
+        await onLogin(accountName, password);
+      } else {
+        const { error } = await supabase.auth.signInWithPassword({ email: accountEmail(accountName), password });
+        if (error) throw error;
+      }
       setPassword("");
     } catch {
       setError("アカウント名またはパスワードが正しくありません。");

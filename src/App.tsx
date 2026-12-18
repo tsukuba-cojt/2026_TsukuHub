@@ -28,6 +28,7 @@ import ClassReviewForm from "./pages/ClassReviewForm";
 import Circle from "./pages/Circle";
 import CircleDetail from "./pages/CircleDetail";
 import CircleManagement from "./pages/CircleManagement";
+import CircleEdit from "./pages/CircleEdit";
 import CircleNoticeList from "./pages/CircleNoticeList";
 import CircleReviewList from "./pages/CircleReviewList";
 import CircleReviewForm from "./pages/CircleReviewForm";
@@ -133,6 +134,7 @@ function App() {
             <Route index element={<UniversityLanding />} />
             <Route element={<RequireActiveUniversity />}>
               <Route path="circles/manage" element={<CircleManagement />} />
+              <Route path="circles/:circleId/edit" element={<CircleEdit />} />
               <Route path="login" element={<Login />} />
               <Route path="signup" element={<Signup />} />
               <Route path="auth/confirm" element={<Confirm />} />

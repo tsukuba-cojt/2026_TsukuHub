@@ -8,7 +8,8 @@ import { generateCircleImportSql, generateCircleDeleteSql } from '../../src/scri
 
 if (!process.argv[2]) throw new Error('Provide an installed @electric-sql/pglite directory.');
 const { PGlite } = await import(pathToFileURL(join(resolve(process.argv[2]), 'dist/index.js')).href);
-const db = new PGlite();
+const { pgcrypto } = await import(pathToFileURL(join(resolve(process.argv[2]), 'dist/contrib/pgcrypto.js')).href);
+const db = new PGlite({ extensions: { pgcrypto } });
 let checks = 0;
 const check = (condition, message) => { assert.ok(condition, message); checks++; };
 const row = async (sql, args = []) => (await db.query(sql, args)).rows[0];
@@ -206,6 +207,77 @@ try {
     check((await row('select count(*)::int n from auth.users')).n === accountCount, 'Cleanup preserves all Auth users');
     check((await row('select count(*)::int n from public.circles where id=$1', [existing])).n === 1, 'Legacy circle preserved');
   }
+  await db.exec(`
+    create schema extensions;
+    create extension pgcrypto with schema extensions;
+    alter table auth.users add column encrypted_password text,
+      add column email_confirmed_at timestamptz, add column banned_until timestamptz;
+  `);
+  for (const filename of [
+    '20261218100000_circle_management_credentials.sql',
+    '20261218110000_circle_management_short_passwords.sql',
+    '20261218120000_circle_management_editor.sql',
+  ]) await db.exec(await readFile(new URL(`../migrations/${filename}`, import.meta.url), 'utf8'));
+  await db.query("update public.circles set research_key = 'editor-test' where id = $1", [published.id]);
+  const issued = await row("select * from public.issue_circle_management_account('tsukuba','editor-test')");
+  const { token } = await row("select public.sign_in_circle_management('tsukuba',$1,$2) token",
+    [issued.account_name, issued.initial_password]);
+  const load = async (circleId) => (await row(
+    "select public.read_circle_management_editor($1,'tsukuba',$2) circle", [token, circleId],
+  )).circle;
+  const loaded = await load(published.id);
+  check(loaded.name === 'Public circle' && loaded.circle_grade_members.length === 10, 'Editor loads its own circle and child rows');
+  check(await load(existing) === null, 'Editor cannot load another circle');
+  const changes = {
+    expected_version: loaded.version,
+    fields: { name: 'Edited by circle account', description: null, members_count: null, status: 'archived',
+      image_storage_path: `circle-management/${published.id}/jacket.png` },
+    grade_members: [{ grade: 1, program: 'undergraduate', count: 0 }],
+    affiliation_ratios: [],
+    tags: [{ kind: 'feature', name: 'NewTag', position: 0 }],
+    links: [{ label: 'Website', url: 'https://example.com', position: 0 }],
+    notices: [{ notice_date: '2026-12-18', title: 'Notice', body: null }],
+  };
+  const save = (circleId) => row("select public.save_circle_management_editor($1,'tsukuba',$2,$3) id",
+    [token, circleId, JSON.stringify(changes)]);
+  await expectError(async () => {
+    await db.exec('set local role authenticated');
+    await save(published.id);
+  }, /permission denied/);
+  await expectError(() => save(existing), /circle_edit_session_invalid/);
+  await expectError(() => row("select public.save_circle_management_editor($1,'tsukuba',$2,$3)",
+    [token, published.id, JSON.stringify({ ...changes, tags: [{ kind: 'feature', name: 'Invalid tag', position: 0 }] })]),
+  /circle_tags_name_check/);
+  check((await load(published.id)).version === loaded.version, 'Invalid child data rolls the entire edit back');
+  await transaction(async () => {
+    await db.exec('set local role service_role');
+    check((await save(published.id)).id === published.id, 'Editor saves its assigned circle via the service RPC');
+  });
+  const saved = await load(published.id);
+  check(saved.name === 'Edited by circle account' && saved.status === 'published' && saved.members_count === null,
+    'Editor persists permitted fields while retaining publication status and unknown member count');
+  check(saved.circle_links.length === 1 && saved.circle_notices.length === 1 && saved.circle_tags.length === 1,
+    'Editor persists children atomically');
+  check(saved.image_storage_path === changes.fields.image_storage_path, 'Editor persists the jacket Storage path');
+  await expectError(() => save(published.id), /circle_version_conflict/);
+  await row("select public.save_circle_management_editor($1,'tsukuba',$2,$3)", [
+    token, published.id, JSON.stringify({
+      ...changes, expected_version: saved.version, fields: { ...changes.fields, image_storage_path: null },
+    }),
+  ]);
+  check((await load(published.id)).image_storage_path === null, 'Restoring the default clears the custom path');
+  await db.query('select public.end_circle_management_session($1)', [token]);
+  check(await load(published.id) === null, 'A revoked session cannot read the editor');
+  await expectError(() => save(published.id), /circle_edit_session_invalid/);
+  await transaction(async () => {
+    await db.query("select set_config('request.jwt.claim.sub',$1,true)", [admin]);
+    await db.exec('set local role authenticated');
+    const { id } = await row(`select public.save_circle_editor_content(
+      null, null, '00000000-0000-4000-8000-000000000001',
+      '{"name":"Admin draft"}', '[]', '[]', '[]', '[]', '[]'
+    ) as id`);
+    check(Boolean(id), 'Platform administrators can still use the original save RPC');
+  });
   console.log(`PASS: ${checks} PostgreSQL checks (migration preservation, issuance hooks, NULLs, optional owners, scope and permissions).`);
 } catch (error) {
   console.error(`FAIL ${error.code ?? ''}: ${error.message}`);
