@@ -21,7 +21,7 @@ type SummaryRow = Pick<CirclePublicRow, "id" | "name" | "category" | "descriptio
   "members_count" | "activity_days" | "image_storage_path" | "status"> & {
   circle_tags: Pick<CircleTagRow, "kind" | "name" | "position">[];
 };
-type DetailRow = SummaryRow & Pick<CirclePublicRow, "organization_type" | "activity_time" |
+export type DetailRow = SummaryRow & Pick<CirclePublicRow, "organization_type" | "activity_time" |
   "activity_place" | "fee_description" | "atmosphere_description" | "additional_info"> & {
   circle_grade_members: Pick<CircleGradeMemberRow, "grade" | "program" | "count">[];
   circle_affiliation_ratios: Pick<CircleAffiliationRatioRow, "program" | "name_snapshot" | "percent" | "position">[];
@@ -79,8 +79,10 @@ export async function getCircle(universityId: string, id: string, signal: AbortS
     .eq("university_id", universityId).eq("id", id).eq("status", "published")
     .abortSignal(signal).maybeSingle().overrideTypes<DetailRow, { merge: false }>();
   if (error) throw error;
-  if (!data) return undefined;
+  return data ? toCircleDetail(data) : undefined;
+}
 
+export function toCircleDetail(data: DetailRow): Circle & CircleListItem {
   return {
     ...toListItem(data),
     organizationType: data.organization_type === "recognized" ? "公認" : data.organization_type === "unrecognized" ? "非公認" : "不明",

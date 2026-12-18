@@ -38,3 +38,11 @@ describe("footer legal paths", () => {
     expect(shouldBlockInternalNavigation("/privacy")).toBe(false);
   });
 });
+
+describe("サークル管理の編集リンク", () => {
+  it("担当サークルの編集画面への遷移を許可する", () => {
+    const editPath = "/circles/123e4567-e89b-12d3-a456-426614174000/edit";
+    expect(isKnownAppPath(editPath)).toBe(true);
+    expect(shouldBlockInternalNavigation(editPath)).toBe(false);
+  });
+});

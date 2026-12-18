@@ -1,3 +1,7 @@
 [functions.send-application-notification]
 # The handler verifies the user's JWT with auth.getUser, including signing-key JWTs.
 verify_jwt = false
+
+[functions.circle-management-auth]
+# Circle sessions are validated by the private circle account database functions.
+verify_jwt = false

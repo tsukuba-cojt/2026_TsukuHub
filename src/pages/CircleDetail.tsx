@@ -23,6 +23,7 @@ import Footer from "../components/utility/Footer";
 import Toast from "../components/utility/Toast";
 import RatingStars from "../components/class/RatingStars";
 import { circleCategoryClass } from "../components/circle/circleDisplay";
+import CircleJacket from "../components/circle/CircleJacket";
 import { useCircleData } from "../components/circle/useCircleData";
 import "../styles/class/Class.css";
 import "../styles/class/ClassDetail.css";
@@ -96,7 +97,7 @@ function CircleDetail() {
         <div className="classDetailPanel">
           <section className="classDetailInfoCard circleDetailInfoCard">
             <div className="circleDetailInfoMain">
-              <div className="circleDetailImage">{circle.image && <img src={circle.image} alt="" />}</div>
+              <div className="circleDetailImage"><CircleJacket src={circle.image} /></div>
               <div className="circleDetailSummary">
                 <span className={`circleCategoryBadge ${circleCategoryClass[circle.category]}`}>{circle.category}</span>
                 {circle.isDraft && <span className="circleCategoryBadge">下書き</span>}

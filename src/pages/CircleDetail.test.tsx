@@ -14,8 +14,8 @@ vi.mock("../components/circle/useCircleData", () => ({
 const original = structuredClone(mockCircles[0]);
 afterEach(() => { mockCircles[0] = structuredClone(original); });
 
-function render(detail: Partial<Detail>) {
-  mockCircles[0] = { ...original, members: "約42名", detail: { ...original.detail, ...detail } };
+function render(detail: Partial<Detail>, image = "") {
+  mockCircles[0] = { ...original, image, members: "約42名", detail: { ...original.detail, ...detail } };
   return renderToStaticMarkup(
     <UniversityContext.Provider value={{ university: null, loading: false, error: null, path: (value = "/") => value, isFeatureEnabled: () => true }}>
       <MemoryRouter initialEntries={["/circles/c1"]}>
@@ -26,6 +26,14 @@ function render(detail: Partial<Detail>) {
 }
 
 describe("サークル詳細の任意項目", () => {
+  it("画像が未設定なら共通画像を表示し、設定されていればその画像を優先する", () => {
+    expect(render({})).toContain('src="/images/circle-default-jacket.webp"');
+    const customImage = "https://example.com/circle-jacket.png";
+    const html = render({}, customImage);
+    expect(html).toContain(`src="${customImage}"`);
+    expect(html).not.toContain('src="/images/circle-default-jacket.webp"');
+  });
+
   it("雰囲気が未入力ならブロックを省き、タグのみ・説明のみでも表示できる", () => {
     expect(render({ atmosphereTags: [], atmosphereDescription: "" })).not.toContain("circleDetailMoodText");
     expect(render({ atmosphereTags: [], atmosphereDescription: "" })).not.toContain("circleDetailMoodTags");
