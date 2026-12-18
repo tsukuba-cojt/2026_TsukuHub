@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import {
   ChevronDown,
@@ -34,6 +34,8 @@ import type {
 } from "../features/graduationCheck";
 import "../styles/class/GraduationCheck.css";
 import { useUniversity } from "../components/university/universityContextValue";
+import { newId } from "../features/analytics/browserIdentity";
+import { trackGraduationStep } from "../features/analytics/collector";
 
 // 学類・専攻・入学年度の選択肢は
 // features/graduationCheck/data/supportedDepartments.ts に集約。
@@ -56,6 +58,10 @@ function GraduationCheck() {
   const { user } = useAuth();
   const dropzoneRef = useRef<CsvDropzoneHandle>(null);
   const processingRef = useRef(false);
+  const [analyticsFlowId] = useState(newId);
+  useEffect(() => {
+    trackGraduationStep("graduation_open", analyticsFlowId);
+  }, [analyticsFlowId]);
 
   const [departmentKey, setDepartmentKey] = useState("");
   const [majorKey, setMajorKey] = useState("");
@@ -128,6 +134,7 @@ function GraduationCheck() {
   const openFilePicker = () => dropzoneRef.current?.openFilePicker();
 
   const handleFileSelect = (selected: File) => {
+    trackGraduationStep("graduation_csv_selected", analyticsFlowId);
     setFile(selected);
     setCsvError(null);
   };
@@ -139,6 +146,7 @@ function GraduationCheck() {
   // エラーは結果ページへ渡し、警告として表示させる（1件も読めなかった場合のみ中断）。
   const handleStart = async (sharePublic: boolean) => {
     if (!file || requirementId === null || processingRef.current) return;
+    trackGraduationStep("graduation_check_started", analyticsFlowId);
     processingRef.current = true;
     setIsProcessing(true);
     try {
@@ -175,6 +183,7 @@ function GraduationCheck() {
 
       navigate(path("/graduation-checker/result"), {
         state: {
+          analyticsFlowId,
           fileName: file.name,
           department: departmentLabel,
           major: majorLabel,

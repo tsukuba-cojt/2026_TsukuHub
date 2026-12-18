@@ -9,6 +9,7 @@ import ClassPagination from "../components/class/ClassPagination";
 import { useCircleList } from "../components/circle/useCircleData";
 import { LISTING_PAGE_SIZE } from "../lib/listingSearch";
 import { CIRCLE_BATCH_SIZE, type CircleFilters, type CircleSort } from "../services/circleService";
+import { trackSearchInteraction } from "../features/analytics/collector";
 import "../styles/class/Class.css";
 import "../styles/class/ClassSortBar.css";
 import "../styles/circle/Circle.css";
@@ -57,7 +58,11 @@ function Circle() {
           <Link to={path("/circles/manage")} className="circleManagementLink">サークル管理者</Link>
         </div>
 
-        <CircleSearchPanel filters={filters} tags={tagOptions} onChange={(next) => { setFilters(next); setPage(1); }} />
+        <CircleSearchPanel filters={filters} tags={tagOptions} onChange={(next) => {
+          trackSearchInteraction("circle_search_used");
+          setFilters(next);
+          setPage(1);
+        }} />
         <div className="classSortBar circleSortBar">
           <p>{!searching && total !== undefined && <>検索結果 <span className="circleNumber">{total}</span>件</>}</p>
           <label>

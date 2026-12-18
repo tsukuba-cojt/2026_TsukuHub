@@ -14,6 +14,7 @@ import RequireUniversityAccess from "./components/auth/RequireUniversityAccess";
 import Confirm from "./components/auth/Confirm";
 import FeatureGate from "./components/university/FeatureGate";
 import UniversityProvider from "./components/university/UniversityProvider";
+import AnalyticsTracker from "./features/analytics/AnalyticsTracker";
 import RequireActiveUniversity from "./components/university/RequireActiveUniversity";
 import UniversityLanding from "./pages/UniversityLanding";
 import Login from "./pages/Login";
@@ -52,7 +53,12 @@ import CareerArticleDetail from "./pages/CareerArticleDetail";
 import Life from "./pages/Life";
 import CircleTop from "./pages/CircleTop";
 import LifeCafeteria from "./pages/LifeCafeteria";
+import LifeHousing from "./pages/LifeHousing";
 import CafeteriaReviewForm from "./pages/CafeteriaReviewForm";
+import SharingLayout from "./features/textbookSharing/SharingLayout";
+import { SharingBrowse, SharingNew } from "./features/textbookSharing/SharingListings";
+import SharingDetail from "./features/textbookSharing/SharingDetail";
+import { SharingActivity } from "./features/textbookSharing/SharingAccount";
 import CafeteriaStaff from "./pages/CafeteriaStaff";
 import AdminCafeteriaStaff from "./pages/admin/AdminCafeteriaStaff";
 import MyApplications from "./pages/MyApplications";
@@ -64,6 +70,7 @@ import AdminApplicationDetail from "./pages/admin/AdminApplicationDetail";
 import AdminCareerContent from "./pages/admin/AdminCareerContent";
 import AdminClassManagement from "./pages/admin/AdminClassManagement";
 import AdminClassGuides from "./pages/admin/AdminClassGuides";
+import { lazy, Suspense } from "react";
 import AdminLogin from "./pages/admin/AdminLogin";
 import AdminUniversities from "./pages/admin/AdminUniversities";
 import AdminNews from "./pages/admin/AdminNews";
@@ -72,6 +79,8 @@ import CompanyLogin from "./pages/company/CompanyLogin";
 import CompanyDashboard from "./pages/company/CompanyDashboard";
 import CompanyApplicationDetail from "./pages/company/CompanyApplicationDetail";
 import "./styles/responsive.css";
+
+const AdminAnalytics = lazy(() => import("./pages/admin/AdminAnalytics"));
 
 function UniversityLayout() {
   const isDefaultLanding = useMatch(defaultUniversityPath);
@@ -83,6 +92,7 @@ function UniversityLayout() {
   }
   return (
     <div className="universityAppShell">
+      <AnalyticsTracker />
       <InternalLinkGuard />
       <Header />
       <Outlet />
@@ -122,6 +132,7 @@ function App() {
           <Route path="/admin/career-content" element={<ProtectedAdmin><AdminCareerContent /></ProtectedAdmin>} />
           <Route path="/admin/class-management" element={<ProtectedAdmin><AdminClassManagement /></ProtectedAdmin>} />
           <Route path="/admin/class-guides" element={<ProtectedAdmin><AdminClassGuides /></ProtectedAdmin>} />
+          <Route path="/admin/analytics" element={<ProtectedAdmin><Suspense fallback={<main className="careerState">アクセス解析を読み込んでいます…</main>}><AdminAnalytics /></Suspense></ProtectedAdmin>} />
 
           <Route path="/:accountSlug/auth/forgot-password" element={<RequestPasswordReset />} />
           <Route path="/:accountSlug/auth/reset-password" element={<ResetPassword />} />
@@ -148,7 +159,17 @@ function App() {
               <Route path="career" element={<Career />} />
               <Route path="life" element={<Life />} />
               <Route path="life/cafeteria" element={<LifeCafeteria />} />
+              <Route path="life/housing" element={<LifeHousing />} />
               <Route path="life/cafeteria/:cafeteriaId/review" element={<CafeteriaReviewForm />} />
+              {import.meta.env.DEV && (
+                <Route path="life/sharing" element={<SharingLayout />}>
+                  <Route index element={<SharingBrowse />} />
+                  <Route path="new" element={<SharingNew />} />
+                  <Route path="activity" element={<SharingActivity />} />
+                  <Route path="contacts" element={<Navigate to="../new" replace />} />
+                  <Route path=":listingId" element={<SharingDetail />} />
+                </Route>
+              )}
               <Route path="circles" element={<CircleTop />} />
               <Route path="circles/search" element={<Circle />} />
               <Route path="circles/:circleId" element={<CircleDetail />} />

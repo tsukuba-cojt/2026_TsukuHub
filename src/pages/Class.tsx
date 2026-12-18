@@ -12,6 +12,7 @@ import ClassCard, { type ClassCourse } from "../components/class/ClassCard";
 import ClassPagination from "../components/class/ClassPagination";
 import { listCatalogCourses } from "../services/courseCatalog";
 import type { CatalogCourse } from "../types/courseCatalog";
+import { trackSearchInteraction } from "../features/analytics/collector";
 import "../styles/class/Class.css";
 
 function Class() {
@@ -75,7 +76,10 @@ function Class() {
         {university && <PageSeo {...listMetadata(university.slug, university.name, filters, currentPage)} />}
         <ClassSearchPanel
           filters={filters}
-          onChange={(next) => navigate(path("/class") + searchQuery({ ...filters, ...next }, 1), { replace: true })}
+          onChange={(next) => {
+            trackSearchInteraction("class_search_used");
+            navigate(path("/class") + searchQuery({ ...filters, ...next }, 1), { replace: true });
+          }}
         />
         <ClassSortBar currentPage={safeCurrentPage} totalCount={filteredCourses.length} />
 

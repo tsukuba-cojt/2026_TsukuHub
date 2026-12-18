@@ -47,6 +47,7 @@ import type { GraduationTimetableSaveResult } from "../services/timetableService
 import "../styles/class/GraduationCheck.css";
 import "../styles/class/GraduationCheckResult.css";
 import { useUniversity } from "../components/university/universityContextValue";
+import { trackGraduationStep } from "../features/analytics/collector";
 
 const supportedSummary = supportedDepartments
   .map((department) => {
@@ -58,6 +59,7 @@ const supportedSummary = supportedDepartments
 // アップロードページから遷移時に受け取るデータ（永続化しない）
 type GraduationCheckResultState = {
   testMode?: boolean;
+  analyticsFlowId?: string;
   fileName: string;
   department?: string;
   major: string;
@@ -250,6 +252,12 @@ function GraduationCheckResult() {
       navigate(path("/graduation-checker/result"), { replace: true, state: null });
     }
   }, [location.state, navigate, path]);
+
+  useEffect(() => {
+    if (result?.report && !result.testMode && result.analyticsFlowId) {
+      trackGraduationStep("graduation_result_viewed", result.analyticsFlowId);
+    }
+  }, [result]);
 
   const openDetail = () => {
     setView("detail");
