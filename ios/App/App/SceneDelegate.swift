@@ -10,7 +10,7 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         window = UIWindow(windowScene: windowScene)
         // Keep fixed Web headers and bottom actions clear of the status bar and home indicator.
         let container = UIViewController()
-        container.view.backgroundColor = .systemBackground
+        container.view.backgroundColor = UIColor(red: 248 / 255, green: 247 / 255, blue: 1, alpha: 1)
         let bridge = CAPBridgeViewController()
         container.addChild(bridge)
         let content = bridge.view!

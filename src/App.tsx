@@ -6,6 +6,7 @@ import { useUniversity } from "./components/university/universityContextValue";
 import { useAuth } from "./components/auth/authContextValue";
 import { SeoNavigation } from "./seo/PageSeo";
 import Header from "./components/utility/Header";
+import { NativeAppRuntime, NativeTabBar } from "./components/utility/NativeAppUX";
 import InternalLinkGuard from "./components/utility/InternalLinkGuard";
 import ScrollToTop from "./components/utility/ScrollToTop";
 import { AuthProvider } from "./components/auth/AuthContext";
@@ -85,6 +86,7 @@ function UniversityLayout() {
       <InternalLinkGuard />
       <Header />
       <Outlet />
+      <NativeTabBar />
     </div>
   );
 }
@@ -97,6 +99,7 @@ function App() {
   return (
     <BrowserRouter>
       <ScrollToTop />
+      <NativeAppRuntime />
       <SeoNavigation />
       <AuthProvider>
         <Routes>

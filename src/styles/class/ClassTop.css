@@ -172,6 +172,10 @@
   visibility: visible;
 }
 
+.classTopQuickActions {
+  display: none;
+}
+
 /* ── レスポンシブ ─────────────────────────── */
 @media (max-width: 1100px) {
   .classTopHeroTitle {
@@ -180,5 +184,113 @@
 
   .classTopFeatures {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  html.platform-native .classTopFeatures {
+    display: none;
+  }
+
+  html.platform-native .classTopQuickActions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    margin: 0 0 28px;
+  }
+
+  html.platform-native .classTopQuickButton {
+    position: relative;
+    display: flex;
+    min-width: 0;
+    min-height: 48px;
+    align-items: center;
+    gap: 11px;
+    padding: 7px 12px;
+    border: 1px solid #e3eaf5;
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: var(--shadow-btn-soft);
+    color: var(--class-top-quick-color, var(--color-primary));
+    text-align: left;
+    text-decoration: none;
+    transition: background 150ms ease, transform 150ms ease;
+  }
+
+  html.platform-native .classTopQuickButton:active {
+    background: #f6f9fe;
+    transform: scale(0.99);
+  }
+
+  html.platform-native .classTopQuickButton.isBlue {
+    --class-top-quick-color: var(--color-primary);
+    --class-top-quick-tint: #dfe9fd;
+  }
+
+  html.platform-native .classTopQuickButton.isGreen {
+    --class-top-quick-color: var(--color-label-club);
+    --class-top-quick-tint: #d9f4ea;
+  }
+
+  html.platform-native .classTopQuickButton.isYellow {
+    --class-top-quick-color: #d79300;
+    --class-top-quick-tint: #ffefcc;
+  }
+
+  html.platform-native .classTopQuickIcon {
+    display: grid;
+    width: 32px;
+    height: 32px;
+    flex: 0 0 32px;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--class-top-quick-tint, #dfe9fd);
+    color: var(--class-top-quick-color, var(--color-primary));
+  }
+
+  html.platform-native .classTopQuickIcon svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  html.platform-native .classTopQuickTitle {
+    flex: 1;
+    min-width: 0;
+    color: var(--color-text-primary);
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1.35;
+  }
+
+  html.platform-native .classTopQuickArrow {
+    width: 17px;
+    height: 17px;
+    flex: 0 0 17px;
+    color: var(--class-top-quick-color, var(--color-primary));
+  }
+
+  html.platform-native .classTopQuickButton.isComingSoon {
+    opacity: 0.66;
+    cursor: not-allowed;
+  }
+
+  html.platform-native .classTopQuickStatus {
+    flex: 0 0 auto;
+    color: var(--color-text-secondary);
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  html.platform-native .classTopQuickButton .comingSoonTip {
+    right: 8px;
+    bottom: calc(100% + 7px);
+    width: min(300px, calc(100vw - 48px));
+    white-space: normal;
+  }
+
+  html.platform-native .classTopQuickButton.isComingSoon:hover .comingSoonTip,
+  html.platform-native .classTopQuickButton.isComingSoon:focus-visible .comingSoonTip {
+    opacity: 1;
+    visibility: visible;
   }
 }
