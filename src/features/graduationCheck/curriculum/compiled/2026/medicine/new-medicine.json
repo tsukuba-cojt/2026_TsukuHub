@@ -26,8 +26,8 @@
       "label": "新医学主専攻"
     },
     "requirementId": "new-medicine-26",
-    "ruleSemanticSha256": "2a6bce0f7670161074a9f9ec4e668147f4a39064254921d629a6ddfeeb5d2f24",
-    "snapshotSha256": "a858baf413776038b925cca81701bfbed0557f2addbcba910e167e09d658dab0",
+    "ruleSemanticSha256": "e23a5b05894af72441aa76f899301a820b1c376c4472c8bb2898e3ec700497f2",
+    "snapshotSha256": "004404406c2752774317a9d68de91fa219f8fcdd6a50fd0881c8e06f7e63b8eb",
     "review": {
       "status": "needs_review",
       "humanReviewIds": [
@@ -81,6 +81,14 @@
           "情報::4",
           "国語::1"
         ],
+        "compulsoryCourseIds": {
+          "学術英語": [
+            "HB13232"
+          ],
+          "研究室実習": [
+            "HB36193"
+          ]
+        },
         "compulsorySumUnit": 186,
         "select": [
           [

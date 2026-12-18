@@ -7,6 +7,7 @@
  */
 
 import { allocateCourses } from "./courseAllocation";
+import { uniqueCreditCourses } from "./courseIdentity";
 import { gradRequirementData } from "./data/gradRequirementData";
 import { supportedDepartments } from "./data/supportedDepartments";
 import { attachCatalogEquivalencies } from "./graduationCatalog";
@@ -68,7 +69,11 @@ export const checkGraduation = (
       }),
     },
   } : requirement;
-  const allocation = allocateCourses(courses, allocationRequirement, studentContext);
+  let allocation = allocateCourses(courses, allocationRequirement, studentContext);
+  const unique = uniqueCreditCourses(courses, requirement, new Set(allocation.uncountedCourses));
+  if (unique.length !== courses.length) {
+    allocation = allocateCourses(unique, allocationRequirement, studentContext);
+  }
   const progress = calculateGraduationProgress(
     requirement,
     allocation.compulsoryResults,

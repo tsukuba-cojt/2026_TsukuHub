@@ -26,8 +26,8 @@
       "label": "情報メディア創成主専攻"
     },
     "requirementId": "mast-23",
-    "ruleSemanticSha256": "b33f62e286813247abf22663effab87eb7d2199da376b71a035f396e863d1af1",
-    "snapshotSha256": "a89f91074740297c50239c91a91fad3b7dc42a69c873359bad88839eed18dba9",
+    "ruleSemanticSha256": "4a73b6722b772cd0ea9a7aff8dd8fe1c0b63b77483f1320a8a0b9e6d3b561d77",
+    "snapshotSha256": "eed78aa364426178c6d5aacea754467de4d7d125ff367d495cc8cc6f7c073159",
     "review": {
       "status": "unsupported",
       "humanReviewIds": [
@@ -48,6 +48,9 @@
         "enrollYear": 2024
       },
       "courses": {
+        "overflowTags": [
+          "体育"
+        ],
         "compulsory": [
           "情報メディア卒業研究A::3",
           "情報メディア卒業研究B::3",

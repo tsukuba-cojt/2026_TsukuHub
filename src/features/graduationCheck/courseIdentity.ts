@@ -1,4 +1,5 @@
-import type { Course } from "./types";
+import type { Course, GradRequirement } from "./types";
+import { isFailed, isPassed } from "./utils";
 
 /** 年度をまたぐ再履修と、固定カタログが示す同一授業を連結する。名称だけでは統合しない。 */
 export const groupEquivalentCourses = (courses: readonly Course[]): Course[][] => {
@@ -26,4 +27,51 @@ export const groupEquivalentCourses = (courses: readonly Course[]): Course[][] =
     groups.set(root, group);
   });
   return [...groups.values()];
+};
+
+/** 卒業単位だけを対象とする。成績原本とGPA用レコードは変更しない。 */
+export const uniqueCreditCourses = (
+  courses: Course[],
+  requirement: GradRequirement,
+  uncounted: ReadonlySet<Course>,
+): Course[] => {
+  const confirmed = new Map(Object.entries(requirement.courses.compulsoryCourseIds ?? {})
+    .flatMap(([name, ids]) => ids.map((id) => [id, name] as const)));
+  const biology = requirement.header.department === "生物学類";
+  const years = new Map<number, Course[]>();
+  const retained = new Set<Course>();
+  const code = (c: Course) => c.id.trim().toUpperCase();
+  for (const course of courses) {
+    // 不合格の履歴、番号なしの個別認定、未分類は原本のまま残す。
+    if (!code(course) || isFailed(course.grade) || uncounted.has(course)) {
+      retained.add(course);
+      continue;
+    }
+    const bucket = years.get(course.year) ?? [];
+    bucket.push(course);
+    years.set(course.year, bucket);
+  }
+
+  const rank = (a: Course, b: Course) => Number(isPassed(b.grade)) - Number(isPassed(a.grade)) ||
+    Number(confirmed.has(code(b))) - Number(confirmed.has(code(a))) ||
+    b.unit - a.unit || b.year - a.year || a.id.localeCompare(b.id);
+  const singles = new Map<string, Course>();
+  for (const bucket of years.values()) {
+    for (const group of groupEquivalentCourses(bucket)) {
+      // 同一開講年度のKdBで連結された異番号は1件。番号再利用による別名称は保持。
+      const linked = new Set(group.map(code)).size > 1;
+      for (const course of group.sort(rank)) {
+        const id = code(course);
+        // 生物学類の細則注2と、確認済みの単一必修に限り、年度をまたいで再履修を除く。
+        const key = confirmed.get(id) ?? JSON.stringify([
+          id, course.name, course.unit, biology ? null : course.year,
+        ]);
+        const previous = singles.get(key);
+        if (!previous || rank(course, previous) < 0) singles.set(key, course);
+        if (linked) break;
+      }
+    }
+  }
+  for (const course of singles.values()) retained.add(course);
+  return courses.filter((course) => retained.delete(course));
 };

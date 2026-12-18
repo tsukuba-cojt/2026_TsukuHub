@@ -13,6 +13,7 @@ import { listRequirementGroups } from "./requirementGroups";
 import type {
   CategoryKey,
   CategoryResult,
+  Course,
   CompulsoryResult,
   GradRequirement,
   RequirementItemProgress,
@@ -365,12 +366,29 @@ const calculateFiveCategoryProgress = (
       : categoryGroups.reduce((sum, group) => sum + group.minimum, 0);
     const maximum = category === "compulsory" ? required
       : categoryGroups.reduce((sum, group) => sum + group.maximum, 0);
-    const courses = [...new Set(category === "compulsory"
-      ? compulsoryResults.flatMap((result) => result.courses)
-      : selectResults.filter((result) => categoryGroups.some((group) => group.groupNo === result.group))
-        .flatMap((result) => result.courses))];
-    const earned = Math.min(sumUnits(courses, false), maximum);
-    const prospective = Math.min(sumUnits(courses, true), maximum);
+    const countUnits = (includeTaking: boolean) => {
+      if (category === "compulsory") {
+        const courses = new Set(compulsoryResults.flatMap((result) => result.courses));
+        return Math.min(sumUnits([...courses], includeTaking), maximum);
+      }
+      let total = 0;
+      const seen = new Set<Course>();
+      for (const result of selectResults) {
+        if (!categoryGroups.some((group) => group.groupNo === result.group)) continue;
+        const unique = result.courses.filter((course) => {
+          if (seen.has(course)) return false;
+          seen.add(course);
+          return true;
+        });
+        const units = sumUnits(unique, includeTaking);
+        const capped = requirement.courses.cappedSelectGroups?.includes(result.group) ||
+          requirement.courses.overflowTags?.some((tag) => result.codes.includes("*" + tag));
+        total += capped ? Math.min(units, result.maximum) : units;
+      }
+      return Math.min(total, maximum);
+    };
+    const earned = countUnits(false);
+    const prospective = countUnits(true);
     return {
       category, label: categoryLabels[category], maxUnits: maximum,
       ...makeProgress(required, earned, prospective),

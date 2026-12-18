@@ -1,0 +1,199 @@
+department	major	admissionYear	rule	total	compulsory	select	groupRanges	mapYear	matchedKdbRows	compulsoryHits	selectHits	unassigned	nameCollisions	missingNames	changedRule	kdbNames	kdbMissingNames	idConflicts	status
+人文学類	哲学主専攻	2023	humanities-philosophy-23	124	28	96	44-78/11-15/1-17/6-34	outside	-	-	-	-	-	-		2			unsupported
+人文学類	哲学主専攻	2024	humanities-philosophy-24	124	28	96	44-78/11-15/1-17/6-34	2024	489	0	489	0		2	humanities-philosophy-23→humanities-philosophy-24	2			unsupported
+人文学類	哲学主専攻	2025	humanities-philosophy-25	124	28	96	44-78/11-18/1-17/6-34	2025	461	0	461	0		2	humanities-philosophy-24→humanities-philosophy-25	2			unsupported
+人文学類	哲学主専攻	2026	humanities-philosophy-25	124	28	96	44-78/11-18/1-17/6-34	2026	452	0	452	0		2		2			unsupported
+人文学類	史学主専攻	2023	humanities-history-22	124	28	96	44-78/11-17/1-17/6-34	outside	-	-	-	-	-	-		2			unsupported
+人文学類	史学主専攻	2024	humanities-history-24	124	28	96	44-78/11-17/1-17/6-34	2024	489	0	489	0		2	humanities-history-22→humanities-history-24	2			unsupported
+人文学類	史学主専攻	2025	humanities-history-25	124	28	96	44-78/11-20/1-17/6-34	2025	461	0	461	0		2	humanities-history-24→humanities-history-25	2			unsupported
+人文学類	史学主専攻	2026	humanities-history-25	124	28	96	44-78/11-20/1-17/6-34	2026	452	0	452	0		2		2			unsupported
+人文学類	考古学・民俗学主専攻	2023	humanities-archaeology-22	124	28	96	44-78/11-13/1-17/6-34	outside	-	-	-	-	-	-		2			unsupported
+人文学類	考古学・民俗学主専攻	2024	humanities-archaeology-24	124	28	96	44-78/11-13/1-17/6-34	2024	489	0	489	0		2	humanities-archaeology-22→humanities-archaeology-24	2			unsupported
+人文学類	考古学・民俗学主専攻	2025	humanities-archaeology-25	124	28	96	44-78/11-16/1-17/6-34	2025	461	0	461	0		2	humanities-archaeology-24→humanities-archaeology-25	2			unsupported
+人文学類	考古学・民俗学主専攻	2026	humanities-archaeology-25	124	28	96	44-78/11-16/1-17/6-34	2026	452	0	452	0		2		2			unsupported
+人文学類	言語学主専攻	2023	humanities-linguistics-22	124	28	96	44-78/11-18/1-17/6-34	outside	-	-	-	-	-	-		2			unsupported
+人文学類	言語学主専攻	2024	humanities-linguistics-24	124	28	96	44-78/11-18/1-17/6-34	2024	489	0	489	0		2	humanities-linguistics-22→humanities-linguistics-24	2			unsupported
+人文学類	言語学主専攻	2025	humanities-linguistics-25	124	28	96	44-78/11-21/1-17/6-34	2025	461	0	461	0		2	humanities-linguistics-24→humanities-linguistics-25	2			unsupported
+人文学類	言語学主専攻	2026	humanities-linguistics-25	124	28	96	44-78/11-21/1-17/6-34	2026	452	0	452	0		2		2			unsupported
+比較文化学類	比較文化主専攻	2023	comparative-culture-23	124	29	95	44-76/11-43/1-19/6-38	outside	-	-	-	-	-	-		4			unsupported
+比較文化学類	比較文化主専攻	2024	comparative-culture-23	124	29	95	44-76/11-43/1-19/6-38	2024	384	11	373	0	卒業論文演習|卒業論文	2		4			unsupported
+比較文化学類	比較文化主専攻	2025	comparative-culture-23	124	29	95	44-76/11-43/1-19/6-38	2025	386	11	375	0	卒業論文演習|卒業論文	2		4			unsupported
+比較文化学類	比較文化主専攻	2026	comparative-culture-26	124	29	95	44-76/11-43/1-19/6-38	2026	380	11	369	0	卒業論文演習|卒業論文	2	comparative-culture-23→comparative-culture-26	4			unsupported
+日本語・日本文化学類	日本語・日本文化主専攻	2023	japanese-culture-23	124	26	98	48-75/16-30/1-11/6-34	outside	-	-	-	-	-	-		4			needs_review
+日本語・日本文化学類	日本語・日本文化主専攻	2024	japanese-culture-23	124	26	98	48-75/16-30/1-11/6-34	2024	133	3	130	0	卒業論文	2		4			needs_review
+日本語・日本文化学類	日本語・日本文化主専攻	2025	japanese-culture-23	124	26	98	48-75/16-30/1-11/6-34	2025	125	3	122	0	卒業論文	2		4			needs_review
+日本語・日本文化学類	日本語・日本文化主専攻	2026	japanese-culture-26	124	26	98	43-75/14-28/1-11/6-34	2026	119	3	116	0	卒業論文	2	japanese-culture-23→japanese-culture-26	4			needs_review
+社会学類	社会学主専攻	2023	social-sociology-23	126	32	94	49-74/8-20/1-15/12-36	outside	-	-	-	-	-	-		8			needs_review
+社会学類	社会学主専攻	2024	social-sociology-24	126	32	94	49-74/8-20/1-15/12-36	2024	223	6	217	0		2	social-sociology-23→social-sociology-24	8			needs_review
+社会学類	社会学主専攻	2025	social-sociology-24	126	32	94	49-74/8-20/1-15/12-36	2025	213	6	207	0		2		8			needs_review
+社会学類	社会学主専攻	2026	social-sociology-24	126	32	94	49-74/8-20/1-15/12-36	2026	178	6	172	0		2		8			needs_review
+社会学類	法学主専攻	2023	social-law-23	126	20	106	61-84/8-20/1-15/12-36	outside	-	-	-	-	-	-		4			needs_review
+社会学類	法学主専攻	2024	social-law-24	126	20	106	61-84/8-20/1-15/12-36	2024	223	2	221	0		2	social-law-23→social-law-24	4			needs_review
+社会学類	法学主専攻	2025	social-law-24	126	20	106	61-84/8-20/1-15/12-36	2025	213	2	211	0		2		4			needs_review
+社会学類	法学主専攻	2026	social-law-24	126	20	106	61-84/8-20/1-15/12-36	2026	178	2	176	0		2		4			needs_review
+社会学類	政治学主専攻	2023	social-politics-23	126	20	106	61-84/8-20/1-15/12-36	outside	-	-	-	-	-	-		4			needs_review
+社会学類	政治学主専攻	2024	social-politics-24	126	20	106	61-84/8-20/1-15/12-36	2024	223	2	221	0		2	social-politics-23→social-politics-24	4			needs_review
+社会学類	政治学主専攻	2025	social-politics-24	126	20	106	61-84/8-20/1-15/12-36	2025	213	2	211	0		2		4			needs_review
+社会学類	政治学主専攻	2026	social-politics-24	126	20	106	61-84/8-20/1-15/12-36	2026	178	2	176	0		2		4			needs_review
+社会学類	経済学主専攻	2023	social-economics-23	126	20	106	61-84/8-20/1-15/12-36	outside	-	-	-	-	-	-		4			needs_review
+社会学類	経済学主専攻	2024	social-economics-24	126	20	106	61-84/8-20/1-15/12-36	2024	223	2	221	0		2	social-economics-23→social-economics-24	4			needs_review
+社会学類	経済学主専攻	2025	social-economics-24	126	20	106	61-84/8-20/1-15/12-36	2025	213	2	211	0		2		4			needs_review
+社会学類	経済学主専攻	2026	social-economics-24	126	20	106	61-84/8-20/1-15/12-36	2026	178	2	176	0		2		4			needs_review
+国際総合学類	国際関係学主専攻	2023	international-relations-23	126	26	100	38-83/14-46/1-15/6-35	outside	-	-	-	-	-	-		7			needs_review
+国際総合学類	国際関係学主専攻	2024	international-relations-23	126	26	100	38-83/14-46/1-15/6-35	2024	108	2	106	0	卒業論文	6		7			needs_review
+国際総合学類	国際関係学主専攻	2025	international-relations-23	126	26	100	38-83/14-46/1-15/6-35	2025	99	2	97	0	卒業論文	6		7			needs_review
+国際総合学類	国際関係学主専攻	2026	international-relations-23	126	26	100	38-83/14-46/1-15/6-35	2026	110	2	108	0	卒業論文	6		7			needs_review
+国際総合学類	国際開発学主専攻	2023	international-development-23	126	26	100	38-83/14-46/1-15/6-35	outside	-	-	-	-	-	-		7			needs_review
+国際総合学類	国際開発学主専攻	2024	international-development-23	126	26	100	38-83/14-46/1-15/6-35	2024	108	2	106	0	卒業論文	6		7			needs_review
+国際総合学類	国際開発学主専攻	2025	international-development-23	126	26	100	38-83/14-46/1-15/6-35	2025	99	2	97	0	卒業論文	6		7			needs_review
+国際総合学類	国際開発学主専攻	2026	international-development-23	126	26	100	38-83/14-46/1-15/6-35	2026	110	2	108	0	卒業論文	6		7			needs_review
+教育学類	教育学主専攻	2023	education-23	124	38	86	42-79/0-20/1-38/6-43	outside	-	-	-	-	-	-		13			needs_review
+教育学類	教育学主専攻	2024	education-23	124	38	86	42-79/0-20/1-38/6-43	2024	141	12	129	0	心理学概論	4		13			needs_review
+教育学類	教育学主専攻	2025	education-23	124	38	86	42-79/0-20/1-38/6-43	2025	136	12	124	0	心理学概論	4		13			needs_review
+教育学類	教育学主専攻	2026	education-23	124	38	86	42-79/0-20/1-38/6-43	2026	139	12	127	0	心理学概論	4		13			needs_review
+心理学類	心理学主専攻	2023	psychology-23	124	59	65	21-58/0-13/1-28/6-33	outside	-	-	-	-	-	-		19			unsupported
+心理学類	心理学主専攻	2024	psychology-23	124	59	65	21-58/0-13/1-28/6-33	2024	75	24	51	0		2		19			unsupported
+心理学類	心理学主専攻	2025	psychology-23	124	59	65	21-58/0-13/1-28/6-33	2025	72	24	48	0		2		19			unsupported
+心理学類	心理学主専攻	2026	psychology-23	124	59	65	21-58/0-13/1-28/6-33	2026	71	24	47	0		2		19			unsupported
+障害科学類	障害科学主専攻	2023	disability-23	124	46	78	32-71/0-10/1-40/6-45	outside	-	-	-	-	-	-		19			unsupported
+障害科学類	障害科学主専攻	2024	disability-23	124	46	78	32-71/0-10/1-40/6-45	2024	112	20	92	0		2		19			unsupported
+障害科学類	障害科学主専攻	2025	disability-23	124	46	78	32-71/0-10/1-40/6-45	2025	97	19	78	0		3		19			unsupported
+障害科学類	障害科学主専攻	2026	disability-23	124	46	78	32-71/0-10/1-40/6-45	2026	97	19	78	0		3		19			unsupported
+医学類	医学主専攻	2022	medicine-22	199	186	13	0-0/5-5/1-1/7-7	2022	-	-	-	-	-	-		-	-	-	needs_review
+医学類	医学主専攻	2023	medicine-22	199	186	13	0-0/5-5/1-1/7-7	2023	51	21	30	0		7		27	アドヴァンストコース		needs_review
+医学類	医学主専攻	2024	medicine-22	199	186	13	0-0/5-5/1-1/7-7	2024	49	21	28	0		7		27	アドヴァンストコース		needs_review
+医学類	医学主専攻	2025	medicine-22	199	186	13	0-0/5-5/1-1/7-7	2025	50	20	30	0		8		27	アドヴァンストコース		needs_review
+医学類	医学主専攻	2026	medicine-26	199	186	13	0-0/5-5/1-1/7-7	2026	49	21	28	0		7	medicine-22→medicine-26	27	アドヴァンストコース		needs_review
+医学類	新医学主専攻	2022	new-medicine-22	199	186	13	0-0/5-5/1-1/7-7	2022	-	-	-	-	-	-		-	-	-	needs_review
+医学類	新医学主専攻	2023	new-medicine-22	199	186	13	0-0/5-5/1-1/7-7	2023	51	20	31	0		7		26	アドヴァンストコース		needs_review
+医学類	新医学主専攻	2024	new-medicine-22	199	186	13	0-0/5-5/1-1/7-7	2024	49	20	29	0		7		26	アドヴァンストコース		needs_review
+医学類	新医学主専攻	2025	new-medicine-22	199	186	13	0-0/5-5/1-1/7-7	2025	50	19	31	0		8		26	アドヴァンストコース		needs_review
+医学類	新医学主専攻	2026	new-medicine-26	199	186	13	0-0/5-5/1-1/7-7	2026	49	20	29	0		7	new-medicine-22→new-medicine-26	26	アドヴァンストコース		needs_review
+看護学類	看護師課程	2023	nursing-22	124	118	6	0-0/1-1/1-1/4-4	outside	-	-	-	-	-	-		69			needs_review
+看護学類	看護師課程	2024	nursing-22	124	118	6	0-0/1-1/1-1/4-4	2024	92	65	6	21		4		69			needs_review
+看護学類	看護師課程	2025	nursing-25	124	118	6	0-0/1-1/1-1/4-4	2025	91	65	17	9		4	nursing-22→nursing-25	69			needs_review
+看護学類	看護師課程	2026	nursing-26	124	118	6	0-0/1-1/1-1/4-4	2026	85	59	17	9		10	nursing-25→nursing-26	69			needs_review
+看護学類	保健師課程	2023	public-health-nursing-22	137	131	6	0-0/1-1/1-1/4-4	outside	-	-	-	-	-	-		74			needs_review
+看護学類	保健師課程	2024	public-health-nursing-22	137	131	6	0-0/1-1/1-1/4-4	2024	92	69	6	17		5		74			needs_review
+看護学類	保健師課程	2025	public-health-nursing-25	137	131	6	0-0/1-1/1-1/4-4	2025	91	69	17	5		5	public-health-nursing-22→public-health-nursing-25	74			needs_review
+看護学類	保健師課程	2026	public-health-nursing-26	137	131	6	0-0/1-1/1-1/4-4	2026	85	64	17	4		10	public-health-nursing-25→public-health-nursing-26	74			needs_review
+医療科学類	医療科学主専攻	2023	medical-science-22	127	109	18	6-6/5-5/1-1/6-6	outside	-	-	-	-	-	-		58			needs_review
+医療科学類	医療科学主専攻	2024	medical-science-24	127	109	18	6-6/5-5/1-1/6-6	2024	84	55	29	0	卒業研究	4	medical-science-22→medical-science-24	58			needs_review
+医療科学類	医療科学主専攻	2025	medical-science-25	127	109	18	6-6/5-5/1-1/6-6	2025	88	56	32	0	卒業研究	3	medical-science-24→medical-science-25	58			needs_review
+医療科学類	医療科学主専攻	2026	medical-science-26	127	109	18	6-6/5-5/1-1/6-6	2026	86	56	30	0	卒業研究	3	medical-science-25→medical-science-26	58			needs_review
+医療科学類	国際医療科学主専攻	2023	international-medical-science-22	124	35	89	55-55/27-27/1-1/6-6	outside	-	-	-	-	-	-		12			needs_review
+医療科学類	国際医療科学主専攻	2024	international-medical-science-24	124	35	89	55-55/27-27/1-1/6-6	2024	84	9	75	0	卒業研究	4	international-medical-science-22→international-medical-science-24	12			needs_review
+医療科学類	国際医療科学主専攻	2025	international-medical-science-25	124	35	89	55-55/27-27/1-1/6-6	2025	88	9	79	0	卒業研究	4	international-medical-science-24→international-medical-science-25	12			needs_review
+医療科学類	国際医療科学主専攻	2026	international-medical-science-26	124	35	89	55-55/27-27/1-1/6-6	2026	86	9	77	0	卒業研究	4	international-medical-science-25→international-medical-science-26	12			needs_review
+体育専門学群	体育学主専攻	2023	physical-education-22	124	33	91	28-43/31-39/1-10/12-25	outside	-	-	-	-	-	-		10			needs_review
+体育専門学群	体育学主専攻	2024	physical-education-22	124	33	91	28-43/31-39/1-10/12-25	2024	268	11	257	0		4		10			needs_review
+体育専門学群	体育学主専攻	2025	physical-education-22	124	33	91	28-43/31-39/1-10/12-25	2025	277	11	256	10		4		10			needs_review
+体育専門学群	体育学主専攻	2026	physical-education-26	124	33	91	28-43/31-39/1-10/12-25	2026	253	8	235	10		6	physical-education-22→physical-education-26	8			needs_review
+芸術専門学群	芸術学主専攻	2023	art-studies-22	124	28	96	50-64/13-20/1-12/6-24	outside	-	-	-	-	-	-		5			unsupported
+芸術専門学群	芸術学主専攻	2024	art-studies-22	124	28	96	50-64/13-20/1-12/6-24	2024	494	108	386	0		2		5			unsupported
+芸術専門学群	芸術学主専攻	2025	art-studies-22	124	28	96	50-64/13-20/1-12/6-24	2025	475	108	367	0		2		5			unsupported
+芸術専門学群	芸術学主専攻	2026	art-studies-22	124	28	96	50-64/13-20/1-12/6-24	2026	483	108	375	0		2		5			unsupported
+芸術専門学群	日本芸術主専攻	2023	japanese-art-22	136	41	95	50-64/12-19/1-12/6-24	outside	-	-	-	-	-	-		6			unsupported
+芸術専門学群	日本芸術主専攻	2024	japanese-art-22	136	41	95	50-64/12-19/1-12/6-24	2024	494	103	391	0		3		6			unsupported
+芸術専門学群	日本芸術主専攻	2025	japanese-art-22	136	41	95	50-64/12-19/1-12/6-24	2025	475	103	372	0		3		6			unsupported
+芸術専門学群	日本芸術主専攻	2026	japanese-art-22	136	41	95	50-64/12-19/1-12/6-24	2026	483	103	380	0		3		6			unsupported
+情報メディア創成学類	情報メディア創成主専攻	2023	mast-23	124	50	74	20-35/32-47/1-10/6-15	outside	-	-	-	-	-	-		17			unsupported
+情報メディア創成学類	情報メディア創成主専攻	2024	mast-23	124	50	74	20-35/32-47/1-10/6-15	2024	87	19	68	0		2		17			unsupported
+情報メディア創成学類	情報メディア創成主専攻	2025	mast-25	124	51	73	20-35/31-46/1-10/6-15	2025	91	20	71	0		2	mast-23→mast-25	18			unsupported
+情報メディア創成学類	情報メディア創成主専攻	2026	mast-25	124	51	73	20-35/31-46/1-10/6-15	2026	91	20	71	0		2		18			unsupported
+情報科学類	ソフトウェアサイエンス主専攻	2023	coins-ss-23	125	54	71	34-34/26-26/1-5/6-10	outside	-	-	-	-	-	-		17			unsupported
+情報科学類	ソフトウェアサイエンス主専攻	2024	coins-ss-23	125	54	71	34-34/26-26/1-5/6-10	2024	61	12	49	0		9		17			unsupported
+情報科学類	ソフトウェアサイエンス主専攻	2025	coins-ss-23	125	54	71	34-34/26-26/1-5/6-10	2025	115	23	92	0	情報数学A|微分積分B|線形代数B	3		17			unsupported
+情報科学類	ソフトウェアサイエンス主専攻	2026	coins-ss-26	125	54	71	34-34/26-26/1-5/6-10	2026	111	21	90	0	情報数学A|微分積分B|線形代数B	5	coins-ss-23→coins-ss-26	17			unsupported
+情報科学類	情報システム主専攻	2023	coins-is-23	125	54	71	34-34/26-26/1-5/6-10	outside	-	-	-	-	-	-		17			unsupported
+情報科学類	情報システム主専攻	2024	coins-is-23	125	54	71	34-34/26-26/1-5/6-10	2024	61	12	49	0		9		17			unsupported
+情報科学類	情報システム主専攻	2025	coins-is-23	125	54	71	34-34/26-26/1-5/6-10	2025	115	23	92	0	情報数学A|微分積分B|線形代数B	3		17			unsupported
+情報科学類	情報システム主専攻	2026	coins-is-26	125	54	71	34-34/26-26/1-5/6-10	2026	111	21	90	0	情報数学A|微分積分B|線形代数B	5	coins-is-23→coins-is-26	17			unsupported
+情報科学類	知能情報メディア主専攻	2023	coins-im-23	125	54	71	34-34/26-26/1-5/6-10	outside	-	-	-	-	-	-		17			unsupported
+情報科学類	知能情報メディア主専攻	2024	coins-im-23	125	54	71	34-34/26-26/1-5/6-10	2024	61	12	49	0		9		17			unsupported
+情報科学類	知能情報メディア主専攻	2025	coins-im-23	125	54	71	34-34/26-26/1-5/6-10	2025	115	23	92	0	情報数学A|微分積分B|線形代数B	3		17			unsupported
+情報科学類	知能情報メディア主専攻	2026	coins-im-26	125	54	71	34-34/26-26/1-5/6-10	2026	111	21	90	0	情報数学A|微分積分B|線形代数B	5	coins-im-23→coins-im-26	17			unsupported
+工学システム学類	知的・機能工学システム主専攻	2023	esys-ies-23	125	69	56	40-49/0-0/1-10/6-15	outside	-	-	-	-	-	-		0			unsupported
+工学システム学類	知的・機能工学システム主専攻	2024	esys-ies-24	125	69	56	40-49/0-0/1-10/6-15	2024	122	36	86	0		0	esys-ies-23→esys-ies-24	0			unsupported
+工学システム学類	知的・機能工学システム主専攻	2025	esys-ies-24	125	69	56	40-49/0-0/1-10/6-15	2025	122	36	86	0		0		0			unsupported
+工学システム学類	知的・機能工学システム主専攻	2026	esys-ies-24	125	69	56	40-49/0-0/1-10/6-15	2026	120	36	84	0		0		0			unsupported
+工学システム学類	エネルギー・メカニクス主専攻	2023	esys-eme-23	125	69	56	40-49/0-0/1-10/6-15	outside	-	-	-	-	-	-		0			unsupported
+工学システム学類	エネルギー・メカニクス主専攻	2024	esys-eme-24	125	69	56	40-49/0-0/1-10/6-15	2024	122	36	86	0		0	esys-eme-23→esys-eme-24	0			unsupported
+工学システム学類	エネルギー・メカニクス主専攻	2025	esys-eme-24	125	69	56	40-49/0-0/1-10/6-15	2025	122	36	86	0		0		0			unsupported
+工学システム学類	エネルギー・メカニクス主専攻	2026	esys-eme-24	125	69	56	40-49/0-0/1-10/6-15	2026	120	36	84	0		0		0			unsupported
+数学類	数学	2023	math-23	124	32	92	46-70/15-47/1-17/6-16	outside	-	-	-	-	-	-		2			unsupported
+数学類	数学	2024	math-24	124	32	92	46-70/15-47/1-17/6-16	2024	70	7	63	0		2	math-23→math-24	2			unsupported
+数学類	数学	2025	math-24	124	32	92	46-70/15-47/1-17/6-16	2025	43	4	39	0		2		2			unsupported
+数学類	数学	2026	math-24	124	32	92	46-70/15-47/1-17/6-16	2026	64	6	58	0		2		2			unsupported
+生物学類	生物学主専攻	2023	biology-22	124	44	80	40-62/0-0/1-29/17-43	outside	-	-	-	-	-	-		21	科学コミュニケーション		unsupported
+生物学類	生物学主専攻	2024	biology-24	124	40	84	40-62/0-0/1-29/21-43	2024	138	10	128	0		13	biology-22→biology-24	21	科学コミュニケーション		unsupported
+生物学類	生物学主専攻	2025	biology-24	124	40	84	40-62/0-0/1-29/21-43	2025	137	11	126	0		12		21	科学コミュニケーション		unsupported
+生物学類	生物学主専攻	2026	biology-24	124	40	84	40-62/0-0/1-29/21-43	2026	134	11	123	0		12		21	科学コミュニケーション		unsupported
+生物資源学類	生物資源科学主専攻	2023	bioresources-24	124	29	95	53-62/18-25/1-9/10-26	outside	-	-	-	-	-	-		3			unsupported
+生物資源学類	生物資源科学主専攻	2024	bioresources-24	124	29	95	53-62/18-25/1-9/10-26	2024	213	0	211	2		3		3			unsupported
+生物資源学類	生物資源科学主専攻	2025	bioresources-25	124	29	95	53-62/18-25/1-9/10-26	2025	200	0	200	0		3	bioresources-24→bioresources-25	3			unsupported
+生物資源学類	生物資源科学主専攻	2026	bioresources-26	124	29	95	53-62/18-25/1-9/10-26	2026	197	0	197	0		3	bioresources-25→bioresources-26	3			unsupported
+生物資源学類	生命環境学際主専攻	2023	bioresources-interdisciplinary-24	124	28	96	45-59/15-28/1-9/13-21	outside	-	-	-	-	-	-		3			unsupported
+生物資源学類	生命環境学際主専攻	2024	bioresources-interdisciplinary-24	124	28	96	45-59/15-28/1-9/13-21	2024	213	0	198	15		3		3			unsupported
+生物資源学類	生命環境学際主専攻	2025	bioresources-interdisciplinary-25	124	28	96	45-59/15-28/1-9/13-21	2025	200	0	187	13		3	bioresources-interdisciplinary-24→bioresources-interdisciplinary-25	3			unsupported
+生物資源学類	生命環境学際主専攻	2026	bioresources-interdisciplinary-25	124	28	96	45-59/15-28/1-9/13-21	2026	197	0	184	13		3		3			unsupported
+地球学類	地球環境学主専攻	2023	earth-environment-23	124	33	91	40-68/18-46/1-26/4-32	outside	-	-	-	-	-	-		11			unsupported
+地球学類	地球環境学主専攻	2024	earth-environment-24	124	33	91	40-68/18-46/1-29/4-32	2024	150	14	135	1	地球学専門英語2A|地球学専門英語2B	2	earth-environment-23→earth-environment-24	11			unsupported
+地球学類	地球環境学主専攻	2025	earth-environment-25	124	33	91	40-68/16-44/1-29/6-34	2025	164	11	152	1	地球学専門英語2A|地球学専門英語2B	2	earth-environment-24→earth-environment-25	11			unsupported
+地球学類	地球環境学主専攻	2026	earth-environment-26	124	32	92	41-69/16-44/1-29/6-34	2026	165	9	155	1	地球学専門英語2A	2	earth-environment-25→earth-environment-26	10			unsupported
+地球学類	地球進化学主専攻	2023	earth-evolution-23	124	33	91	40-68/18-46/1-26/4-32	outside	-	-	-	-	-	-		11			unsupported
+地球学類	地球進化学主専攻	2024	earth-evolution-24	124	33	91	40-68/18-46/1-29/4-32	2024	150	14	135	1	地球学専門英語2A|地球学専門英語2B	2	earth-evolution-23→earth-evolution-24	11			unsupported
+地球学類	地球進化学主専攻	2025	earth-evolution-26	124	33	91	40-68/16-44/1-29/6-34	2025	164	11	152	1	地球学専門英語2A|地球学専門英語2B	2	earth-evolution-24→earth-evolution-26	11			unsupported
+地球学類	地球進化学主専攻	2026	earth-evolution-26	124	33	91	40-68/16-44/1-29/6-34	2026	165	11	153	1	地球学専門英語2A|地球学専門英語2B	2		11			unsupported
+地球学類	生命環境学際主専攻	2023	earth-interdisciplinary-23	124	43	81	42-63/18-39/1-15/6-14	outside	-	-	-	-	-	-		7	論文作成|地球学ファーストイヤーセミナーI|地球学ファーストイヤーセミナーII		unsupported
+地球学類	生命環境学際主専攻	2024	earth-interdisciplinary-24	124	41.5	82.5	47-61/11.5-25.5/1-15/9-23	2024	150	1	134	15		8	earth-interdisciplinary-23→earth-interdisciplinary-24	7	論文作成		unsupported
+地球学類	生命環境学際主専攻	2025	earth-interdisciplinary-24	124	41.5	82.5	47-61/11.5-25.5/1-15/9-23	2025	164	1	153	10		8		7	論文作成		unsupported
+地球学類	生命環境学際主専攻	2026	earth-interdisciplinary-26	124	41.5	82.5	47-61/11.5-25.5/1-15/9-23	2026	165	1	154	10		8	earth-interdisciplinary-24→earth-interdisciplinary-26	7	論文作成		unsupported
+物理学類	物理学	2023	physics-23	124	33	91	35-59/25-49/1-24/6-24	outside	-	-	-	-	-	-		2			unsupported
+物理学類	物理学	2024	physics-24	124	33	91	35-59/25-49/1-24/6-24	2024	45	5	40	0		2	physics-23→physics-24	2			unsupported
+物理学類	物理学	2025	physics-25	124	33	91	35-59/25-49/1-24/6-24	2025	46	5	41	0		2	physics-24→physics-25	2			unsupported
+物理学類	物理学	2026	physics-26	124	33	91	35-59/25-49/1-24/6-24	2026	46	5	41	0		2	physics-25→physics-26	2			unsupported
+化学類	化学	2023	chem-23	124	42.5	81.5	42-52/17-30/1-2/9-11	outside	-	-	-	-	-	-		2	物理化学専門実験|無機・分析化学専門実験|有機化学専門実験		unsupported
+化学類	化学	2024	chem-24	124	42.5	81.5	42-52/17-30/1-2/9-11	2024	43	3	40	0		5	chem-23→chem-24	2	物理化学専門実験|無機・分析化学専門実験|有機化学専門実験		unsupported
+化学類	化学	2025	chem-25	124	42	82	42-52/17-30/1-1/9-11	2025	46	6	40	0		2	chem-24→chem-25	2			unsupported
+化学類	化学	2026	chem-26	124	42	82	42-52/17-30/1-1/9-11	2026	47	6	41	0		2	chem-25→chem-26	2			unsupported
+応用理工学類	応用物理主専攻	2023	applied-physics-23	124	66	58	35-39/6-9/1-5/12-16	outside	-	-	-	-	-	-		2			unsupported
+応用理工学類	応用物理主専攻	2024	applied-physics-24	124	49	75	35-39/21-26/1-5/12-16	2024	252	48	173	31		2	applied-physics-23→applied-physics-24	2			unsupported
+応用理工学類	応用物理主専攻	2025	applied-physics-24	124	49	75	35-39/21-26/1-5/12-16	2025	249	48	170	31		2		2			unsupported
+応用理工学類	応用物理主専攻	2026	applied-physics-24	124	49	75	35-39/21-26/1-5/12-16	2026	259	48	180	31		2		2			unsupported
+応用理工学類	電子・量子工学主専攻	2023	applied-electron-23	124	66	58	35-39/6-9/1-5/12-16	outside	-	-	-	-	-	-		2			unsupported
+応用理工学類	電子・量子工学主専攻	2024	applied-electron-24	124	49	75	35-39/21-26/1-5/12-16	2024	252	48	173	31		2	applied-electron-23→applied-electron-24	2			unsupported
+応用理工学類	電子・量子工学主専攻	2025	applied-electron-24	124	49	75	35-39/21-26/1-5/12-16	2025	249	48	170	31		2		2			unsupported
+応用理工学類	電子・量子工学主専攻	2026	applied-electron-24	124	49	75	35-39/21-26/1-5/12-16	2026	259	48	180	31		2		2			unsupported
+応用理工学類	物性工学主専攻	2023	applied-materials-23	124	66	58	35-39/6-9/1-5/12-16	outside	-	-	-	-	-	-		2			unsupported
+応用理工学類	物性工学主専攻	2024	applied-materials-24	124	49	75	35-39/21-26/1-5/12-16	2024	252	48	173	31		2	applied-materials-23→applied-materials-24	2			unsupported
+応用理工学類	物性工学主専攻	2025	applied-materials-24	124	49	75	35-39/21-26/1-5/12-16	2025	249	48	170	31		2		2			unsupported
+応用理工学類	物性工学主専攻	2026	applied-materials-24	124	49	75	35-39/21-26/1-5/12-16	2026	259	48	180	31		2		2			unsupported
+応用理工学類	物質・分子工学主専攻	2023	applied-molecule-23	124	66	58	35-39/6-9/1-5/12-16	outside	-	-	-	-	-	-		2			unsupported
+応用理工学類	物質・分子工学主専攻	2024	applied-molecule-24	124	49	75	35-39/21-26/1-5/12-16	2024	252	48	173	31		2	applied-molecule-23→applied-molecule-24	2			unsupported
+応用理工学類	物質・分子工学主専攻	2025	applied-molecule-24	124	49	75	35-39/21-26/1-5/12-16	2025	249	48	170	31		2		2			unsupported
+応用理工学類	物質・分子工学主専攻	2026	applied-molecule-24	124	49	75	35-39/21-26/1-5/12-16	2026	259	48	180	31		2		2			unsupported
+社会工学類	社会経済システム主専攻	2023	policy-economics-23	124	29	95	52-77/11-16/1-7/6-20	outside	-	-	-	-	-	-		2			unsupported
+社会工学類	社会経済システム主専攻	2024	policy-economics-23	124	29	95	52-77/11-16/1-7/6-20	2024	86	5	78	3		2		2			unsupported
+社会工学類	社会経済システム主専攻	2025	policy-economics-23	124	29	95	52-77/11-16/1-7/6-20	2025	88	5	80	3		2		2			unsupported
+社会工学類	社会経済システム主専攻	2026	policy-economics-23	124	29	95	52-77/11-16/1-7/6-20	2026	87	5	79	3		2		2			unsupported
+社会工学類	経営工学主専攻	2023	policy-engineering-23	124	31	93	50-75/11-16/1-7/6-20	outside	-	-	-	-	-	-		2			unsupported
+社会工学類	経営工学主専攻	2024	policy-engineering-23	124	31	93	50-75/11-16/1-7/6-20	2024	86	6	77	3		2		2			unsupported
+社会工学類	経営工学主専攻	2025	policy-engineering-23	124	31	93	50-75/11-16/1-7/6-20	2025	88	6	79	3		2		2			unsupported
+社会工学類	経営工学主専攻	2026	policy-engineering-26	124	31	93	50-75/11-16/1-7/6-20	2026	87	6	78	3		2	policy-engineering-23→policy-engineering-26	2			unsupported
+社会工学類	都市計画主専攻	2023	policy-urban-23	124	36	88	45-70/11-16/1-7/6-20	outside	-	-	-	-	-	-		2			unsupported
+社会工学類	都市計画主専攻	2024	policy-urban-23	124	36	88	45-70/11-16/1-7/6-20	2024	86	7	76	3		2		2			unsupported
+社会工学類	都市計画主専攻	2025	policy-urban-23	124	36	88	45-70/11-16/1-7/6-20	2025	88	7	78	3		2		2			unsupported
+社会工学類	都市計画主専攻	2026	policy-urban-26	124	36	88	45-70/11-16/1-7/6-20	2026	87	7	77	3		2	policy-urban-23→policy-urban-26	2			unsupported
+知識情報・図書館学類	知識科学主専攻	2023	klis-ksc-23	124	41	83	24-44/32-52/1-21/6-26	outside	-	-	-	-	-	-		2			unsupported
+知識情報・図書館学類	知識科学主専攻	2024	klis-ksc-23	124	41	83	24-44/32-52/1-21/6-26	2024	146	33	107	6		2		2			unsupported
+知識情報・図書館学類	知識科学主専攻	2025	klis-ksc-23	124	41	83	24-44/32-52/1-21/6-26	2025	145	33	108	4		2		2			unsupported
+知識情報・図書館学類	知識科学主専攻	2026	klis-ksc-26	124	43	81	24-44/30-50/1-21/6-26	2026	145	31	110	4		2	klis-ksc-23→klis-ksc-26	2			unsupported
+知識情報・図書館学類	知識情報システム主専攻	2023	klis-kis-23	124	41	83	24-44/32-52/1-21/6-26	outside	-	-	-	-	-	-		2			unsupported
+知識情報・図書館学類	知識情報システム主専攻	2024	klis-kis-23	124	41	83	24-44/32-52/1-21/6-26	2024	146	33	107	6		2		2			unsupported
+知識情報・図書館学類	知識情報システム主専攻	2025	klis-kis-23	124	41	83	24-44/32-52/1-21/6-26	2025	145	33	108	4		2		2			unsupported
+知識情報・図書館学類	知識情報システム主専攻	2026	klis-kis-26	124	43	81	24-44/30-50/1-21/6-26	2026	145	31	110	4		2	klis-kis-23→klis-kis-26	2			unsupported
+知識情報・図書館学類	情報資源経営主専攻	2023	klis-irm-23	124	41	83	24-44/32-52/1-21/6-26	outside	-	-	-	-	-	-		2			unsupported
+知識情報・図書館学類	情報資源経営主専攻	2024	klis-irm-23	124	41	83	24-44/32-52/1-21/6-26	2024	146	33	107	6		2		2			unsupported
+知識情報・図書館学類	情報資源経営主専攻	2025	klis-irm-23	124	41	83	24-44/32-52/1-21/6-26	2025	145	33	108	4		2		2			unsupported
+知識情報・図書館学類	情報資源経営主専攻	2026	klis-irm-26	124	43	81	24-44/30-50/1-21/6-26	2026	145	31	110	4		2	klis-irm-23→klis-irm-26	2			unsupported

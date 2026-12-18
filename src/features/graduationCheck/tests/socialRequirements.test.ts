@@ -90,7 +90,7 @@ describe("社会学類の卒業要件", () => {
     expect(requirementItem(report, "経済学主専攻科目等（BC・FHは別途指定科目のみ）")).toMatchObject({
       earnedUnits: 2,
     });
-    expect(requirementItem(report, "A・BC・C・H・W・Y・V・8・99で始まる関連科目")).toMatchObject({
+    expect(requirementItem(report, "A・BC・C・H・W・Y・8・99で始まる関連科目")).toMatchObject({
       earnedUnits: 2,
     });
   });

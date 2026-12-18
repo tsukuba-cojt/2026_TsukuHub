@@ -9,12 +9,16 @@ type HumanitiesSocialRequirementId =
   | "japanese-culture-26"
   | "social-sociology-22"
   | "social-sociology-23"
+  | "social-sociology-24"
   | "social-law-22"
   | "social-law-23"
+  | "social-law-24"
   | "social-politics-22"
   | "social-politics-23"
+  | "social-politics-24"
   | "social-economics-22"
   | "social-economics-23"
+  | "social-economics-24"
   | "international-relations-22"
   | "international-relations-23"
   | "international-development-22"
@@ -25,6 +29,8 @@ type RequirementSpec = {
   major: string;
   enrollYear?: number | string;
   compulsory: string[];
+  compulsoryCourseIds?: Record<string, string[]>;
+  cappedSelectGroups?: number[];
   compulsorySumUnit: number;
   selectMinimumUnit: number;
   minimums: [specialized: number, foundation: number, common: number, related: number];
@@ -73,6 +79,8 @@ const buildRequirement = (spec: RequirementSpec): GradRequirement => {
     },
     courses: {
       compulsory: spec.compulsory,
+      ...(spec.compulsoryCourseIds && { compulsoryCourseIds: spec.compulsoryCourseIds }),
+      ...(spec.cappedSelectGroups && { cappedSelectGroups: spec.cappedSelectGroups }),
       compulsorySumUnit: spec.compulsorySumUnit,
       select: [
         ...(spec.specializedRules ?? [
@@ -341,11 +349,11 @@ const japaneseCultureRequirement = (
     relatedRules: japaneseRelatedRules,
   });
 
-const socialRelatedRules = (): GradRequirement["courses"]["select"] => [
+const socialRelatedRules = (enrollYear: number | string): GradRequirement["courses"]["select"] => [
   [
     ["E", "F", "G"],
     2,
-    26,
+    enrollYear === 2023 ? 10 : 26,
     false,
     "E・F・Gで始まる関連科目",
     3,
@@ -358,14 +366,14 @@ const socialRelatedRules = (): GradRequirement["courses"]["select"] => [
       "H",
       "W",
       "Y",
-      "V",
+      ...(enrollYear === 2023 ? [] : ["V"]),
       "*自由科目特設",
       "*博物館に関する科目",
     ],
     10,
-    34,
+    enrollYear === 2023 ? 20 : 34,
     false,
-    "A・BC・C・H・W・Y・V・8・99で始まる関連科目",
+    enrollYear === 2023 ? "A・BC・C・H・W・Y・8・99で始まる関連科目" : "A・BC・C・H・W・Y・V・8・99で始まる関連科目",
     3,
   ],
   [
@@ -400,37 +408,38 @@ const socialFrontlineTutorials = socialFrontlineCourses.map(
 const socialFoundationRules = (
   ownCompulsoryStart: number,
   foundationCompulsory: string[],
+  ids?: string[],
 ): GradRequirement["courses"]["select"] => [
   [
-    [],
+    ids?.filter((_, index) => index < ownCompulsoryStart || index >= ownCompulsoryStart + 2) ?? [],
     6,
     12,
     false,
     "他主専攻の概論・基礎論（6科目）",
     1,
     {
-      includeCourseNames: foundationCompulsory.filter(
+      includeCourseNames: ids ? [] : foundationCompulsory.filter(
         (_, index) => index < ownCompulsoryStart || index >= ownCompulsoryStart + 2,
       ),
     },
   ],
   [
-    [],
+    ids ? ["BB05011", "BB05021", "BB05031", "BB05041"] : [],
     2,
     4,
     false,
     "社会学類4主専攻の最前線科目",
     1,
-    { includeCourseNames: socialFrontlineCourses },
+    { includeCourseNames: ids ? [] : socialFrontlineCourses },
   ],
   [
-    [],
+    ids ? ["BA91012", "BA91022", "BA91032", "BA91042"] : [],
     0,
     4,
     false,
     "社会学類4主専攻の最前線チュートリアル",
     1,
-    { includeCourseNames: socialFrontlineTutorials },
+    { includeCourseNames: ids ? [] : socialFrontlineTutorials },
   ],
 ];
 
@@ -474,8 +483,21 @@ const socialRequirement = (
     enrollYear === 2022
       ? socialFoundationCompulsory2022
       : socialFoundationCompulsory;
-  const otherFoundationNames = {
-    excludeCourseNames: foundationCompulsory,
+  // 細則の指定8科目。2023年度は同年度KdB、2024〜2026年度はマップp.2とも照合。
+  const ids = ["BB11011", "BB11021", "BB20001", "BB20021", "BB31011", "BB31031", "BB41051", "BB41061"];
+  const otherFoundationNames = enrollYear === 2022
+    ? { excludeCourseNames: foundationCompulsory }
+    : { excludeCodes: ids };
+  const verified = enrollYear === 2022 ? {} : {
+    cappedSelectGroups: [3],
+    compulsoryCourseIds: {
+      [foundationCompulsory[ownCompulsoryStart]]: [ids[ownCompulsoryStart]],
+      [foundationCompulsory[ownCompulsoryStart + 1]]: [ids[ownCompulsoryStart + 1]],
+      ...(major === "社会学主専攻" && {
+        卒業論文: ["BB11998"], 卒業論文演習: ["BB11997"],
+        社会学研究法A: ["BB11932"], 社会学研究法B: ["BB11942"],
+      }),
+    },
   };
 
   if (major === "社会学主専攻") {
@@ -483,7 +505,9 @@ const socialRequirement = (
       department: "社会学類",
       major,
       enrollYear,
-      compulsory: ["卒業論文", "卒業論文演習", "社会学研究法", ...foundationCompulsory.slice(0, 2), ...socialCommon],
+      compulsory: ["卒業論文", "卒業論文演習",
+        ...(enrollYear === 2022 ? ["社会学研究法"] : ["社会学研究法A", "社会学研究法B"]),
+        ...foundationCompulsory.slice(0, 2), ...socialCommon],
       compulsorySumUnit: 32,
       selectMinimumUnit: 94,
       minimums: [49, 8, 1, 12],
@@ -508,8 +532,9 @@ const socialRequirement = (
         [["BB2", "BB3", "BB4"], 19, 44, false, "他主専攻科目", 0, otherFoundationNames],
       ],
       foundationCodes: ["BA", "BE"],
-      foundationRules: socialFoundationRules(ownCompulsoryStart, foundationCompulsory),
-      relatedRules: socialRelatedRules(),
+      foundationRules: socialFoundationRules(ownCompulsoryStart, foundationCompulsory, enrollYear === 2022 ? undefined : ids),
+      relatedRules: socialRelatedRules(enrollYear),
+      ...verified,
     });
   }
 
@@ -548,8 +573,9 @@ const socialRequirement = (
         [["AB00", "AB60", "BC11"], 0, 10, false, "指定された他学類科目", 0],
       ],
       foundationCodes: ["BA", "BE"],
-      foundationRules: socialFoundationRules(ownCompulsoryStart, foundationCompulsory),
-      relatedRules: socialRelatedRules(),
+      foundationRules: socialFoundationRules(ownCompulsoryStart, foundationCompulsory, enrollYear === 2022 ? undefined : ids),
+      relatedRules: socialRelatedRules(enrollYear),
+      ...verified,
     });
   }
 
@@ -570,8 +596,9 @@ const socialRequirement = (
         [["BB1", "BB2", "BB4"], 31, 54, false, "他主専攻科目", 0, otherFoundationNames],
       ],
       foundationCodes: ["BA", "BE"],
-      foundationRules: socialFoundationRules(ownCompulsoryStart, foundationCompulsory),
-      relatedRules: socialRelatedRules(),
+      foundationRules: socialFoundationRules(ownCompulsoryStart, foundationCompulsory, enrollYear === 2022 ? undefined : ids),
+      relatedRules: socialRelatedRules(enrollYear),
+      ...verified,
     });
   }
 
@@ -608,8 +635,9 @@ const socialRequirement = (
       [["BB1", "BB2", "BB3"], 29, 50, false, "他主専攻科目", 0, otherFoundationNames],
     ],
     foundationCodes: ["BA", "BE"],
-    foundationRules: socialFoundationRules(ownCompulsoryStart, foundationCompulsory),
-    relatedRules: socialRelatedRules(),
+    foundationRules: socialFoundationRules(ownCompulsoryStart, foundationCompulsory, enrollYear === 2022 ? undefined : ids),
+    relatedRules: socialRelatedRules(enrollYear),
+    ...verified,
   });
 };
 
@@ -724,13 +752,17 @@ export const humanitiesSocialRequirements = {
   "japanese-culture-23": japaneseCultureRequirement("2023~2025", 35, 4),
   "japanese-culture-26": japaneseCultureRequirement(2026, 30, 2),
   "social-sociology-22": socialRequirement(2022, "社会学主専攻"),
-  "social-sociology-23": socialRequirement("2023~2026", "社会学主専攻"),
+  "social-sociology-23": socialRequirement(2023, "社会学主専攻"),
+  "social-sociology-24": socialRequirement("2024~2026", "社会学主専攻"),
   "social-law-22": socialRequirement(2022, "法学主専攻"),
-  "social-law-23": socialRequirement("2023~2026", "法学主専攻"),
+  "social-law-23": socialRequirement(2023, "法学主専攻"),
+  "social-law-24": socialRequirement("2024~2026", "法学主専攻"),
   "social-politics-22": socialRequirement(2022, "政治学主専攻"),
-  "social-politics-23": socialRequirement("2023~2026", "政治学主専攻"),
+  "social-politics-23": socialRequirement(2023, "政治学主専攻"),
+  "social-politics-24": socialRequirement("2024~2026", "政治学主専攻"),
   "social-economics-22": socialRequirement(2022, "経済学主専攻"),
-  "social-economics-23": socialRequirement("2023~2026", "経済学主専攻"),
+  "social-economics-23": socialRequirement(2023, "経済学主専攻"),
+  "social-economics-24": socialRequirement("2024~2026", "経済学主専攻"),
   "international-relations-22": internationalRequirement(2022, "国際関係学主専攻"),
   "international-relations-23": internationalRequirement("2023~2026", "国際関係学主専攻"),
   "international-development-22": internationalRequirement(2022, "国際開発学主専攻"),

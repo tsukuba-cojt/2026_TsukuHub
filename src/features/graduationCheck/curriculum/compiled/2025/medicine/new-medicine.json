@@ -26,8 +26,8 @@
       "label": "新医学主専攻"
     },
     "requirementId": "new-medicine-22",
-    "ruleSemanticSha256": "27ae8be3f9aabb98a0cd984a2b735c89665b23732fc4dabb47685bc4adc04e2a",
-    "snapshotSha256": "42eb685b3b0f0dd6302af425c6218bfe574f166d87a4157104eef72250eb3d6f",
+    "ruleSemanticSha256": "41d627fdfd52a7beebaf122a170ea030e8d56cd181f814bd660fcc3e1a83a66f",
+    "snapshotSha256": "815185087f1b494d07e90dcbe554eb462f2f350f0ecefe2d2d2568fd73cfb226",
     "review": {
       "status": "needs_review",
       "humanReviewIds": [
@@ -81,6 +81,15 @@
           "情報::4",
           "国語::1"
         ],
+        "compulsoryCourseIds": {
+          "TOEFL演習": [
+            "HB33312",
+            "HB13222"
+          ],
+          "研究室実習": [
+            "HB36193"
+          ]
+        },
         "compulsorySumUnit": 186,
         "select": [
           [

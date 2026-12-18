@@ -35,6 +35,7 @@ type RequirementSpec = {
   major: string;
   enrollYear?: number | string;
   compulsory: string[];
+  compulsoryCourseIds?: Record<string, string[]>;
   compulsorySumUnit: number;
   selectMinimumUnit: number;
   minimums: [number, number, number, number];
@@ -72,6 +73,7 @@ const buildRequirement = (spec: RequirementSpec): GradRequirement => {
     },
     courses: {
       compulsory: spec.compulsory,
+      ...(spec.compulsoryCourseIds && { compulsoryCourseIds: spec.compulsoryCourseIds }),
       compulsorySumUnit: spec.compulsorySumUnit,
       select: spec.selectRules ?? [
         [specializedCodes, specialized, specializedMax, false, `${spec.major}の専門科目`, 0],
@@ -369,6 +371,10 @@ const medicineRequirement = (
     major: major === "medicine" ? "医学主専攻" : "新医学主専攻",
     enrollYear,
     compulsory: medicalCompulsory(major, academicEnglish),
+    compulsoryCourseIds: {
+      [academicEnglish]: academicEnglish === "学術英語" ? ["HB13232"] : ["HB33312", "HB13222"],
+      ...(major === "new-medicine" && { 研究室実習: ["HB36193"] }),
+    },
     compulsorySumUnit: 186,
     selectMinimumUnit: 13,
     minimums: [0, 5, 1, 7],

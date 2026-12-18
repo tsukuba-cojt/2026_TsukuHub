@@ -96,5 +96,6 @@ export const matchesSelectAllocationRequirement = (
   requirement: SelectRequirementTuple,
   category: Exclude<CategoryKey, "compulsory"> | undefined,
 ): boolean =>
+  !(requirement[3] && !course.id.trim()) &&
   !(category === "related" && isUnnumberedRecognizedCredit(course)) &&
   matchesSelectRequirement(course, requirement);

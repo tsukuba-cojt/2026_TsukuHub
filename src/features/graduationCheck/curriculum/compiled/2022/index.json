@@ -7,14 +7,14 @@
       "fileName": "medicine/medicine.json",
       "requirementId": "medicine-22",
       "publishable": false,
-      "sha256": "900ac073ff2efc22cac14c1c1aa02e606999e27ed6f6b9b6e4a90acdd1af78b3"
+      "sha256": "cea82ac75380a25ca73f030f78553b493f988a8eaac977a7da8f60857d06f868"
     },
     {
       "snapshotId": "medicine/new-medicine/2022",
       "fileName": "medicine/new-medicine.json",
       "requirementId": "new-medicine-22",
       "publishable": false,
-      "sha256": "f28e84a52f2e1b67c8675d84249bd9d188937d15b0ceb56fb2f541c9f3399846"
+      "sha256": "e247b67d5a98dc7d749f3f640fe46cd7f6178312398525cbba2a2d065d79b397"
     }
   ]
 }

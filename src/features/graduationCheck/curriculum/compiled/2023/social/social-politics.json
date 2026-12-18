@@ -26,8 +26,8 @@
       "label": "政治学主専攻"
     },
     "requirementId": "social-politics-23",
-    "ruleSemanticSha256": "48e442e0e88ae33a03be10dd521cf2bca05c4d42bd8d3b997266edf00e6eb2ca",
-    "snapshotSha256": "21344b49a6c1519708a2da7e4c3d35719584a7c206f149955e14558434de57ed",
+    "ruleSemanticSha256": "109edf2c55b9bdbe5c9d818b2a0724e48c532628f6f158a58199fe53a0590708",
+    "snapshotSha256": "32bfd91a795ba0e8234041d2fc2d57c358413b1aa26cecd4e96af3cf4f03d3c4",
     "review": {
       "status": "needs_review",
       "humanReviewIds": [
@@ -56,6 +56,17 @@
           "体育::2",
           "外国語::8",
           "情報::4"
+        ],
+        "compulsoryCourseIds": {
+          "政治学概論": [
+            "BB31011"
+          ],
+          "国際政治史": [
+            "BB31031"
+          ]
+        },
+        "cappedSelectGroups": [
+          3
         ],
         "compulsorySumUnit": 20,
         "select": [
@@ -91,66 +102,66 @@
             "他主専攻科目",
             0,
             {
-              "excludeCourseNames": [
-                "社会学基礎論",
-                "現代社会論",
-                "法学概論",
-                "民事法概論",
-                "政治学概論",
-                "国際政治史",
-                "経済学基礎論",
-                "現代経済史"
+              "excludeCodes": [
+                "BB11011",
+                "BB11021",
+                "BB20001",
+                "BB20021",
+                "BB31011",
+                "BB31031",
+                "BB41051",
+                "BB41061"
               ]
             }
           ],
           [
-            [],
+            [
+              "BB11011",
+              "BB11021",
+              "BB20001",
+              "BB20021",
+              "BB41051",
+              "BB41061"
+            ],
             6,
             12,
             false,
             "他主専攻の概論・基礎論（6科目）",
             1,
             {
-              "includeCourseNames": [
-                "社会学基礎論",
-                "現代社会論",
-                "法学概論",
-                "民事法概論",
-                "経済学基礎論",
-                "現代経済史"
-              ]
+              "includeCourseNames": []
             }
           ],
           [
-            [],
+            [
+              "BB05011",
+              "BB05021",
+              "BB05031",
+              "BB05041"
+            ],
             2,
             4,
             false,
             "社会学類4主専攻の最前線科目",
             1,
             {
-              "includeCourseNames": [
-                "社会学の最前線",
-                "法学の最前線",
-                "政治学の最前線",
-                "経済学の最前線"
-              ]
+              "includeCourseNames": []
             }
           ],
           [
-            [],
+            [
+              "BA91012",
+              "BA91022",
+              "BA91032",
+              "BA91042"
+            ],
             0,
             4,
             false,
             "社会学類4主専攻の最前線チュートリアル",
             1,
             {
-              "includeCourseNames": [
-                "社会学の最前線チュートリアル",
-                "法学の最前線チュートリアル",
-                "政治学の最前線チュートリアル",
-                "経済学の最前線チュートリアル"
-              ]
+              "includeCourseNames": []
             }
           ],
           [
@@ -184,7 +195,7 @@
               "G"
             ],
             2,
-            26,
+            10,
             false,
             "E・F・Gで始まる関連科目",
             3
@@ -197,14 +208,13 @@
               "H",
               "W",
               "Y",
-              "V",
               "*自由科目特設",
               "*博物館に関する科目"
             ],
             10,
-            34,
+            20,
             false,
-            "A・BC・C・H・W・Y・V・8・99で始まる関連科目",
+            "A・BC・C・H・W・Y・8・99で始まる関連科目",
             3
           ],
           [

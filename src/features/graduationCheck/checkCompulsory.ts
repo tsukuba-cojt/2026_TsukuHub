@@ -20,6 +20,7 @@ import type { CompulsoryResult, Course, GradRequirement } from "./types";
 import {
   beginWithMatch,
   isFailed,
+  isPassed,
   sumUnits,
 } from "./utils";
 
@@ -68,11 +69,13 @@ export const checkCompulsory = (
   const compulsoryResults: CompulsoryResult[] = [];
 
   const takeByName = (name: string): Course[] => {
-    // 再履修で同名科目が複数行ある場合もすべて消し込む
+    const ids = requirement.courses.compulsoryCourseIds?.[name];
     const matched = courseList.filter(
       (course) =>
         !consumed.has(course) &&
-        course.name === name
+        (ids && course.id.trim()
+          ? ids.includes(course.id.trim().toUpperCase())
+          : course.name === name)
     );
     for (const course of matched) consumed.add(course);
     return matched;
@@ -103,12 +106,23 @@ export const checkCompulsory = (
       const [tag, unitText] = name.split("::");
       const minimumUnit = Number.parseInt(unitText, 10);
       const { codes, except } = courseCodeTypes[tag];
-      const matched = courseList.filter(
+      let matched = courseList.filter(
         (course) =>
           !consumed.has(course) &&
           beginWithMatch(course.id, codes) &&
           !beginWithMatch(course.id, except)
       );
+      if (requirement.courses.overflowTags?.includes(tag)) {
+        // 単位は分割しない。確定分で必修を先に満たし、残る科目だけを選択へ渡す。
+        const rank = (c: Course) => isPassed(c.grade) ? 0 : isFailed(c.grade) ? 2 : 1;
+        let units = 0;
+        matched = matched.sort((a, b) => rank(a) - rank(b) || a.year - b.year || a.id.localeCompare(b.id))
+          .filter((course) => {
+            if (units >= minimumUnit) return false;
+            if (!isFailed(course.grade)) units += course.unit;
+            return true;
+          });
+      }
       for (const course of matched) consumed.add(course);
       compulsoryResults.push({
         name: tag,

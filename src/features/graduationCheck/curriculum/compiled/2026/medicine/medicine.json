@@ -26,8 +26,8 @@
       "label": "医学主専攻"
     },
     "requirementId": "medicine-26",
-    "ruleSemanticSha256": "d716bb9527315913dad2dc7632fcc7510df3d408b39d00f8b31687d8b5b7a7fc",
-    "snapshotSha256": "8c9e05e9ab0d94a2f1f1b2ab79291f15f4f485d5ef0992469542eb7b32db334e",
+    "ruleSemanticSha256": "154a01e3b10cae4eefa08fb4e74ade11679d9da96de174a3e8b36e357f24ce19",
+    "snapshotSha256": "0461842b6319ae9e9be7c778f67a244bee904cb0e6588832068ccb87a2f41c62",
     "review": {
       "status": "needs_review",
       "humanReviewIds": [
@@ -82,6 +82,11 @@
           "情報::4",
           "国語::1"
         ],
+        "compulsoryCourseIds": {
+          "学術英語": [
+            "HB13232"
+          ]
+        },
         "compulsorySumUnit": 186,
         "select": [
           [

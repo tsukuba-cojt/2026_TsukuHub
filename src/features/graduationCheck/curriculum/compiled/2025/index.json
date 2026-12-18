@@ -224,7 +224,7 @@
       "fileName": "mast/mast.json",
       "requirementId": "mast-25",
       "publishable": false,
-      "sha256": "641a8ff8cfe6d76857b82870d93100d9146454a82480bc16b12b44e18b00150f"
+      "sha256": "377f6168349564380db7d29e77cb511d3131b11b5617f4cc35b867e5116f945f"
     },
     {
       "snapshotId": "math/math/2025",
@@ -252,14 +252,14 @@
       "fileName": "medicine/medicine.json",
       "requirementId": "medicine-22",
       "publishable": false,
-      "sha256": "5f08dbadb7359e787977b28157962818a1ef44a3e9ce6d8a59f10ea14180316c"
+      "sha256": "ecb3c8fdb6fb72771dcd5e7de8edc3754ad9cdcdee181a125b1068c8d1ec6032"
     },
     {
       "snapshotId": "medicine/new-medicine/2025",
       "fileName": "medicine/new-medicine.json",
       "requirementId": "new-medicine-22",
       "publishable": false,
-      "sha256": "aef27cd921b88645f4a1b990e8524328d3825c33bcd13c1e00ada2f9595536ec"
+      "sha256": "a091c871d606853ae1690e56df62399a9fa2a104e91e1690a8fc5022e4f15d2b"
     },
     {
       "snapshotId": "nursing/nursing/2025",
@@ -320,30 +320,30 @@
     {
       "snapshotId": "social/social-economics/2025",
       "fileName": "social/social-economics.json",
-      "requirementId": "social-economics-23",
+      "requirementId": "social-economics-24",
       "publishable": false,
-      "sha256": "4999efcd4ccfef13962a4b00940d113d05a79942156e91cec2c26dc630713e6d"
+      "sha256": "569b223806003ba542e975a4acbe46f1730ab87fecee5963d65014419b12304c"
     },
     {
       "snapshotId": "social/social-law/2025",
       "fileName": "social/social-law.json",
-      "requirementId": "social-law-23",
+      "requirementId": "social-law-24",
       "publishable": false,
-      "sha256": "14036a2704ae65b59ddcd67c7e125bb197cda78f9bdcfb9cac46fd61a96e3773"
+      "sha256": "12155d6948a45fe177f25a49b81597b44822ba49c4a4f1e70ce8ac7377103763"
     },
     {
       "snapshotId": "social/social-politics/2025",
       "fileName": "social/social-politics.json",
-      "requirementId": "social-politics-23",
+      "requirementId": "social-politics-24",
       "publishable": false,
-      "sha256": "4e3bde2f37e5b00911be95f2c5545f063f3f0e1d1d03e5b13f912e048a98e073"
+      "sha256": "09e4a69ae4cbddea3b5c1d9300028e12513dbe8ba0de2e74f7acabc0377b75a7"
     },
     {
       "snapshotId": "social/social-sociology/2025",
       "fileName": "social/social-sociology.json",
-      "requirementId": "social-sociology-23",
+      "requirementId": "social-sociology-24",
       "publishable": false,
-      "sha256": "991fcf3c7b5c0a8b0b853b267eefbee52e6931afced113060f7a2d294b6f6813"
+      "sha256": "dee5556768a56b314bbfe7ec8aed61cf2919c5e4d38ceb27113e443a4bdfb9a3"
     }
   ]
 }

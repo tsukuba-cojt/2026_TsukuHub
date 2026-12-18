@@ -93,10 +93,10 @@ export const supportedDepartments: SupportedDepartment[] = [
     key: "social",
     label: "社会学類",
     majors: [
-      { key: "social-sociology", label: "社会学主専攻", requirements: [{ admissionYears: [2023, 2024, 2025, 2026], requirementId: "social-sociology-23" }] },
-      { key: "social-law", label: "法学主専攻", requirements: [{ admissionYears: [2023, 2024, 2025, 2026], requirementId: "social-law-23" }] },
-      { key: "social-politics", label: "政治学主専攻", requirements: [{ admissionYears: [2023, 2024, 2025, 2026], requirementId: "social-politics-23" }] },
-      { key: "social-economics", label: "経済学主専攻", requirements: [{ admissionYears: [2023, 2024, 2025, 2026], requirementId: "social-economics-23" }] },
+      { key: "social-sociology", label: "社会学主専攻", requirements: [{ admissionYears: [2023], requirementId: "social-sociology-23" }, { admissionYears: [2024, 2025, 2026], requirementId: "social-sociology-24" }] },
+      { key: "social-law", label: "法学主専攻", requirements: [{ admissionYears: [2023], requirementId: "social-law-23" }, { admissionYears: [2024, 2025, 2026], requirementId: "social-law-24" }] },
+      { key: "social-politics", label: "政治学主専攻", requirements: [{ admissionYears: [2023], requirementId: "social-politics-23" }, { admissionYears: [2024, 2025, 2026], requirementId: "social-politics-24" }] },
+      { key: "social-economics", label: "経済学主専攻", requirements: [{ admissionYears: [2023], requirementId: "social-economics-23" }, { admissionYears: [2024, 2025, 2026], requirementId: "social-economics-24" }] },
     ],
   },
   {

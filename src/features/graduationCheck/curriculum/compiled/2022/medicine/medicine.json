@@ -26,8 +26,8 @@
       "label": "医学主専攻"
     },
     "requirementId": "medicine-22",
-    "ruleSemanticSha256": "68d2b03fda13a8f310a83c540b59385fe2faf007b1764fc674e9f591c2fd09a4",
-    "snapshotSha256": "f6321c090690a217a03d11963896eab7686ec2f2c0ae23ecaa4c1d5c872d4344",
+    "ruleSemanticSha256": "0a4971d6e7f426845dd646a0c209cc151a2835a502b00618f3d5662294005aa5",
+    "snapshotSha256": "7aa0bac743c16ef775548d250fec81c75d821cdebaf90d6b0ce460b1e4779bd6",
     "review": {
       "status": "needs_review",
       "humanReviewIds": [
@@ -82,6 +82,12 @@
           "情報::4",
           "国語::1"
         ],
+        "compulsoryCourseIds": {
+          "TOEFL演習": [
+            "HB33312",
+            "HB13222"
+          ]
+        },
         "compulsorySumUnit": 186,
         "select": [
           [

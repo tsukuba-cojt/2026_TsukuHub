@@ -26,8 +26,8 @@
       "label": "情報メディア創成主専攻"
     },
     "requirementId": "mast-25",
-    "ruleSemanticSha256": "6844bb16e30a8c7be74b2e91d5944da9aa86a2627c09ffa67beb1b24f81dd2d9",
-    "snapshotSha256": "fd584423ececd03351d8f859006533df8c0ff07b93cf4c8dda070eb5acc2fe64",
+    "ruleSemanticSha256": "d02e339c72cab6eeb629a9432b6c7f23be05ca8c9d0a4979d60fcb142b5634b9",
+    "snapshotSha256": "37a67ed1957ec41222e1701821b663b868447bf0dacd613669c68e323c77c562",
     "review": {
       "status": "unsupported",
       "humanReviewIds": [
@@ -48,6 +48,9 @@
         "enrollYear": 2026
       },
       "courses": {
+        "overflowTags": [
+          "体育"
+        ],
         "compulsory": [
           "情報メディア卒業研究A::3",
           "情報メディア卒業研究B::3",
@@ -75,6 +78,11 @@
           "体育::2",
           "必修英語::4"
         ],
+        "compulsoryCourseIds": {
+          "コンピュータリテラシー": [
+            "GC12104"
+          ]
+        },
         "compulsorySumUnit": 51,
         "selectMinimumUnit": 73,
         "select": [

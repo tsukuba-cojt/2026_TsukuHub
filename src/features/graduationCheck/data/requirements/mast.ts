@@ -4,6 +4,7 @@ import type { GradRequirement } from "../../types";
 const mastRequirement = (revised: boolean): GradRequirement => ({
   header: { department: "情報メディア創成学類", major: "情報メディア創成", enrollYear: revised ? "2025~2026" : "2023~2024" },
   courses: {
+    overflowTags: ["体育"],
     compulsory: [
       "情報メディア卒業研究A::3", "情報メディア卒業研究B::3", "情報メディア実験A", "情報メディア実験B",
       "情報メディア専門英語A::1", "情報メディア専門英語B::1",
@@ -13,6 +14,7 @@ const mastRequirement = (revised: boolean): GradRequirement => ({
       "データ構造とアルゴリズム", "データ構造とアルゴリズム実習", "データ工学概論",
       "ファーストイヤーセミナー", "学問への誘い", "情報::4", "体育::2", "必修英語::4",
     ],
+    ...(revised && { compulsoryCourseIds: { コンピュータリテラシー: ["GC12104"] } }),
     compulsorySumUnit: revised ? 51 : 50,
     selectMinimumUnit: revised ? 73 : 74,
     select: [

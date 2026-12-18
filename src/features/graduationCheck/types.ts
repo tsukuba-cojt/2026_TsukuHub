@@ -123,6 +123,12 @@ export type GradRequirement = {
   };
   courses: {
     compulsory: string[];
+    /** 履修細則の名称に対応する確認済み科目番号。未登録の名称は従来通り照合する。 */
+    compulsoryCourseIds?: Record<string, string[]>;
+    /** 5分類の集計でも個別の算入上限を適用する選択グループ。 */
+    cappedSelectGroups?: number[];
+    /** 必修に必要な単位を満たした後に、別の選択枠が明記されたタグ。 */
+    overflowTags?: string[];
     compulsorySumUnit: number;
     select: SelectRequirementTuple[];
     selectMinimumUnit: number;
@@ -238,12 +244,16 @@ export type RequirementId =
   | "japanese-culture-26"
   | "social-sociology-22"
   | "social-sociology-23"
+  | "social-sociology-24"
   | "social-law-22"
   | "social-law-23"
+  | "social-law-24"
   | "social-politics-22"
   | "social-politics-23"
+  | "social-politics-24"
   | "social-economics-22"
   | "social-economics-23"
+  | "social-economics-24"
   | "international-relations-22"
   | "international-relations-23"
   | "international-development-22"
