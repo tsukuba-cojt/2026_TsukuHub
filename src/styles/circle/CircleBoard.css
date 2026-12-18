@@ -14,7 +14,9 @@
 .circleBoardPostBtn {
   position: relative;
   flex-shrink: 0;
-  margin: -17px 0; /* 見出し行の高さを広げない（パネルの上余白 26px の内側に収まる） */
+  /* 上下の負のマージンの合計で見出し行の高さを広げない。
+     下側を多めに取り、見出しの中心より 8px 下げて置く */
+  margin: -9px 0 -25px;
   padding: 0;
   border: 0;
   background: none;
@@ -299,7 +301,7 @@
   }
 
   .circleBoardPostBtn {
-    margin: -12px 0;
+    margin: -6px 0 -18px;
   }
 
   .circleBoardPostIcon {
