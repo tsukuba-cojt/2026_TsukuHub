@@ -7,6 +7,7 @@ import ClassSortBar from "../components/class/ClassSortBar";
 import ClassCard, { type ClassCourse } from "../components/class/ClassCard";
 import ClassPagination from "../components/class/ClassPagination";
 import { listCatalogCourses } from "../services/courseCatalog";
+import { trackSearchInteraction } from "../features/analytics/collector";
 import type { CatalogCourse } from "../types/courseCatalog";
 import "../styles/class/Class.css";
 
@@ -201,6 +202,7 @@ function Class() {
         <ClassSearchPanel
           filters={filters}
           onChange={(next: Partial<FiltersState>) => {
+            trackSearchInteraction("class_search_used");
             setFilters((prev) => ({ ...prev, ...next }));
             setCurrentPage(1);
           }}

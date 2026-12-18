@@ -8,6 +8,7 @@ import RequireUniversityAccess from "./components/auth/RequireUniversityAccess";
 import Confirm from "./components/auth/Confirm";
 import FeatureGate from "./components/university/FeatureGate";
 import UniversityProvider from "./components/university/UniversityProvider";
+import AnalyticsTracker from "./features/analytics/AnalyticsTracker";
 import RequireActiveUniversity from "./components/university/RequireActiveUniversity";
 import UniversityLanding from "./pages/UniversityLanding";
 import Login from "./pages/Login";
@@ -45,9 +46,15 @@ import CareerAlumniDetail from "./pages/CareerAlumniDetail";
 import CareerArticleDetail from "./pages/CareerArticleDetail";
 import Life from "./pages/Life";
 import LifeCafeteria from "./pages/LifeCafeteria";
+import LifeHousing from "./pages/LifeHousing";
 import CafeteriaReviewForm from "./pages/CafeteriaReviewForm";
+import SharingLayout from "./features/textbookSharing/SharingLayout";
+import { SharingBrowse, SharingNew } from "./features/textbookSharing/SharingListings";
+import SharingDetail from "./features/textbookSharing/SharingDetail";
+import { SharingActivity } from "./features/textbookSharing/SharingAccount";
 import MyApplications from "./pages/MyApplications";
 import AdminDashboard from "./pages/admin/AdminDashboard";
+import { lazy, Suspense } from "react";
 import AdminInternships from "./pages/admin/AdminInternships";
 import AdminInternshipForm from "./pages/admin/AdminInternshipForm";
 import AdminApplications from "./pages/admin/AdminApplications";
@@ -64,10 +71,13 @@ import CompanyDashboard from "./pages/company/CompanyDashboard";
 import CompanyApplicationDetail from "./pages/company/CompanyApplicationDetail";
 import "./styles/responsive.css";
 
+const AdminAnalytics = lazy(() => import("./pages/admin/AdminAnalytics"));
+
 function UniversityLayout() {
   return (
     <UniversityProvider>
       <div className="universityAppShell">
+        <AnalyticsTracker />
         <InternalLinkGuard />
         <Header />
         <Outlet />
@@ -115,6 +125,7 @@ function App() {
 
           <Route path="/admin/login" element={<AdminLogin />} />
           <Route path="/admin" element={<ProtectedAdmin><AdminDashboard /></ProtectedAdmin>} />
+          <Route path="/admin/analytics" element={<ProtectedAdmin><Suspense fallback={<main className="careerState">アクセス解析を読み込んでいます…</main>}><AdminAnalytics /></Suspense></ProtectedAdmin>} />
           <Route path="/admin/universities" element={<ProtectedAdmin><AdminUniversities /></ProtectedAdmin>} />
           <Route path="/admin/news" element={<ProtectedAdmin><AdminNews /></ProtectedAdmin>} />
           <Route path="/admin/company-access" element={<ProtectedAdmin><AdminCompanyAccess /></ProtectedAdmin>} />
@@ -151,7 +162,17 @@ function App() {
               <Route path="career" element={<Career />} />
               <Route path="life" element={<Life />} />
               <Route path="life/cafeteria" element={<LifeCafeteria />} />
+              <Route path="life/housing" element={<LifeHousing />} />
               <Route path="life/cafeteria/:cafeteriaId/review" element={<CafeteriaReviewForm />} />
+              {import.meta.env.DEV && (
+                <Route path="life/sharing" element={<SharingLayout />}>
+                  <Route index element={<SharingBrowse />} />
+                  <Route path="new" element={<SharingNew />} />
+                  <Route path="activity" element={<SharingActivity />} />
+                  <Route path="contacts" element={<Navigate to="../new" replace />} />
+                  <Route path=":listingId" element={<SharingDetail />} />
+                </Route>
+              )}
               <Route path="circles/search" element={<Circle />} />
               <Route path="circles/:circleId" element={<CircleDetail />} />
               <Route path="circles/:circleId/notices" element={<CircleNoticeList />} />

@@ -12,6 +12,7 @@ import { mockCafeterias } from "../components/life/mockCafeterias";
 import { searchCafeterias, type CafeteriaFilters } from "../lib/cafeteriaSearch";
 import "../styles/class/Class.css";
 import "../styles/class/ClassTop.css";
+import "../styles/life/LifeInfo.css";
 import "../styles/life/Cafeteria.css";
 
 const DEFAULT_FILTERS: CafeteriaFilters = {
@@ -56,13 +57,13 @@ function LifeCafeteria() {
           &gt; 学食情報
         </p>
 
-        <section className="classTopHero cafeteriaHero">
+        <section className="classTopHero lifeInfoHero">
           <div className="classTopHeroText">
-            <h1 className="classTopHeroTitle cafeteriaTitle">
+            <h1 className="classTopHeroTitle lifeInfoTitle">
               <CookingPot aria-hidden="true" />
               <span>学食情報</span>
             </h1>
-            <p className="classTopHeroDesc cafeteriaDesc">
+            <p className="classTopHeroDesc lifeInfoDesc">
               キャンパス内の食堂をエリアごとにチェック。混雑の傾向や口コミから快適なランチタイムを
             </p>
           </div>

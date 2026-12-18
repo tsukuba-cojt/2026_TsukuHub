@@ -1,6 +1,7 @@
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import {
   BookOpenCheck,
+  ChartNoAxesCombined,
   BriefcaseBusiness,
   Building2,
   BellRing,
@@ -30,6 +31,7 @@ export default function AdminLayout({ title, children }: { title: string; childr
           <p>TSUKUHUB ADMIN</p>
           <nav>
             <NavLink end to="/admin"><LayoutDashboard />ダッシュボード</NavLink>
+            <NavLink to="/admin/analytics"><ChartNoAxesCombined />アクセス解析</NavLink>
             <NavLink to="/admin/universities"><Building2 />大学管理</NavLink>
             <NavLink to="/admin/news"><BellRing />注目トピック</NavLink>
             <NavLink to="/admin/internships"><BriefcaseBusiness />求人管理</NavLink>

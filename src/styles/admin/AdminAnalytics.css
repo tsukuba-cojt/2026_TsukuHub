@@ -1,0 +1,35 @@
+.analyticsDashboard { display: grid; gap: 18px; min-width: 0; }
+.analyticsDashboard p { margin: 0; line-height: 1.65; font-size: 12px; color: #52637a; }
+.analyticsDashboard .analyticsLead { font-size: 14px; }
+.analyticsNotice { border: 1px solid #e6d6ac; background: #fff9e8; padding: 10px 14px; border-radius: 8px; }
+.analyticsToolbar, .analyticsPeriods, .analyticsPanelHeading { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.analyticsToolbar, .analyticsPanelHeading { justify-content: space-between; }
+.analyticsToolbar button { padding: 9px 13px; border: 1px solid #dce4ec; border-radius: 8px; background: #fff; color: #52637a; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+.analyticsToolbar button[aria-pressed=true] { background: var(--color-primary-dark); border-color: var(--color-primary-dark); color: #fff; }
+.analyticsDashboard .analyticsRefresh { color: var(--color-primary-dark); }
+.analyticsPanelHeading h2 { margin: 0; }
+.analyticsConnection { font-size: 12px; color: #65758a; }
+.analyticsConnection.ready { color: #127052; }
+.analyticsLiveTotal { font-size: 18px; margin: 12px 0 6px; color: var(--color-text-primary); }
+.analyticsLiveTotal strong { font-size: 32px; }
+.analyticsDashboard .analyticsRange { margin-bottom: -10px; }
+.analyticsDashboard .analyticsStats { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.analyticsStats article { min-width: 0; }
+.analyticsStats strong { overflow-wrap: anywhere; font-size: clamp(20px, 2.5vw, 31px); }
+.analyticsStats p { margin-top: 4px; font-size: 11px; }
+.analyticsChart { height: 290px; width: 100%; min-width: 0; font-size: 11px; }
+.analyticsDashboard details { margin-top: 10px; font-size: 12px; }
+.analyticsDashboard summary { cursor: pointer; color: var(--color-primary-dark); }
+.analyticsGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.analyticsGrid > * { min-width: 0; }
+.analyticsBarList { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 14px; }
+.analyticsBarList li > div:first-child { display: flex; justify-content: space-between; align-items: flex-start; gap: 6px; font-size: 12px; margin-bottom: 5px; }
+.analyticsBarList strong { white-space: nowrap; }
+.analyticsBarList small { font-size: 11px; color: #65758a; }
+.analyticsBarTrack { background: #eef3f9; border-radius: 6px; height: 9px; overflow: hidden; }
+.analyticsBarTrack span { display: block; height: 100%; background: var(--color-primary-gradient); border-radius: inherit; }
+.analyticsTablePanel { overflow-x: auto; }
+@media (max-width: 800px) {
+  .analyticsDashboard .analyticsStats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .analyticsGrid { grid-template-columns: 1fr; }
+}

@@ -1,69 +1,5 @@
-.cafeteriaHero {
-  margin-bottom: 20px;
-}
-
-.cafeteriaTitle {
-  gap: 8px;
-}
-
-.cafeteriaTitle svg {
-  color: var(--color-primary);
-}
-
-.cafeteriaTitle span {
-  background: var(--color-main-gradient);
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
-}
-
-.cafeteriaDesc {
-  color: var(--color-text-secondary);
-  font-size: 13px;
-}
-
 .cafeteriaNumber {
   font-family: var(--font-family-logo);
-}
-
-.cafeteriaFilterBar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px 28px;
-  padding: 16px 32px;
-  border-radius: 20px;
-  background: rgba(255, 255, 255, 0.84);
-  box-shadow: var(--shadow-card);
-}
-
-.cafeteriaFilterChips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 14px;
-}
-
-.circleTagChip.cafeteriaFilterChip {
-  justify-content: center;
-  min-width: 76px;
-  height: 38px;
-  padding: 0 24px;
-  border-color: transparent;
-  background: #fff;
-  color: var(--color-text-secondary);
-  font-size: 15px;
-  box-shadow: var(--shadow-btn-soft);
-}
-
-.circleTagChip.cafeteriaFilterChip:hover {
-  border-color: var(--color-primary);
-}
-
-.circleTagChip.cafeteriaFilterChip.isSelected {
-  border-color: transparent;
-  background: var(--color-primary-gradient);
-  color: #fff;
-  font-weight: 700;
 }
 
 .cafeteriaFilterDivider {
@@ -949,22 +885,6 @@
 }
 
 @media (max-width: 760px) {
-  .cafeteriaFilterBar {
-    gap: 14px;
-    padding: 16px 18px;
-  }
-
-  .cafeteriaFilterChips {
-    gap: 8px;
-  }
-
-  .circleTagChip.cafeteriaFilterChip {
-    min-width: 0;
-    height: 34px;
-    padding: 0 16px;
-    font-size: 13px;
-  }
-
   .cafeteriaFilterDivider {
     display: none;
   }

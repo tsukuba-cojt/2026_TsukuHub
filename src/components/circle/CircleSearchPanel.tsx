@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Search, SlidersHorizontal, X } from "lucide-react";
 import { circleCategories, circleTags, type CircleTag } from "./mockCircles";
 import peopleIcon from "../../assets/home/CategoryCard/People.svg";
+import { trackSearchInteraction } from "../../features/analytics/collector";
 import "../../styles/class/ClassSearchPanel.css";
 import "../../styles/circle/CircleSearchPanel.css";
 
@@ -11,6 +12,7 @@ function CircleSearchPanel() {
   const [selectedTags, setSelectedTags] = useState<CircleTag[]>([]);
 
   const toggleTag = (tag: CircleTag) => {
+    trackSearchInteraction("circle_search_used");
     setSelectedTags((prev) =>
       prev.includes(tag)
         ? prev.filter((t) => t !== tag)
@@ -28,7 +30,10 @@ function CircleSearchPanel() {
         </div>
       </div>
 
-      <form className="circleSearchForm" onSubmit={(e) => e.preventDefault()}>
+      <form className="circleSearchForm" onChange={() => trackSearchInteraction("circle_search_used")} onSubmit={(e) => {
+        e.preventDefault();
+        trackSearchInteraction("circle_search_used");
+      }}>
         <label className="classField circleFieldText">
           <span>サークル名で検索</span>
           <div className="classInputShell">
