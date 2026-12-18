@@ -2,6 +2,7 @@ import Globalnav from "../components/utility/Globalnav";
 import Footer from "../components/utility/Footer";
 import CircleTopHero from "../components/circle/CircleTopHero";
 import CircleCategoryGrid from "../components/circle/CircleCategoryGrid";
+import CircleBoardSection from "../components/circle/CircleBoardSection";
 import "../styles/class/Class.css";
 import "../styles/class/ClassTop.css";
 import "../styles/circle/CircleTop.css";
@@ -15,6 +16,7 @@ function CircleTop() {
       <main className="classPageLayout">
         <CircleTopHero />
         <CircleCategoryGrid />
+        <CircleBoardSection />
       </main>
       <Footer />
     </div>
