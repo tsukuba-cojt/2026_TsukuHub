@@ -1,3 +1,5 @@
+import { Capacitor } from "@capacitor/core";
+import { publicOrigin } from "../lib/publicOrigin";
 import "../styles/Auth.css";
 import React, { useEffect, useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
@@ -166,7 +168,7 @@ export default function Signup() {
       email,
       password,
       options: {
-        emailRedirectTo: `${window.location.origin}${path("/auth/confirm")}`,
+        emailRedirectTo: `${publicOrigin()}${path("/auth/confirm")}`,
         data: { name, grade, school, major: resolvedMajor, category, university_slug: university.slug },
       },
     });
@@ -443,15 +445,16 @@ export default function Signup() {
               <p className="step3-body">
                 入力いただいたメールアドレスに確認メールをお送りしました<br />
                 メール内のリンクをクリックして、登録を完了してください。
+                {Capacitor.isNativePlatform() && "確認後、このアプリに戻ってログインしてください。"}
               </p>
               <p className="step3-note">
                 メールが届かない場合は、迷惑メールフォルダをご確認ください。
               </p>
               <button
                 className="primary-button login-gradient-button"
-                onClick={() => navigate(path())}
+                onClick={() => navigate(Capacitor.isNativePlatform() ? path("/login") : path())}
               >
-                TsukuHubを使用する
+                {Capacitor.isNativePlatform() ? "ログイン画面へ" : "TsukuHubを使用する"}
               </button>
             </div>
           )}

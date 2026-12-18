@@ -1,0 +1,12 @@
+{
+  "fill": {"solid": "srgb:1.00000,1.00000,1.00000,1.00000"},
+  "groups": [{
+    "layers": [{
+      "image-name": "TsukuHub.png",
+      "name": "TsukuHub",
+      "glass": false,
+      "position": { "scale": 2.08, "translation-in-points": [0,0] }
+    }]
+  }],
+  "supported-platforms": { "squares": ["iOS"] }
+}

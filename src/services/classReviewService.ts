@@ -1,6 +1,7 @@
 import { supabase } from "../lib/supabase";
 import type { Review } from "../components/class/mockReviews";
 import type { GradeDistribution } from "../components/class/CreditRateCard";
+import { getReviewModerationIssue } from "../lib/reviewModeration";
 
 export type ClassReviewInput = {
   courseCode: string;
@@ -112,6 +113,9 @@ export const fetchClassReviews = async (courseCode: string, universityId: string
 };
 
 export const createClassReview = async (input: ClassReviewInput, universityId: string) => {
+  const moderationIssue = getReviewModerationIssue(input.comment);
+  if (moderationIssue) throw new Error(moderationIssue.message);
+
   const { error } = await supabase.from("class_reviews").insert({
     course_code: input.courseCode,
     university_id: universityId,

@@ -1,3 +1,4 @@
+import { publicOrigin } from "../lib/publicOrigin";
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { isAuthRetryableFetchError, isAuthSessionMissingError } from "@supabase/supabase-js";
 import { Link, Navigate, useLocation, useNavigate, useParams } from "react-router-dom";
@@ -37,7 +38,7 @@ export function RequestPasswordReset() {
     setError("");
     try {
       const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), {
-        redirectTo: `${window.location.origin}/${accountSlug}/auth/reset-password`,
+        redirectTo: `${publicOrigin()}/${accountSlug}/auth/reset-password`,
       });
       if (error && error.code !== "user_not_found") throw error;
       setSent(true);

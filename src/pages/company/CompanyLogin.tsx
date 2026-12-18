@@ -1,3 +1,4 @@
+import { publicOrigin } from "../../lib/publicOrigin";
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { supabase } from "../../lib/supabase";
@@ -17,7 +18,7 @@ export default function CompanyLogin() {
     try {
       if (signup) {
         const { data, error } = await supabase.auth.signUp({ email: email.trim(), password,
-          options: { emailRedirectTo: `${window.location.origin}/company/login` },
+          options: { emailRedirectTo: `${publicOrigin()}/company/login` },
         });
         if (error) throw error;
         if (!data.session) { setMessage("確認メールを送信しました。メールアドレスを確認してからログインしてください。届かない場合は運営に担当者登録をご確認ください。"); return; }

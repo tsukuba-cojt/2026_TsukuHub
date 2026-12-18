@@ -1,3 +1,4 @@
+import { publicOrigin } from "../../lib/publicOrigin";
 import { useEffect, useState } from "react";
 import AdminLayout from "../../components/admin/AdminLayout";
 import { supabase } from "../../lib/supabase";
@@ -47,7 +48,7 @@ export default function AdminCafeteriaStaff() {
     } catch { setError("権限を解除できませんでした。"); }
     finally { setBusy(false); }
   };
-  return <AdminLayout title="学食スタッフ管理"><p>担当者は事前作成したアカウント名とパスワードでログインします。この画面では担当学食の割り当て・解除を行います。</p><p>スタッフ用URL：<a href="/cafeteria-staff">{window.location.origin}/cafeteria-staff</a>（スマホで開いてください）</p>
+  return <AdminLayout title="学食スタッフ管理"><p>担当者は事前作成したアカウント名とパスワードでログインします。この画面では担当学食の割り当て・解除を行います。</p><p>スタッフ用URL：<a href="/cafeteria-staff">{publicOrigin()}/cafeteria-staff</a>（スマホで開いてください）</p>
     {error && <p className="formError" role="alert">{error}</p>}{message && <p role="status">{message}</p>}
     {loading ? <p>読み込み中…</p> : <><form className="careerForm adminCompactForm" onSubmit={(event) => void add(event)}><label>担当学食<select required disabled={busy} value={selected} onChange={(event) => setSelected(event.target.value)}>{locations.map((item) => <option key={`${item.university_id}/${item.cafeteria_id}`} value={`${item.university_id}/${item.cafeteria_id}`}>{item.name}</option>)}</select></label><label>事前作成済みのアカウント名<input type="text" autoCapitalize="none" required value={email} disabled={busy} onChange={(event) => setEmail(event.target.value)} /></label><button className="careerPrimaryButton" disabled={busy || !locations.length}>担当者を登録</button></form>
     <div className="adminTableWrap"><table className="adminTable"><thead><tr><th>スタッフ</th><th>担当学食</th><th>操作</th></tr></thead><tbody>{assignments.map((assignment) => <tr key={assignment.id}><td>{cafeteriaAccountName(assignment.email)}</td><td>{locations.find((location) => location.university_id === assignment.university_id && location.cafeteria_id === assignment.cafeteria_id)?.name ?? assignment.cafeteria_id}</td><td><button disabled={busy} onClick={() => void remove(assignment)}>権限を解除</button></td></tr>)}</tbody></table></div></>}

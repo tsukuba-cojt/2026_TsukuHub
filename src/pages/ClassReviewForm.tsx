@@ -20,6 +20,7 @@ import Globalnav from "../components/utility/Globalnav";
 import Footer from "../components/utility/Footer";
 import RatingStarsInput from "../components/class/RatingStarsInput";
 import { createClassReview } from "../services/classReviewService";
+import { getReviewModerationIssue } from "../lib/reviewModeration";
 import { getCatalogCourse } from "../services/courseCatalog";
 import type { CatalogCourse } from "../types/courseCatalog";
 import {
@@ -122,6 +123,7 @@ function ClassReviewForm() {
   }, [academicYear, courseCode, university]);
 
   const commentTooLong = comment.length > COMMENT_MAX;
+  const moderationIssue = getReviewModerationIssue(comment);
 
   const currentValues = (): ReviewDraft => ({
     rating,
@@ -147,6 +149,10 @@ function ClassReviewForm() {
       return;
     }
     if (commentTooLong) return;
+    if (moderationIssue) {
+      setSubmitError(moderationIssue.message);
+      return;
+    }
     setRatingError(null);
     setSubmitError(null);
     setSubmitting(true);
@@ -329,6 +335,8 @@ function ClassReviewForm() {
                     className="reviewFormTextarea"
                     placeholder="授業の雰囲気や難易度、テスト対策、おすすめの理由などを書いてください"
                     value={comment}
+                    maxLength={COMMENT_MAX}
+                    aria-describedby={moderationIssue ? "review-moderation-error" : undefined}
                     onChange={(e) => setComment(e.target.value)}
                   />
                   <p
@@ -339,6 +347,11 @@ function ClassReviewForm() {
                   {commentTooLong && (
                     <p className="reviewFormError">
                       コメントは{COMMENT_MAX}字以内で入力してください
+                    </p>
+                  )}
+                  {moderationIssue && (
+                    <p className="reviewFormError" id="review-moderation-error" role="alert">
+                      {moderationIssue.message}
                     </p>
                   )}
                 </div>
@@ -364,11 +377,13 @@ function ClassReviewForm() {
                   <li>個人情報（氏名・連絡先など）を書かないでください</li>
                   <li>事実に基づいた内容を投稿してください</li>
                   <li>誹謗中傷や差別的な表現は行わないでください</li>
+                  <li>脅迫、性的な内容、宣伝を投稿しないでください</li>
                   <li>他人の著作物の転載や引用はしないでください</li>
                 </ul>
                 <p className="reviewFormGuidelineNote">
-                  ※ガイドラインに違反する投稿は、運営により削除される場合があります
+                  ※違反する投稿は運営による確認・削除の対象となります。問題のある口コミは詳細カードの「通報する」からお知らせください。
                 </p>
+                <Link to={path("/contact")} className="reviewFormContactLink">運営へのお問い合わせ</Link>
               </div>
 
               <div className="reviewFormActions">
@@ -397,7 +412,7 @@ function ClassReviewForm() {
                     <button
                       type="button"
                       className="reviewFormSubmitBtn"
-                      disabled={rating === 0 || submitting || commentTooLong}
+                      disabled={rating === 0 || submitting || commentTooLong || Boolean(moderationIssue)}
                       onClick={() => void handleSubmit()}
                     >
                       <Send aria-hidden="true" />

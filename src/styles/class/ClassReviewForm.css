@@ -267,6 +267,18 @@
   font-size: 11px;
 }
 
+.reviewFormContactLink {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  margin-top: 6px;
+  color: var(--color-primary);
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 /* ボタン行 */
 .reviewFormActions {
   display: flex;
