@@ -125,6 +125,15 @@ export type GradRequirement = {
     compulsory: string[];
     /** 履修細則の名称に対応する確認済み科目番号。未登録の名称は従来通り照合する。 */
     compulsoryCourseIds?: Record<string, string[]>;
+    /** 同一必修の番号が開講年度により異なる場合だけ上書きする。 */
+    compulsoryCourseIdsByYear?: Record<number, Record<string, string[]>>;
+    /** 旧必修の不足科目に一つずつ充当できる、年度限定の読み替え。 */
+    compulsoryReplacements?: {
+      year: number;
+      names: string[];
+      ids: string[];
+      onlyIfNoneTaken: string[];
+    };
     /** 5分類の集計でも個別の算入上限を適用する選択グループ。 */
     cappedSelectGroups?: number[];
     /** 必修に必要な単位を満たした後に、別の選択枠が明記されたタグ。 */
@@ -264,6 +273,7 @@ export type RequirementId =
   | "psychology-23"
   | "disability-22"
   | "disability-23"
+  | "disability-25"
   | "medicine-22"
   | "medicine-26"
   | "new-medicine-22"

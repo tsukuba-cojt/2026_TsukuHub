@@ -22,7 +22,7 @@ test("4年度を別の版へ解決し、量子の5→6と2026のEB追加を保�
 test("解析力学を必修へ戻し、同名他学類卒研を除き、33＋91＝124の履修例を集計する",()=>{
   const id=resolveRequirementId("physics","physics",2026)!;
   const required=[course("FCC2733","物理学実験I",2),course("FCC3733","物理学実験II",6),course("FCC4808","卒業研究",10),
-    course("FCC2202","物理学入門",1),course("FCC2464","解析力学",2),course("1100011","ファーストイヤーセミナー",1),course("1100021","学問への誘い",1),
+    course("FCC2202","物理学入門",1),course("FCC2464","解析力学",2),course("1113102","ファーストイヤーセミナー",1),course("1227391","学問への誘い",1),
     course("2100011","体育",2),course("31H0011","英語",4),course("6100011","情報",4)];
   const input=[...required,course("FCC2991","専門",59),course("FA19991","基礎",25),course("1200011","学士基盤",1),course("BA20001","ABC",6)];
   const report=checkGraduation(input,id,undefined,"five-category");

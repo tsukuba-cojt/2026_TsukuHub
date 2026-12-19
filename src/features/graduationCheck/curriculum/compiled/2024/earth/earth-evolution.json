@@ -26,8 +26,8 @@
       "label": "地球進化学主専攻"
     },
     "requirementId": "earth-evolution-24",
-    "ruleSemanticSha256": "be47ec74e165900ebce557ffc6e3ac8c1cc5eb147ed5d42ff2eddfb7b9eefade",
-    "snapshotSha256": "b073195eaea453637043857902aab4e6d4deacbafc9dc2e80c465e11ccceba45",
+    "ruleSemanticSha256": "d068aa92aa9b8014e6a041fb8b5b9bc85221c87d8f7a43b7c337a68fe3782cbd",
+    "snapshotSha256": "9f98def944792a0e703c9ed96398c00499faaab79e32f3cde2ec71d736098910",
     "review": {
       "status": "unsupported",
       "humanReviewIds": [
@@ -366,7 +366,35 @@
             32,
             "関連科目選択"
           ]
-        ]
+        ],
+        "compulsoryCourseIds": {
+          "ファーストイヤーセミナー": [
+            "1111102",
+            "1111202"
+          ],
+          "地球学実験": [
+            "EE12103"
+          ],
+          "地球学専門英語1A": [
+            "EE11711"
+          ],
+          "地球学専門英語1B": [
+            "EE11721"
+          ],
+          "地球環境学2": [
+            "EE11161"
+          ],
+          "地球進化学1": [
+            "EE11251"
+          ],
+          "地球進化学2": [
+            "EE11261"
+          ],
+          "学問への誘い": [
+            "1227351",
+            "1227361"
+          ]
+        }
       }
     }
   }

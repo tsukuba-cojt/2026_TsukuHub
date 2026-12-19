@@ -130,7 +130,7 @@ export const supportedDepartments: SupportedDepartment[] = [
   {
     key: "disability",
     label: "障害科学類",
-    majors: [{ key: "disability", label: "障害科学主専攻", requirements: [{ admissionYears: [2023, 2024, 2025, 2026], requirementId: "disability-23" }] }],
+    majors: [{ key: "disability", label: "障害科学主専攻", requirements: [{ admissionYears: [2023, 2024], requirementId: "disability-23" }, { admissionYears: [2025, 2026], requirementId: "disability-25" }] }],
   },
   {
     key: "medicine",

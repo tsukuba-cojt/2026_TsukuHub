@@ -34,7 +34,7 @@ class GraduationCheckCsvTest(unittest.TestCase):
                 "node", str(compiler), "--ignoreConfig",
                 "--target", "ES2023", "--module", "commonjs",
                 "--moduleResolution", "node", "--ignoreDeprecations", "6.0",
-                "--esModuleInterop", "--skipLibCheck", "--types", "node",
+                "--esModuleInterop", "--resolveJsonModule", "--skipLibCheck", "--types", "node",
                 "--outDir", str(output),
                 str(TESTS_ROOT / "script/run_graduation_check.ts"),
             ],

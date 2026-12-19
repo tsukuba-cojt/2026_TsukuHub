@@ -26,8 +26,8 @@
       "label": "物理学"
     },
     "requirementId": "physics-24",
-    "ruleSemanticSha256": "3d9aa614a42620db96e7c7b142b7ad6630441bffe0a3abdd99d30cf1e3116efe",
-    "snapshotSha256": "9a0974f0b440a85a649fea1db893a29bb7258c05130376814cd6601a66d642d2",
+    "ruleSemanticSha256": "6c8ced23e6b3a74a2ef9ac5b4fc5c3a099ad5524b00610c8139339270ba183b0",
+    "snapshotSha256": "954e4842e499e8bcd0ca02d2a3adf6dca4d653218088e397093f9e8b4edd2556",
     "review": {
       "status": "unsupported",
       "humanReviewIds": [
@@ -314,7 +314,15 @@
             24,
             "関連科目選択"
           ]
-        ]
+        ],
+        "compulsoryCourseIds": {
+          "ファーストイヤーセミナー": [
+            "1113102"
+          ],
+          "学問への誘い": [
+            "1227391"
+          ]
+        }
       }
     }
   }

@@ -26,8 +26,8 @@
       "label": "化学"
     },
     "requirementId": "chem-25",
-    "ruleSemanticSha256": "532011d9bd80866430f0da64292468c226d9dfe32532cfcfc682f3594138df4e",
-    "snapshotSha256": "a37a633673d57ca1e9a6c76b69487647d5d6c1a88d8ba3e56b6359a80452daae",
+    "ruleSemanticSha256": "02f60cd0cb825a249244791cd32b22841c44ff4a590fe946746fcdd6e2d63adb",
+    "snapshotSha256": "ba2920d7a5ff0803f1f4e2faa166e0fb3adb82f4c95993a0032e1e45c42e7b49",
     "review": {
       "status": "unsupported",
       "humanReviewIds": [
@@ -352,7 +352,26 @@
             11,
             "関連科目選択"
           ]
-        ]
+        ],
+        "compulsoryCourseIds": {
+          "ファーストイヤーセミナー": [
+            "1114102",
+            "1114202"
+          ],
+          "学問への誘い": [
+            "1227411",
+            "1227421"
+          ],
+          "有機化学専門実験": [
+            "FE13313"
+          ],
+          "無機・分析化学専門実験": [
+            "FE13133"
+          ],
+          "物理化学専門実験": [
+            "FE13273"
+          ]
+        }
       }
     }
   }

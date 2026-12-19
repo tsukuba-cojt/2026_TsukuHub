@@ -26,8 +26,8 @@
       "label": "知識科学主専攻"
     },
     "requirementId": "klis-ksc-23",
-    "ruleSemanticSha256": "d5f39b18e446e687e908db276fbc1f0945722838889d0973e8e61b2624078af5",
-    "snapshotSha256": "c25037a4026226b05ceb61d0cd78dc6292726fe2c4472cdd43a70638094ccc41",
+    "ruleSemanticSha256": "26c4f91e395784d57935ff9f5024c387f9cf856b4114d78dab669529a2ac91d1",
+    "snapshotSha256": "a485a0839fe0e51997fef75b5bd39bfa657912fdacbcc5a454d8703b499a487e",
     "review": {
       "status": "unsupported",
       "humanReviewIds": [
@@ -197,7 +197,23 @@
             26,
             "関連科目選択"
           ]
-        ]
+        ],
+        "compulsoryCourseIds": {
+          "ファーストイヤーセミナー": [
+            "1120102",
+            "1120202"
+          ],
+          "学問への誘い": [
+            "1227631",
+            "1227641"
+          ],
+          "知識科学実習A": [
+            "GE60113"
+          ],
+          "知識科学実習B": [
+            "GE60123"
+          ]
+        }
       }
     }
   }

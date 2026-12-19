@@ -26,8 +26,8 @@
       "label": "経営工学主専攻"
     },
     "requirementId": "policy-engineering-23",
-    "ruleSemanticSha256": "c1dd43a29f1fdf7a65613c113a1f3261497f66fb5a433da17def032966a13ed7",
-    "snapshotSha256": "d04bba4d3614cc4d5541eeeacfc8371b512bc77262665064a25c023645bcad3e",
+    "ruleSemanticSha256": "d3f594d7c617c17a1bd189c205851ce8d420a8ca0486ee8428ec420ceff70926",
+    "snapshotSha256": "90aa3fad2a0b92a40f46faf7366e2cd8888a8004090ea843f4ae8bea7df36032",
     "review": {
       "status": "unsupported",
       "humanReviewIds": [
@@ -273,7 +273,30 @@
             20,
             "関連科目選択"
           ]
-        ]
+        ],
+        "compulsoryCourseIds": {
+          "ファーストイヤーセミナー": [
+            "1117102",
+            "1117202",
+            "1117302",
+            "1117402"
+          ],
+          "問題発見と解決": [
+            "FH35012"
+          ],
+          "学問への誘い": [
+            "1227511",
+            "1227521",
+            "1227531",
+            "1227541"
+          ],
+          "社会工学演習": [
+            "FH60012"
+          ],
+          "社会工学英語": [
+            "FH60341"
+          ]
+        }
       }
     }
   }

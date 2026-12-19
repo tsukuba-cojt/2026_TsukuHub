@@ -26,8 +26,8 @@
       "label": "応用物理主専攻"
     },
     "requirementId": "applied-physics-24",
-    "ruleSemanticSha256": "9489b6bd5c7d613bbd161aeb7a1b638fc4eadfcfe4a0d19f9e52d22c851de46e",
-    "snapshotSha256": "9216ba2d862603fb6b18ca21b51268397f8ad5e571ce4d446594fa31619a09cd",
+    "ruleSemanticSha256": "480a3027c42f2bb005bd110701c3ec4517a728b05b487f6fcc4f62a68f0d2fd9",
+    "snapshotSha256": "92ea8f8453b072f89258f39fd2f703135aa1d6d3e6993a7b16f14fcddf9feee6",
     "review": {
       "status": "unsupported",
       "humanReviewIds": [
@@ -299,7 +299,19 @@
             16,
             "関連科目選択"
           ]
-        ]
+        ],
+        "compulsoryCourseIds": {
+          "ファーストイヤーセミナー": [
+            "1115102",
+            "1115202",
+            "1115302"
+          ],
+          "学問への誘い": [
+            "1227431",
+            "1227441",
+            "1227451"
+          ]
+        }
       }
     }
   }

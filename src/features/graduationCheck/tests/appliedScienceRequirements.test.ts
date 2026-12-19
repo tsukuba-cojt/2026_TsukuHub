@@ -10,7 +10,7 @@ const basics = appliedBasicCourses.map(({ name, units, codes }) => course(codes[
 const required = (digit: number) => [course("FF19401", "基礎実験学", 1), course(`FF${digit}0113`, "専攻実験A", 2), course(`FF${digit}0133`, "専攻実験B", 2),
   course(`FF${digit}9928`, "卒業研究A", 4), course(`FF${digit}9948`, "卒業研究B", 4),
   ...appliedFoundationCourses.map(({ name, units, codes }) => course(codes[0], name, units)),
-  course("1100011", "ファーストイヤーセミナー", 1), course("1100021", "学問への誘い", 1), course("2100011", "体育", 3), course("31H0011", "英語", 4), course("6100011", "情報", 4)];
+  course("1115102", "ファーストイヤーセミナー", 1), course("1227431", "学問への誘い", 1), course("2100011", "体育", 3), course("31H0011", "英語", 4), course("6100011", "情報", 4)];
 
 test("全16運用先で66→49・基礎必修17→選択を分離し、同じ24版を2026まで共用する", () => {
   for (const major of majors) for (const year of [2023, 2024, 2025, 2026]) {

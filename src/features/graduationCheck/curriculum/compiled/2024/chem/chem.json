@@ -26,8 +26,8 @@
       "label": "化学"
     },
     "requirementId": "chem-24",
-    "ruleSemanticSha256": "7477cbd7bb2d6872fb6475aa618410365b1585e075cb036e025e1a7bc624ec2b",
-    "snapshotSha256": "8db51fb647a40917410d24a850dcfcd756914228c37351f4c2357186c68fbf8b",
+    "ruleSemanticSha256": "ea5b6b180cd6950e6a8cc822b784f0fdfea8d0295929df0f89cac6fa4fcd70ef",
+    "snapshotSha256": "c54a489a5c00ede13079abf76daf2f36a34af5bc6e7e60a093330376e81ba86d",
     "review": {
       "status": "unsupported",
       "humanReviewIds": [
@@ -369,7 +369,17 @@
             11,
             "関連科目選択"
           ]
-        ]
+        ],
+        "compulsoryCourseIds": {
+          "ファーストイヤーセミナー": [
+            "1114102",
+            "1114202"
+          ],
+          "学問への誘い": [
+            "1227411",
+            "1227421"
+          ]
+        }
       }
     }
   }

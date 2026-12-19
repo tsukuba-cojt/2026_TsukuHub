@@ -26,8 +26,8 @@
       "label": "物性工学主専攻"
     },
     "requirementId": "applied-materials-23",
-    "ruleSemanticSha256": "7b243f46f5aabef950a14177191ad82b774d36455634c642fcfca633f7e29b4f",
-    "snapshotSha256": "c221801135785511e564f2f96108bc5e64dcea31ac815246b00080ec58ded985",
+    "ruleSemanticSha256": "d10f0e7f370319f2825ed6d04fb93a474c1fde4baf999782474357b506b251d6",
+    "snapshotSha256": "e101fa50b1ccd14b8eb00d4f38486aba9a2f4a978ed96e6482eeab657a7494c7",
     "review": {
       "status": "unsupported",
       "humanReviewIds": [
@@ -273,7 +273,19 @@
             16,
             "関連科目選択"
           ]
-        ]
+        ],
+        "compulsoryCourseIds": {
+          "ファーストイヤーセミナー": [
+            "1115102",
+            "1115202",
+            "1115302"
+          ],
+          "学問への誘い": [
+            "1227431",
+            "1227441",
+            "1227451"
+          ]
+        }
       }
     }
   }

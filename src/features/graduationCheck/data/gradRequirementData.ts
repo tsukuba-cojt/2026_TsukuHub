@@ -19,6 +19,7 @@
  */
 
 import type { GradRequirementTable } from "../types";
+import verifiedCompulsoryIds from "./compulsoryIds.json";
 import { appliedScienceRequirements } from "./requirements/appliedScience";
 import { chemistryRequirements } from "./requirements/chemistry";
 import { coinsRequirements } from "./requirements/coins";
@@ -1265,3 +1266,20 @@ export const gradRequirementData: GradRequirementTable = {
   ...humanitiesSocialRequirements,
   ...humanHealthArtsRequirements,
 };
+
+// 学類・専攻・入学年度で選んだルールに、確認済みの番号だけを補う。
+for (const [key, verified] of Object.entries(verifiedCompulsoryIds)) {
+  const id = key as keyof GradRequirementTable;
+  const requirement = gradRequirementData[id];
+  gradRequirementData[id] = {
+    ...requirement,
+    courses: {
+      ...requirement.courses,
+      ...verified,
+      compulsoryCourseIds: {
+        ...verified.compulsoryCourseIds,
+        ...requirement.courses.compulsoryCourseIds,
+      },
+    },
+  };
+}

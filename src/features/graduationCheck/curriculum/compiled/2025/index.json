@@ -7,343 +7,343 @@
       "fileName": "applied-science/applied-electron.json",
       "requirementId": "applied-electron-24",
       "publishable": false,
-      "sha256": "79fd59dc57f304fabd1e4c301e4e3c41d065ac0babdf0f9bdc103e4c30be9968"
+      "sha256": "5b75d560e0015b346b8bd4a65b8993c3f0e1724044c938a948d0e848a5a807ce"
     },
     {
       "snapshotId": "applied-science/applied-materials/2025",
       "fileName": "applied-science/applied-materials.json",
       "requirementId": "applied-materials-24",
       "publishable": false,
-      "sha256": "22192dae1046e07ac31b8c6eafc2aca921ddaf843e696577ea6a21df7fa9924d"
+      "sha256": "591fa67a6b2d23ea553c36233e3a6080e985c4c31199b68e117b1e28347df557"
     },
     {
       "snapshotId": "applied-science/applied-molecule/2025",
       "fileName": "applied-science/applied-molecule.json",
       "requirementId": "applied-molecule-24",
       "publishable": false,
-      "sha256": "0d3d0e29e696ec4dd0d106ca86d972716addaa577665b8747dd55748cffc06af"
+      "sha256": "f837ea25d9574adabe6db7d2bd8d805b63ce2e55b3071d3262f1ff408c7d6215"
     },
     {
       "snapshotId": "applied-science/applied-physics/2025",
       "fileName": "applied-science/applied-physics.json",
       "requirementId": "applied-physics-24",
       "publishable": false,
-      "sha256": "8908dcf49844f484fd29fc4fa7334624790e39f324973f205dc900b5c81b7f17"
+      "sha256": "574d15f40f6660ab071f69b8259133218d96b16feed0124ea1277856971f0f6c"
     },
     {
       "snapshotId": "art/art-studies/2025",
       "fileName": "art/art-studies.json",
       "requirementId": "art-studies-22",
       "publishable": false,
-      "sha256": "3b9fead52f715a0dc9f3093726ce1283231f9844af4c70be995cb33fc3872ff8"
+      "sha256": "195bb663f6e082fa05cff6e841b15ce03e0aa4f53cb6f602edf9ca9c0b676d60"
     },
     {
       "snapshotId": "art/japanese-art/2025",
       "fileName": "art/japanese-art.json",
       "requirementId": "japanese-art-22",
       "publishable": false,
-      "sha256": "507a040820098c725c41ffc3a6b6e6d8a0e5cf972a525b42f6a1e228a219a18e"
+      "sha256": "289456f2ae1653055da6ebbdca8c36562fbc988ee918f564af558590fa64fa74"
     },
     {
       "snapshotId": "biology/biology/2025",
       "fileName": "biology/biology.json",
       "requirementId": "biology-24",
       "publishable": false,
-      "sha256": "5d0fb24f40ce640c83acfd3c3adb26e4a369660a06a14db7de48b364e9a4ca18"
+      "sha256": "07955308509f3d4525703fe014ba12b10b4d664051eacce963f1dd56ea6c2dc1"
     },
     {
       "snapshotId": "bioresources/bioresources-interdisciplinary/2025",
       "fileName": "bioresources/bioresources-interdisciplinary.json",
       "requirementId": "bioresources-interdisciplinary-25",
       "publishable": false,
-      "sha256": "58b85b535ceb19bfe081565c553a56999565cf3a6c3b9131f1879655896fc7e3"
+      "sha256": "1a7af317bbf9eed7ff105e106345f998c9cec1a61bdf7a7e7e708032cd0fa781"
     },
     {
       "snapshotId": "bioresources/bioresources/2025",
       "fileName": "bioresources/bioresources.json",
       "requirementId": "bioresources-25",
       "publishable": false,
-      "sha256": "6d1fe8d20782e576082bd657c38efed28d4d256f246729efa9be7a84bfcba203"
+      "sha256": "55ced9e7d12ae0c21a8103ff59ea625d9e55ff616b78baf840b0e1f5472de14f"
     },
     {
       "snapshotId": "chem/chem/2025",
       "fileName": "chem/chem.json",
       "requirementId": "chem-25",
       "publishable": false,
-      "sha256": "32a6cbd6a09e79d384785fe7ca0799f787c79020131e52c2d1ff842adab824b4"
+      "sha256": "c1a66f63325d05e1c12b0a1e82fff7cbfbec49205f8170edd66415b3eec9a142"
     },
     {
       "snapshotId": "coins/coins-im/2025",
       "fileName": "coins/coins-im.json",
       "requirementId": "coins-im-23",
       "publishable": false,
-      "sha256": "38d21233107865553ff4962b299f600df009387074ecc81d4d71e31309ea6a85"
+      "sha256": "1db8b33eea28e5ce0e64adb9efd3a57a83ff530a2d21ce9793686a98a502d132"
     },
     {
       "snapshotId": "coins/coins-is/2025",
       "fileName": "coins/coins-is.json",
       "requirementId": "coins-is-23",
       "publishable": false,
-      "sha256": "8857c9ee165cb6a91928dde8bdb41e23a9a784a17a6b2811fad99c68e8a7e4e2"
+      "sha256": "c28a7118e120a76ff319cd88fde80e030df2f90658060fe70547e2b49969ac1f"
     },
     {
       "snapshotId": "coins/coins-ss/2025",
       "fileName": "coins/coins-ss.json",
       "requirementId": "coins-ss-23",
       "publishable": false,
-      "sha256": "84385fbe9e57d79df6b750b2588d474c3c2b110ab49a8097c7babe8bdab97d44"
+      "sha256": "109fa444e8dcf668ffb20ccade8ebda881d9a119075e77c78e0837212e6bf21a"
     },
     {
       "snapshotId": "comparative-culture/comparative-culture/2025",
       "fileName": "comparative-culture/comparative-culture.json",
       "requirementId": "comparative-culture-23",
       "publishable": false,
-      "sha256": "a0eae843a6f0ce526c095d359b2fc325f7969d64fa582fceb23a01ae86dd4924"
+      "sha256": "52d4f0075a2002318a86bfcab08501c1c12626017bb5bf39d92997d419f21f1a"
     },
     {
       "snapshotId": "disability/disability/2025",
       "fileName": "disability/disability.json",
-      "requirementId": "disability-23",
+      "requirementId": "disability-25",
       "publishable": false,
-      "sha256": "68527bb4c58b0b8cd0c56c1fe606f2607b793f749f2e379d2b9d5e00467f87cf"
+      "sha256": "28794e916f5fd39851ae2c43764654d1fa6f505a3917a9cf74fba3339bc5675d"
     },
     {
       "snapshotId": "earth/earth-environment/2025",
       "fileName": "earth/earth-environment.json",
       "requirementId": "earth-environment-25",
       "publishable": false,
-      "sha256": "f221071f70cad406c7a22428c7d287305c1d436ec7ca4aea5b5da2fe5ab33917"
+      "sha256": "ea71ce309cc815015e5a61b649f54b07cf5566b9e526fc32c3d28641f6355619"
     },
     {
       "snapshotId": "earth/earth-evolution/2025",
       "fileName": "earth/earth-evolution.json",
       "requirementId": "earth-evolution-26",
       "publishable": false,
-      "sha256": "1d3e2db861bed7fce992e6a1149788b6bf473f8d0957889995baa8c9b883637b"
+      "sha256": "5fa692789a97f5dda6afb180b1e946062a81349d234881ee7630a75b8b42b7f6"
     },
     {
       "snapshotId": "earth/earth-interdisciplinary/2025",
       "fileName": "earth/earth-interdisciplinary.json",
       "requirementId": "earth-interdisciplinary-24",
       "publishable": false,
-      "sha256": "2f103db59b1166fde19f551c92e540eee196a0d19e761299b46f37067316446a"
+      "sha256": "fa8d07100a76ab9d169b6eb4ebce71d06756c56496e18f085a8fdbbbc8986edf"
     },
     {
       "snapshotId": "education/education/2025",
       "fileName": "education/education.json",
       "requirementId": "education-23",
       "publishable": false,
-      "sha256": "366e66ced0318bf9bb226ea340089e734dea2e3e66bc47dfa9e28f5995ad1f84"
+      "sha256": "676053a93d3162bbad08f713ba7408880dadd503aa0741aeae39fcb712ca6bdc"
     },
     {
       "snapshotId": "esys/esys-eme/2025",
       "fileName": "esys/esys-eme.json",
       "requirementId": "esys-eme-24",
       "publishable": false,
-      "sha256": "c8604151a19824127caa72da6d0c1ee7e3b4b5ff4445f29b7ab6a328cee23f13"
+      "sha256": "69ca53ccb4412fa3024821c1d0ac35939eeb0389f1e4e791d3e3c58ce05d714f"
     },
     {
       "snapshotId": "esys/esys-ies/2025",
       "fileName": "esys/esys-ies.json",
       "requirementId": "esys-ies-24",
       "publishable": false,
-      "sha256": "e1a0fa7d429bfd0a490cdada0bfd24c6ba0d6a728d3cf3324b9f9fc8cf084859"
+      "sha256": "12c933734338ea4537d72f47a3935d1447c84b940a84f40426a33610600991dc"
     },
     {
       "snapshotId": "humanities/humanities-archaeology/2025",
       "fileName": "humanities/humanities-archaeology.json",
       "requirementId": "humanities-archaeology-25",
       "publishable": false,
-      "sha256": "4bac94a2ad4c7e51f1bc3e951106321affe0545fac7a729d4af4578cd02a392f"
+      "sha256": "2523a8bb5b249f7c6d53b8ed664bc648e8aa3d404b762072fe94e9390364128d"
     },
     {
       "snapshotId": "humanities/humanities-history/2025",
       "fileName": "humanities/humanities-history.json",
       "requirementId": "humanities-history-25",
       "publishable": false,
-      "sha256": "17c7c6ddd9318bde2200ed14d287d5e0b55a9caba68b13969ee68ed290b72bd4"
+      "sha256": "2551ee7f11b1d24c1263ac7f840fad647490b6bb402521b736e40ad9d0ead9d7"
     },
     {
       "snapshotId": "humanities/humanities-linguistics/2025",
       "fileName": "humanities/humanities-linguistics.json",
       "requirementId": "humanities-linguistics-25",
       "publishable": false,
-      "sha256": "edbeea531ba5cefbf0de21b3315513338e7c0b9c6cfa414553bcd64bc07893ca"
+      "sha256": "9eb2d8a4074a13e48bbdd9669177ae79fb610723ae7de578d64cc940fe05c1ce"
     },
     {
       "snapshotId": "humanities/humanities-philosophy/2025",
       "fileName": "humanities/humanities-philosophy.json",
       "requirementId": "humanities-philosophy-25",
       "publishable": false,
-      "sha256": "b84ccc852d885102b94c95117dd78fdbc91f9ca33252d498ee72113287dc75cc"
+      "sha256": "48e70b13fb1c81f58d05280dad928002df2d13046d84b2cf01bed2ac1c59feb8"
     },
     {
       "snapshotId": "international/international-development/2025",
       "fileName": "international/international-development.json",
       "requirementId": "international-development-23",
       "publishable": false,
-      "sha256": "39d38748f6e7b72c750bb9362ab1b2a38eadd71f5034b37009fd35c76b7e8276"
+      "sha256": "41967682400cb73f6b8d280c927c68e9ddcb1b0d4f13c08917dab28c0343c1dc"
     },
     {
       "snapshotId": "international/international-relations/2025",
       "fileName": "international/international-relations.json",
       "requirementId": "international-relations-23",
       "publishable": false,
-      "sha256": "1612177c9058f6edd73d170e9ebcb05454f7de816047bbd11e24e5c0b58ee6c6"
+      "sha256": "a6e368cdfcab51d8c072995100315cf7b583d102d98e337dbb15c9a273690ea1"
     },
     {
       "snapshotId": "japanese-culture/japanese-culture/2025",
       "fileName": "japanese-culture/japanese-culture.json",
       "requirementId": "japanese-culture-23",
       "publishable": false,
-      "sha256": "d34a9cacff1c7cdfa2cb35fa7a567c5c00c0a4b308df2ba6c0e695f3c64fe054"
+      "sha256": "94045a3ca43ecda61254adeb77f781d98aca496cad77d6de4f59fec9f2569939"
     },
     {
       "snapshotId": "klis/klis-irm/2025",
       "fileName": "klis/klis-irm.json",
       "requirementId": "klis-irm-23",
       "publishable": false,
-      "sha256": "b6746fd28735abd31118dfcde6e68dae4600638f345356943f3e324a74bc68ab"
+      "sha256": "8e8a98f47ce3e2dd4823249667421eaf4e37376e397204a2e396e6b7018f907e"
     },
     {
       "snapshotId": "klis/klis-kis/2025",
       "fileName": "klis/klis-kis.json",
       "requirementId": "klis-kis-23",
       "publishable": false,
-      "sha256": "0886a75cb7a0f1c46a43f2a04d8b1caf40c2d85be6bf2f088035dcb39c8e76fd"
+      "sha256": "00cb47a5e78adfb9b06a3b35fb2df25f2f9a9c2239a254b0404ba8382bcd1aee"
     },
     {
       "snapshotId": "klis/klis-ksc/2025",
       "fileName": "klis/klis-ksc.json",
       "requirementId": "klis-ksc-23",
       "publishable": false,
-      "sha256": "5da72c12b1a89b58fd475aeed556fa78179c7590162bf9793ffa46713191cc1f"
+      "sha256": "519d07b9996240cf6d083c8dc81821dcd92ce7ae0f99277a9babed5b3c1d759c"
     },
     {
       "snapshotId": "mast/mast/2025",
       "fileName": "mast/mast.json",
       "requirementId": "mast-25",
       "publishable": false,
-      "sha256": "377f6168349564380db7d29e77cb511d3131b11b5617f4cc35b867e5116f945f"
+      "sha256": "a9f42f6be112d89b74bb61377ea6d149fc3187dbd4f2f6b0f2c0799ee799acef"
     },
     {
       "snapshotId": "math/math/2025",
       "fileName": "math/math.json",
       "requirementId": "math-24",
       "publishable": false,
-      "sha256": "ac0cc2cac8fe1266880fec1a4916464cd94c939b6d57a14b7f89b237b9e81c14"
+      "sha256": "f367c61f0001e50ffa6c522695ebf2083e13210e9b302c09f371d393c911081e"
     },
     {
       "snapshotId": "medical-science/international-medical-science/2025",
       "fileName": "medical-science/international-medical-science.json",
       "requirementId": "international-medical-science-25",
       "publishable": false,
-      "sha256": "1054e4bda5651e09d7840eba8713e6bde357d6e738ec6b1a700174686ce0d8c3"
+      "sha256": "54ab8d31e7a2644e0ced07135ec5b9940c888ae52cdc433c0aa41c7ffe73f1a6"
     },
     {
       "snapshotId": "medical-science/medical-science/2025",
       "fileName": "medical-science/medical-science.json",
       "requirementId": "medical-science-25",
       "publishable": false,
-      "sha256": "03af2a438957c02081056f57d4482991fb3cb753038f7fd9302eff49d7473a31"
+      "sha256": "85641d522270ae4a0ce4db627a61a4a5fcb6348546ea52e8d3a7c10dea16c611"
     },
     {
       "snapshotId": "medicine/medicine/2025",
       "fileName": "medicine/medicine.json",
       "requirementId": "medicine-22",
       "publishable": false,
-      "sha256": "ecb3c8fdb6fb72771dcd5e7de8edc3754ad9cdcdee181a125b1068c8d1ec6032"
+      "sha256": "73c2ffb388c57bcc817c798719be9cf6a57e9757492e75e325eade297b4043a0"
     },
     {
       "snapshotId": "medicine/new-medicine/2025",
       "fileName": "medicine/new-medicine.json",
       "requirementId": "new-medicine-22",
       "publishable": false,
-      "sha256": "a091c871d606853ae1690e56df62399a9fa2a104e91e1690a8fc5022e4f15d2b"
+      "sha256": "01eef39eb6dc22d0ea7de69085ff3215714de8f283c490a015d3c33e82f7e856"
     },
     {
       "snapshotId": "nursing/nursing/2025",
       "fileName": "nursing/nursing.json",
       "requirementId": "nursing-25",
       "publishable": false,
-      "sha256": "898191bcbce5a5e5a1711e97210cb4f230e892b9d0b782a9838a9dbd8ca63126"
+      "sha256": "5a7442361cd809a5a7717c70088ee2ef8871d53084cdf2b13fed73ebbd2cf5c2"
     },
     {
       "snapshotId": "nursing/public-health-nursing/2025",
       "fileName": "nursing/public-health-nursing.json",
       "requirementId": "public-health-nursing-25",
       "publishable": false,
-      "sha256": "3bb6e08487970c6e7a77d06752e8cf8655d573ca79159555acb072457c7b9895"
+      "sha256": "9874ebefe0a7276a536872445c09ce8a94509d3717c5666b6e3087676528951d"
     },
     {
       "snapshotId": "physical-education/physical-education/2025",
       "fileName": "physical-education/physical-education.json",
       "requirementId": "physical-education-22",
       "publishable": false,
-      "sha256": "59a3c806ac6785b229a1130d28e9dcab242a92132544c1af69e47f227ef9fcbf"
+      "sha256": "d655085d280a70d2c36add319bac2f261a8cf9164276549674b00c72f7edb803"
     },
     {
       "snapshotId": "physics/physics/2025",
       "fileName": "physics/physics.json",
       "requirementId": "physics-25",
       "publishable": false,
-      "sha256": "dadeb54dc06dda538d2947e0b2030636f02cac0d80a210e050ccc6485d3e6c50"
+      "sha256": "1cd27faeae1483184cc30e81c9ed7fcdb84be53ddb3afb87b92cbb89df1cc910"
     },
     {
       "snapshotId": "policy/policy-economics/2025",
       "fileName": "policy/policy-economics.json",
       "requirementId": "policy-economics-23",
       "publishable": false,
-      "sha256": "264b2685c059f880bb91b222ffb0f8087b550306c565b24835e095ed7e142c43"
+      "sha256": "990d42579625e0696dc8fc2380a23bfb8d812280cff5e8efaa90d9cf06d6cfbc"
     },
     {
       "snapshotId": "policy/policy-engineering/2025",
       "fileName": "policy/policy-engineering.json",
       "requirementId": "policy-engineering-23",
       "publishable": false,
-      "sha256": "f4e335911f509f2db8d72a816937ba47b715ad61ab6b8f10b42cedd21064bd1a"
+      "sha256": "d799736ec5a798f7af06ddd457b061bd6fac302046dfa87c7c9ebdfd946401f8"
     },
     {
       "snapshotId": "policy/policy-urban/2025",
       "fileName": "policy/policy-urban.json",
       "requirementId": "policy-urban-23",
       "publishable": false,
-      "sha256": "223ec44576084bb3cfbd54608955eba73f4f6ed79b666f2fe25a332c721fa615"
+      "sha256": "857ce87f2a198016536d61ea604cc5442c7a730bf1ee0e8a252d854ce2588628"
     },
     {
       "snapshotId": "psychology/psychology/2025",
       "fileName": "psychology/psychology.json",
       "requirementId": "psychology-23",
       "publishable": false,
-      "sha256": "4b6faf6229e6440bb5e8fc856fe7b4fd9b2e4450cf5aae08b0de2d795ced5bf4"
+      "sha256": "b840fabc7aa0320fbf870880aac736981c35d5f0a1e5c190b3f9fc836aa199ca"
     },
     {
       "snapshotId": "social/social-economics/2025",
       "fileName": "social/social-economics.json",
       "requirementId": "social-economics-24",
       "publishable": false,
-      "sha256": "569b223806003ba542e975a4acbe46f1730ab87fecee5963d65014419b12304c"
+      "sha256": "40fe34e7c38136b8d5f9851c6a899472d766e69ea3616195c4eb698e2e3af99c"
     },
     {
       "snapshotId": "social/social-law/2025",
       "fileName": "social/social-law.json",
       "requirementId": "social-law-24",
       "publishable": false,
-      "sha256": "12155d6948a45fe177f25a49b81597b44822ba49c4a4f1e70ce8ac7377103763"
+      "sha256": "39edb7e74b7bb737384bc274d326f9855a0e84e12f5079670d7b2d9ee5c35acd"
     },
     {
       "snapshotId": "social/social-politics/2025",
       "fileName": "social/social-politics.json",
       "requirementId": "social-politics-24",
       "publishable": false,
-      "sha256": "09e4a69ae4cbddea3b5c1d9300028e12513dbe8ba0de2e74f7acabc0377b75a7"
+      "sha256": "5b511be7b2ad437056288efacf5a42e28039bddd6417d7a00643a093575e1ddb"
     },
     {
       "snapshotId": "social/social-sociology/2025",
       "fileName": "social/social-sociology.json",
       "requirementId": "social-sociology-24",
       "publishable": false,
-      "sha256": "dee5556768a56b314bbfe7ec8aed61cf2919c5e4d38ceb27113e443a4bdfb9a3"
+      "sha256": "b4eb9b5cc38cd25d038e35881d1abce4a418a3282bb1a28e664216e23be33bb2"
     }
   ]
 }

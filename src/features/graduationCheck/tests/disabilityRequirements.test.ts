@@ -69,7 +69,7 @@ describe("障害科学類の監査", () => {
   test("運用対象の2023〜2026を解決し、5分類の下限と共通40単位上限を維持する", () => {
     for (const year of [2023, 2024, 2025, 2026]) {
       const id = resolveRequirementId("disability", "disability", year)!;
-      expect(id).toBe(year === 2022 ? "disability-22" : "disability-23");
+      expect(id).toBe(year >= 2025 ? "disability-25" : "disability-23");
       const report = checkGraduation([course("1200011", "学士基盤", 1), course("4000001", "芸術", 40)], id);
       expect(report.categories.map((item) => item.requiredUnits)).toEqual([46, 32, 0, 1, 6]);
       expect(report.summary.requiredUnits).toBe(124);

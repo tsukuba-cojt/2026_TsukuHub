@@ -26,8 +26,8 @@
       "label": "国際関係学主専攻"
     },
     "requirementId": "international-relations-23",
-    "ruleSemanticSha256": "cdbcd4f314af405bc09efe8ddbd5ea65f75c8e3d87b8db82ae23780d18a0cc0e",
-    "snapshotSha256": "fd52d3d60a83fe66f65626de95576373a893ac82f845aa55a1b2060c1815ae0b",
+    "ruleSemanticSha256": "d5b25fa856e9a6e55b71d2d00a9f7e4e32d664d5ff6cbb7a1be1f8a59aa9d65c",
+    "snapshotSha256": "f1d497cba539a36aa64aea2028153c0f6c26d19c280de9208a3656641becc036",
     "review": {
       "status": "needs_review",
       "humanReviewIds": [
@@ -244,7 +244,21 @@
             35,
             "関連科目選択"
           ]
-        ]
+        ],
+        "compulsoryCourseIds": {
+          "ファーストイヤーセミナー": [
+            "1105102",
+            "1105202"
+          ],
+          "卒業論文": [
+            "BC14908",
+            "BC14918"
+          ],
+          "学問への誘い": [
+            "1227171",
+            "1227181"
+          ]
+        }
       }
     }
   }

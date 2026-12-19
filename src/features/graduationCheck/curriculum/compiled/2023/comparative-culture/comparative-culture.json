@@ -26,8 +26,8 @@
       "label": "比較文化主専攻"
     },
     "requirementId": "comparative-culture-23",
-    "ruleSemanticSha256": "96323f49820a9cca8133757470b2ef18dc83dc6072e5626fb144e8374d604c08",
-    "snapshotSha256": "be891c1397628487a1fc7fd3e3b84f5f24bb17ccc53e70a59f45da6eece9c21a",
+    "ruleSemanticSha256": "121fca385f8bf3eed354edc9438ff94b13dac66f494bb9d3b773b28a8755a6e5",
+    "snapshotSha256": "f77e3a4ba752acf0e8546ac1ba30e19e6d19cc0174ffe3f77afbde96721dac4d",
     "review": {
       "status": "unsupported",
       "humanReviewIds": [
@@ -267,7 +267,27 @@
             38,
             "関連科目選択"
           ]
-        ]
+        ],
+        "compulsoryCourseIds": {
+          "ファーストイヤーセミナー": [
+            "1102102",
+            "1102202",
+            "1102302"
+          ],
+          "卒業論文": [
+            "AC70028",
+            "AC70038"
+          ],
+          "卒業論文演習": [
+            "AC70002",
+            "AC70012"
+          ],
+          "学問への誘い": [
+            "1227071",
+            "1227081",
+            "1227091"
+          ]
+        }
       }
     }
   }

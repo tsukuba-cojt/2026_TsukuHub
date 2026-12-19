@@ -26,8 +26,8 @@
       "label": "地球環境学主専攻"
     },
     "requirementId": "earth-environment-23",
-    "ruleSemanticSha256": "4b4df4acf497f9d01f7182902a20b2bb7d892af8e70b8ca9b7758c416f571801",
-    "snapshotSha256": "6c2b662112422fbd96d09a5523640c8a8bf6f48c319fb95c7264959404f8a11e",
+    "ruleSemanticSha256": "641a939f8c437eeb8aa9085c745a20550233507524df01c032254ce47e79db21",
+    "snapshotSha256": "12085df3fc4a84a83af4cfe9dfad162d4cb8dc75f1efcbdb92accbea43827b35",
     "review": {
       "status": "unsupported",
       "humanReviewIds": [
@@ -389,7 +389,17 @@
             32,
             "関連科目選択"
           ]
-        ]
+        ],
+        "compulsoryCourseIds": {
+          "ファーストイヤーセミナー": [
+            "1111102",
+            "1111202"
+          ],
+          "学問への誘い": [
+            "1227351",
+            "1227361"
+          ]
+        }
       }
     }
   }

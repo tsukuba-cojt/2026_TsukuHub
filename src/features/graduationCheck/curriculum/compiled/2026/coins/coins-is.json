@@ -26,8 +26,8 @@
       "label": "情報システム主専攻"
     },
     "requirementId": "coins-is-26",
-    "ruleSemanticSha256": "73e5159ff26e97d4ac61e3fd19475313343881d3942cf31a1212b91d7856ffa5",
-    "snapshotSha256": "1081aa1b0b44d03c335cf569e71092dcf7b8a3ace0ed66cc75ac6ef492e533ad",
+    "ruleSemanticSha256": "195c0867d9e3a14c11c349ccdaf1b8cb85db22a58dd33cac23780d448f770afa",
+    "snapshotSha256": "df992f882d0da1eb28de47df3431c846a97fd52e92b6a5dce6fd9e02c1977cb5",
     "review": {
       "status": "unsupported",
       "humanReviewIds": [
@@ -259,7 +259,39 @@
             10,
             "関連科目選択"
           ]
-        ]
+        ],
+        "compulsoryCourseIds": {
+          "データ構造とアルゴリズム": [
+            "GB11931"
+          ],
+          "ファーストイヤーセミナー": [
+            "1118102",
+            "1118202",
+            "1118302",
+            "1118402"
+          ],
+          "学問への誘い": [
+            "1227571",
+            "1227581",
+            "1227591",
+            "1227601"
+          ],
+          "専門英語基礎": [
+            "GB19061"
+          ],
+          "情報システム実験A": [
+            "GB36403"
+          ],
+          "情報システム実験B": [
+            "GB36503"
+          ],
+          "論理回路": [
+            "GB10804"
+          ],
+          "論理回路演習": [
+            "GB12017"
+          ]
+        }
       }
     }
   }

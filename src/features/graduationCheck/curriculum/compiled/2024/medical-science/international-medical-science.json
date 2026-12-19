@@ -26,8 +26,8 @@
       "label": "国際医療科学主専攻"
     },
     "requirementId": "international-medical-science-24",
-    "ruleSemanticSha256": "7a27445e4fabd6decfcc2bae59c9ed41367ba274b72f30f55e056c584271965c",
-    "snapshotSha256": "d268e2073a47720e996ede97c3a0a89a3b8a45f0bd97d853fa82a66a8dbdd399",
+    "ruleSemanticSha256": "5df18db283b49d3fe246cbc13676d0ab09bca8b7e0ecdde3d1e87b93be3c11a3",
+    "snapshotSha256": "25c8bd47ef9b419f79e49bd1185efb93136b7e8ddc63c8c174e96b925e2a3509",
     "review": {
       "status": "needs_review",
       "humanReviewIds": [
@@ -50,7 +50,8 @@
       "courses": {
         "compulsory": [
           "健幸医科学グループワーク",
-          "医療科学概論",
+          "医科学専門語学 I",
+          "医科学専門語学 II",
           "医療科学特論I",
           "医療科学特論II",
           "医科学演習",
@@ -131,7 +132,8 @@
               ],
               "excludeCourseNames": [
                 "健幸医科学グループワーク",
-                "医療科学概論",
+                "医科学専門語学 I",
+                "医科学専門語学 II",
                 "医療科学特論I",
                 "医療科学特論II",
                 "医科学演習",
@@ -265,7 +267,42 @@
             6,
             "関連科目選択"
           ]
-        ]
+        ],
+        "compulsoryCourseIds": {
+          "ファーストイヤーセミナー": [
+            "1123102"
+          ],
+          "健幸医科学グループワーク": [
+            "HE41181"
+          ],
+          "医療科学特論I": [
+            "HE40081"
+          ],
+          "医療科学特論II": [
+            "HE40091"
+          ],
+          "医科学専門語学 I": [
+            "HE40061"
+          ],
+          "医科学専門語学 II": [
+            "HE40071"
+          ],
+          "医科学演習": [
+            "HE40102",
+            "HE40263"
+          ],
+          "卒業研究": [
+            "HE40113",
+            "HE40273"
+          ],
+          "学問への誘い": [
+            "1227901"
+          ],
+          "研究演習": [
+            "HE40112",
+            "HE40272"
+          ]
+        }
       }
     }
   }

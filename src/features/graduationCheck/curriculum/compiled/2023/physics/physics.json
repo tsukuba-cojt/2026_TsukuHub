@@ -26,8 +26,8 @@
       "label": "物理学"
     },
     "requirementId": "physics-23",
-    "ruleSemanticSha256": "700ef236fac1e3e14d8a9c7d8bc31597c2bf9e437438456851d61971921047df",
-    "snapshotSha256": "e81d3993332d804bc2fd56b0861a25e6ff0130904870be736870becabb2f8f07",
+    "ruleSemanticSha256": "d60fc4180bde382be43fbaef0c1bdfbe43a6776ae803b4b65a394e9979f6507d",
+    "snapshotSha256": "2aae8d1fc3fa8e171766c19473253782e702570884f3df6e7e432a91c9d8d355",
     "review": {
       "status": "unsupported",
       "humanReviewIds": [
@@ -350,7 +350,15 @@
             24,
             "関連科目選択"
           ]
-        ]
+        ],
+        "compulsoryCourseIds": {
+          "ファーストイヤーセミナー": [
+            "1113102"
+          ],
+          "学問への誘い": [
+            "1227391"
+          ]
+        }
       }
     }
   }

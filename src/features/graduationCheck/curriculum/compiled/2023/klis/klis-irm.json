@@ -26,8 +26,8 @@
       "label": "情報資源経営主専攻"
     },
     "requirementId": "klis-irm-23",
-    "ruleSemanticSha256": "7eb51423bf685eab8171b992718ee72aa0e045a1f9f731ab907bcaca5bc78f66",
-    "snapshotSha256": "e3fb3b8bcaf7a636b7ead03fd2a032e2680c15b899000c6e63c0282c9f74d967",
+    "ruleSemanticSha256": "eec6d2b359ecbf0e18f5b3d75b11989f4c19496ce8c7b70b1f8ae608ba768aeb",
+    "snapshotSha256": "a0b46de14accce7061e4a9c0ee4aae84c06043f9dea44f7c8c306067eda7d667",
     "review": {
       "status": "unsupported",
       "humanReviewIds": [
@@ -197,7 +197,23 @@
             26,
             "関連科目選択"
           ]
-        ]
+        ],
+        "compulsoryCourseIds": {
+          "ファーストイヤーセミナー": [
+            "1120102",
+            "1120202"
+          ],
+          "学問への誘い": [
+            "1227631",
+            "1227641"
+          ],
+          "情報資源経営実習A": [
+            "GE80113"
+          ],
+          "情報資源経営実習B": [
+            "GE80123"
+          ]
+        }
       }
     }
   }

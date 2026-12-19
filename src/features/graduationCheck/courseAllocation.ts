@@ -10,6 +10,7 @@
 import { checkCompulsory } from "./checkCompulsory";
 import { checkSelect } from "./checkSelect";
 import { categoryByGroup } from "./requirementGroups";
+import type { ExactSelections } from "./selectionIndex";
 import { matchesSelectAllocationRequirement } from "./selectMatcher";
 import type {
   AllocationTrace,
@@ -31,15 +32,18 @@ export const allocateCourses = (
   courses: Course[],
   requirement: GradRequirement,
   studentContext?: GraduationStudentContext,
+  exact?: ExactSelections,
 ): CourseAllocationResult => {
   const { compulsoryResults, remainingCourses } = checkCompulsory(
     courses,
     requirement,
+    exact,
   );
   const { selectResults, leftCourses } = checkSelect(
     remainingCourses,
     requirement,
     studentContext,
+    exact,
   );
   const categories = categoryByGroup(requirement);
 
@@ -71,7 +75,7 @@ export const allocateCourses = (
 
     const selectCandidates = requirement.courses.select.flatMap(
       (rule, ruleIndex) =>
-        matchesSelectAllocationRequirement(
+        exact?.get(course) === rule || matchesSelectAllocationRequirement(
           course,
           rule,
           categories.get(rule[5]),

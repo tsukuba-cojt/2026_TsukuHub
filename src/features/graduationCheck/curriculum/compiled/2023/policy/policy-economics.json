@@ -26,8 +26,8 @@
       "label": "社会経済システム主専攻"
     },
     "requirementId": "policy-economics-23",
-    "ruleSemanticSha256": "394a4fd21fa2eeb0ae04572e005cd322b323ff67ac7e17203ab2d1846705f576",
-    "snapshotSha256": "3ac2d171a2ee9356b0cff3c5c56b3183854faa4f5ad70f24470f8dbff11f8e86",
+    "ruleSemanticSha256": "b2a5adf4b87a7f0f5867417e815f8171847ba59664120a1d5e44c867dd606c14",
+    "snapshotSha256": "b5390b12cd27a0f05a99ea13b2cc4ed0f883b385759c8e063ea4d01720a5bbec",
     "review": {
       "status": "unsupported",
       "humanReviewIds": [
@@ -272,7 +272,27 @@
             20,
             "関連科目選択"
           ]
-        ]
+        ],
+        "compulsoryCourseIds": {
+          "ファーストイヤーセミナー": [
+            "1117102",
+            "1117202",
+            "1117302",
+            "1117402"
+          ],
+          "学問への誘い": [
+            "1227511",
+            "1227521",
+            "1227531",
+            "1227541"
+          ],
+          "社会工学演習": [
+            "FH60012"
+          ],
+          "社会工学英語": [
+            "FH60341"
+          ]
+        }
       }
     }
   }

@@ -96,7 +96,11 @@ describe("生物学類の科目数条件", () => {
       if (entry === "情報::4") return course("6000001", "情報", 4);
       const name = entry.split("//")[0];
       const units = name === "卒業研究" || name === "生物学研究法" ? 6 : name === "科学コミュニケーション" ? 2 : 1;
-      return course(`REQ${index}`, name, units);
+      const codes: Record<string, string> = {
+        クラスセミナー: "EB10672", 卒業研究: "EB14908", 生物学研究法: "EB14907",
+        ファーストイヤーセミナー: "1109102", 学問への誘い: "1227251",
+      };
+      return course(codes[name] ?? `REQ${index}`, name, units);
     });
     const selected = [...four(), lab("EB20001", "other"), course("1200011", "学士基盤", 1), course("XX00001", "関連", 43)];
     selected[4].unit = 36;

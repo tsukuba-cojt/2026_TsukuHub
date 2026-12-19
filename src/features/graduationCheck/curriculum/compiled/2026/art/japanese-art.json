@@ -26,8 +26,8 @@
       "label": "日本芸術主専攻"
     },
     "requirementId": "japanese-art-22",
-    "ruleSemanticSha256": "87277924430b78c9a8201185df83dc7ce9a1094d971b3abda4d66238a5a54b10",
-    "snapshotSha256": "398e66b89140915ac634d40ca0f84d87fd8433cada4c9a13d650df3a9ce52db2",
+    "ruleSemanticSha256": "d6fdc5f4e30c70038522387a0d6ace2aa599ecd9a1f31690d67068c914ab72d7",
+    "snapshotSha256": "e7e705fe5a8a5c42d98cf11e8344f13dece20edd9209d7c0642706efd79085be",
     "review": {
       "status": "unsupported",
       "humanReviewIds": [
@@ -63,6 +63,7 @@
           "芸術と社会",
           "Japan-Expert総論",
           "Japan-Expertファーストイヤーセミナー",
+          "ファーストイヤーセミナー",
           "学問への誘い",
           "体育::2",
           "日本語::15",
@@ -333,7 +334,38 @@
             24,
             "関連科目選択"
           ]
-        ]
+        ],
+        "compulsoryCourseIds": {
+          "Japan-Expertファーストイヤーセミナー": [
+            "1122502"
+          ],
+          "アート&デザイン入門": [
+            "YAX2011"
+          ],
+          "アート＆デザイン入門": [
+            "YAX2011"
+          ],
+          "ファーストイヤーセミナー": [
+            "1125102",
+            "1125202",
+            "1125302"
+          ],
+          "学問への誘い": [
+            "1227871",
+            "1227881",
+            "1227891",
+            "1228721"
+          ],
+          "芸術と文化": [
+            "YAX2021"
+          ],
+          "芸術と社会": [
+            "YAX2031"
+          ],
+          "芸術キャリア教育": [
+            "YAX1011"
+          ]
+        }
       }
     }
   }

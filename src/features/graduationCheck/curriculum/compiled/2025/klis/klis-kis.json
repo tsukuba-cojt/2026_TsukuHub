@@ -26,8 +26,8 @@
       "label": "知識情報システム主専攻"
     },
     "requirementId": "klis-kis-23",
-    "ruleSemanticSha256": "80553c32be05c11c76c0eb8f80a60b99ac2ddb27e5eca8ab20bb2a0cf9858f2d",
-    "snapshotSha256": "c0229912a031d683433f0dca57ed1a0b20b12f510a089c2a9fa4899a3128047b",
+    "ruleSemanticSha256": "4d89ec259b6b96692adde774277b3c76c9a13fd1edcf932f390393116277b80b",
+    "snapshotSha256": "10388ae78b05e9910890520f8c9a6ee312e83d167d0d731ed103fb50e494932e",
     "review": {
       "status": "unsupported",
       "humanReviewIds": [
@@ -197,7 +197,17 @@
             26,
             "関連科目選択"
           ]
-        ]
+        ],
+        "compulsoryCourseIds": {
+          "ファーストイヤーセミナー": [
+            "1120102",
+            "1120202"
+          ],
+          "学問への誘い": [
+            "1227631",
+            "1227641"
+          ]
+        }
       }
     }
   }

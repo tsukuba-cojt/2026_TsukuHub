@@ -26,8 +26,8 @@
       "label": "生物学主専攻"
     },
     "requirementId": "biology-22",
-    "ruleSemanticSha256": "b065d8be68cd8f81f7554efc3d1e4e0eb8a0462e21da3e40cf10b5fcc1ca8346",
-    "snapshotSha256": "441c0d5c3cd9ad074c9397344dcf656246ce48b8aa174830e1593f727f7d7c56",
+    "ruleSemanticSha256": "0d2846d4fa180d7edacc3caec1809960a282e1577689270daeb0bf10bb5362e7",
+    "snapshotSha256": "27a3e362ab4bec28e8d29d7826093b3df887c48ec3952f7e5b3cf023cae173f7",
     "review": {
       "status": "unsupported",
       "humanReviewIds": [
@@ -240,7 +240,30 @@
             43,
             "関連科目選択"
           ]
-        ]
+        ],
+        "compulsoryCourseIds": {
+          "クラスセミナー": [
+            "EB10672"
+          ],
+          "ファーストイヤーセミナー": [
+            "1109102",
+            "1109202",
+            "1109302",
+            "1109402"
+          ],
+          "卒業研究": [
+            "EB14908"
+          ],
+          "学問への誘い": [
+            "1227251",
+            "1227261",
+            "1227271",
+            "1227281"
+          ],
+          "生物学研究法": [
+            "EB14907"
+          ]
+        }
       }
     }
   }

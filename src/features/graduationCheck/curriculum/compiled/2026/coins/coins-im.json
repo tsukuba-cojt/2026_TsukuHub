@@ -26,8 +26,8 @@
       "label": "知能情報メディア主専攻"
     },
     "requirementId": "coins-im-26",
-    "ruleSemanticSha256": "71b159e9b34adfb4c2a279dc7a4fd96dc26ab33553d2668702fd54376f9091a8",
-    "snapshotSha256": "f8dec5b6e45f0b5dce6696e8f2f15c00948bdd267acfef0c31116703be0a10ec",
+    "ruleSemanticSha256": "ccdfbe04d13312fe435351c1fc4b0bbcff9cd1bbd8a3d0873394778ca77743d3",
+    "snapshotSha256": "1f9c814c5e31309d4ee66ace703b7485f3fa27fec0b90bafee43c1196fc2367b",
     "review": {
       "status": "unsupported",
       "humanReviewIds": [
@@ -259,7 +259,39 @@
             10,
             "関連科目選択"
           ]
-        ]
+        ],
+        "compulsoryCourseIds": {
+          "データ構造とアルゴリズム": [
+            "GB11931"
+          ],
+          "ファーストイヤーセミナー": [
+            "1118102",
+            "1118202",
+            "1118302",
+            "1118402"
+          ],
+          "学問への誘い": [
+            "1227571",
+            "1227581",
+            "1227591",
+            "1227601"
+          ],
+          "専門英語基礎": [
+            "GB19061"
+          ],
+          "知能情報メディア実験A": [
+            "GB46403"
+          ],
+          "知能情報メディア実験B": [
+            "GB46503"
+          ],
+          "論理回路": [
+            "GB10804"
+          ],
+          "論理回路演習": [
+            "GB12017"
+          ]
+        }
       }
     }
   }

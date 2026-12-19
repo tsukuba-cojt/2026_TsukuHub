@@ -26,8 +26,8 @@
       "label": "芸術学主専攻"
     },
     "requirementId": "art-studies-22",
-    "ruleSemanticSha256": "bf8d9873ee757a49ee2173dfb6385c650934bc6da9280848e5e8f25ad55542f5",
-    "snapshotSha256": "214b5df83077c97b38cd5dcf909830a10504907e59ff1567800fa019ba82fb3a",
+    "ruleSemanticSha256": "80da96380943c46050006b7488d00e8850ea45a6a8650384704f8e8c197e415b",
+    "snapshotSha256": "b9d389d83e83f586a90653e56e6e427465092c9dffce34d331c1a7a48f2df317",
     "review": {
       "status": "unsupported",
       "humanReviewIds": [
@@ -322,7 +322,34 @@
             24,
             "関連科目選択"
           ]
-        ]
+        ],
+        "compulsoryCourseIds": {
+          "アート&デザイン入門": [
+            "YAX2011"
+          ],
+          "アート＆デザイン入門": [
+            "YAX2011"
+          ],
+          "ファーストイヤーセミナー": [
+            "1125102",
+            "1125202",
+            "1125302"
+          ],
+          "学問への誘い": [
+            "1227871",
+            "1227881",
+            "1227891"
+          ],
+          "芸術と文化": [
+            "YAX2021"
+          ],
+          "芸術と社会": [
+            "YAX2031"
+          ],
+          "芸術キャリア教育": [
+            "YAX1011"
+          ]
+        }
       }
     }
   }

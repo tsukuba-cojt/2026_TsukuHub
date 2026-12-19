@@ -26,8 +26,8 @@
       "label": "物質・分子工学主専攻"
     },
     "requirementId": "applied-molecule-24",
-    "ruleSemanticSha256": "8412c666ca331e5445260e5ae15a0376173074ef4505dd5ad984fe60f1738368",
-    "snapshotSha256": "29dd137cafe7e51fc1a954b2ce605d5f8b432b3adffb5440de3359194347adfa",
+    "ruleSemanticSha256": "c8c7e63adcaccc0bb2c1e37b409862a57b060c1b425c93028737af0eb4003af1",
+    "snapshotSha256": "a2c6bf74b1e9811dde4398c087eb4a71bfde7b743a0796a306bcaca8107f2022",
     "review": {
       "status": "unsupported",
       "humanReviewIds": [
@@ -299,7 +299,19 @@
             16,
             "関連科目選択"
           ]
-        ]
+        ],
+        "compulsoryCourseIds": {
+          "ファーストイヤーセミナー": [
+            "1115102",
+            "1115202",
+            "1115302"
+          ],
+          "学問への誘い": [
+            "1227431",
+            "1227441",
+            "1227451"
+          ]
+        }
       }
     }
   }

@@ -26,8 +26,8 @@
       "label": "都市計画主専攻"
     },
     "requirementId": "policy-urban-23",
-    "ruleSemanticSha256": "3e2dc194008bebb2703f6d054efe15ed3e1b8a015bc552b424ba407d25a25bda",
-    "snapshotSha256": "f44bef7286250fa2d0fd5c6e05fe336858e474c555bd146b1b003f788f4d4c17",
+    "ruleSemanticSha256": "7fb4ff7e8888e9c81345f9795960c5877117ad1104f61154297a3e5c5fcac6a6",
+    "snapshotSha256": "c829ac814827e1843759582e102af33b3019d3d882929e51b96b23b72cd53e55",
     "review": {
       "status": "unsupported",
       "humanReviewIds": [
@@ -276,7 +276,33 @@
             20,
             "関連科目選択"
           ]
-        ]
+        ],
+        "compulsoryCourseIds": {
+          "ファーストイヤーセミナー": [
+            "1117102",
+            "1117202",
+            "1117302",
+            "1117402"
+          ],
+          "学問への誘い": [
+            "1227511",
+            "1227521",
+            "1227531",
+            "1227541"
+          ],
+          "社会工学演習": [
+            "FH60012"
+          ],
+          "社会工学英語": [
+            "FH60341"
+          ],
+          "都市計画情報演習": [
+            "FH45222"
+          ],
+          "都市計画演習": [
+            "FH45122"
+          ]
+        }
       }
     }
   }

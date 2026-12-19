@@ -60,7 +60,8 @@ export const expandSelectCodes = (codes: readonly string[]): ExpandedCodes => {
 /** 科目が選択要件1件に該当するかを返す（消し込み順には依存しない）。 */
 export const matchesSelectRequirement = (
   course: Course,
-  requirement: SelectRequirementTuple
+  requirement: SelectRequirementTuple,
+  confirmedInclusion = false,
 ): boolean => {
   const [codes, , , isExcludeRequirement, , , options] = requirement;
   const matchesPrefix = matchesAnySelectCode(course.id, codes);
@@ -80,7 +81,7 @@ export const matchesSelectRequirement = (
       (courseCode) => matchesAnySelectCode(courseCode, codes),
     ) ?? false);
   const matchesConfiguredRule =
-    matchesPrefix || matchesName || equivalentMatchesPrefix;
+    confirmedInclusion || matchesPrefix || matchesName || equivalentMatchesPrefix;
 
   return isExcludeRequirement
     ? !matchesConfiguredRule || isExcepted

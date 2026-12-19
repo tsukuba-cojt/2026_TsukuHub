@@ -26,8 +26,8 @@
       "label": "教育学主専攻"
     },
     "requirementId": "education-23",
-    "ruleSemanticSha256": "e2cdddbd0dfac392fc5eeaa26211deaa9bf4ed46e44a1ba7a295d9ebe11a9b99",
-    "snapshotSha256": "1c81b7187c6abbc78423da95000a466c4d5e7f33db7675b996f7fac6dc52b37b",
+    "ruleSemanticSha256": "0334ca85e63b748ee4715bab3637d84c599473aaf16f138a759fa60e7dfad4c5",
+    "snapshotSha256": "f6a2839df6045782f0bc65d4da7231902b5188bf3dc21fd6727d6add4e50cd2a",
     "review": {
       "status": "needs_review",
       "humanReviewIds": [
@@ -197,7 +197,52 @@
             43,
             "関連科目選択"
           ]
-        ]
+        ],
+        "compulsoryCourseIds": {
+          "キャリアデザイン入門": [
+            "CA10091"
+          ],
+          "ファーストイヤーセミナー": [
+            "1106102"
+          ],
+          "人間学I": [
+            "CA10001"
+          ],
+          "卒業研究": [
+            "CB21918",
+            "CB21928"
+          ],
+          "学問への誘い": [
+            "1227201"
+          ],
+          "学校の経営・制度・社会": [
+            "CB11091"
+          ],
+          "心理学概論": [
+            "CC11211"
+          ],
+          "教育インターンシップ基礎論": [
+            "CB11051"
+          ],
+          "教育インターンシップ実践演習": [
+            "CB11062"
+          ],
+          "教育基礎論": [
+            "CB11081"
+          ],
+          "教育学実践演習": [
+            "CB11151"
+          ],
+          "教育学研究法A": [
+            "CB11137"
+          ],
+          "教育学研究法B": [
+            "CB11147"
+          ],
+          "障害科学II": [
+            "CA10061"
+          ]
+        }
       }
     }
   }

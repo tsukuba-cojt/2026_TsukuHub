@@ -18,6 +18,7 @@
 
 import type { Course, GradRequirement, GraduationStudentContext, SelectResult } from "./types";
 import { categoryByGroup } from "./requirementGroups";
+import type { ExactSelections } from "./selectionIndex";
 import { groupEquivalentCourses } from "./courseIdentity";
 import { beginWithMatch, isFailed, isPassed } from "./utils";
 import {
@@ -35,6 +36,7 @@ export const checkSelect = (
   courseList: Course[],
   requirement: GradRequirement,
   studentContext?: GraduationStudentContext,
+  exact?: ExactSelections,
 ): CheckSelectResult => {
   const consumed = new Set<Course>();
   const selectResults: SelectResult[] = [];
@@ -54,7 +56,9 @@ export const checkSelect = (
     let matched = courseList.filter(
       (course) =>
         !consumed.has(course) &&
-        matchesSelectAllocationRequirement(course, rule, categories.get(group))
+        (exact?.has(course)
+          ? exact.get(course) === rule
+          : matchesSelectAllocationRequirement(course, rule, categories.get(group)))
     );
     for (const limit of options?.maximumIncludedCourses ?? []) {
       const limited = matched.filter((course) => beginWithMatch(course.id, limit.codes));

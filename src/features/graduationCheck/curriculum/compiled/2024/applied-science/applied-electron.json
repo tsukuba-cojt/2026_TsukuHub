@@ -26,8 +26,8 @@
       "label": "電子・量子工学主専攻"
     },
     "requirementId": "applied-electron-24",
-    "ruleSemanticSha256": "4b367319c0e716bc43803017ffd76cd5ea5e16be0814b10f39c518e3c8ce7cf5",
-    "snapshotSha256": "7a9993209a4de3cf96240b4522c8150c41b13e3ea7b9707e60d78c468bd072f9",
+    "ruleSemanticSha256": "689243dd14380f1cdefd46a1bd43081dbcd95502070f5d56cfd600dfe0f3765d",
+    "snapshotSha256": "06308a130292c86420fe19fc3e499a4c3fce5c48746d67982588d73fbca6ebbb",
     "review": {
       "status": "unsupported",
       "humanReviewIds": [
@@ -299,7 +299,19 @@
             16,
             "関連科目選択"
           ]
-        ]
+        ],
+        "compulsoryCourseIds": {
+          "ファーストイヤーセミナー": [
+            "1115102",
+            "1115202",
+            "1115302"
+          ],
+          "学問への誘い": [
+            "1227431",
+            "1227441",
+            "1227451"
+          ]
+        }
       }
     }
   }

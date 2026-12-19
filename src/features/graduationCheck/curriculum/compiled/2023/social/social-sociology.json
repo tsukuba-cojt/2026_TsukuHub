@@ -26,8 +26,8 @@
       "label": "社会学主専攻"
     },
     "requirementId": "social-sociology-23",
-    "ruleSemanticSha256": "69a0291048ea0eef3cb2ce510d1b84fd4d81b6a8c4486b7336ab13c0a74c8a78",
-    "snapshotSha256": "33ca8e22f9c7526ad4c4aa13b586b1c1fdc92fabfde42e133f9eb808c2b209fa",
+    "ruleSemanticSha256": "36b191a04688524caf529d83f0cdf3a733114a83b1622f99d6087d35c9d6f848",
+    "snapshotSha256": "7112bb83ed0d82c88edae5672e4bd709babc068fcbec24e527130611bbf90d94",
     "review": {
       "status": "needs_review",
       "humanReviewIds": [
@@ -62,17 +62,27 @@
           "情報::4"
         ],
         "compulsoryCourseIds": {
-          "社会学基礎論": [
-            "BB11011"
-          ],
-          "現代社会論": [
-            "BB11021"
+          "ファーストイヤーセミナー": [
+            "1104102",
+            "1104202",
+            "1104302"
           ],
           "卒業論文": [
             "BB11998"
           ],
           "卒業論文演習": [
             "BB11997"
+          ],
+          "学問への誘い": [
+            "1227131",
+            "1227141",
+            "1227151"
+          ],
+          "現代社会論": [
+            "BB11021"
+          ],
+          "社会学基礎論": [
+            "BB11011"
           ],
           "社会学研究法A": [
             "BB11932"

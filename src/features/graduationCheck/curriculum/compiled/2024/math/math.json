@@ -26,8 +26,8 @@
       "label": "数学"
     },
     "requirementId": "math-24",
-    "ruleSemanticSha256": "42677f0bbb1bb6fb16151002b4d5d68983a1e43c15f3b64d8ee92e030335f8a1",
-    "snapshotSha256": "2fb53b5fcbabc341a257ab72c66f9e754e232753e3e141d1d4dbae04a32f5eae",
+    "ruleSemanticSha256": "86f1f0841dbe655fa7c0c3c843dbade81c46917f21049f605a23f6431515fd44",
+    "snapshotSha256": "87cc808e95ca0d7324c8586a1a48e554d8b9d2aeeceeec0e79bc14c235bbe774",
     "review": {
       "status": "unsupported",
       "humanReviewIds": [
@@ -187,7 +187,15 @@
             16,
             "関連科目選択"
           ]
-        ]
+        ],
+        "compulsoryCourseIds": {
+          "ファーストイヤーセミナー": [
+            "1112102"
+          ],
+          "学問への誘い": [
+            "1227371"
+          ]
+        }
       }
     }
   }

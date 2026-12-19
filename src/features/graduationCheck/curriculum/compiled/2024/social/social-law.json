@@ -26,8 +26,8 @@
       "label": "法学主専攻"
     },
     "requirementId": "social-law-24",
-    "ruleSemanticSha256": "6158e2f5fd35cbf2114bb6c31f6dc6a872eb1ee8ca62f0c34b5de789b97fe016",
-    "snapshotSha256": "cb8ec967bf3a86af0647c93474b36777ace01aa24984fe2c0532909be7192f6f",
+    "ruleSemanticSha256": "849de4f350bf8f87c41ea8485fe8a9abb2be6f531c7805715a3b4343b5255426",
+    "snapshotSha256": "25a71fcfd37f56cc16801a81bb3d4e8fb3206c48d3f3ac729fd4da55b9db6d78",
     "review": {
       "status": "needs_review",
       "humanReviewIds": [
@@ -58,11 +58,21 @@
           "情報::4"
         ],
         "compulsoryCourseIds": {
-          "法学概論": [
-            "BB20001"
+          "ファーストイヤーセミナー": [
+            "1104102",
+            "1104202",
+            "1104302"
+          ],
+          "学問への誘い": [
+            "1227131",
+            "1227141",
+            "1227151"
           ],
           "民事法概論": [
             "BB20021"
+          ],
+          "法学概論": [
+            "BB20001"
           ]
         },
         "cappedSelectGroups": [

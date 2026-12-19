@@ -26,8 +26,8 @@
       "label": "生命環境学際主専攻"
     },
     "requirementId": "earth-interdisciplinary-24",
-    "ruleSemanticSha256": "814b42d9c464f8fabc59c659edec402073bff84dcde3f20bf7c7c3b55039a545",
-    "snapshotSha256": "608386881ddd79f7edebb0bd03d110230dc5553f8854c62ab8d4ccc8b8241451",
+    "ruleSemanticSha256": "26c1c638490cedf19255f740c421bcd006ed16347caf4b95873596de3ba0bd44",
+    "snapshotSha256": "a4a6086aee97b769add2bef25e926fc152c7dbabe19a43cb7f2b8fe16e03efcd",
     "review": {
       "status": "unsupported",
       "humanReviewIds": [
@@ -234,7 +234,17 @@
             23,
             "関連科目選択"
           ]
-        ]
+        ],
+        "compulsoryCourseIds": {
+          "ファーストイヤーセミナー": [
+            "1111102",
+            "1111202"
+          ],
+          "学問への誘い": [
+            "1227351",
+            "1227361"
+          ]
+        }
       }
     }
   }

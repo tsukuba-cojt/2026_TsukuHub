@@ -7,6 +7,7 @@
  */
 
 import { allocateCourses } from "./courseAllocation";
+import { resolveSelections } from "./selectionIndex";
 import { uniqueCreditCourses } from "./courseIdentity";
 import { gradRequirementData } from "./data/gradRequirementData";
 import { supportedDepartments } from "./data/supportedDepartments";
@@ -69,10 +70,13 @@ export const checkGraduation = (
       }),
     },
   } : requirement;
-  let allocation = allocateCourses(courses, allocationRequirement, studentContext);
+  const exact = evaluationMode === "five-category"
+    ? resolveSelections(courses, requirementId, allocationRequirement)
+    : undefined;
+  let allocation = allocateCourses(courses, allocationRequirement, studentContext, exact);
   const unique = uniqueCreditCourses(courses, requirement, new Set(allocation.uncountedCourses));
   if (unique.length !== courses.length) {
-    allocation = allocateCourses(unique, allocationRequirement, studentContext);
+    allocation = allocateCourses(unique, allocationRequirement, studentContext, exact);
   }
   const progress = calculateGraduationProgress(
     requirement,

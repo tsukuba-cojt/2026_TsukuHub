@@ -26,8 +26,8 @@
       "label": "経済学主専攻"
     },
     "requirementId": "social-economics-23",
-    "ruleSemanticSha256": "f926822b682f0392898cb948db4e42f0c5c0b7f489b189f465bef4cd1f2933ed",
-    "snapshotSha256": "b05f2304ae07699fae4af6782d7bcf7dcb490857faf96c0e26b778720dd6409e",
+    "ruleSemanticSha256": "c6da6078b076f4ad17ca854a33ea711908d057b19cc2f8b5d1f516c57a91e4c1",
+    "snapshotSha256": "ad90226c5e94f8be116b11f6b7d300932fc814e8a04c74795bd785aa417c71ae",
     "review": {
       "status": "needs_review",
       "humanReviewIds": [
@@ -58,11 +58,21 @@
           "情報::4"
         ],
         "compulsoryCourseIds": {
-          "経済学基礎論": [
-            "BB41051"
+          "ファーストイヤーセミナー": [
+            "1104102",
+            "1104202",
+            "1104302"
+          ],
+          "学問への誘い": [
+            "1227131",
+            "1227141",
+            "1227151"
           ],
           "現代経済史": [
             "BB41061"
+          ],
+          "経済学基礎論": [
+            "BB41051"
           ]
         },
         "cappedSelectGroups": [

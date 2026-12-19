@@ -26,8 +26,8 @@
       "label": "国際開発学主専攻"
     },
     "requirementId": "international-development-23",
-    "ruleSemanticSha256": "d6570810b3a4dd5fee9abf809859441a60f8ca250703b821ebff67b2676467c1",
-    "snapshotSha256": "645c1dc1e9a7fd0a7268988b6e45f93a999604a6ef6cbcfb927d9767d1f3c604",
+    "ruleSemanticSha256": "a874ad01cc19c6a4b4be192f9d2c928f9689f7e1260e6bcba996e602fc395faa",
+    "snapshotSha256": "dbe489ad5202198f1ac24d4f0f6e7c1f80fe320e0fbe4934df8a4bcfe1a60380",
     "review": {
       "status": "needs_review",
       "humanReviewIds": [
@@ -243,7 +243,21 @@
             35,
             "関連科目選択"
           ]
-        ]
+        ],
+        "compulsoryCourseIds": {
+          "ファーストイヤーセミナー": [
+            "1105102",
+            "1105202"
+          ],
+          "卒業論文": [
+            "BC14908",
+            "BC14918"
+          ],
+          "学問への誘い": [
+            "1227171",
+            "1227181"
+          ]
+        }
       }
     }
   }

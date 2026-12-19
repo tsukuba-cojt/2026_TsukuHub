@@ -26,8 +26,8 @@
       "label": "新医学主専攻"
     },
     "requirementId": "new-medicine-26",
-    "ruleSemanticSha256": "e23a5b05894af72441aa76f899301a820b1c376c4472c8bb2898e3ec700497f2",
-    "snapshotSha256": "004404406c2752774317a9d68de91fa219f8fcdd6a50fd0881c8e06f7e63b8eb",
+    "ruleSemanticSha256": "65d09d62d76f47a60ca8941a889000370ee2ff2c4287eb3ea550150148f75ce2",
+    "snapshotSha256": "056adc80685b5e829d45f3e59b3faf974577991d7359fb11ab9cf70d8dc964f2",
     "review": {
       "status": "needs_review",
       "humanReviewIds": [
@@ -82,6 +82,23 @@
           "国語::1"
         ],
         "compulsoryCourseIds": {
+          "ファーストイヤーセミナー": [
+            "1121102",
+            "1121202",
+            "1121302",
+            "1121402",
+            "1121502",
+            "1121602"
+          ],
+          "学問への誘い": [
+            "1227671",
+            "1227681",
+            "1227691",
+            "1227701",
+            "1227711",
+            "1227721",
+            "1228211"
+          ],
           "学術英語": [
             "HB13232"
           ],

@@ -26,8 +26,8 @@
       "label": "地球進化学主専攻"
     },
     "requirementId": "earth-evolution-23",
-    "ruleSemanticSha256": "e484c47fce675bbc9eb5ae8b2b2cddf886b75818333535a2983723c387036e30",
-    "snapshotSha256": "86447eb9a622b20031bc2244b4e525734d2843c74085d2b7282be9afe17e3efd",
+    "ruleSemanticSha256": "cf6444b6472dc31e0f622e541dc3b532bd3b3f7421340b6fc17892fd9e1f0ede",
+    "snapshotSha256": "81af8b1efe9a43b789a80d8b5bcd22923734fd96129e179d1e13c4a9fcb8ce20",
     "review": {
       "status": "unsupported",
       "humanReviewIds": [
@@ -387,7 +387,17 @@
             32,
             "関連科目選択"
           ]
-        ]
+        ],
+        "compulsoryCourseIds": {
+          "ファーストイヤーセミナー": [
+            "1111102",
+            "1111202"
+          ],
+          "学問への誘い": [
+            "1227351",
+            "1227361"
+          ]
+        }
       }
     }
   }

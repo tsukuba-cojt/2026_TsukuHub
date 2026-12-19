@@ -29,14 +29,26 @@ export const groupEquivalentCourses = (courses: readonly Course[]): Course[][] =
   return [...groups.values()];
 };
 
+/** 必修照合と自動集計で、開講年度ごとに同じ番号表を参照する。 */
+export const compulsoryNameLookup = (requirement: GradRequirement) => {
+  const confirmed = new Map(Object.entries(requirement.courses.compulsoryCourseIds ?? {})
+    .flatMap(([name, ids]) => ids.map((id) => [id, name] as const)));
+  return (course: Course) => {
+    const id = course.id.trim().toUpperCase();
+    const name = confirmed.get(id);
+    if (!name) return undefined;
+    const annual = requirement.courses.compulsoryCourseIdsByYear?.[course.year]?.[name];
+    return !annual || annual.includes(id) ? name : undefined;
+  };
+};
+
 /** 卒業単位だけを対象とする。成績原本とGPA用レコードは変更しない。 */
 export const uniqueCreditCourses = (
   courses: Course[],
   requirement: GradRequirement,
   uncounted: ReadonlySet<Course>,
 ): Course[] => {
-  const confirmed = new Map(Object.entries(requirement.courses.compulsoryCourseIds ?? {})
-    .flatMap(([name, ids]) => ids.map((id) => [id, name] as const)));
+  const confirmedName = compulsoryNameLookup(requirement);
   const biology = requirement.header.department === "生物学類";
   const years = new Map<number, Course[]>();
   const retained = new Set<Course>();
@@ -53,7 +65,7 @@ export const uniqueCreditCourses = (
   }
 
   const rank = (a: Course, b: Course) => Number(isPassed(b.grade)) - Number(isPassed(a.grade)) ||
-    Number(confirmed.has(code(b))) - Number(confirmed.has(code(a))) ||
+    Number(!!confirmedName(b)) - Number(!!confirmedName(a)) ||
     b.unit - a.unit || b.year - a.year || a.id.localeCompare(b.id);
   const singles = new Map<string, Course>();
   for (const bucket of years.values()) {
@@ -63,7 +75,7 @@ export const uniqueCreditCourses = (
       for (const course of group.sort(rank)) {
         const id = code(course);
         // 生物学類の細則注2と、確認済みの単一必修に限り、年度をまたいで再履修を除く。
-        const key = confirmed.get(id) ?? JSON.stringify([
+        const key = confirmedName(course) ?? JSON.stringify([
           id, course.name, course.unit, biology ? null : course.year,
         ]);
         const previous = singles.get(key);

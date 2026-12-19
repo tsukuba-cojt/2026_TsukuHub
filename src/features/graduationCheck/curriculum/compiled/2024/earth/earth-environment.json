@@ -26,8 +26,8 @@
       "label": "地球環境学主専攻"
     },
     "requirementId": "earth-environment-24",
-    "ruleSemanticSha256": "c5134a6c82f303603eef9965c0e12b5a442bb17d9b24c430d3128f7e90332816",
-    "snapshotSha256": "a409acff4222fc67bd177b3b572e7fca756e307bd9da4f6e89b15b5e94f6a69a",
+    "ruleSemanticSha256": "60ca18df8b658b7f1097535597181080a8b93c0d5d24be6dd6e56b36e35cecc9",
+    "snapshotSha256": "a006af1cd862e3f08e48ca75a4946fbecf47cdf18adc32a2206a6373afc649f1",
     "review": {
       "status": "unsupported",
       "humanReviewIds": [
@@ -366,7 +366,35 @@
             32,
             "関連科目選択"
           ]
-        ]
+        ],
+        "compulsoryCourseIds": {
+          "ファーストイヤーセミナー": [
+            "1111102",
+            "1111202"
+          ],
+          "地球学実験": [
+            "EE12103"
+          ],
+          "地球学専門英語1A": [
+            "EE11711"
+          ],
+          "地球学専門英語1B": [
+            "EE11721"
+          ],
+          "地球環境学2": [
+            "EE11161"
+          ],
+          "地球進化学1": [
+            "EE11251"
+          ],
+          "地球進化学2": [
+            "EE11261"
+          ],
+          "学問への誘い": [
+            "1227351",
+            "1227361"
+          ]
+        }
       }
     }
   }

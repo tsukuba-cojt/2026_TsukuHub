@@ -10,31 +10,31 @@
       "admissionYear": 2022,
       "indexFile": "2022/index.json",
       "snapshotCount": 2,
-      "sha256": "f23202ce7bd385029d0d8b52356ae6f3116497e3a5c3ed05493e90b47a411add"
+      "sha256": "da5f17c8aa88ffdd7995f1317ce8b22124da2ec8211e92d8aa9a1c7f13233600"
     },
     {
       "admissionYear": 2023,
       "indexFile": "2023/index.json",
       "snapshotCount": 49,
-      "sha256": "ab641603f08567812c522cc13e29833561b4fe0ea9b4718b14462aed3fa5013a"
+      "sha256": "dda29f12d5fa93ce322c507d4607324ed0b029ce3d95c89261ecd77ba873b5b4"
     },
     {
       "admissionYear": 2024,
       "indexFile": "2024/index.json",
       "snapshotCount": 49,
-      "sha256": "87f494893204d5b6fd37b1de4ff693afaa322cbc565a866458477358236c9ad7"
+      "sha256": "110fb0f8dfba39c274470c87cdb3bd7e42749d01e3a70d8c4cf87dc69d7fca54"
     },
     {
       "admissionYear": 2025,
       "indexFile": "2025/index.json",
       "snapshotCount": 49,
-      "sha256": "4133bc4a3cc7ee4108f3982af80bf8640b3aeb071e105867b45426933d388bef"
+      "sha256": "bc9cd2b5efde88ba6143710ead7c3ea9c252e1a4601b2d6d49e7a7b9a3c39c49"
     },
     {
       "admissionYear": 2026,
       "indexFile": "2026/index.json",
       "snapshotCount": 49,
-      "sha256": "d7ca58da786776efe40d7e0c8469a9c66c11ccb4803a03b9fffeedbc45a12d01"
+      "sha256": "9c44d629bc94c089ec7b6468ecfa53d12837eef109d90e231c87b8dcae641aea"
     }
   ]
 }

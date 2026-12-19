@@ -62,7 +62,7 @@ test("数学の教科指導法を関連へ数え、他教科を除き、124単�
   const required = [course("FB14908", "卒業研究", 9), course("FB13901", "卒業予備研究", 3), course("FB13501", "数学外書輪講II", 2),
     course("FA10001", "微積分1", 1), course("FA10002", "微積分2", 1), course("FA10003", "線形代数1", 1), course("FA10004", "線形代数2", 1),
     course("FA01111", "数学リテラシー1", 1), course("FA01211", "数学リテラシー2", 1),
-    course("1100011", "ファーストイヤーセミナー", 1), course("1100021", "学問への誘い", 1), course("2100011", "体育", 2),
+    course("1112102", "ファーストイヤーセミナー", 1), course("1227371", "学問への誘い", 1), course("2100011", "体育", 2),
     course("31H0011", "英語", 4), course("6100011", "情報", 4)];
   const input = [...required, course("FB12001", "専門", 70), course("FBA0001", "基礎", 15), course("1200011", "学士基盤", 1), ...allowed];
   const report = checkGraduation(input, id, undefined, "five-category");

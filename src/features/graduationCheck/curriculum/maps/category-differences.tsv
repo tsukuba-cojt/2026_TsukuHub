@@ -1,0 +1,21 @@
+department	major	admissionYear	rule	code	name	units	courseSource	mapPDF	mapPages	mapSection	regulationPDF	regulationPage	officialSection	obligation	evidence	mapYear	kdbYear	mapUnitCandidates	expected	actual	probe	verdict	reason
+医療科学類	医療科学主専攻	2023	medical-science-22	HE36121	ためになる内分泌代謝学	1.0	KdB2023				2023.pdf	100	専門科目	選択	名称:ためになる内分泌代謝学		2023		specialized	related	five-category	不一致	-
+医療科学類	国際医療科学主専攻	2023	international-medical-science-22	HE35071	医療科学概論	1.0	KdB2023				2023.pdf	101	専門科目	選択	名称:医療科学概論		2023		specialized	compulsory	five-category	不一致	-
+医療科学類	国際医療科学主専攻	2023	international-medical-science-22	HE36121	ためになる内分泌代謝学	1.0	KdB2023				2023.pdf	101	専門科目	選択	名称:ためになる内分泌代謝学		2023		specialized	related	five-category	不一致	-
+芸術専門学群	日本芸術主専攻	2023	japanese-art-22	1125102	ファーストイヤーセミナー	1.0	KdB対象指定				2023.pdf	114	共通科目	必修	ファーストイヤーセミナー		2023		compulsory	uncounted	five-category	不一致	-
+芸術専門学群	日本芸術主専攻	2023	japanese-art-22	1125202	ファーストイヤーセミナー	1.0	KdB対象指定				2023.pdf	114	共通科目	必修	ファーストイヤーセミナー		2023		compulsory	uncounted	five-category	不一致	-
+芸術専門学群	日本芸術主専攻	2023	japanese-art-22	1125302	ファーストイヤーセミナー	1.0	KdB対象指定				2023.pdf	114	共通科目	必修	ファーストイヤーセミナー		2023		compulsory	uncounted	five-category	不一致	-
+医療科学類	国際医療科学主専攻	2024	international-medical-science-24	HE35071	医療科学概論	1.0	マップ+KdB	2024/医療科学類_medical-sciences-c.pdf	3,8	専門科目	2024.pdf	102	専門科目	選択	名称:医療科学概論	2024	2024	1.0	specialized	compulsory	compare	不一致	-
+芸術専門学群	日本芸術主専攻	2024	japanese-art-22	1125102	ファーストイヤーセミナー	1.0	KdB対象指定				2024.pdf	115	共通科目	必修	ファーストイヤーセミナー		2024		compulsory	uncounted	five-category	不一致	-
+芸術専門学群	日本芸術主専攻	2024	japanese-art-22	1125202	ファーストイヤーセミナー	1.0	KdB対象指定				2024.pdf	115	共通科目	必修	ファーストイヤーセミナー		2024		compulsory	uncounted	five-category	不一致	-
+芸術専門学群	日本芸術主専攻	2024	japanese-art-22	1125302	ファーストイヤーセミナー	1.0	KdB対象指定				2024.pdf	115	共通科目	必修	ファーストイヤーセミナー		2024		compulsory	uncounted	five-category	不一致	-
+障害科学類	障害科学主専攻	2025	disability-23	CC11231	心理学統計法I	2.0	マップ+KdB	2025/障害科学類_disability-sciences-c.pdf	3,8,13		2025.pdf	38	専門基礎科目	必修	名称:心理学統計法I	2025	2025	2.0	compulsory	specialized	compare	不一致	-
+医療科学類	国際医療科学主専攻	2025	international-medical-science-25	HE35071	医療科学概論	1.0	マップ+KdB	2025/医療科学類_medical-sciences-c.pdf	3,8		2025.pdf	103	専門科目	選択	名称:医療科学概論	2025	2025	1.0	specialized	compulsory	compare	不一致	-
+芸術専門学群	日本芸術主専攻	2025	japanese-art-22	1125102	ファーストイヤーセミナー	1.0	KdB対象指定				2025.pdf	117	共通科目	必修	ファーストイヤーセミナー		2025		compulsory	uncounted	five-category	不一致	-
+芸術専門学群	日本芸術主専攻	2025	japanese-art-22	1125202	ファーストイヤーセミナー	1.0	KdB対象指定				2025.pdf	117	共通科目	必修	ファーストイヤーセミナー		2025		compulsory	uncounted	five-category	不一致	-
+芸術専門学群	日本芸術主専攻	2025	japanese-art-22	1125302	ファーストイヤーセミナー	1.0	KdB対象指定				2025.pdf	117	共通科目	必修	ファーストイヤーセミナー		2025		compulsory	uncounted	five-category	不一致	-
+障害科学類	障害科学主専攻	2026	disability-23	CC11231	心理学統計法I	2.0	マップ+KdB	2026/障害科学類_disability-sciences-c.pdf	3,8,13		2026.pdf	37	専門基礎科目	必修	名称:心理学統計法I	2026	2026	2.0	compulsory	specialized	compare	不一致	-
+医療科学類	国際医療科学主専攻	2026	international-medical-science-26	HE35071	医療科学概論	1.0	マップ+KdB	2026/医療科学類_medical-sciences-c.pdf	3,8	専門科目	2026.pdf	103	専門科目	選択	名称:医療科学概論	2026	2026	1.0	specialized	compulsory	compare	不一致	-
+芸術専門学群	日本芸術主専攻	2026	japanese-art-22	1125102	ファーストイヤーセミナー	1.0	KdB対象指定				2026.pdf	117	共通科目	必修	ファーストイヤーセミナー		2026		compulsory	uncounted	five-category	不一致	-
+芸術専門学群	日本芸術主専攻	2026	japanese-art-22	1125202	ファーストイヤーセミナー	1.0	KdB対象指定				2026.pdf	117	共通科目	必修	ファーストイヤーセミナー		2026		compulsory	uncounted	five-category	不一致	-
+芸術専門学群	日本芸術主専攻	2026	japanese-art-22	1125302	ファーストイヤーセミナー	1.0	KdB対象指定				2026.pdf	117	共通科目	必修	ファーストイヤーセミナー		2026		compulsory	uncounted	five-category	不一致	-

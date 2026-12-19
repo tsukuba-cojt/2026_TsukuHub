@@ -26,8 +26,8 @@
       "label": "情報メディア創成主専攻"
     },
     "requirementId": "mast-23",
-    "ruleSemanticSha256": "4a73b6722b772cd0ea9a7aff8dd8fe1c0b63b77483f1320a8a0b9e6d3b561d77",
-    "snapshotSha256": "eed78aa364426178c6d5aacea754467de4d7d125ff367d495cc8cc6f7c073159",
+    "ruleSemanticSha256": "69bb78c7e255268150083e06fd76e0563fea22e63b8f7e226098b6f85814ceba",
+    "snapshotSha256": "19d0c9dd25efbd99d30de63ff13a44a211bb2b443ea95263733ebea7f38f2bbd",
     "review": {
       "status": "unsupported",
       "humanReviewIds": [
@@ -223,7 +223,45 @@
             15,
             "関連科目選択"
           ]
-        ]
+        ],
+        "compulsoryCourseIds": {
+          "コンピュータシステムとOS": [
+            "GC13101"
+          ],
+          "データ工学概論": [
+            "GC13201"
+          ],
+          "データ構造とアルゴリズム": [
+            "GC12401"
+          ],
+          "データ構造とアルゴリズム実習": [
+            "GC12403"
+          ],
+          "ファーストイヤーセミナー": [
+            "1119102"
+          ],
+          "プログラミング": [
+            "GC12701"
+          ],
+          "学問への誘い": [
+            "1227611"
+          ],
+          "微分積分B": [
+            "GC11701"
+          ],
+          "情報メディア実験A": [
+            "GC41103"
+          ],
+          "情報メディア実験B": [
+            "GC41203"
+          ],
+          "確率と統計": [
+            "GC11601"
+          ],
+          "線形代数B": [
+            "GC11801"
+          ]
+        }
       }
     }
   }

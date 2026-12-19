@@ -23,7 +23,7 @@ test("化学の年度境界、半単位、数学・物理の12→8を保持す�
 test("必修42と選択82の履修例、卒研番号と必修の重複上限を確認する", () => {
   const required = [course("FE13273", "物理化学専門実験", 4), course("FE13133", "無機・分析化学専門実験", 4), course("FE13313", "有機化学専門実験", 4),
     course("FE14808", "卒業研究", 14), course("FE11171", "化学1", 1), course("FE11181", "化学2", 1), course("FE11191", "化学3", 1),
-    course("1100011", "ファーストイヤーセミナー", 1), course("1100021", "学問への誘い", 1), course("2100011", "体育", 2), course("31H0011", "英語", 4), course("6100011", "情報", 4), course("1414014", "事例に学ぶ環境安全衛生と化学物質", 1)];
+    course("1114102", "ファーストイヤーセミナー", 1), course("1227411", "学問への誘い", 1), course("2100011", "体育", 2), course("31H0011", "英語", 4), course("6100011", "情報", 4), course("1414014", "事例に学ぶ環境安全衛生と化学物質", 1)];
   const input = [...required, course("FE12991", "専門", 52), course("FA09991", "基礎", 18), course("1200011", "学士", 1), course("BA20001", "AB", 2), course("GA20001", "関連", 9)];
   const report = checkGraduation(input, "chem-26", undefined, "five-category");
   expect(report.summary).toMatchObject({ earnedUnits: 124, isSatisfied: true });

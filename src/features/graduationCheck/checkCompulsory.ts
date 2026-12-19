@@ -8,7 +8,7 @@
  * at https://mozilla.org/MPL/2.0/.
  *
  * 必修要件の3記法（要件データ側）:
- * - "科目名"                     … 科目名の完全一致
+ * - "科目名"                     … 確認済み番号を優先し、未登録なら科目名の完全一致
  * - "科目名//['代替1', '代替2']"  … 本体が見つからない場合、代替科目群すべての合格で充足
  * - "タグ::単位数"               … courseCodeTypes のタグに該当する科目群で指定単位以上
  *
@@ -16,6 +16,7 @@
  */
 
 import { courseCodeTypes } from "./data/courseCodeTypes";
+import { compulsoryNameLookup } from "./courseIdentity";
 import type { CompulsoryResult, Course, GradRequirement } from "./types";
 import {
   beginWithMatch,
@@ -62,21 +63,26 @@ export type CheckCompulsoryResult = {
 
 export const checkCompulsory = (
   courseListSource: Course[],
-  requirement: GradRequirement
+  requirement: GradRequirement,
+  reservedForSelection?: ReadonlyMap<Course, unknown>,
 ): CheckCompulsoryResult => {
-  const courseList = normalizeCertifiedCourses(courseListSource);
+  const normalized = normalizeCertifiedCourses(courseListSource);
+  const courseList = reservedForSelection?.size
+    ? normalized.filter((course) => !reservedForSelection.has(course))
+    : normalized;
   const consumed = new Set<Course>();
   const compulsoryResults: CompulsoryResult[] = [];
+  const confirmedName = compulsoryNameLookup(requirement);
 
   const takeByName = (name: string): Course[] => {
-    const ids = requirement.courses.compulsoryCourseIds?.[name];
-    const matched = courseList.filter(
-      (course) =>
-        !consumed.has(course) &&
-        (ids && course.id.trim()
-          ? ids.includes(course.id.trim().toUpperCase())
-          : course.name === name)
-    );
+    const matched = courseList.filter((course) => {
+      if (consumed.has(course)) return false;
+      const ids = requirement.courses.compulsoryCourseIdsByYear?.[course.year]?.[name]
+        ?? requirement.courses.compulsoryCourseIds?.[name];
+      const id = course.id.trim().toUpperCase();
+      if (ids && id) return ids.includes(id);
+      return course.name === name && !confirmedName(course);
+    });
     for (const course of matched) consumed.add(course);
     return matched;
   };
@@ -134,7 +140,7 @@ export const checkCompulsory = (
       continue;
     }
 
-    // 科目名の完全一致
+    // 確認済み番号を優先し、番号なしの認定や未確認の要件は従来の名称で照合
     const matched = takeByName(name);
     if (matched.length > 0) {
       compulsoryResults.push({
@@ -148,10 +154,9 @@ export const checkCompulsory = (
 
     // 本体が見つからない場合、代替科目群（すべての合格が必要）で判定
     if (alternatives !== null) {
-      const altCourses = alternatives.flatMap((altName) => takeByName(altName));
-      const allFound = alternatives.every((altName) =>
-        altCourses.some((course) => course.name === altName)
-      );
+      const groups = alternatives.map(takeByName);
+      const altCourses = groups.flat();
+      const allFound = groups.every((group) => group.length > 0);
       compulsoryResults.push({
         name,
         isCourseGroup: false,
@@ -172,9 +177,30 @@ export const checkCompulsory = (
     });
   }
 
+  const replacements = requirement.courses.compulsoryReplacements;
+  if (replacements) {
+    const original = compulsoryResults.filter((result) => replacements.names.includes(result.name));
+    const eligible = new Set(replacements.ids);
+    if (original.every((result) => result.courses.length === 0)) {
+      for (const id of replacements.onlyIfNoneTaken) eligible.add(id);
+    }
+    const missing = original.filter((result) => !result.passed);
+    const candidates = courseList.filter((c) =>
+      !consumed.has(c) && c.year === replacements.year && !isFailed(c.grade)
+    ).sort((a, b) => Number(isPassed(b.grade)) - Number(isPassed(a.grade)));
+    for (const course of candidates) {
+      if (!missing.length) break;
+      if (!eligible.delete(course.id.trim().toUpperCase())) continue;
+      const target = missing.shift()!;
+      target.courses.push(course);
+      target.passed = true;
+      consumed.add(course);
+    }
+  }
+
   return {
     compulsoryResults,
-    remainingCourses: courseList.filter((course) => !consumed.has(course)),
+    remainingCourses: normalized.filter((course) => !consumed.has(course)),
   };
 };
 

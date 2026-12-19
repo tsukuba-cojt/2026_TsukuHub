@@ -26,8 +26,8 @@
       "label": "日本語・日本文化主専攻"
     },
     "requirementId": "japanese-culture-23",
-    "ruleSemanticSha256": "4d13700ea0a2685490fcaa043d99b0b4d956239ebc967cf5d0d2804e952b9040",
-    "snapshotSha256": "ea1d021ad4faf16497dc5111b4011c352915aa6d679029b6d21dad10cee29830",
+    "ruleSemanticSha256": "b7cd6d4cae5ead11ecb711ded15475ac1042993fda6b47168be4f0b4c54015a8",
+    "snapshotSha256": "9bdc9933ac06a07e94f6268528ba0299eab753b9f550656eea98c86547542f18",
     "review": {
       "status": "needs_review",
       "humanReviewIds": [
@@ -334,7 +334,22 @@
             34,
             "関連科目選択"
           ]
-        ]
+        ],
+        "compulsoryCourseIds": {
+          "ファーストイヤーセミナー": [
+            "1103102"
+          ],
+          "卒業論文": [
+            "AE10F18",
+            "AE10F28"
+          ],
+          "学問への誘い": [
+            "1227111"
+          ],
+          "日本語・日本文化研究法": [
+            "AE51A21"
+          ]
+        }
       }
     }
   }

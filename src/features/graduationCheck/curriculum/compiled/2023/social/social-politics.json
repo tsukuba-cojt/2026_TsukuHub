@@ -26,8 +26,8 @@
       "label": "政治学主専攻"
     },
     "requirementId": "social-politics-23",
-    "ruleSemanticSha256": "109edf2c55b9bdbe5c9d818b2a0724e48c532628f6f158a58199fe53a0590708",
-    "snapshotSha256": "32bfd91a795ba0e8234041d2fc2d57c358413b1aa26cecd4e96af3cf4f03d3c4",
+    "ruleSemanticSha256": "fbb0b31bd4caa8cbe3bd206e25bb29d0385eb922e4c16e29114196e1ef3426b8",
+    "snapshotSha256": "1cc99da685eb41f2405299914dae7fd0fdee9f3910c4bbf4f374eeffa55f59f1",
     "review": {
       "status": "needs_review",
       "humanReviewIds": [
@@ -58,11 +58,21 @@
           "情報::4"
         ],
         "compulsoryCourseIds": {
-          "政治学概論": [
-            "BB31011"
+          "ファーストイヤーセミナー": [
+            "1104102",
+            "1104202",
+            "1104302"
           ],
           "国際政治史": [
             "BB31031"
+          ],
+          "学問への誘い": [
+            "1227131",
+            "1227141",
+            "1227151"
+          ],
+          "政治学概論": [
+            "BB31011"
           ]
         },
         "cappedSelectGroups": [

@@ -7,6 +7,7 @@ type HumanHealthArtsRequirementId =
   | "psychology-23"
   | "disability-22"
   | "disability-23"
+  | "disability-25"
   | "medicine-22"
   | "medicine-26"
   | "new-medicine-22"
@@ -36,6 +37,7 @@ type RequirementSpec = {
   enrollYear?: number | string;
   compulsory: string[];
   compulsoryCourseIds?: Record<string, string[]>;
+  compulsoryReplacements?: GradRequirement["courses"]["compulsoryReplacements"];
   compulsorySumUnit: number;
   selectMinimumUnit: number;
   minimums: [number, number, number, number];
@@ -74,6 +76,7 @@ const buildRequirement = (spec: RequirementSpec): GradRequirement => {
     courses: {
       compulsory: spec.compulsory,
       ...(spec.compulsoryCourseIds && { compulsoryCourseIds: spec.compulsoryCourseIds }),
+      ...(spec.compulsoryReplacements && { compulsoryReplacements: spec.compulsoryReplacements }),
       compulsorySumUnit: spec.compulsorySumUnit,
       select: spec.selectRules ?? [
         [specializedCodes, specialized, specializedMax, false, `${spec.major}の専門科目`, 0],
@@ -168,6 +171,15 @@ const physicalEducationRequirement = (
     department: "体育専門学群",
     major: "体育学主専攻",
     enrollYear: version,
+    // KdB 2026 W160361・W160381 の不足分履修条件。旧科目と番号が重なる。
+    ...(version !== 2026 && {
+      compulsoryReplacements: {
+        year: 2026,
+        names: ["スポーツキャリア形成I", "スポーツキャリア形成II", "スポーツキャリア形成III"],
+        ids: ["W160361", "W160381"],
+        onlyIfNoneTaken: ["W160631"],
+      },
+    }),
     compulsory: [
       "体育専門語学B::2",
       "卒業研究",
@@ -255,7 +267,8 @@ const artRequirement = (japanese: boolean): GradRequirement => buildRequirement(
     ...(japanese ? ["Japan-Expert総論"] : [
       "芸術英語基礎演習::1",
     ]),
-    ...(japanese ? ["Japan-Expertファーストイヤーセミナー"] : ["ファーストイヤーセミナー"]),
+    ...(japanese ? ["Japan-Expertファーストイヤーセミナー"] : []),
+    "ファーストイヤーセミナー",
     "学問への誘い", "体育::2", japanese ? "日本語::15" : "英語::4", "情報::4",
   ],
   compulsorySumUnit: japanese ? 41 : 28,
@@ -691,7 +704,8 @@ const medicalScienceRequirement = (
 
 const internationalMedicalScienceCompulsory = [
   "健幸医科学グループワーク",
-  "医療科学概論",
+  "医科学専門語学 I",
+  "医科学専門語学 II",
   "医療科学特論I",
   "医療科学特論II",
   "医科学演習",
@@ -887,11 +901,11 @@ const psychologyRequirement = (modern: boolean): GradRequirement => buildRequire
 });
 
 /** 根拠・未確定の短期留学生対象科目等は curriculum/audits/disability.md を参照。 */
-const disabilityRequirement = (modern: boolean): GradRequirement => buildRequirement({
+const disabilityRequirement = (modern: boolean, revised = false): GradRequirement => buildRequirement({
   department: "障害科学類",
   major: "障害科学主専攻",
-  enrollYear: modern ? "2023~2026" : 2022,
-  compulsory: ["卒業研究I", "卒業研究II", "人間学I", "障害科学I", "障害科学II", "キャリアデザイン入門", "Current Topics in Disability Sciences", "教育科目::2//['教育基礎論', '学校の経営・制度・社会']", "心理学類概論::2", "障害科学実践入門", "障害原理論I", "障害者福祉論I", "障害者福祉論II", "障害科学セミナー", "障害者教育基礎理論I", "障害者教育基礎理論II", "心理学統計法II", "障害科学研究法入門", "障害科学研究法実習", ...humanCommon],
+  enrollYear: revised ? "2025~2026" : modern ? "2023~2024" : 2022,
+  compulsory: ["卒業研究I", "卒業研究II", "人間学I", "障害科学I", "障害科学II", "キャリアデザイン入門", "Current Topics in Disability Sciences", "教育科目::2//['教育基礎論', '学校の経営・制度・社会']", "心理学類概論::2", "障害科学実践入門", "障害原理論I", "障害者福祉論I", "障害者福祉論II", "障害科学セミナー", "障害者教育基礎理論I", "障害者教育基礎理論II", revised ? "心理学統計法I" : "心理学統計法II", "障害科学研究法入門", "障害科学研究法実習", ...humanCommon],
   compulsorySumUnit: 46,
   selectMinimumUnit: 78,
   minimums: [32, 0, 1, 6],
@@ -928,6 +942,7 @@ export const humanHealthArtsRequirements = {
   "psychology-23": psychologyRequirement(true),
   "disability-22": disabilityRequirement(false),
   "disability-23": disabilityRequirement(true),
+  "disability-25": disabilityRequirement(true, true),
   "medicine-22": medicineRequirement("2022~2025", "medicine", "TOEFL演習"),
   "medicine-26": medicineRequirement(2026, "medicine", "学術英語"),
   "new-medicine-22": medicineRequirement("2022~2025", "new-medicine", "TOEFL演習"),
