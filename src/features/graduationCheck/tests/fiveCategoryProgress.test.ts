@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 import { categoryOrder } from "../categoryMapping";
-import { checkGraduation, checkGraduationWithCatalog } from "../checkGraduation";
+import { checkGraduation, checkGraduationWithCatalog } from "./legacyEngine";
 import { gradRequirementData } from "../data/gradRequirementData";
 import { classifyUncountedCourse } from "../manualClassification";
 import { calculateGraduationProgress } from "../progress";
@@ -51,7 +51,7 @@ describe("プロトタイプの5分類集計", () => {
   });
 
   test("画面用APIはコース未選択でも5分類を返し、手動分類後も方式を保つ", async () => {
-    const credits = categoryOrder.map((category) => course("", category, 1, "認", 2022));
+    const credits = categoryOrder.map((category) => course("", category, 1, "認", 2021));
     const original = await checkGraduationWithCatalog(credits, "bioresources-24", "tsukuba");
     let report = original;
     for (const category of categoryOrder) report = classifyUncountedCourse(report, 0, category);
@@ -66,8 +66,8 @@ describe("プロトタイプの5分類集計", () => {
 
   test("不合格は加算せず、履修中は見込みだけに加える", async () => {
     let report = await checkGraduationWithCatalog([
-      course("", "不合格D", 2, "D", 2022), course("", "不合格F", 2, "F", 2022),
-      course("", "履修中", 3, "履修中", 2022), course("", "合格", 2, "P", 2022),
+      course("", "不合格D", 2, "D", 2021), course("", "不合格F", 2, "F", 2021),
+      course("", "履修中", 3, "履修中", 2021), course("", "合格", 2, "P", 2021),
     ], "bioresources-24", "tsukuba");
     while (report.details.uncountedCourses.length) report = classifyUncountedCourse(report, 0, "specialized");
     expect(report.summary).toMatchObject({ earnedUnits: 2, prospectiveUnits: 5 });

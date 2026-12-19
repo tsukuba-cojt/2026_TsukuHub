@@ -315,6 +315,8 @@ export type GradRequirementTable = Record<RequirementId, GradRequirement>;
 
 /** 必修科目1件（または科目群1件）の判定結果 */
 export type CompulsoryResult = {
+  earnedAlternative?: boolean;
+  conditional?: boolean;
   name: string;
   /** タグ記法（::）による科目群要件か */
   isCourseGroup: boolean;
@@ -331,6 +333,9 @@ export type CompulsoryResult = {
 
 /** 選択要件1件の判定結果 */
 export type SelectResult = {
+  mapped?: boolean;
+  countCourses?: Course[][];
+  minimumCourseCount?: number;
   codes: string[];
   minimum: number;
   maximum: number;
@@ -363,6 +368,7 @@ export type SelectAllocationCandidate = {
 };
 
 export type AllocationTrace = {
+  reason?: import("./annualLinks").Missing;
   course: Course;
   assigned:
     | { kind: "compulsory"; label: string }
@@ -456,6 +462,7 @@ export type CategoryResult = UnitProgress & {
 // ── 最終的な判定結果オブジェクト ──
 
 export type GraduationCheckReport = {
+  needsReview?: boolean;
   /** 省略時は従来の詳細判定。画面では five-category を使用する。 */
   evaluationMode?: "five-category" | "detailed";
   studentContext?: GraduationStudentContext;
@@ -479,7 +486,7 @@ export type GraduationCheckReport = {
     shortageUnits: number;
     /** 見込みベースの不足単位数（0で下限） */
     prospectiveShortageUnits: number;
-    /** evaluationModeの条件を満たしたか。five-categoryでは総単位と区分下限のみ。 */
+    /** 自動判定の詳細条件を満たしたか。needsReview の場合は判定を保留する。 */
     isSatisfied: boolean;
     /** 履修中を含めてevaluationModeの条件を満たすか。卒業可否の確定ではない。 */
     isProspectivelySatisfied: boolean;

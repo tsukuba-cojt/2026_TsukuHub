@@ -24,7 +24,7 @@ export class GraduationCatalogError extends Error {
   }
 }
 
-const SUPPORTED_ACADEMIC_YEARS = new Set([2023, 2024, 2025, 2026]);
+const SUPPORTED_ACADEMIC_YEARS = new Set([2022, 2023, 2024, 2025, 2026]);
 type CatalogIndex = {
   groups: Map<string, readonly string[]>;
   instructionMethods: Map<string, NonNullable<Course["catalogInstructionMethod"]>>;
@@ -116,7 +116,7 @@ export const attachCatalogEquivalencies = async (
 
   return {
     courses: courses.map((course) => {
-      const courseCode = course.id.trim().toUpperCase();
+      const courseCode = course.id.trim();
       const index = indexes.get(course.year);
       const group = index?.groups.get(courseCode);
       // 再照合時に旧年度や別カタログ由来の属性を持ち越さない。

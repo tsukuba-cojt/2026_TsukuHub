@@ -259,6 +259,29 @@ function GraduationCheckDetailView({ report, onBack, disableDatabase = false }: 
               </p>
             )}
 
+            {report.needsReview !== undefined && requirementItems.some(item => !item.isManualClassification) && (
+              <details>
+                <summary>個別条件の照合結果（手動分類を除く）</summary>
+                <ul>
+                  {requirementItems.filter(item => !item.isManualClassification).map(item => (
+                    <li key={item.id}>
+                      {item.label} {item.minimumUnits !== null && (
+                        <span>{item.earnedUnits} / {item.minimumUnits} 単位 </span>
+                      )}
+                      {item.maximumUnits !== null && item.maximumUnits !== item.minimumUnits && (
+                        <span>上限 {item.maximumUnits} 単位 </span>
+                      )}
+                      {item.courseCount && (
+                        <span>{item.courseCount.earned} / {item.courseCount.minimum} 科目 </span>
+                      )}
+                      {item.isSatisfied ? "充足" : item.isProspectivelySatisfied ? "履修中を含めて充足見込み"
+                        : report.needsReview ? "要確認" : "未充足"}
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            )}
+
             <CourseTable
               courses={courses}
               reviewedCodes={reviewedCodes}

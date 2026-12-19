@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { checkGraduation } from "../checkGraduation";
+import { checkGraduation } from "./legacyEngine";
 import { gradRequirementData } from "../data/gradRequirementData";
 import { resolveRequirementId } from "../data/supportedDepartments";
 import { course } from "./helpers";

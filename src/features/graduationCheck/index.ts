@@ -7,7 +7,7 @@
  * 使い方:
  *   const { courses, errors } = parseGradesCsv(csvText);
  *   const ids = resolveRequirementIds("情報メディア創成学類", 2023); // → ["mast-22"]
- *   const report = await checkGraduationWithCatalog(courses, ids[0], "tsukuba");
+ *   const report = await checkGraduationWithCatalog(courses, ids[0], "tsukuba", 2023);
  *
  * 判定ロジックは Mimori256/Graduation-Checker
  * (https://github.com/Mimori256/Graduation-Checker, MPL-2.0) を踏襲している。
@@ -40,7 +40,6 @@ export type {
 export { collectCategoryCourses } from "./categoryCourses";
 export type { CategoryCourses } from "./categoryCourses";
 export { classifyUncountedCourse } from "./manualClassification";
-export { matchesSelectRequirement } from "./selectMatcher";
 export {
   assessCurriculumCompilation,
   isSupportedNormalizedAdmissionYear,

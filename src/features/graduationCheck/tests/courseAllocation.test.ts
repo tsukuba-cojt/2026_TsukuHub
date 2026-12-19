@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { checkGraduation } from "../checkGraduation";
+import { checkGraduation } from "./legacyEngine";
 import { course } from "./helpers";
 
 describe("科目割り当ての監査情報", () => {

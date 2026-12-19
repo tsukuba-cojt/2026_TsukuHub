@@ -109,7 +109,8 @@ const categoryFromReport = (report: GraduationCheckReport) => {
   const map = new Map<string, TimetableCourseCategory>();
   for (const [category, courses] of Object.entries(categories)) {
     courses.forEach((course) => {
-      if (!map.has(course.id)) map.set(course.id, category as TimetableCourseCategory);
+      const key = course.year + "/" + course.id;
+      if (!map.has(key)) map.set(key, category as TimetableCourseCategory);
     });
   }
   return map;
@@ -200,7 +201,7 @@ export const buildTimetableHistoriesFromGraduationReport = async ({
     const timetableCourse = toTimetableCourse(
       course,
       metaByYearAndCode.get(`${course.year}\0${course.id}`),
-      categoryByCode.get(course.id) ?? "unknown"
+      categoryByCode.get(course.year + "/" + course.id) ?? "unknown"
     );
     if (!grouped.has(course.year)) grouped.set(course.year, []);
     grouped.get(course.year)?.push(timetableCourse);

@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, test, vi } from "vitest";
-import { checkGraduation } from "../features/graduationCheck/checkGraduation";
+import { checkGraduation } from "../features/graduationCheck/tests/legacyEngine";
 import type { TimetableHistory } from "../types/timetable";
 
 const mocks = vi.hoisted(() => ({

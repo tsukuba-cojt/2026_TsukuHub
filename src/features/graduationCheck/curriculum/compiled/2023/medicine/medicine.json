@@ -26,8 +26,8 @@
       "label": "医学主専攻"
     },
     "requirementId": "medicine-22",
-    "ruleSemanticSha256": "181095eeb6682c65fb7b90baab9550d0d2e8d3814111bcf38026f807611d92e5",
-    "snapshotSha256": "d2a5f09d9af3de9be94da9fa5aea110c060e525bd6a7852b99973b2c7cd0d9b1",
+    "ruleSemanticSha256": "c4afe62056c0bb4f910344e4567b6598fb1b69121e1b61eb7b679d1bc295fb1d",
+    "snapshotSha256": "88389c257193a98c2bc4e47b23693dad720db26816998ed6c6c3a94b7daaecc8",
     "review": {
       "status": "needs_review",
       "humanReviewIds": [
@@ -168,20 +168,6 @@
           ],
           [
             [
-              "*体育",
-              "*外国語",
-              "*情報",
-              "*国語",
-              "*芸術"
-            ],
-            0,
-            1,
-            false,
-            "その他の共通科目",
-            2
-          ],
-          [
-            [
               "HB"
             ],
             1,
@@ -234,13 +220,12 @@
           [
             [
               "A",
-              "B",
-              "C"
+              "B"
             ],
             2,
             2,
             false,
-            "A・B・Cで始まる関連科目",
+            "A・Bで始まる関連科目",
             3
           ],
           [

@@ -75,6 +75,8 @@ export const checkSelect = (
     for (const course of matched) consumed.add(course);
 
     selectResults.push({
+      countCourses: requirement.courses.courseCountRequirements?.map(r =>
+        matched.filter(course => beginWithMatch(course.id, r.codes))),
       codes: [...codes],
       minimum,
       maximum,

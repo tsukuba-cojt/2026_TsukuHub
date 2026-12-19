@@ -2,7 +2,7 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const ACADEMIC_YEARS = [2023, 2024, 2025, 2026];
+const ACADEMIC_YEARS = [2022, 2023, 2024, 2025, 2026];
 const UNIVERSITY = "tsukuba";
 const scriptDirectory = dirname(fileURLToPath(import.meta.url));
 const courseDirectory = resolve(scriptDirectory, "../../public/data/courses");

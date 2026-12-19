@@ -10,6 +10,10 @@ const PINNED_COMMIT = "b3d77356c21bad19dd3578f316b9fcec7f7f47a7";
 const UNIVERSITY = "tsukuba";
 const CURRENT_ACADEMIC_YEAR = 2026;
 const historicalCatalogs = new Map([
+  [2022, {
+    fileName: "kdb-20230326.csv",
+    sha256: "0ef764b7d6e7977e439b9bde154061d78e0fd687668e9025b85ee8ef5b362166",
+  }],
   [
     2023,
     {
@@ -43,7 +47,7 @@ const historicalCatalogs = new Map([
     },
   ],
 ]);
-const supportedAcademicYears = [2023, 2024, 2025, 2026];
+const supportedAcademicYears = [2022, 2023, 2024, 2025, 2026];
 const scriptDirectory = dirname(fileURLToPath(import.meta.url));
 const outputDirectory = resolve(scriptDirectory, "../../public/data/courses");
 

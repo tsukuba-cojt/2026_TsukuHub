@@ -352,6 +352,12 @@ function GraduationCheckResult() {
           </p>
         </div>
 
+        {report?.needsReview && (
+          <p role="status">
+            卒業判定は要確認です。未確認の履修条件があるため、表示単位は目安です。
+            未分類科目は手動で区分に加算できますが、個別の必修条件の充足には使いません。
+          </p>
+        )}
         {report && view === "detail" ? (
           <div className="gradCheckCard">
             <GraduationCheckDetailView

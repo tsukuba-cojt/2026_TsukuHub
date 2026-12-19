@@ -18,7 +18,7 @@ for (const year of [2023, 2024, 2025, 2026]) {
 const server = await createServer({ configFile:false, logLevel:"silent", server:{ middlewareMode:true, watch:null } });
 try {
   const base = "/src/features/graduationCheck/";
-  const { checkGraduation } = await server.ssrLoadModule(base + "checkGraduation.ts");
+  const { checkGraduation } = await server.ssrLoadModule(base + "tests/legacyEngine.ts");
   const { gradRequirementData } = await server.ssrLoadModule(base + "data/gradRequirementData.ts");
   const results = read(".tmp/official-categories.json").map(([, , year, rule, id, name, credits]) => {
     const unit = Number(credits);

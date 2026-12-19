@@ -18,6 +18,7 @@ import {
   findDepartment,
   findMajor,
   listAdmissionYearOptions,
+  listStudentCourseOptions,
   listDepartmentAdmissionYears,
   listMajorAdmissionYears,
   parseGradesCsv,
@@ -66,6 +67,7 @@ function GraduationCheck() {
   const [departmentKey, setDepartmentKey] = useState("");
   const [majorKey, setMajorKey] = useState("");
   const [admissionYear, setAdmissionYear] = useState("");
+  const [courseKey, setCourseKey] = useState("");
   const [file, setFile] = useState<File | null>(null);
   const [csvError, setCsvError] = useState<string | null>(null);
   const [isConsentOpen, setIsConsentOpen] = useState(false);
@@ -91,6 +93,8 @@ function GraduationCheck() {
     () => resolveRequirementId(departmentKey, majorKey, admissionYear),
     [departmentKey, majorKey, admissionYear]
   );
+  const courseOptions = listStudentCourseOptions(requirementId);
+  const selectedCourse = courseOptions.find(option => option.key === courseKey);
   const isUnsupported =
     departmentKey !== "" &&
     majorKey !== "" &&
@@ -162,11 +166,14 @@ function GraduationCheck() {
         courses,
         requirementId,
         university?.slug ?? "tsukuba",
+        Number(admissionYear),
+        selectedCourse ? { courseKey: selectedCourse.key } : undefined,
       );
       const departmentLabel = department?.label ?? "";
       const majorLabel = major?.label ?? departmentLabel;
       const timetableHistories = await buildTimetableHistoriesFromGraduationReport({
-        report,
+        // 卒業判定用に選択したコースを共有時間割の表示名へ追加しない。
+        report: { ...report, studentContext: undefined },
         department: departmentLabel,
         major: majorLabel,
         admissionYear: Number(admissionYear),
@@ -325,6 +332,25 @@ function GraduationCheck() {
               </div>
             </div>
 
+            {courseOptions.length > 0 && (
+              <div className="gradCheckField">
+                <label className="gradCheckFieldLabel" htmlFor="grad-check-course">所属コース（任意）</label>
+                <div className="gradCheckSelectWrap">
+                  <select
+                    className="gradCheckSelect"
+                    id="grad-check-course"
+                    value={selectedCourse?.key ?? ""}
+                    onChange={event => setCourseKey(event.target.value)}
+                  >
+                    <option value="">未選択（コース別の条件は要確認）</option>
+                    {courseOptions.map(option => (
+                      <option key={option.key} value={option.key}>{option.label}</option>
+                    ))}
+                  </select>
+                  <ChevronDown className="gradCheckSelectChevron" aria-hidden="true" />
+                </div>
+              </div>
+            )}
             {isUnsupported && (
               <p className="gradCheckFieldError">
                 選択した学類・専攻・入学年度の卒業要件データには現在対応していません（対応:

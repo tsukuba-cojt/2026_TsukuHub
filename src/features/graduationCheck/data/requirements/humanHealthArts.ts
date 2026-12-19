@@ -343,7 +343,7 @@ const medicalSelectRules = (): GradRequirement["courses"]["select"] => [
     1,
     { includeCourseNames: medicalFoundationSelections },
   ],
-  ...buildCommonRules(1),
+  [["*学士基盤科目"], 1, 1, false, "学士基盤科目", 2],
   [
     ["HB"],
     1,
@@ -362,7 +362,7 @@ const medicalSelectRules = (): GradRequirement["courses"]["select"] => [
     3,
     { excludeCourseNames: medicalFoundationSelections },
   ],
-  [["A", "B", "C"], 2, 2, false, "A・B・Cで始まる関連科目", 3],
+  [["A", "B"], 2, 2, false, "A・Bで始まる関連科目", 3],
   [
     ["A", "B", "C", "E", "F", "G", "H", "V", "W", "Y"],
     2,

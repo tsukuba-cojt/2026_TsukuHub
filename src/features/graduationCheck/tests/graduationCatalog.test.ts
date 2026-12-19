@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, test, vi } from "vitest";
 import { readFileSync } from "node:fs";
 import { attachCatalogEquivalencies } from "../graduationCatalog";
-import { checkGraduationWithCatalog } from "../checkGraduation";
+import { checkGraduationWithCatalog } from "./legacyEngine";
 import { matchesSelectRequirement } from "../selectMatcher";
 import type { Course, SelectRequirementTuple } from "../types";
 
@@ -37,7 +37,7 @@ describe("graduation catalog", () => {
 
   test("未収録年度・番号では名称から補完せず確認不能にする", async () => {
     const unknownCourses: Course[] = ["EB16073", "EB61083", "EB71156", "EB50146"].map((id) => ({
-      ...course, id, name: "実習と名前にあっても推測しない", year: 2022,
+      ...course, id, name: "実習と名前にあっても推測しない", year: 2021,
       catalogInstructionMethod: "practicum",
     }));
     const fetchMock = vi.fn();
@@ -97,13 +97,13 @@ describe("graduation catalog", () => {
     vi.stubGlobal("fetch", fetchMock);
 
     await expect(
-      attachCatalogEquivalencies([{ ...course, year: 2022 }], "catalog-test"),
+      attachCatalogEquivalencies([{ ...course, year: 2021 }], "catalog-test"),
     ).resolves.toEqual({
-      courses: [{ ...course, year: 2022 }],
+      courses: [{ ...course, year: 2021 }],
       verification: {
         source: "transcript_academic_year",
         verifiedAcademicYears: [],
-        unsupportedAcademicYears: [2022],
+        unsupportedAcademicYears: [2021],
       },
     });
     expect(fetchMock).not.toHaveBeenCalled();

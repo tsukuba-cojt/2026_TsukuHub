@@ -1,7 +1,7 @@
 import { groupEquivalentCourses } from "./courseIdentity";
 import type { GradRequirement, RequirementItemProgress, SelectResult } from "./types";
 import { categoryByGroup } from "./requirementGroups";
-import { beginWithMatch, isFailed, isPassed } from "./utils";
+import { isFailed, isPassed } from "./utils";
 
 /** 科目数は単位進捗とは別に評価し、属性欠損は不足と区別する。 */
 export const courseCountRequirementItems = (
@@ -12,7 +12,7 @@ export const courseCountRequirementItems = (
   return (requirement.courses.courseCountRequirements ?? []).map((constraint, index) => {
     const courses = selectResults.filter((result) =>
       result.group === constraint.group && !result.isManualClassification,
-    ).flatMap((result) => result.courses).filter((course) => beginWithMatch(course.id, constraint.codes));
+    ).flatMap(result => result.countCourses?.[index] ?? []);
     const groups = groupEquivalentCourses(courses);
     const count = (includeTaking: boolean) => {
       let known = 0;

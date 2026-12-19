@@ -12,11 +12,11 @@ export const groupEquivalentCourses = (courses: readonly Course[]): Course[][] =
     parent.set(id, root);
     return root;
   };
-  const ids = courses.map((course, index) => course.id.trim().toUpperCase() || `unnumbered:${index}`);
+  const ids = courses.map((course, index) => course.id.trim() || `unnumbered:${index}`);
   courses.forEach((course, index) => {
     const root = find(ids[index]);
     for (const equivalent of course.equivalentCourseIds ?? []) {
-      if (equivalent.trim()) parent.set(find(equivalent.trim().toUpperCase()), root);
+      if (equivalent.trim()) parent.set(find(equivalent.trim()), root);
     }
   });
   const groups = new Map<string, Course[]>();
@@ -34,7 +34,7 @@ export const compulsoryNameLookup = (requirement: GradRequirement) => {
   const confirmed = new Map(Object.entries(requirement.courses.compulsoryCourseIds ?? {})
     .flatMap(([name, ids]) => ids.map((id) => [id, name] as const)));
   return (course: Course) => {
-    const id = course.id.trim().toUpperCase();
+    const id = course.id.trim();
     const name = confirmed.get(id);
     if (!name) return undefined;
     const annual = requirement.courses.compulsoryCourseIdsByYear?.[course.year]?.[name];

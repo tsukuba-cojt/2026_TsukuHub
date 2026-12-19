@@ -9,6 +9,7 @@
     "lint": "eslint .",
     "preview": "npm run build && wrangler dev",
     "test": "vitest run",
+    "sync:graduation-links": "node src/script/build-graduation-links.mjs",
     "sync:courses": "node src/script/sync-kdb-json.mjs",
     "sync:courses:all": "node src/script/sync-kdb-json.mjs --all",
     "sync:graduation-catalog": "node src/script/build-graduation-catalog-json.mjs",

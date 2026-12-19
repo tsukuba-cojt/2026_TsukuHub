@@ -26,8 +26,8 @@
       "label": "新医学主専攻"
     },
     "requirementId": "new-medicine-22",
-    "ruleSemanticSha256": "c114935681eff8093bd2949238580d2a96b660ad06c3a9f29519e3ffd02725cd",
-    "snapshotSha256": "a81532974040367369b9d9a406be6f6c1b245c27933388f9a7c24110b7fc25c0",
+    "ruleSemanticSha256": "a03a7cad7a0875ee9df8f2d628e1f67eae666f872fc7dce4921c6c686eca2569",
+    "snapshotSha256": "475f2f594250206b155b25f9db6b9acb9b277b2b764d714529d803187be85f95",
     "review": {
       "status": "needs_review",
       "humanReviewIds": [
@@ -170,20 +170,6 @@
           ],
           [
             [
-              "*体育",
-              "*外国語",
-              "*情報",
-              "*国語",
-              "*芸術"
-            ],
-            0,
-            1,
-            false,
-            "その他の共通科目",
-            2
-          ],
-          [
-            [
               "HB"
             ],
             1,
@@ -236,13 +222,12 @@
           [
             [
               "A",
-              "B",
-              "C"
+              "B"
             ],
             2,
             2,
             false,
-            "A・B・Cで始まる関連科目",
+            "A・Bで始まる関連科目",
             3
           ],
           [

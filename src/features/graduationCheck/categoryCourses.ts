@@ -7,7 +7,7 @@
  * ここでは判定・集計は一切行わず、判定済みの科目を並べ替えるだけ。
  */
 
-import { gradRequirementData } from "./data/gradRequirementData";
+import { gradRequirementData } from "./data/requirementDefinitions";
 import { categoryByGroup } from "./requirementGroups";
 import type { CategoryKey, Course, GraduationCheckReport } from "./types";
 

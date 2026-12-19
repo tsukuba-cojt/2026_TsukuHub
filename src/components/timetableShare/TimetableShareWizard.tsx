@@ -102,7 +102,8 @@ function TimetableShareWizard({
       const report = await checkGraduationWithCatalog(
         courses,
         requirementId,
-        university?.slug ?? "tsukuba"
+        university?.slug ?? "tsukuba",
+        Number(admissionYear),
       );
       const histories = await buildTimetableHistoriesFromGraduationReport({
         report,

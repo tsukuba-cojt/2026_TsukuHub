@@ -1,6 +1,6 @@
 import { describe, expect, test, vi, afterEach } from "vitest";
 import { readFileSync } from "node:fs";
-import { checkGraduation, checkGraduationWithCatalog, listStudentCourseOptions } from "../checkGraduation";
+import { checkGraduation, checkGraduationWithCatalog, listStudentCourseOptions } from "./legacyEngine";
 import { gradRequirementData } from "../data/gradRequirementData";
 import { resolveRequirementId } from "../data/supportedDepartments";
 import { classifyUncountedCourse } from "../manualClassification";

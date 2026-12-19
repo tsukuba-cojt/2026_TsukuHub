@@ -252,14 +252,14 @@
       "fileName": "medicine/medicine.json",
       "requirementId": "medicine-22",
       "publishable": false,
-      "sha256": "254e474c6128ac99ed8e4a9772f21910a4357c772ea7cd7d8678068cd45b2a43"
+      "sha256": "8aa206d4e348ea2beb41a80e243b855839bf3ae53449fabb01fbe4a5ec2ca134"
     },
     {
       "snapshotId": "medicine/new-medicine/2024",
       "fileName": "medicine/new-medicine.json",
       "requirementId": "new-medicine-22",
       "publishable": false,
-      "sha256": "2a93bf323b1e3f7d0bb1a316c32647a904739a8459b2db13369307b7b5dca572"
+      "sha256": "bb7dd770e7fac34248be2e143e238e95289475dab512b31713f3f50c9fd8550d"
     },
     {
       "snapshotId": "nursing/nursing/2024",

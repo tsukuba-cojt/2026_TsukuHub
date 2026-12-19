@@ -1,4 +1,4 @@
-import { gradRequirementData } from "./data/gradRequirementData";
+import { gradRequirementData } from "./data/requirementDefinitions";
 import { calculateGraduationProgress } from "./progress";
 import { listRequirementGroups } from "./requirementGroups";
 import type {
@@ -79,12 +79,16 @@ export const classifyUncountedCourse = (
   return {
     ...report,
     categories: progress.categories,
-    summary: progress.summary,
+    summary: report.needsReview ? { ...progress.summary, isSatisfied: false, isProspectivelySatisfied: false } : progress.summary,
     details: {
       ...report.details,
       compulsoryResults,
       selectResults,
-      requirementItems: progress.requirementItems,
+      requirementItems: report.needsReview === undefined ? progress.requirementItems : [
+        ...progress.requirementItems,
+        ...calculateGraduationProgress(requirement, compulsoryResults, selectResults)
+          .requirementItems.filter(item => item.isManualClassification),
+      ],
       uncountedCourses: report.details.uncountedCourses.filter(
         (_, index) => index !== uncountedIndex,
       ),

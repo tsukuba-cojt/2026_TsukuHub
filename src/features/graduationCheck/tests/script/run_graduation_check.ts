@@ -27,7 +27,7 @@ async function main() {
   // カタログ内容・CSV解析・照合・集計には本番実装と実データを使う。
   globalThis.fetch = async (resource) => {
     const route = String(resource);
-    if (!/^\/data\/graduation\/tsukuba-\d{4}-cross-listings\.json$/.test(route)) {
+    if (!/^\/data\/graduation\/(?:tsukuba-\d{4}-cross-listings|links\/[a-z0-9-]+)\.json$/.test(route)) {
       throw new Error(`想定外のカタログURL: ${route}`);
     }
     const json = await readFile(resolve(input.publicRoot, route.slice(1)), "utf8");
@@ -35,7 +35,7 @@ async function main() {
   };
 
   const parsed = parseGradesCsv(input.csvText);
-  const report = await checkGraduationWithCatalog(parsed.courses, requirementId, "tsukuba");
+  const report = await checkGraduationWithCatalog(parsed.courses, requirementId, "tsukuba", admissionYear);
   process.stdout.write(JSON.stringify({
     courseCount: parsed.courses.length,
     csvErrors: parsed.errors,

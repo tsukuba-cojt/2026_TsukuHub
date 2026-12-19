@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
 import { checkCompulsory } from "../checkCompulsory";
-import { checkGraduation } from "../checkGraduation";
+import { checkGraduation } from "./legacyEngine";
 import { gradRequirementData } from "../data/gradRequirementData";
 import { supportedDepartments } from "../data/supportedDepartments";
 import type { Course, RequirementId } from "../types";

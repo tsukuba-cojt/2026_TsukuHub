@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 import { collectCategoryCourses } from "../categoryCourses";
-import { checkGraduation } from "../checkGraduation";
+import { checkGraduation } from "./legacyEngine";
 import { findDepartment, resolveRequirementId } from "../data/supportedDepartments";
 import type { RequirementId } from "../types";
 import { course } from "./helpers";

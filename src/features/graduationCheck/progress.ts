@@ -74,7 +74,7 @@ const compulsoryRequirementItems = (
     const isSatisfied = result.isCourseGroup
       ? earnedUnits >= (minimumUnits ?? 0)
       : alternativeNames === null
-        ? result.courses.some((course) => isPassed(course.grade))
+        ? result.earnedAlternative ?? result.courses.some((course) => isPassed(course.grade))
         : hasPassedAlternatives(false);
     const isProspectivelySatisfied = result.isCourseGroup
       ? prospectiveUnits >= (minimumUnits ?? 0)
@@ -112,6 +112,9 @@ const selectRequirementItems = (
       sumUnits(result.courses, true),
       result.maximum
     );
+    const minimumCount = result.minimumCourseCount ?? 0;
+    const passed = result.courses.filter(c => isPassed(c.grade)).length;
+    const prospective = result.courses.filter(c => isPassed(c.grade) || c.grade === "履修中").length;
     const parent: RequirementItemProgress = {
       id: `select-${index}`,
       kind: "select",
@@ -121,8 +124,13 @@ const selectRequirementItems = (
       maximumUnits: result.maximum,
       earnedUnits,
       prospectiveUnits,
-      isSatisfied: earnedUnits >= result.minimum,
-      isProspectivelySatisfied: prospectiveUnits >= result.minimum,
+      isSatisfied: earnedUnits >= result.minimum && passed >= minimumCount,
+      isProspectivelySatisfied: prospectiveUnits >= result.minimum && prospective >= minimumCount,
+      ...(minimumCount ? { courseCount: {
+        minimum: minimumCount, earned: passed, prospective, unknown: 0, prospectiveUnknown: 0,
+        status: passed >= minimumCount ? "satisfied" as const : "unsatisfied" as const,
+        prospectiveStatus: prospective >= minimumCount ? "satisfied" as const : "unsatisfied" as const,
+      } } : {}),
       courses: result.courses,
       isManualClassification: result.isManualClassification === true,
     };
@@ -177,7 +185,7 @@ export const calculateGraduationProgress = (
     )
   );
   const requirementItems = [
-    ...compulsoryRequirementItems(compulsoryResults),
+    ...compulsoryRequirementItems(compulsoryResults).filter((_, i) => !compulsoryResults[i].conditional),
     ...selectRequirementItems(selectResults, categoriesByGroup),
     ...courseCountRequirementItems(requirement, selectResults),
   ];
@@ -353,13 +361,14 @@ export const calculateGraduationProgress = (
   };
 };
 
-/** 小区分の上下限・必修の個別消し込み・属性条件は5分類の進捗に混ぜない。 */
+/** 表示は5分類。対応表からの算入では小区分上限を適用し、達成可否は詳細条件で判定。 */
 const calculateFiveCategoryProgress = (
   requirement: GradRequirement,
   compulsoryResults: CompulsoryResult[],
   selectResults: SelectResult[],
 ): GraduationProgressResult => {
   const groups = listRequirementGroups(requirement);
+  const mapped = selectResults.some(result => result.mapped);
   const categories = categoryOrder.map((category): CategoryResult => {
     const categoryGroups = groups.filter((group) => group.category === category);
     const required = category === "compulsory" ? requirement.courses.compulsorySumUnit
@@ -368,6 +377,7 @@ const calculateFiveCategoryProgress = (
       : categoryGroups.reduce((sum, group) => sum + group.maximum, 0);
     const countUnits = (includeTaking: boolean) => {
       if (category === "compulsory") {
+        if (mapped) return Math.min(countCompulsoryUnits(compulsoryResults, includeTaking), maximum);
         const courses = new Set(compulsoryResults.flatMap((result) => result.courses));
         return Math.min(sumUnits([...courses], includeTaking), maximum);
       }
@@ -381,7 +391,7 @@ const calculateFiveCategoryProgress = (
           return true;
         });
         const units = sumUnits(unique, includeTaking);
-        const capped = requirement.courses.cappedSelectGroups?.includes(result.group) ||
+        const capped = result.mapped || requirement.courses.cappedSelectGroups?.includes(result.group) ||
           requirement.courses.overflowTags?.some((tag) => result.codes.includes("*" + tag));
         total += capped ? Math.min(units, result.maximum) : units;
       }
@@ -408,7 +418,15 @@ const calculateFiveCategoryProgress = (
     categories.reduce((sum, category) => sum + Math.max(category.requiredUnits -
       (prospective ? category.prospectiveUnits : category.earnedUnits), 0), 0),
   );
-  const detailed = calculateGraduationProgress(requirement, compulsoryResults, selectResults);
+  const detailed = calculateGraduationProgress(requirement,
+    mapped ? compulsoryResults.filter(r => !r.isManualClassification) : compulsoryResults,
+    mapped ? selectResults.filter(r => !r.isManualClassification) : selectResults);
+  if (mapped) return {
+    categories,
+    summary: { ...detailed.summary, ...summary, shortageUnits: shortage(false), prospectiveShortageUnits: shortage(true) },
+    requirementItems: detailed.requirementItems,
+    unmappedGroupUnits: detailed.unmappedGroupUnits,
+  };
   return {
     categories,
     summary: {

@@ -6,7 +6,7 @@ import {
   resolveRequirementId,
   supportedDepartments,
 } from "../data/supportedDepartments";
-import { listSupportedRequirements, resolveRequirementIds } from "../checkGraduation";
+import { listSupportedRequirements, resolveRequirementIds } from "./legacyEngine";
 
 describe("supportedDepartments admission year options", () => {
   test("4年制は2023年度以降に限定し、医学類の2022と現行で共用する22版は残す", () => {

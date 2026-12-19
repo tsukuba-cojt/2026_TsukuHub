@@ -6,7 +6,7 @@
  * このファイルに1件追加するだけでプルダウンに反映される。
  *
  * 追加手順:
- * 1. data/gradRequirementData.ts に要件データを追加し、types.ts の RequirementId
+ * 1. data/requirementDefinitions.ts に要件データを追加し、types.ts の RequirementId
  *    にそのキーを足す
  * 2. 下の supportedDepartments に
  *    - 既存の学類なら majors に専攻を1件追加

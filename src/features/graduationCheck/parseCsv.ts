@@ -66,7 +66,7 @@ export const parseGradesCsv = (csvText: string): ParseCsvResult => {
       return;
     }
 
-    const id = row[COL_ID].trim().toUpperCase();
+    const id = row[COL_ID].trim();
     const name = row[COL_NAME].trim();
     const unitText = row[COL_UNIT].replaceAll(" ", "");
     const gradeText = row[COL_GRADE].trim();
@@ -78,8 +78,8 @@ export const parseGradesCsv = (csvText: string): ParseCsvResult => {
       return;
     }
 
-    const unit = Number.parseFloat(unitText);
-    if (Number.isNaN(unit)) {
+    const unit = Number(unitText);
+    if (!unitText || !Number.isFinite(unit) || unit < 0) {
       pushError(rowNumber, `単位数を数値として読めません（"${unitText}"）`, row);
       return;
     }
@@ -93,8 +93,8 @@ export const parseGradesCsv = (csvText: string): ParseCsvResult => {
       return;
     }
 
-    const year = Number.parseInt(yearText, 10);
-    if (Number.isNaN(year)) {
+    const year = Number(yearText);
+    if (!/^\d{4}$/.test(yearText) || !Number.isInteger(year)) {
       pushError(rowNumber, `開講年度を数値として読めません（"${yearText}"）`, row);
       return;
     }

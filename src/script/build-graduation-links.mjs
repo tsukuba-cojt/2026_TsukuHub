@@ -1,0 +1,385 @@
+import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import assert from "node:assert/strict";
+import { createServer } from "vite";
+
+const root = "src/features/graduationCheck";
+const output = "public/data/graduation/links";
+const check = process.argv.includes("--check");
+const read = path => JSON.parse(readFileSync(path, "utf8"));
+const hash = value => createHash("sha256").update(value).digest("hex");
+const normalize = s => s.normalize("NFKC").replace(/\s/g, "");
+const sources = JSON.parse(execFileSync(process.env.PYTHON || "python", [
+  "-B", "-X", "utf8", root + "/curriculum/maps/annual_evidence.py",
+  ...process.argv.slice(2).filter(arg => arg !== "--check"),
+], { maxBuffer: 64 * 1024 * 1024 }));
+const vite = await createServer({ configFile: false, server: { middlewareMode: true } });
+const load = file => vite.ssrLoadModule("/" + root + "/" + file + ".ts");
+const { courseCodeTypes: tags } = await load("data/courseCodeTypes");
+const { supportedDepartments } = await load("data/supportedDepartments");
+const { gradRequirementData } = await load("data/gradRequirementData");
+const { categoryByGroup } = await load("requirementGroups");
+const { matchesSelectRequirement } = await load("selectMatcher");
+await vite.close();
+
+const report = { schema: 1, sources: sources.sources, catalogs: {}, routes: {}, bytes: 0 };
+function save(path, payload, indent) {
+  const data = JSON.stringify(payload, null, indent) + "\n";
+  if (check) assert.equal(hash(readFileSync(path, "utf8").replaceAll("\r\n", "\n")), hash(data), path);
+  else writeFileSync(path, data);
+  return Buffer.byteLength(data);
+}
+if (!check) mkdirSync(output, { recursive: true });
+const catalogs = new Map();
+for (const year of read(root + "/curriculum/compiled/manifest.json").years.map(x => x.admissionYear)) {
+  const catalog = read("public/data/courses/tsukuba-" + year + ".json");
+  const cross = read("public/data/graduation/tsukuba-" + year + "-cross-listings.json");
+  assert.equal(cross.academic_year, year);
+  assert.equal(cross.source_sha256, catalog.source_sha256);
+  const equivalents = new Map(cross.groups.flatMap(group => group.map(id => [id, group])));
+  const rows = catalog.courses.map(row => {
+    const id = row.course_number;
+    assert.equal(row.academic_year, year);
+    assert(id && id === id.trim());
+    return {
+      id, name: row.course_name, title: normalize(row.course_name), units: Number(row.credits),
+      equivalentCourseIds: equivalents.get(id), remarks: row.remarks,
+      closed: row.remarks.includes(year + "年度開講せず")
+    };
+  }).sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
+  const ids = rows.map(c => c.id);
+  assert.equal(new Set(ids).size, rows.length);
+  const version = hash(JSON.stringify(ids)).slice(0, 16);
+  catalogs.set(year, { rows, version });
+  report.bytes += save(output + "/" + year + ".json", { schema: 1, year, version, ids });
+  report.catalogs[year] = {
+    rows: rows.length, version, source: catalog.source_url, sha256: catalog.source_sha256,
+    catalogHash: hash(JSON.stringify(catalog)), crossHash: hash(JSON.stringify(cross)),
+    skipped: catalog.skipped_row_count, warnings: catalog.parse_warning_count
+  };
+}
+
+// A run is a list of positions in the exact annual dictionary, never a course-number interval.
+function pushRun(runs, position) {
+  if (runs.at(-1) === position - 1) runs[runs.length - 1] = position;
+  else runs.push(position, position);
+}
+const starts = (id, codes = []) => codes.some(code => id.startsWith(code));
+const hasTag = (id, tag) => starts(id, tags[tag].codes) && !starts(id, tags[tag].except);
+const sections = ["専門科目", "専門基礎科目", "共通科目", "関連科目"];
+const categories = ["specialized", "specializedFoundation", "common", "related"];
+const general = {
+  体育: "体育", 必修英語: "英語", 英語: "英語", 国語: "国語", 情報: "情報", 学士基盤科目: "学士基盤科目",
+  外国語: "外国語", 芸術: "芸術", 初修外国語: "初修外国語"
+};
+const english = /^English(Reading|Presentation)SkillsI{1,2}$/;
+function commonRequired(tag, c, text) {
+  if (!text.includes(general[tag])) return false;
+  if (tag === "英語" || tag === "必修英語") return english.test(c.title);
+  if (tag === "体育") return /^(基礎|応用)体育/.test(c.title);
+  if (tag === "国語") return c.title === "国語I";
+  return tag === "情報" && /^(情報リテラシー|データサイエンス)/.test(c.title);
+}
+function requiredSlots(def, rule, year) {
+  const exact = new Map(), grouped = [], reserved = new Set();
+  const register = (code, slot) => {
+    const list = exact.get(code) ?? [];
+    list.push(slot);
+    exact.set(code, list);
+  };
+  def.compulsory.forEach((entry, i) => {
+    const [main, other] = entry.split("//");
+    const [name, units] = main.split("::");
+    if (units && !other) {
+      assert(tags[name], name);
+      grouped.push({ i, name });
+      return;
+    }
+    const names = other ? JSON.parse(other.replaceAll("'", '"')) : [];
+    if (!units) names.push(name);
+    for (const label of names) {
+      reserved.add(normalize(label));
+      const row = sources.required.find(r => r.rule === rule && r.name === label);
+      const annual = row?.academicYearIds.split(";").find(pair => pair.startsWith(year + "="));
+      const ids = annual?.split("=")[1].split(",") ?? def.compulsoryCourseIdsByYear?.[year]?.[label] ?? def.compulsoryCourseIds?.[label] ?? [];
+      for (const code of ids) if (code) register(code, { i, label, verified: !!annual });
+    }
+  });
+  return { exact, grouped, reserved };
+}
+function detail(def, index, c) {
+  const options = def.select[index][6];
+  const included = [], limits = [], tracks = [];
+  options?.minimumIncludedUnits?.forEach((sub, i) => {
+    if (sub.codes?.some(code => code.startsWith("*") ? hasTag(c.id, code.slice(1)) : c.id.startsWith(code)) ||
+      sub.courseNames?.includes(c.name) || sub.courseIdSuffixes?.some(s => c.id.endsWith(s))) included.push(i);
+  });
+  options?.maximumIncludedCourses?.forEach((sub, i) => { if (starts(c.id, sub.codes)) limits.push(i) });
+  def.studentCourseOptions?.forEach(track => { if (starts(c.id, track.codes)) tracks.push(track.key) });
+  const counts = [];
+  def.courseCountRequirements?.forEach((r, i) => { if (r.group === def.select[index][5] && starts(c.id, r.codes)) counts.push(i) });
+  return { index, included, limits, tracks, counts };
+}
+
+function classifier(snapshot, route, year) {
+  const def = snapshot.requirement.courses;
+  const { text, reg, departmentMap, generalMap } = route;
+  const category = categoryByGroup(snapshot.requirement);
+  const { exact, grouped, reserved } = requiredSlots(def, snapshot.requirementId, year);
+  const evidence = new Map();
+  for (const r of route.evidence) {
+    if (r.regulationPage !== reg.page) continue;
+    // The independent audit identified this 1-credit teaching course as a false positive.
+    if (reg.audit === "education" && r.code === "CB23481") continue;
+    const mapped = r.mapPDF === departmentMap?.file && departmentMap.numbers[r.code]?.some(p => r.mapPages.split(",").includes(String(p)));
+    if (!(mapped || r.courseSource === "KdB2023" && reg.year === "2023")) continue;
+    const rows = evidence.get(r.code) ?? [];
+    rows.push(r);
+    evidence.set(r.code, rows);
+  }
+  const column = (section, kind) => route.columns.find(col => col.section === section && col.kind === kind)?.text ?? "";
+  const compText = route.columns.filter(col => col.kind === "必").map(col => col.text).join("|");
+  const prefixes = (sources.prefixes[reg.audit] ?? []).map((codes, i) => codes.split(" ").filter(code =>
+    code && new RegExp(code + "(?![A-Z0-9])").test(column(i, "選"))));
+  const medicine = reg.audit === "medicine";
+  const coins = reg.audit === "coins";
+  const common = column(2, "選").replace(/\d/g, "");
+  const rules = def.select.map((rule, index) => {
+    const cat = category.get(rule[5]);
+    assert(cat && rule[1] >= 0 && rule[2] >= rule[1], snapshot.snapshotId);
+    const section = categories.indexOf(cat);
+    return { rule, index, cat, section };
+  });
+  const compulsoryCommon = column(2, "必") || text;
+  const slotsByTitle = new Map(def.compulsory.map((entry, i) => [normalize(entry.split("//")[0]), i]));
+  const replacements = def.compulsoryReplacements;
+  const specialist = reg.audit === "esys" || reg.audit === "policy-planning";
+  const specific = rules.filter(({ section, rule }) => section === 0 && !rule[4].startsWith("その他") &&
+    rule[0].every(code => text.includes(code)));
+  const nominal = reg.audit === "humanities" || reg.audit === "international";
+  const relatedCodes = rules.filter(r => r.section === 3 && !r.rule[3] && r.rule[0].every(code => /^[A-Z]+[0-9]*$/.test(code)))
+    .filter(r => text.replaceAll("、", ",").includes(r.rule[0].join(",")));
+  const factsByCode = new Map(route.evidence.map(r => [r.code, r]));
+  const rows = catalogs.get(year).rows;
+  const medicalByName = new Map();
+  if (medicine) for (const c of rows) {
+    if (c.id.startsWith("HB") && !c.closed && departmentMap?.numbers[c.id]) {
+      medicalByName.set(c.title, (medicalByName.get(c.title) ?? 0) + 1);
+    }
+  }
+  const allowedTags = grouped.filter(t => general[t.name] || tags[t.name].codes.every(code => code.length === 7));
+  return c => {
+    const { id, title } = c;
+    if (c.closed || !Number.isFinite(c.units) || c.units <= 0) return "excluded";
+    if (medicine && ["医療概論I-B", "医学の基礎B", "医科分子生物学", "医科生化学"].includes(title)) return "ambiguous";
+    if (replacements?.year === year && [...replacements.ids, ...replacements.onlyIfNoneTaken].includes(id)) {
+      if (!replacements.names.every(name => normalize(c.remarks).includes(normalize(name)))) return "ambiguous";
+      const replace = replacements.names.map(name => def.compulsory.indexOf(name));
+      assert(replace.every(i => i >= 0));
+      return { replace, onlyIfNone: replacements.onlyIfNoneTaken.includes(id), choices: [] };
+    }
+    const facts = evidence.get(id) ?? [];
+    const verified = facts.filter(r => normalize(r.name) === title && Number(r.units) === c.units);
+    if (facts.length && !verified.length) return "ambiguous";
+    const expected = new Set(verified.map(r => r.obligation === "必修" ? "compulsory" : categories[sections.indexOf(r.officialSection)]));
+    if (expected.size > 1) return "conflict";
+    const inMap = departmentMap?.numbers[id] || generalMap.numbers[id];
+    const required = new Map();
+    for (const { i, label, verified: annual } of exact.get(id) ?? []) {
+      if (normalize(label) !== title) continue;
+      if (expected.has("compulsory") || (annual && (compText.includes(title) || text.includes(title))) ||
+        (inMap && compText.includes(title))) required.set(i, label);
+    }
+    const slot = slotsByTitle.get(title);
+    if (slot !== undefined && text.includes(title) && (departmentMap?.numbers[id] ||
+      (medicine && /^HB11(6[789]|7[012])2$/.test(id) && /医学類/.test(c.remarks)))) {
+      const clinical = /^HB11(6[789]|7[012])2$/.test(id) && c.units === 1 && /[ABC]クラス/.test(c.remarks);
+      const medical = medicine && (clinical || (medicalByName.get(title) === 1 &&
+        /^HB[13]/.test(id) && !/平成30年度入学者対象/.test(c.remarks)));
+      const classSection = coins && (/^GA15/.test(id) && /情報科学類生は[13]・[24]クラス/.test(c.remarks)
+        || /^GB119[56]6$/.test(id) && /[13]・[24]クラス/.test(c.remarks));
+      if (medical || classSection) required.set(slot, def.compulsory[slot].split("//")[0]);
+    }
+    if (medicine && id === "HB34117" && c.units !== 1 && text.includes("医療概論IV1")) return "ambiguous";
+    for (const { i, name } of allowedTags) {
+      if (!hasTag(id, name)) continue;
+      if (commonRequired(name, c, compulsoryCommon) ||
+        (inMap && compText.includes(title) && !general[name])) required.set(i, name);
+    }
+    if (required.size > 1 || required.size && expected.size && !expected.has("compulsory")) return "conflict";
+    if (required.size) {
+      const [slot, label] = [...required][0];
+      const overflow = def.overflowTags?.includes(label) ? rules.filter(({ rule }) =>
+        !rule[3] && rule[0].includes("*" + label) && matchesSelectRequirement(c, rule)) : [];
+      return { slot, label, choices: overflow.map(r => detail(def, r.index, c)) };
+    }
+    if (expected.has("compulsory") || reserved.has(title) || exact.has(id)) return "ambiguous";
+    if (factsByCode.get(id)?.courseSource === "番号のみ一致") return "ambiguous";
+    let choices = [];
+    let candidate = false;
+    for (const { rule, index, cat, section } of rules) {
+      if (!matchesSelectRequirement(c, rule)) continue;
+      // Negative catch-alls require evidence of the universe of eligible courses.
+      if (rule[3]) {
+        // 情報科学類 別表第1・注7。母集団は学群の番号に限定。
+        if (coins && section === 3 && /^[ABCEFGHWY]/.test(id) && text.includes("以外の科目") &&
+          !starts(id, ["GA", "GB", "GC", "GE"]) && !c.equivalentCourseIds?.some(x => x.startsWith("GB"))) choices.push(index);
+        continue;
+      }
+      candidate = true;
+      if (expected.size && !expected.has(cat)) continue;
+      let ok = expected.has(cat);
+      if (section < 2 && starts(id, prefixes[section]) && !/卒業|特別研究|専門語学|専門英語|実験[AB]$/.test(title) &&
+        !reg.major.includes("学際") && !["social", "international", "esys", "policy-planning"].includes(reg.audit)) ok = true;
+      if (reg.audit === "biology" && section === 0 && /^EB(1[5-9]|[2-9]\d)/.test(id) && text.includes("EB")) ok = true;
+      if (specialist && section === 0 && specific.some(r => r.index === index) &&
+        !/卒業研究|専門英語|専門実験|応用実験/.test(title)) ok = true;
+      if (nominal && section === 3 && relatedCodes.some(r => r.index === index) &&
+        !rules.some(r => r.section < 2 && matchesSelectRequirement(c, r.rule))) ok = true;
+      if (reg.audit === "international" && id.startsWith("BC13") && text.includes("BC13") && c.units === 3 &&
+        ["国際学ゼミナールI", "国際学ゼミナールII", "独立論文"].includes(title)) ok = true;
+      if (section === 2) ok = rule[0].some(code => code.startsWith("*") && common.includes(general[code.slice(1)]) && hasTag(id, code.slice(1)));
+      if (reg.audit === "biology" && section === 2 && text.includes("総合科目") &&
+        (hasTag(id, "学士基盤科目") || hasTag(id, "体育"))) ok = true;
+      if (coins && section === 1 && /^(GB1|GA1)/.test(id) && column(1, "選").includes(id.slice(0, 3))) ok = true;
+      if (coins && section === 3 && column(3, "選").includes("GC") && column(3, "選").includes("GE")) ok = true;
+      if (medicine) {
+        if (section === 1) ok = !!departmentMap?.numbers[id] && text.includes(title) && !title.includes("医科生化学");
+        if (section === 2) ok = text.includes("学士基盤科目") && hasTag(id, "学士基盤科目");
+        if (section === 3) {
+          if (id.startsWith("HB")) ok = id.startsWith("HB21") && !!departmentMap?.numbers[id] && !text.includes(title);
+          else ok = /^[ABCEFGHWY]/.test(id) && !c.equivalentCourseIds?.some(x => x.startsWith("HB")) && !/医科生化学|^(力学1|電磁気学1|生物学I|生物学II|化学2|化学3)$/.test(title);
+        }
+      }
+      if (ok) choices.push(index);
+    }
+    // 「上記以外」および同一群で下限0・上限同一の広い枠は指定枠を優先できる。
+    if (specialist && choices.length > 1 && choices.every(i => rules[i].section === 0)) {
+      const narrow = choices.filter(i => rules[i].rule[1] > 0);
+      if (narrow.length === 1 && choices.every(i => rules[i].rule[2] === rules[narrow[0]].rule[2])) choices = narrow;
+    }
+    if (!choices.length) return candidate || expected.size ? "ambiguous" : "unrelated";
+    if (choices.length > 1 && !(medicine && choices.every(i => rules[i].cat === "related"))) return "conflict";
+    const result = { choices: choices.map(i => detail(def, i, c)) };
+    if (reg.audit === "international" && reg.year === "2026" && id.startsWith("BC13")) {
+      const member = ["国際学ゼミナールI", "国際学ゼミナールII", "独立論文"].indexOf(title);
+      if (member < 0 || c.units !== 3) return "ambiguous";
+      result.member = member;
+    }
+    return result;
+  };
+}
+
+for (const dep of supportedDepartments) for (const major of dep.majors) for (const entry of major.requirements) {
+  for (const year of entry.admissionYears) {
+    const { snapshot } = read(root + "/curriculum/compiled/" + year + "/" + dep.key + "/" + major.key + ".json");
+    const { snapshotId, requirementId, requirement } = snapshot;
+    assert.equal(snapshotId, dep.key + "/" + major.key + "/" + year);
+    assert.equal(requirementId, entry.requirementId);
+    assert.deepEqual(requirement.courses, JSON.parse(JSON.stringify(gradRequirementData[requirementId].courses)));
+    const route = sources.routes.find(({ reg }) => reg.year == year && reg.department === dep.label && reg.major === major.label);
+    assert(route, snapshotId);
+    const def = requirement.courses;
+    const groups = categoryByGroup(requirement);
+    const { reg } = route;
+    const issues = [...snapshot.review.blockingIssues];
+    if (!route.departmentMap) issues.push("専用マップなし");
+    if (!route.columns.length) issues.push("細則の列分離不可");
+    const mismatches = [];
+    for (const [i, value] of reg.rangeTokens.split("/").entries()) {
+      if (!/^\d+-\d+$/.test(value)) continue;
+      const groupsForCategory = def.groups.filter(([group]) => groups.get(group) === categories[i]);
+      const range = [1, 2].map(index => groupsForCategory.reduce((sum, g) => sum + g[index], 0)).join("-");
+      if (range !== value) mismatches.push(categories[i] + " " + range + " / PDF " + value);
+    }
+    for (const [key, value] of Object.entries({
+      totalToken: def.compulsorySumUnit + def.selectMinimumUnit,
+      compulsoryToken: def.compulsorySumUnit, selectToken: def.selectMinimumUnit
+    })) {
+      if (/^\d+$/.test(reg[key]) && Number(reg[key]) !== value) mismatches.push(key);
+    }
+    if (mismatches.length) issues.push("細則との不一致 " + mismatches.join(","));
+    const stats = report.routes[snapshotId] = {
+      requirementId, sha256: snapshot.snapshotSha256, page: reg.page,
+      map: route.departmentMap?.file, commonMap: route.generalMap.file, review: snapshot.review.status, issues,
+      conditions: reg.rangeTokens, totals: [reg.compulsoryToken, reg.selectToken, reg.totalToken],
+      categories: Object.fromEntries(["compulsory", ...categories].map(k => [k, 0])),
+      required: def.compulsory.map(() => 0), select: def.select.map(() => 0), years: {}, conflicts: {}
+    };
+    if (reg.audit === "medicine") issues.push("総合学域群移行者の※印・単位差の個別確認");
+    if (def.select.some(rule => rule[3]) && reg.audit !== "coins") issues.push("否定条件の対象範囲未確認");
+    const data = { schema: 1, snapshotId, requirementId, review: !snapshot.publishable || issues.length > 0, years: {} };
+    if (reg.audit === "medicine") {
+      stats.conditionalRequired = def.compulsory.flatMap((name, i) =>
+        ["医療概論I-B", "医学の基礎B", "医科分子生物学"].includes(name) ? [i] : []);
+      data.conditionalRequired = stats.conditionalRequired;
+    }
+    if (reg.audit === "international" && year === 2026) {
+      const index = def.select.findIndex(rule => rule[0].includes("BC13"));
+      assert(index >= 0 && def.select[index][1] === 6);
+      data.minimumCourses = { [index]: 2 };
+      stats.courseCount = { index, minimum: 2, source: "国際総合_履修ガイド2026.pdf", page: 23 };
+    }
+    for (const [offering, { rows, version }] of catalogs) {
+      if (offering < year) continue;
+      const classify = classifier(snapshot, route, offering);
+      const blocks = new Map();
+      const counts = stats.years[offering] = { examined: rows.length, confirmed: 0, links: 0, ambiguous: 0, conflict: 0, excluded: 0, unrelated: 0 };
+      rows.forEach((c, pos) => {
+        const result = classify(c);
+        if (typeof result === "string") {
+          counts[result]++;
+          if (result === "conflict") (stats.conflicts[offering] ??= []).push(c.id);
+          if (result === "unrelated") return;
+        } else {
+          counts.confirmed++;
+          if (result.replace) {
+            stats.categories.compulsory++;
+            counts.links += result.replace.length;
+          } else if (result.slot !== undefined) {
+            assert(def.compulsory[result.slot]);
+            stats.required[result.slot]++;
+            stats.categories.compulsory++;
+            counts.links++;
+          } else stats.categories[groups.get(def.select[result.choices[0].index][5])]++;
+          for (const { index, included, limits, counts: countIndexes } of result.choices) {
+            for (const i of included) assert(def.select[index][6].minimumIncludedUnits[i]);
+            for (const i of limits) assert(def.select[index][6].maximumIncludedCourses[i]);
+            for (const i of countIndexes) assert(def.courseCountRequirements[i]);
+            assert(def.select[index]);
+            stats.select[index]++;
+            counts.links++;
+          }
+        }
+        const key = JSON.stringify(result);
+        if (!blocks.has(key)) blocks.set(key, [result, []]);
+        pushRun(blocks.get(key)[1], pos);
+      });
+      assert(counts.links >= counts.confirmed);
+      assert.equal(counts.examined, counts.confirmed + counts.ambiguous + counts.conflict + counts.excluded + counts.unrelated);
+      data.years[offering] = { version, blocks: [...blocks.values()] };
+    }
+    assert.equal(Object.values(stats.categories).reduce((a, b) => a + b, 0),
+      Object.values(stats.years).reduce((s, counts) => s + counts.confirmed, 0));
+    stats.missingRequired = stats.required.flatMap((n, i) => n ? [] : [def.compulsory[i]]);
+    stats.emptySelect = stats.select.flatMap((n, i) => n ? [] : [def.select[i][4]]);
+    data.review ||= !!stats.missingRequired.length || !!stats.emptySelect.length;
+    stats.bytes = save(output + "/" + major.key + "-" + year + ".json", data);
+    report.bytes += stats.bytes;
+  }
+}
+const routes = Object.values(report.routes);
+assert.equal(routes.length, sources.routes.length);
+const totals = report.totals = {
+  departments: supportedDepartments.length, majors: supportedDepartments.reduce((s, d) => s + d.majors.length, 0),
+  routes: routes.length
+};
+for (const key of ["required", "select"]) {
+  const slots = routes.flatMap(r => r[key]);
+  totals[key] = { identified: slots.filter(Boolean).length, total: slots.length };
+}
+for (const route of routes) for (const counts of Object.values(route.years))
+  for (const [key, n] of Object.entries(counts)) totals[key] = (totals[key] ?? 0) + n;
+save(root + "/curriculum/links-report.json", report, 2);
+console.log(totals, report.bytes, "bytes");
