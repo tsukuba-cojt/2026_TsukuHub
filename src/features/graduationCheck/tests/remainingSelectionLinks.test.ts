@@ -221,11 +221,35 @@ test("全学類共通の対象外フィルタと医療科学類の異学類同�
     ["japanese-art", 2026, "3901072"],
     ["mast", 2026, "3901072"],
     ["mast", 2026, "AA20003"],
+    // Japan-Expert(学士)プログラムのコース限定・学生限定の備考。
+    ["social-sociology", 2025, "3920812"],
+    ["social-sociology", 2025, "3920832"],
+    ["mast", 2025, "3920822"],
+    ["math", 2025, "3920842"],
+    ["coins-ss", 2026, "3920812"],
+    ["art-studies", 2025, "3920832"],
+    ["japanese-art", 2025, "3920812"],
+    ["biology", 2025, "YBW2933"],
+    ["social-sociology", 2025, "YBW2933"],
+    ["math", 2025, "YBW2933"],
+    ["art-studies", 2023, "YBW9037"],
+    ["social-sociology", 2025, "EC00103"],
+    ["japanese-art", 2025, "EC00103"],
+    ["math", 2025, "HC90011"],
+    ["japanese-art", 2025, "HC90011"],
+    ["social-sociology", 2026, "3920811"],
+    ["japanese-art", 2026, "3920811"],
+    ["social-sociology", 2025, "1228721"],
   ];
   for (const [major, year, id] of leaks) {
     expect(selection(major, year)(id), major + "/" + year + " " + id).toBeUndefined();
   }
   expect(selection("comparative-culture", 2026)("AC67002")?.index).toBe(0);
+  // 日本芸術主専攻はコース指定なし・日本芸術コース限定のJapan-Expert科目を対象に含める。
+  const japaneseArt23 = selection("japanese-art", 2023);
+  expect(japaneseArt23("3920112")).toBeDefined();
+  expect(japaneseArt23("YBW9037")).toBeDefined();
+  expect(selection("japanese-art", 2025)("3920832")?.index).toBe(6);
   expect(selection("medical-science", 2026)("EB62104")?.index).toBe(5);
   expect(selection("medical-science", 2026)("EC22101")).toBeUndefined();
   expect(selection("international-medical-science", 2026)("EB62104")?.index).toBe(5);

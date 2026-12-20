@@ -119,8 +119,40 @@ const collegeByAudit = {
   art: "芸術専門学群",
 };
 
+// 全学類共通で総合科目・必修英語等として扱い、選択欄へ配分しない番号。
+const commonCompulsoryCodes = ["11", "1227", "1228", "31H", "31J", "31K", "31L"];
+const isCommonCompulsory = (id, title) => starts(id, commonCompulsoryCodes) ||
+  (hasTag(id, "情報") && /^(情報リテラシー|データサイエンス)/.test(title));
+// 番号直接指定の例外ルールと根拠（年度更新時はここを確認）。
+const directCodeRules = {
+  // 教育学類の独立監査で誤検出と判定した1単位の教職科目。
+  educationExcludedCodes: ["CB23481"],
+  // 理工学群の選択欄・関連枠から除外するFA45系科目。
+  scienceExcludedPrefixes: ["FA45"],
+  // 物理・化学・地球・生物資源の専門基礎から除外する線形代数A（FF18系）。
+  linearAlgebraAExcludedPrefixes: ["FF18"],
+  // 生物学類EB62104・生物資源学類EC22101は医療科学類のHE36191/HE21021とは別科目。
+  medicalScienceDistinctCodes: ["EB62104", "EC22101"],
+  // 国際総合学類EDS選択枠に含めるBC51討論系科目。
+  internationalDiscussionPattern: /^(BC513[1-4]4|BC515[78]4)$/,
+  // 卒業論文・研究の名称でも正当な選択科目として扱う例外。
+  graduationThesisAllowed: {
+    "japanese-culture": /^AE10[DE]/,
+    "comparative-culture": /^AC67/,
+  },
+};
+// 国際総合学類2026年度入学のBC13（2科目以上）の構成科目。
+const internationalSeminars = ["国際学ゼミナールI", "国際学ゼミナールII", "独立論文"];
+// Japan-Expert(学士)プログラムの備考・タイトル。空白除去後は「プログラム」「・」「コース名」「の」が連続する。
+// 例: Japan-Expert(学士)プログラム生に限る / Japan-Expert(学士)プログラムヘルスケアコースの学生に限る /
+//     Japan-Expert(学士)プログラム・ヘルスケアコース生対象 / Japan-Expertアグロノミスト養成コース生対象 /
+//     Japan-Expert日本語教師養成コース学生に限る / Japan-Expert学生に限る / Japan-Expert学生対象
+const japanExpertLimit = /Japan-Expert(?:[(（]学士[)）])?(?:プログラム)?・?(?:(日本語教師養成|アグロノミスト養成|ヘルスケア|日本芸術)コース)?の?(?:生|学生)(?:に限る|が受講できる|対象)/;
+const japanExpertTitleCourse = /Japan-Expert[^(（]*[(（](日本語教師養成|アグロノミスト養成|ヘルスケア|日本芸術)コース[)）]/;
+
 // 全25学類の選択科目で共通して適用する対象外フィルタ。
-// 必修照合の後段で呼ぶため、必修特定結果や無関係科目(unrelated)には影響しない。
+// 必修照合の後段で呼ぶため、必修の特定結果には影響しない。
+// 対象外と判定した科目は、選択欄の候補であったかに関わらず ambiguous として記録される。
 function isIneligibleForSelection(c, route, offering) {
   const { id, title } = c;
   const { audit, year, department, major } = route.reg;
@@ -131,11 +163,12 @@ function isIneligibleForSelection(c, route, offering) {
       remarks.includes("西暦偶数年度開講") && offering % 2 === 1) return true;
   if (/auditor/i.test(remarks)) return true;
   if (/外国人留学生のうち特別聴講学生(?:[(（]学群[)）])?が受講できる|特別聴講学生(?:[(（][^）)]*[)）])?のみ履修可/.test(remarks)) return true;
-  if (!isJapaneseArt) {
-    if (/Japan-Expert(?:[(（]学士[)）])?(?:プログラム|日本語教師養成コース|アグロノミスト養成コース|ヘルスケアコース|日本芸術コース)(?:生|学生)(?:に限る|が受講できる)/.test(remarks)) return true;
-  } else {
-    if (/Japan-Expert(?:日本語教師養成コース|アグロノミスト養成コース|ヘルスケアコース)(?:生|学生)(?:に限る|が受講できる)/.test(remarks)) return true;
-  }
+  // 日本芸術主専攻はJapan-Expert(学士)プログラム日本芸術コースの受入先のため、
+  // コース指定なし・日本芸術コース限定の科目は対象外にしない。
+  const japanExpert = remarks.match(japanExpertLimit);
+  if (japanExpert && !(isJapaneseArt && (!japanExpert[1] || japanExpert[1] === "日本芸術"))) return true;
+  const jeTitleCourse = title.match(japanExpertTitleCourse);
+  if (jeTitleCourse && !(isJapaneseArt && jeTitleCourse[1] === "日本芸術")) return true;
   if (/TG\+プログラム生限定|筑波トランスパシフィックプログラム」生に限る|留学等、特別な事情があると認められた学生のみ履修可/.test(remarks)) return true;
   const earlier = remarks.match(/(20\d\d)年度以前入学(?:者|の者)[^。]{0,18}に限る/);
   const later = remarks.match(/(20\d\d)年度以降入学(?:者|の者)に限る/);
@@ -150,7 +183,7 @@ function isIneligibleForSelection(c, route, offering) {
     const majorLimit = sentence.match(/([一-龥ぁ-んァ-ヶ・／]+主専攻)(?:の)?(?:正規)?(?:学生|生)に限る/);
     if (majorLimit && !majorLimit[1].includes(major)) return true;
     const deptLimit = sentence.match(/([^。.]*学類[^。.]*?)(?:の)?(?:正規)?(?:学生|生)に限る/);
-    if (deptLimit && !deptLimit[1].includes(department)) return true;
+    if (deptLimit && !deptLimit[1].includes("本学類") && !deptLimit[1].includes(department)) return true;
     const collegeLimit = sentence.match(/([^。.]*学群[^。.]*?)(?:の)?(?:正規)?(?:学生|生)に限る/);
     if (collegeLimit && college && !collegeLimit[1].includes(college)) return true;
     if (!remarks.includes("相談")) {
@@ -159,14 +192,16 @@ function isIneligibleForSelection(c, route, offering) {
       const collegeOnly = sentence.match(/([^。.]*学群[^。.]*?)(?:の)?(?:正規)?(?:学生|生|3学類生)のみ(?:対象|受講可|履修可|履修可能)/);
       if (collegeOnly && college && !collegeOnly[1].includes(college)) return true;
     }
+    // 「○○学類生以外は履修不可」は当該学類生を対象外にしない。
     if (sentence.includes(department) &&
+        !sentence.includes(department + "生以外") && !sentence.includes(department + "の学生以外") &&
+        !sentence.includes(department + "以外") &&
         !sentence.includes("学群コアカリキュラムとしては履修できない") &&
         !sentence.includes("が特別に認めた者以外は履修できない") &&
         /履修不可|履修できない|受講できない|卒業要件(?:には|に)?含まない|卒業単位(?:には|に)?算入しない/.test(sentence)) return true;
   }
   if (/卒業論文|卒業研究|卒業予備研究|特別研究|特別卒業研究|GraduationResearch/i.test(title) &&
-      !(audit === "japanese-culture" && /^AE10[DE]/.test(id)) &&
-      !(audit === "comparative-culture" && id.startsWith("AC67"))) return true;
+      !directCodeRules.graduationThesisAllowed[audit]?.test(id)) return true;
   return false;
 }
 
@@ -218,16 +253,16 @@ function scienceSelection(route, rules, offering) {
   const related = rules.filter(r => r.section === 3);
   return c => {
     const { id, title } = c;
-    if (id.startsWith("FA45")) return [];
+    if (starts(id, directCodeRules.scienceExcludedPrefixes)) return [];
     if (isIneligibleForSelection(c, route, offering)) return [];
     if (audit === "math" && /^[1-6]/.test(id)) {
-      if (starts(id, ["11", "1227", "1228", "31H", "31J", "31K", "31L"]) ||
-          (hasTag(id, "情報") && /^(情報リテラシー|データサイエンス)/.test(title))) return [];
+      if (isCommonCompulsory(id, title)) return [];
       return rules.filter(r => r.section === 2 && matchesSelectRequirement(c, r.rule));
     }
     let matches = specialist.filter(r => matchesSelectRequirement(c, r.rule));
     if (matches.length) {
-      if ((audit === "physics" || audit === "chemistry") && id.startsWith("FF18")) return [];
+      if ((audit === "physics" || audit === "chemistry") &&
+          starts(id, directCodeRules.linearAlgebraAExcludedPrefixes)) return [];
       if (audit === "esys") {
         if (matches.length > 1) {
           const narrow = matches.filter(r => r.rule[1] > 0);
@@ -270,11 +305,10 @@ function remainingSelection(route, rules, offering) {
   const related = rules.filter(r => r.section === 3);
   return c => {
     const { id, title } = c;
-    if (audit === "education" && id === "CB23481") return [];
+    if (audit === "education" && directCodeRules.educationExcludedCodes.includes(id)) return [];
     if (isIneligibleForSelection(c, route, offering)) return [];
     if (/^[1-6]/.test(id)) {
-      if (starts(id, ["11", "1227", "1228", "31H", "31J", "31K", "31L"]) ||
-          (hasTag(id, "情報") && /^(情報リテラシー|データサイエンス)/.test(title))) return [];
+      if (isCommonCompulsory(id, title)) return [];
       if (audit === "nursing" || audit === "medical-science") {
         return hasTag(id, "学士基盤科目")
           ? commonRules.filter(r => r.rule[0].includes("*学士基盤科目")) : [];
@@ -290,14 +324,15 @@ function remainingSelection(route, rules, offering) {
       }
       return commonRules.filter(r => matchesSelectRequirement(c, r.rule));
     }
-    if (audit === "international" && /^(BC513[1-4]4|BC515[78]4)$/.test(id)) {
+    if (audit === "international" && directCodeRules.internationalDiscussionPattern.test(id)) {
       return specialist.filter(r => r.rule[0].includes("EDS"));
     }
-    // 生物学類EB62104・生物資源学類EC22101は医療科学類のHE36191/HE21021とは別科目。
-    let matches = audit === "medical-science" && (id === "EB62104" || id === "EC22101")
+    // 医療科学類の同名別科目を専門・基礎から除外。
+    let matches = audit === "medical-science" && directCodeRules.medicalScienceDistinctCodes.includes(id)
       ? [] : specialist.filter(r => matchesSelectRequirement(c, r.rule));
     if (matches.length) {
-      if ((audit === "earth" || audit === "bioresources") && id.startsWith("FF18")) return [];
+      if ((audit === "earth" || audit === "bioresources") &&
+          starts(id, directCodeRules.linearAlgebraAExcludedPrefixes)) return [];
       if (audit === "earth" && matches.some(r => r.section === 0) && matches.some(r => r.section === 1)) {
         matches = matches.filter(r => r.section === 0);
       }
@@ -362,8 +397,7 @@ function classifier(snapshot, route, year) {
   const evidence = new Map();
   for (const r of route.evidence) {
     if (r.regulationPage !== reg.page) continue;
-    // The independent audit identified this 1-credit teaching course as a false positive.
-    if (reg.audit === "education" && r.code === "CB23481") continue;
+    if (reg.audit === "education" && directCodeRules.educationExcludedCodes.includes(r.code)) continue;
     const mapped = r.mapPDF === departmentMap?.file && departmentMap.numbers[r.code]?.some(p => r.mapPages.split(",").includes(String(p)));
     if (!(mapped || r.courseSource === "KdB2023" && reg.year === "2023")) continue;
     const rows = evidence.get(r.code) ?? [];
@@ -377,11 +411,11 @@ function classifier(snapshot, route, year) {
   const medicine = reg.audit === "medicine";
   const coins = reg.audit === "coins";
   const commonColumn = column(2, "選").replace(/\d/g, "");
-  // 日本語・日本文化と2025年度工学システムの学士基盤科目は列抽出で表記がずれる。
+  // 日本語・日本文化と工学システム（2025年度細則で確認）の学士基盤科目は列抽出で表記がずれる。
   let common = commonColumn;
   if (reg.audit === "japanese-culture" && text.includes("学士基盤科目")) {
     common = common.replace("(学士基盤)科目", "(学士基盤科目)");
-  } else if (reg.audit === "esys" && text.includes("学士基盤科目")) {
+  } else if (reg.audit === "esys" && reg.year === "2025" && text.includes("学士基盤科目")) {
     common = common.replace("学士基盤〜科目", "学士基盤科目");
   }
   const rules = def.select.map((rule, index) => {
@@ -422,6 +456,19 @@ function classifier(snapshot, route, year) {
     }
   }
   const allowedTags = grouped.filter(t => general[t.name] || tags[t.name].codes.every(code => code.length === 7));
+  // 学群別の選択配分。番号の母集団が一致した最初の配分だけを使う。
+  const selections = [
+    [culture, id => /^[ABCEFGHWY89]/.test(id)],
+    [science, id => /^[ABCEFGHWY89]/.test(id) || (reg.audit === "math" && /^[1-6]/.test(id))],
+    [remaining, id => /^[1-6ABCEFGHVWY89]/.test(id)],
+  ].filter(([select]) => select);
+  // 国際総合学類2026年度のBC13は構成科目の番号(member)を付ける。3単位以外は保留。
+  const withMember = (result, c) => {
+    if (reg.audit !== "international" || reg.year !== "2026" || !c.id.startsWith("BC13")) return result;
+    const member = internationalSeminars.indexOf(c.title);
+    if (member < 0 || c.units !== 3) return "ambiguous";
+    return { ...result, member };
+  };
   return c => {
     const { id, title } = c;
     if (c.closed || !Number.isFinite(c.units) || c.units <= 0) return "excluded";
@@ -473,29 +520,13 @@ function classifier(snapshot, route, year) {
     }
     if (expected.has("compulsory") || reserved.has(title) || exact.has(id)) return "ambiguous";
     if (factsByCode.get(id)?.courseSource === "番号のみ一致") return "ambiguous";
-    if (culture && /^[ABCEFGHWY89]/.test(id)) {
-      const selected = culture(c);
+    const selection = selections.find(([, inUniverse]) => inUniverse(id));
+    if (selection) {
+      // 母集団内でどの欄にも該当しない科目も ambiguous（unrelated にしない）。
+      const selected = selection[0](c);
       if (selected.length > 1) return "conflict";
       if (!selected.length || (expected.size && !expected.has(selected[0].cat))) return "ambiguous";
-      return { choices: [detail(def, selected[0].index, c)] };
-    }
-    if (science && (/^[ABCEFGHWY89]/.test(id) || (reg.audit === "math" && /^[1-6]/.test(id)))) {
-      const selected = science(c);
-      if (selected.length > 1) return "conflict";
-      if (!selected.length || (expected.size && !expected.has(selected[0].cat))) return "ambiguous";
-      return { choices: [detail(def, selected[0].index, c)] };
-    }
-    if (remaining && /^[1-6ABCEFGHVWY89]/.test(id)) {
-      const selected = remaining(c);
-      if (selected.length > 1) return "conflict";
-      if (!selected.length || (expected.size && !expected.has(selected[0].cat))) return "ambiguous";
-      const result = { choices: [detail(def, selected[0].index, c)] };
-      if (reg.audit === "international" && reg.year === "2026" && id.startsWith("BC13")) {
-        const member = ["国際学ゼミナールI", "国際学ゼミナールII", "独立論文"].indexOf(title);
-        if (member < 0 || c.units !== 3) return "ambiguous";
-        result.member = member;
-      }
-      return result;
+      return withMember({ choices: [detail(def, selected[0].index, c)] }, c);
     }
     let choices = [];
     let candidate = false;
@@ -519,7 +550,7 @@ function classifier(snapshot, route, year) {
       if (nominal && section === 3 && relatedCodes.some(r => r.index === index) &&
         !rules.some(r => r.section < 2 && matchesSelectRequirement(c, r.rule))) ok = true;
       if (reg.audit === "international" && id.startsWith("BC13") && text.includes("BC13") && c.units === 3 &&
-        ["国際学ゼミナールI", "国際学ゼミナールII", "独立論文"].includes(title)) ok = true;
+        internationalSeminars.includes(title)) ok = true;
       if (section === 2) ok = rule[0].some(code => code.startsWith("*") && common.includes(general[code.slice(1)]) && hasTag(id, code.slice(1)));
       if (reg.audit === "biology" && section === 2 && text.includes("総合科目") &&
         (hasTag(id, "学士基盤科目") || hasTag(id, "体育"))) ok = true;
@@ -543,13 +574,7 @@ function classifier(snapshot, route, year) {
     if (!choices.length) return candidate || expected.size ? "ambiguous" : "unrelated";
     if (isIneligibleForSelection(c, route, year)) return "ambiguous";
     if (choices.length > 1 && !(medicine && choices.every(i => rules[i].cat === "related"))) return "conflict";
-    const result = { choices: choices.map(i => detail(def, i, c)) };
-    if (reg.audit === "international" && reg.year === "2026" && id.startsWith("BC13")) {
-      const member = ["国際学ゼミナールI", "国際学ゼミナールII", "独立論文"].indexOf(title);
-      if (member < 0 || c.units !== 3) return "ambiguous";
-      result.member = member;
-    }
-    return result;
+    return withMember({ choices: choices.map(i => detail(def, i, c)) }, c);
   };
 }
 
