@@ -8,7 +8,8 @@ const scriptDirectory = dirname(fileURLToPath(import.meta.url));
 const courseDirectory = resolve(scriptDirectory, "../../public/data/courses");
 const outputDirectory = resolve(scriptDirectory, "../../public/data/graduation");
 const courseCodePattern = /(?<![0-9A-Z])[0-9A-Z]{7}(?![0-9A-Z])/g;
-const sameCoursePhrasePattern = /([^。\n]{0,160})と同一/g;
+// プログラミング入門A・Bの「と同一年度に履修」は別科目間の履修時期の指定。
+const sameCoursePhrasePattern = /([^。\n]{0,160})と同一(?!年度)/g;
 
 const extractSameCourseCodes = (courseCode, remarks) => {
   const matches = new Set();

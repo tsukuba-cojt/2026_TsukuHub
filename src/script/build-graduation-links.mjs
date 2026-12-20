@@ -1,8 +1,9 @@
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import assert from "node:assert/strict";
 import { createServer } from "vite";
+import { informationRequired } from "./information-required.mjs";
 
 const root = "src/features/graduationCheck";
 const output = "public/data/graduation/links";
@@ -24,10 +25,18 @@ const { matchesSelectRequirement } = await load("selectMatcher");
 await vite.close();
 
 const report = { schema: 1, sources: sources.sources, catalogs: {}, routes: {}, bytes: 0 };
+const reviewedRequired = new Map();
+for (const row of sources.requiredEvidence) {
+  const key = row.route + "/" + row.offering;
+  if (!reviewedRequired.has(key)) reviewedRequired.set(key, new Map());
+  const index = reviewedRequired.get(key);
+  assert(!index.has(row.id) && row.evidence && row.regulation, key + " " + row.id);
+  index.set(row.id, row);
+}
 function save(path, payload, indent) {
   const data = JSON.stringify(payload, null, indent) + "\n";
   if (check) assert.equal(hash(readFileSync(path, "utf8").replaceAll("\r\n", "\n")), hash(data), path);
-  else writeFileSync(path, data);
+  else if (!existsSync(path) || readFileSync(path, "utf8").replaceAll("\r\n", "\n") !== data) writeFileSync(path, data);
   return Buffer.byteLength(data);
 }
 if (!check) mkdirSync(output, { recursive: true });
@@ -80,6 +89,53 @@ function commonRequired(tag, c, text) {
   if (tag === "体育") return /^(基礎|応用)体育/.test(c.title);
   if (tag === "国語") return c.title === "国語I";
   return tag === "情報" && /^(情報リテラシー|データサイエンス)/.test(c.title);
+}
+
+// 人文・文化学群の別表第1。入学年度ごとの番号群・除外・内数は
+// compiled の select を使い、開講年の辞書にある番号にだけ展開する。
+function cultureSelection(route, rules, offering) {
+  const { audit, year, department } = route.reg;
+  if (!["humanities", "comparative-culture", "japanese-culture"].includes(audit) ||
+      !["2023", "2024", "2025", "2026"].includes(year)) return;
+  const specialist = rules.filter(r => r.section < 2);
+  const related = rules.filter(r => r.section === 3);
+  return c => {
+    const { id, title, units } = c;
+    const remarks = normalize(c.remarks);
+    if (remarks.includes("西暦奇数年度開講") && offering % 2 === 0 ||
+        remarks.includes("西暦偶数年度開講") && offering % 2 === 1) return [];
+    const earlier = remarks.match(/(20\d\d)年度以前入学(?:者|の者)[^。]{0,18}に限る/);
+    const later = remarks.match(/(20\d\d)年度以降入学(?:者|の者)に限る/);
+    if (earlier && Number(year) > Number(earlier[1]) || later && Number(year) < Number(later[1])) return [];
+    const minimumYear = remarks.match(/([2-6])年次以上(?:の学生|の者)?(?:に限る|対象)/);
+    if (minimumYear && offering - Number(year) + 1 < Number(minimumYear[1])) return [];
+    // 他学類限定や他学類の卒論・卒研を広い関連枠へ流さない。
+    const target = remarks.match(/([一-龥ぁ-んァ-ヶ・]+学類)(?:正規)?生に限る/);
+    if (target && !target[1].endsWith(department)) return [];
+    const matches = specialist.filter(r => matchesSelectRequirement(c, r.rule));
+    if (matches.length) {
+      if (audit === "humanities") {
+        // 学類長指定。各主専攻の手引き掲載行、番号、開講単位をすべて要求。
+        if (!route.designated[title + "/" + units] || /卒業論文|研究-[ab]$/.test(title)) return [];
+      }
+      if (audit === "japanese-culture") {
+        // AE56・53・54をAE5の一般枠と重ねない。必修・特別プログラムも除外。
+        if (/^AE51|^AE10F/.test(id) || /Japan-Expert/i.test(remarks)) return [];
+        if (/^AE10[DE]/.test(id) && units !== 3) return [];
+        if (/^AE5[346]/.test(id)) return matches.filter(r => r.rule[0].includes(id.slice(0, 4)));
+        if (/卒業論文|卒業研究/.test(title) && !/^AE10[DE]/.test(id)) return [];
+      }
+      if (audit === "comparative-culture" && id.startsWith("AC67") && units !== 1) return [];
+      return matches;
+    }
+    if (/卒業論文|卒業研究|研究-[ab]$/.test(title) || /^(AC52|AE10|AE51)/.test(id)) return [];
+    if (c.equivalentCourseIds?.some(code => specialist.some(r =>
+      matchesSelectRequirement({ ...c, id: code }, r.rule)))) return [];
+    // 比較文化の注9は学群開設の8・9系だけを確認済みの母集団とする。
+    // 除外リストにない大学院科目や所属不明の番号に補集合を広げない。
+    return related.filter(({ rule }) => (!rule[3] || (audit === "comparative-culture" &&
+      /^[89]/.test(id))) && matchesSelectRequirement(c, rule));
+  };
 }
 function requiredSlots(def, rule, year) {
   const exact = new Map(), grouped = [], reserved = new Set();
@@ -144,7 +200,10 @@ function classifier(snapshot, route, year) {
     code && new RegExp(code + "(?![A-Z0-9])").test(column(i, "選"))));
   const medicine = reg.audit === "medicine";
   const coins = reg.audit === "coins";
-  const common = column(2, "選").replace(/\d/g, "");
+  const commonColumn = column(2, "選").replace(/\d/g, "");
+  // 日本語・日本文化の学士基盤科目は列抽出で閉じ括弧の位置がずれる。
+  const common = reg.audit === "japanese-culture" && text.includes("学士基盤科目")
+    ? commonColumn.replace("(学士基盤)科目", "(学士基盤科目)") : commonColumn;
   const rules = def.select.map((rule, index) => {
     const cat = category.get(rule[5]);
     assert(cat && rule[1] >= 0 && rule[2] >= rule[1], snapshot.snapshotId);
@@ -152,6 +211,7 @@ function classifier(snapshot, route, year) {
     return { rule, index, cat, section };
   });
   const compulsoryCommon = column(2, "必") || text;
+  const culture = cultureSelection(route, rules, year);
   const slotsByTitle = new Map(def.compulsory.map((entry, i) => [normalize(entry.split("//")[0]), i]));
   const replacements = def.compulsoryReplacements;
   const specialist = reg.audit === "esys" || reg.audit === "policy-planning";
@@ -162,6 +222,17 @@ function classifier(snapshot, route, year) {
     .filter(r => text.replaceAll("、", ",").includes(r.rule[0].join(",")));
   const factsByCode = new Map(route.evidence.map(r => [r.code, r]));
   const rows = catalogs.get(year).rows;
+  const information = informationRequired(snapshot, year, rows);
+  const reviewed = reviewedRequired.get(snapshot.snapshotId + "/" + year) ?? new Map();
+  const byId = new Map(rows.filter(course => reviewed.has(course.id)).map(course => [course.id, course]));
+  for (const [id, row] of reviewed) {
+    const slot = Number(row.slot.split("-")[1]);
+    const context = snapshot.snapshotId + "/" + year + " " + id;
+    assert.equal(row.regulation, snapshot.admissionYear + ".pdf p." + reg.page, context);
+    assert.equal(def.compulsory[slot]?.split("//")[0].split("::")[0], row.label, context);
+    assert.equal(byId.get(id)?.title, normalize(row.title), context);
+    assert.equal(byId.get(id)?.units, Number(row.units), context);
+  }
   const medicalByName = new Map();
   if (medicine) for (const c of rows) {
     if (c.id.startsWith("HB") && !c.closed && departmentMap?.numbers[c.id]) {
@@ -186,6 +257,10 @@ function classifier(snapshot, route, year) {
     if (expected.size > 1) return "conflict";
     const inMap = departmentMap?.numbers[id] || generalMap.numbers[id];
     const required = new Map();
+    const confirmed = information.get(id);
+    if (confirmed) required.set(confirmed.slot, confirmed.label);
+    const row = reviewed.get(id);
+    if (row) required.set(Number(row.slot.split("-")[1]), row.label);
     for (const { i, label, verified: annual } of exact.get(id) ?? []) {
       if (normalize(label) !== title) continue;
       if (expected.has("compulsory") || (annual && (compText.includes(title) || text.includes(title))) ||
@@ -216,6 +291,12 @@ function classifier(snapshot, route, year) {
     }
     if (expected.has("compulsory") || reserved.has(title) || exact.has(id)) return "ambiguous";
     if (factsByCode.get(id)?.courseSource === "番号のみ一致") return "ambiguous";
+    if (culture && /^[ABCEFGHWY89]/.test(id)) {
+      const selected = culture(c);
+      if (selected.length > 1) return "conflict";
+      if (!selected.length || (expected.size && !expected.has(selected[0].cat))) return "ambiguous";
+      return { choices: [detail(def, selected[0].index, c)] };
+    }
     let choices = [];
     let candidate = false;
     for (const { rule, index, cat, section } of rules) {

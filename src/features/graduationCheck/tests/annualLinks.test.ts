@@ -24,6 +24,40 @@ describe("年度別の対応表からの判定", () => {
   });
   afterEach(() => { vi.unstubAllGlobals(); });
 
+  test("情報科学の両クラスを必修に対応させ、創成・知識向け番号を混ぜない", async () => {
+    for (const major of ["coins-ss", "coins-is", "coins-im"]) {
+      for (const codes of [
+        ["GA15211", "GB10234", "GA15311", "GB10444", "GA15111", "GB11956"],
+        ["GA15221", "GB10244", "GA15321", "GB10454", "GA15121", "GB11966"],
+      ]) {
+        const expected = [...codes, "GA18212", "GA18312"];
+        const report = await run(major, 2023, [...expected, "GA15231", "GA15141", "GA18222", "GA18332"]
+          .map(id => row(id, id.startsWith("GA183") ? 1 : 2, 2023)));
+        const results = report.details.compulsoryResults;
+        expect(results.flatMap(r => r.courses.map(c => c.id)).sort()).toEqual(expected.sort());
+        expect(results.filter(r => r.passed)).toHaveLength(8);
+      }
+    }
+  });
+
+  test("創成の入門A・Bと数学を区別し、2026年度の開講番号を旧入学年度でも照合する", async () => {
+    const report = await run("mast", 2023, [
+      row("GA15231", 2), row("GA15331", 2), row("GA15131", 2), row("GA18222", 2),
+      row("GA18312"), row("GC12791", 2), row("GA18212", 2),
+    ]);
+    expect(report.details.compulsoryResults.filter(r => r.passed).map(r => r.name))
+      .toEqual(["微分積分A", "線形代数A", "情報数学A", "プログラミング入門A", "プログラミング"]);
+  });
+
+  test("知識情報システムの専攻指定、演習の各段階、休講、社会工学類開設を区別する", async () => {
+    const report = await run("klis-kis", 2025, [
+      row("GE50722", 1, 2025), row("GE50712"), row("GE50822"), row("GE70113"), row("GE70123"),
+      row("GE11012", 2), row("GE11122", 2), row("FH60484", 2), row("FH60584"), row("GA18222", 2),
+    ]);
+    expect(report.details.compulsoryResults.flatMap(r => r.courses.map(c => c.id)).sort())
+      .toEqual(["FH60484", "FH60584", "GE11012", "GE11122", "GE50822", "GE70113", "GE70123"]);
+  });
+
   test("2026年細則85頁。科目区分を残し、完全一致した番号だけを必修にする", async () => {
     const title = "ソフトウェアサイエンス実験A";
     const parsed = parseGradesCsv([CSV_HEADER, ...[" GB26403 ", "gb26403", "GB26403X", "ZZ99999", ""].map(id =>
