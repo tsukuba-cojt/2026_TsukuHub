@@ -91,27 +91,97 @@ function commonRequired(tag, c, text) {
   return tag === "情報" && /^(情報リテラシー|データサイエンス)/.test(c.title);
 }
 
+const collegeByAudit = {
+  humanities: "人文・文化学群",
+  "comparative-culture": "人文・文化学群",
+  "japanese-culture": "人文・文化学群",
+  social: "社会・国際学群",
+  international: "社会・国際学群",
+  education: "人間学群",
+  psychology: "人間学群",
+  disability: "人間学群",
+  biology: "生命環境学群",
+  bioresources: "生命環境学群",
+  earth: "生命環境学群",
+  math: "理工学群",
+  physics: "理工学群",
+  chemistry: "理工学群",
+  "applied-science": "理工学群",
+  esys: "理工学群",
+  "policy-planning": "理工学群",
+  coins: "情報学群",
+  mast: "情報学群",
+  klis: "情報学群",
+  medicine: "医学群",
+  nursing: "医学群",
+  "medical-science": "医学群",
+  "physical-education": "体育専門学群",
+  art: "芸術専門学群",
+};
+
+// 全25学類の選択科目で共通して適用する対象外フィルタ。
+// 必修照合の後段で呼ぶため、必修特定結果や無関係科目(unrelated)には影響しない。
+function isIneligibleForSelection(c, route, offering) {
+  const { id, title } = c;
+  const { audit, year, department, major } = route.reg;
+  const college = collegeByAudit[audit];
+  const isJapaneseArt = audit === "art" && major === "日本芸術主専攻";
+  const remarks = normalize(c.remarks);
+  if (remarks.includes("西暦奇数年度開講") && offering % 2 === 0 ||
+      remarks.includes("西暦偶数年度開講") && offering % 2 === 1) return true;
+  if (/auditor/i.test(remarks)) return true;
+  if (/外国人留学生のうち特別聴講学生(?:[(（]学群[)）])?が受講できる|特別聴講学生(?:[(（][^）)]*[)）])?のみ履修可/.test(remarks)) return true;
+  if (!isJapaneseArt) {
+    if (/Japan-Expert(?:[(（]学士[)）])?(?:プログラム|日本語教師養成コース|アグロノミスト養成コース|ヘルスケアコース|日本芸術コース)(?:生|学生)(?:に限る|が受講できる)/.test(remarks)) return true;
+  } else {
+    if (/Japan-Expert(?:日本語教師養成コース|アグロノミスト養成コース|ヘルスケアコース)(?:生|学生)(?:に限る|が受講できる)/.test(remarks)) return true;
+  }
+  if (/TG\+プログラム生限定|筑波トランスパシフィックプログラム」生に限る|留学等、特別な事情があると認められた学生のみ履修可/.test(remarks)) return true;
+  const earlier = remarks.match(/(20\d\d)年度以前入学(?:者|の者)[^。]{0,18}に限る/);
+  const later = remarks.match(/(20\d\d)年度以降入学(?:者|の者)に限る/);
+  if (earlier && Number(year) > Number(earlier[1]) || later && Number(year) < Number(later[1])) return true;
+  if (remarks.includes("2019年度および2020年度入学生の必修科目") && Number(year) > 2020) return true;
+  if (/1年次(?:生)?は履修不可|1年次(?:生)?の履修は不可/.test(remarks) && offering === Number(year)) return true;
+  const migrated = remarks.match(/(20\d\d)年度以降入学(?:者|生)は[A-Z0-9]{7}を履修/);
+  if (migrated && Number(year) >= Number(migrated[1])) return true;
+  const minimumYear = remarks.match(/([2-6])年次以上(?:の学生|の者)?(?:に限る|対象)/);
+  if (minimumYear && offering - Number(year) + 1 < Number(minimumYear[1])) return true;
+  for (const sentence of remarks.split(/[。.\n]/)) {
+    const majorLimit = sentence.match(/([一-龥ぁ-んァ-ヶ・／]+主専攻)(?:の)?(?:正規)?(?:学生|生)に限る/);
+    if (majorLimit && !majorLimit[1].includes(major)) return true;
+    const deptLimit = sentence.match(/([^。.]*学類[^。.]*?)(?:の)?(?:正規)?(?:学生|生)に限る/);
+    if (deptLimit && !deptLimit[1].includes(department)) return true;
+    const collegeLimit = sentence.match(/([^。.]*学群[^。.]*?)(?:の)?(?:正規)?(?:学生|生)に限る/);
+    if (collegeLimit && college && !collegeLimit[1].includes(college)) return true;
+    if (!remarks.includes("相談")) {
+      const deptOnly = sentence.match(/([^。.]*学類[^。.]*?)(?:の)?(?:正規)?(?:学生|生)のみ(?:対象|受講可|履修可|履修可能)/);
+      if (deptOnly && !deptOnly[1].includes(department)) return true;
+      const collegeOnly = sentence.match(/([^。.]*学群[^。.]*?)(?:の)?(?:正規)?(?:学生|生|3学類生)のみ(?:対象|受講可|履修可|履修可能)/);
+      if (collegeOnly && college && !collegeOnly[1].includes(college)) return true;
+    }
+    if (sentence.includes(department) &&
+        !sentence.includes("学群コアカリキュラムとしては履修できない") &&
+        !sentence.includes("が特別に認めた者以外は履修できない") &&
+        /履修不可|履修できない|受講できない|卒業要件(?:には|に)?含まない|卒業単位(?:には|に)?算入しない/.test(sentence)) return true;
+  }
+  if (/卒業論文|卒業研究|卒業予備研究|特別研究|特別卒業研究|GraduationResearch/i.test(title) &&
+      !(audit === "japanese-culture" && /^AE10[DE]/.test(id)) &&
+      !(audit === "comparative-culture" && id.startsWith("AC67"))) return true;
+  return false;
+}
+
 // 人文・文化学群の別表第1。入学年度ごとの番号群・除外・内数は
 // compiled の select を使い、開講年の辞書にある番号にだけ展開する。
 function cultureSelection(route, rules, offering) {
-  const { audit, year, department } = route.reg;
+  const { audit, year } = route.reg;
   if (!["humanities", "comparative-culture", "japanese-culture"].includes(audit) ||
       !["2023", "2024", "2025", "2026"].includes(year)) return;
   const specialist = rules.filter(r => r.section < 2);
   const related = rules.filter(r => r.section === 3);
   return c => {
     const { id, title, units } = c;
+    if (isIneligibleForSelection(c, route, offering)) return [];
     const remarks = normalize(c.remarks);
-    if (remarks.includes("西暦奇数年度開講") && offering % 2 === 0 ||
-        remarks.includes("西暦偶数年度開講") && offering % 2 === 1) return [];
-    const earlier = remarks.match(/(20\d\d)年度以前入学(?:者|の者)[^。]{0,18}に限る/);
-    const later = remarks.match(/(20\d\d)年度以降入学(?:者|の者)に限る/);
-    if (earlier && Number(year) > Number(earlier[1]) || later && Number(year) < Number(later[1])) return [];
-    const minimumYear = remarks.match(/([2-6])年次以上(?:の学生|の者)?(?:に限る|対象)/);
-    if (minimumYear && offering - Number(year) + 1 < Number(minimumYear[1])) return [];
-    // 他学類限定や他学類の卒論・卒研を広い関連枠へ流さない。
-    const target = remarks.match(/([一-龥ぁ-んァ-ヶ・]+学類)(?:正規)?生に限る/);
-    if (target && !target[1].endsWith(department)) return [];
     const matches = specialist.filter(r => matchesSelectRequirement(c, r.rule));
     if (matches.length) {
       if (audit === "humanities") {
@@ -135,6 +205,112 @@ function cultureSelection(route, rules, offering) {
     // 除外リストにない大学院科目や所属不明の番号に補集合を広げない。
     return related.filter(({ rule }) => (!rule[3] || (audit === "comparative-culture" &&
       /^[89]/.test(id))) && matchesSelectRequirement(c, rule));
+  };
+}
+
+// 理工学群の別表第1。入学年度ごとの番号群・除外・内数は
+// compiled の select を使い、開講年の辞書にある番号にだけ展開する。
+function scienceSelection(route, rules, offering) {
+  const { audit, year } = route.reg;
+  if (!["math", "physics", "chemistry", "applied-science", "esys", "policy-planning"].includes(audit) ||
+      !["2023", "2024", "2025", "2026"].includes(year)) return;
+  const specialist = rules.filter(r => r.section < 2);
+  const related = rules.filter(r => r.section === 3);
+  return c => {
+    const { id, title } = c;
+    if (id.startsWith("FA45")) return [];
+    if (isIneligibleForSelection(c, route, offering)) return [];
+    if (audit === "math" && /^[1-6]/.test(id)) {
+      if (starts(id, ["11", "1227", "1228", "31H", "31J", "31K", "31L"]) ||
+          (hasTag(id, "情報") && /^(情報リテラシー|データサイエンス)/.test(title))) return [];
+      return rules.filter(r => r.section === 2 && matchesSelectRequirement(c, r.rule));
+    }
+    let matches = specialist.filter(r => matchesSelectRequirement(c, r.rule));
+    if (matches.length) {
+      if ((audit === "physics" || audit === "chemistry") && id.startsWith("FF18")) return [];
+      if (audit === "esys") {
+        if (matches.length > 1) {
+          const narrow = matches.filter(r => r.rule[1] > 0);
+          if (narrow.length === 1 && matches.every(r => r.rule[2] === narrow[0].rule[2])) matches = narrow;
+        }
+        if (matches.length === 1 && matches[0].rule[1] === 0 &&
+            /専門英語|専門実験|応用実験|基礎実験/.test(title)) return [];
+      }
+      return matches;
+    }
+    if (c.equivalentCourseIds?.some(code => specialist.some(r =>
+      matchesSelectRequirement({ ...c, id: code }, r.rule)))) return [];
+    // 補集合ルールの母集団は学群開設のA/B/C/E/F/G/H/W/Y系、または
+    // excludeCodes で明示された再包含番号（数学・理科の教科指導法）に限定する。
+    return related.filter(({ rule }) => {
+      if (!rule[3]) return matchesSelectRequirement(c, rule);
+      const inUniverse = /^[ABCEFGHWY]/.test(id) ||
+        (rule[6]?.excludeCodes ?? []).some(code => id.startsWith(code));
+      return inUniverse && matchesSelectRequirement(c, rule);
+    });
+  };
+}
+
+const remainingAudits = new Set([
+  "biology", "bioresources", "earth",
+  "social", "international",
+  "education", "psychology", "disability",
+  "nursing", "medical-science",
+  "mast", "klis",
+  "physical-education", "art",
+]);
+
+// 残る14学類（生命環境・社会国際・人間・医学群看護/医療科学・情報学群・体育・芸術）の
+// 別表第1を年度別KdB辞書へ展開する。
+function remainingSelection(route, rules, offering) {
+  const { audit, year, major } = route.reg;
+  if (!remainingAudits.has(audit) || !["2023", "2024", "2025", "2026"].includes(year)) return;
+  const specialist = rules.filter(r => r.section < 2);
+  const commonRules = rules.filter(r => r.section === 2);
+  const related = rules.filter(r => r.section === 3);
+  return c => {
+    const { id, title } = c;
+    if (audit === "education" && id === "CB23481") return [];
+    if (isIneligibleForSelection(c, route, offering)) return [];
+    if (/^[1-6]/.test(id)) {
+      if (starts(id, ["11", "1227", "1228", "31H", "31J", "31K", "31L"]) ||
+          (hasTag(id, "情報") && /^(情報リテラシー|データサイエンス)/.test(title))) return [];
+      if (audit === "nursing" || audit === "medical-science") {
+        return hasTag(id, "学士基盤科目")
+          ? commonRules.filter(r => r.rule[0].includes("*学士基盤科目")) : [];
+      }
+      if (audit === "biology") {
+        return hasTag(id, "学士基盤科目") || hasTag(id, "体育")
+          ? commonRules.filter(r => matchesSelectRequirement(c, r.rule)) : [];
+      }
+      if (audit === "earth" && major === "生命環境学際主専攻") {
+        return id.startsWith("1")
+          ? commonRules.filter(r => r.rule[0].includes("*総合科目"))
+          : commonRules.filter(r => !r.rule[0].includes("*総合科目") && matchesSelectRequirement(c, r.rule));
+      }
+      return commonRules.filter(r => matchesSelectRequirement(c, r.rule));
+    }
+    if (audit === "international" && /^(BC513[1-4]4|BC515[78]4)$/.test(id)) {
+      return specialist.filter(r => r.rule[0].includes("EDS"));
+    }
+    // 生物学類EB62104・生物資源学類EC22101は医療科学類のHE36191/HE21021とは別科目。
+    let matches = audit === "medical-science" && (id === "EB62104" || id === "EC22101")
+      ? [] : specialist.filter(r => matchesSelectRequirement(c, r.rule));
+    if (matches.length) {
+      if ((audit === "earth" || audit === "bioresources") && id.startsWith("FF18")) return [];
+      if (audit === "earth" && matches.some(r => r.section === 0) && matches.some(r => r.section === 1)) {
+        matches = matches.filter(r => r.section === 0);
+      }
+      if ((audit === "bioresources" || audit === "psychology") &&
+          matches.some(r => r.section === 0) && matches.some(r => r.section === 1)) {
+        matches = matches.filter(r => r.section === 1);
+      }
+      return matches;
+    }
+    if (c.equivalentCourseIds?.some(code => specialist.some(r =>
+      matchesSelectRequirement({ ...c, id: code }, r.rule)))) return [];
+    const universe = audit === "physical-education" ? /^[ABCEFGHVWY8]/ : /^[ABCEFGHVWY]/;
+    return related.filter(({ rule }) => (!rule[3] || universe.test(id)) && matchesSelectRequirement(c, rule));
   };
 }
 function requiredSlots(def, rule, year) {
@@ -201,9 +377,13 @@ function classifier(snapshot, route, year) {
   const medicine = reg.audit === "medicine";
   const coins = reg.audit === "coins";
   const commonColumn = column(2, "選").replace(/\d/g, "");
-  // 日本語・日本文化の学士基盤科目は列抽出で閉じ括弧の位置がずれる。
-  const common = reg.audit === "japanese-culture" && text.includes("学士基盤科目")
-    ? commonColumn.replace("(学士基盤)科目", "(学士基盤科目)") : commonColumn;
+  // 日本語・日本文化と2025年度工学システムの学士基盤科目は列抽出で表記がずれる。
+  let common = commonColumn;
+  if (reg.audit === "japanese-culture" && text.includes("学士基盤科目")) {
+    common = common.replace("(学士基盤)科目", "(学士基盤科目)");
+  } else if (reg.audit === "esys" && text.includes("学士基盤科目")) {
+    common = common.replace("学士基盤〜科目", "学士基盤科目");
+  }
   const rules = def.select.map((rule, index) => {
     const cat = category.get(rule[5]);
     assert(cat && rule[1] >= 0 && rule[2] >= rule[1], snapshot.snapshotId);
@@ -212,6 +392,8 @@ function classifier(snapshot, route, year) {
   });
   const compulsoryCommon = column(2, "必") || text;
   const culture = cultureSelection(route, rules, year);
+  const science = scienceSelection(route, rules, year);
+  const remaining = remainingSelection(route, rules, year);
   const slotsByTitle = new Map(def.compulsory.map((entry, i) => [normalize(entry.split("//")[0]), i]));
   const replacements = def.compulsoryReplacements;
   const specialist = reg.audit === "esys" || reg.audit === "policy-planning";
@@ -297,6 +479,24 @@ function classifier(snapshot, route, year) {
       if (!selected.length || (expected.size && !expected.has(selected[0].cat))) return "ambiguous";
       return { choices: [detail(def, selected[0].index, c)] };
     }
+    if (science && (/^[ABCEFGHWY89]/.test(id) || (reg.audit === "math" && /^[1-6]/.test(id)))) {
+      const selected = science(c);
+      if (selected.length > 1) return "conflict";
+      if (!selected.length || (expected.size && !expected.has(selected[0].cat))) return "ambiguous";
+      return { choices: [detail(def, selected[0].index, c)] };
+    }
+    if (remaining && /^[1-6ABCEFGHVWY89]/.test(id)) {
+      const selected = remaining(c);
+      if (selected.length > 1) return "conflict";
+      if (!selected.length || (expected.size && !expected.has(selected[0].cat))) return "ambiguous";
+      const result = { choices: [detail(def, selected[0].index, c)] };
+      if (reg.audit === "international" && reg.year === "2026" && id.startsWith("BC13")) {
+        const member = ["国際学ゼミナールI", "国際学ゼミナールII", "独立論文"].indexOf(title);
+        if (member < 0 || c.units !== 3) return "ambiguous";
+        result.member = member;
+      }
+      return result;
+    }
     let choices = [];
     let candidate = false;
     for (const { rule, index, cat, section } of rules) {
@@ -341,6 +541,7 @@ function classifier(snapshot, route, year) {
       if (narrow.length === 1 && choices.every(i => rules[i].rule[2] === rules[narrow[0]].rule[2])) choices = narrow;
     }
     if (!choices.length) return candidate || expected.size ? "ambiguous" : "unrelated";
+    if (isIneligibleForSelection(c, route, year)) return "ambiguous";
     if (choices.length > 1 && !(medicine && choices.every(i => rules[i].cat === "related"))) return "conflict";
     const result = { choices: choices.map(i => detail(def, i, c)) };
     if (reg.audit === "international" && reg.year === "2026" && id.startsWith("BC13")) {
