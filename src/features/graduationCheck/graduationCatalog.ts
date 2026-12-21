@@ -1,3 +1,5 @@
+import { GraduationCatalogError, verifyAsset } from "./verifyAsset";
+export { GraduationCatalogError } from "./verifyAsset";
 import type { Course } from "./types";
 
 type GraduationCrossListingFile = {
@@ -16,13 +18,6 @@ export type GraduationCatalogVerification = {
   verifiedAcademicYears: number[];
   unsupportedAcademicYears: number[];
 };
-
-export class GraduationCatalogError extends Error {
-  constructor(message: string) {
-    super(message);
-    this.name = "GraduationCatalogError";
-  }
-}
 
 const SUPPORTED_ACADEMIC_YEARS = new Set([2022, 2023, 2024, 2025, 2026]);
 type CatalogIndex = {
@@ -59,6 +54,7 @@ const loadCrossListingIndex = (
           `${academicYear}年度の卒業要件用授業データの形式が一致しません。`,
         );
       }
+      if (universitySlug === "tsukuba") await verifyAsset(`tsukuba-${academicYear}-cross-listings`, payload);
       const index = new Map<string, readonly string[]>();
       for (const group of payload.groups) {
         for (const courseCode of group) index.set(courseCode, group);

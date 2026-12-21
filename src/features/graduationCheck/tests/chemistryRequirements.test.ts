@@ -26,7 +26,8 @@ test("必修42と選択82の履修例、卒研番号と必修の重複上限を�
     course("1114102", "ファーストイヤーセミナー", 1), course("1227411", "学問への誘い", 1), course("2100011", "体育", 2), course("31H0011", "英語", 4), course("6100011", "情報", 4), course("1414014", "事例に学ぶ環境安全衛生と化学物質", 1)];
   const input = [...required, course("FE12991", "専門", 52), course("FA09991", "基礎", 18), course("1200011", "学士", 1), course("BA20001", "AB", 2), course("GA20001", "関連", 9)];
   const report = checkGraduation(input, "chem-26", undefined, "five-category");
-  expect(report.summary).toMatchObject({ earnedUnits: 124, isSatisfied: true });
+  expect(report.summary).toMatchObject({ earnedUnits: 124, shortageUnits: 0, isSatisfied: false });
+  expect(report.summary.unsatisfiedRequirementCount).toBeGreaterThan(0);
   expect(checkGraduation(input.slice(0, -1), "chem-26", undefined, "five-category").summary.isSatisfied).toBe(false);
   expect(collectCategoryCourses(checkGraduation([course("EB19008", "卒業研究", 14), required[3]], "chem-26")).compulsory).toEqual([required[3]]);
   expect(checkGraduation([required[4], course("FE11271", "化学1", 1)], "chem-23").categories[0].earnedUnits).toBe(1);

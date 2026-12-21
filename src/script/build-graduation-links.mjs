@@ -15,7 +15,7 @@ const sources = JSON.parse(execFileSync(process.env.PYTHON || "python", [
   "-B", "-X", "utf8", root + "/curriculum/maps/annual_evidence.py",
   ...process.argv.slice(2).filter(arg => arg !== "--check"),
 ], { maxBuffer: 64 * 1024 * 1024 }));
-const vite = await createServer({ configFile: false, server: { middlewareMode: true } });
+const vite = await createServer({ configFile: false, optimizeDeps: { noDiscovery: true }, server: { middlewareMode: true } });
 const load = file => vite.ssrLoadModule("/" + root + "/" + file + ".ts");
 const { courseCodeTypes: tags } = await load("data/courseCodeTypes");
 const { supportedDepartments } = await load("data/supportedDepartments");
@@ -42,7 +42,9 @@ function save(path, payload, indent) {
   return Buffer.byteLength(data);
 }
 if (!check) mkdirSync(output, { recursive: true });
+const assets = {};
 const catalogs = new Map();
+const titlesById = new Map();
 for (const year of read(root + "/curriculum/compiled/manifest.json").years.map(x => x.admissionYear)) {
   const catalog = read("public/data/courses/tsukuba-" + year + ".json");
   const cross = read("public/data/graduation/tsukuba-" + year + "-cross-listings.json");
@@ -61,12 +63,31 @@ for (const year of read(root + "/curriculum/compiled/manifest.json").years.map(x
   }).sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
   const ids = rows.map(c => c.id);
   assert.equal(new Set(ids).size, rows.length);
-  const version = hash(JSON.stringify(ids)).slice(0, 16);
+  const idSet = new Set(ids);
+  assert.equal(equivalents.size, cross.groups.flat().length);
+  for (const id of [...equivalents.keys(), ...Object.keys(cross.instruction_methods), ...cross.bioresources_core_courses])
+    assert(idSet.has(id), year + "/" + id);
+  const catalogHash = hash(JSON.stringify(catalog));
+  assert.equal(cross.catalog_sha256, catalogHash, "Stale cross-listings for " + year);
+  const crossHash = hash(JSON.stringify(cross));
+  assets["tsukuba-" + year + "-cross-listings"] = crossHash;
+  const version = hash(JSON.stringify({ catalogHash, crossHash, ids }));
   catalogs.set(year, { rows, version });
-  report.bytes += save(output + "/" + year + ".json", { schema: 1, year, version, ids });
+  // Distinguish a re-used number from a repeat of the same course across years.
+  const revisions = {};
+  for (const { id, title } of rows) {
+    if (!titlesById.has(id)) titlesById.set(id, new Set());
+    const titles = titlesById.get(id);
+    titles.add(title);
+    const revision = [...titles].indexOf(title);
+    if (revision) revisions[id] = revision;
+  }
+  const dictionary = { schema: 2, year, version, ids, revisions, credits: rows.map(c => c.units) };
+  assets[year] = hash(JSON.stringify(dictionary));
+  report.bytes += save(output + "/" + year + ".json", dictionary);
   report.catalogs[year] = {
     rows: rows.length, version, source: catalog.source_url, sha256: catalog.source_sha256,
-    catalogHash: hash(JSON.stringify(catalog)), crossHash: hash(JSON.stringify(cross)),
+    catalogHash, crossHash,
     skipped: catalog.skipped_row_count, warnings: catalog.parse_warning_count
   };
 }
@@ -161,6 +182,15 @@ const internationalSeminars = ["国際学ゼミナールI", "国際学ゼミナ�
 const japanExpertLimit = /Japan-Expert(?:[(（]学士[)）])?(?:プログラム)?・?(?:(日本語教師養成|アグロノミスト養成|ヘルスケア|日本芸術)コース)?の?(?:生|学生)(?:に限る|が受講できる|対象)/;
 const japanExpertTitleCourse = /Japan-Expert[^(（]*[(（](日本語教師養成|アグロノミスト養成|ヘルスケア|日本芸術)コース[)）]/;
 
+const hasExactMention = (text, term) => {
+  if (!term) return false;
+  // 全25学類中で部分文字列衝突するのは「化学類」⊂「比較文化学類」「日本語・日本文化学類」のみ。
+  // 空白除去後の「対面心理学類生に限る」等を誤判定しないよう負後読みは最小限にする。
+  if (term === "化学類") return /(?<!文)化学類/.test(text);
+  return text.includes(term);
+};
+const artAreaLimit = /(?:美術史|芸術支援|洋画|版画|日本画|彫塑|書|工芸|総合造形|構成|ビジュアルデザイン|情報・プロダクトデザイン|環境デザイン|建築デザイン)領域の学生に限る/;
+
 // 全25学類の選択科目で共通して適用する対象外フィルタ。
 // 必修照合の後段で呼ぶため、必修の特定結果には影響しない。
 // 対象外と判定した科目は、選択欄の候補であったかに関わらず ambiguous として記録される。
@@ -169,6 +199,7 @@ function isIneligibleForSelection(c, route, offering) {
   const { audit, year, department, major } = route.reg;
   const college = collegeByAudit[audit];
   const isJapaneseArt = audit === "art" && major === "日本芸術主専攻";
+  const isEnglishProgram = major === "生命環境学際主専攻" || major === "国際医療科学主専攻";
   const remarks = normalize(c.remarks);
   if (remarks.includes("西暦奇数年度開講") && offering % 2 === 0 ||
       remarks.includes("西暦偶数年度開講") && offering % 2 === 1) return true;
@@ -184,13 +215,15 @@ function isIneligibleForSelection(c, route, offering) {
   if (jeTitleCourse && !(isJapaneseArt && jeTitleCourse[1] === "日本芸術")) return true;
   if (/TG\+プログラム生限定|筑波トランスパシフィックプログラム」生に限る|留学等、特別な事情があると認められた学生のみ履修可/.test(remarks)) return true;
   if (/特別な事情があると認められた者が受講する場合に限り開講|学類長(?:または受け入れ教員)?が(?:特別に|履修を)認めた者に限る/.test(remarks)) return true;
-  if (/編入学者に限る|教職免許取得目的の者対象/.test(remarks)) return true;
+  if (/編入学者に限る|編入学生及び総合学域群からの[^。.]*移行学生対象|教職免許取得目的の者対象/.test(remarks)) return true;
+  if (/英語プログラム(?:の)?学生に限る/.test(remarks) && !isEnglishProgram) return true;
+  if (artAreaLimit.test(remarks) && audit !== "art") return true;
   if (!remarks.includes("短期留学生の場合") && /短期留学生のみ対象|短期留学生に限る/.test(remarks)) return true;
   const admitYear = Number(year);
-  const earlier = remarks.match(/(20\d\d)年度以前入学(?:者|の者)[^。]{0,18}に限る/);
+  const earlier = remarks.match(/(20\d\d)年度以前入学(?:者|の者|の[^。]{1,20})[^。]{0,18}に限る/);
   const later = remarks.match(/(20\d\d)年度以降入学(?:者|の者)に限る/);
   if (earlier && admitYear > Number(earlier[1]) || later && admitYear < Number(later[1])) return true;
-  const legacyReq = remarks.match(/選択必修科目[(（](20\d\d)年度以前入学者[)）]/);
+  const legacyReq = remarks.match(/(?:選択)?必修科目[(（](20\d\d)年度以前入学者/);
   if (legacyReq && admitYear > Number(legacyReq[1])) return true;
   const legacyCode = remarks.match(/(20\d\d)年度以前の入学者は([A-Z0-9]{7})を[,、]?それ以外の学生は[A-Z0-9]{7}を履修/);
   if (legacyCode && id === legacyCode[2] && admitYear > Number(legacyCode[1])) return true;
@@ -210,25 +243,27 @@ function isIneligibleForSelection(c, route, offering) {
   if (minimumYear && offering - admitYear + 1 < Number(minimumYear[1])) return true;
   for (const sentence of remarks.split(/[。.\n]/)) {
     if (!remarks.includes("短期留学生の場合") && !sentence.includes("短期留学生") && /留学生に限る/.test(sentence)) return true;
-    const majorLimit = sentence.match(/([一-龥ぁ-んァ-ヶ・／]+主専攻)(?:の)?(?:正規)?(?:学生|生)に限る/);
+    const majorLimit = sentence.match(/([一-龥ぁ-んァ-ヶ・／]+主専攻)(?:[^。.]*?)?(?:学生|生)に限る/);
     if (majorLimit && !majorLimit[1].includes(major)) return true;
     const deptLimit = sentence.match(/([^。.]*学類[^。.]*?)(?:の)?(?:正規)?(?:学生|生)に限る/);
-    if (deptLimit && !deptLimit[1].includes("本学類") && !deptLimit[1].includes(department)) return true;
-    const collegeLimit = sentence.match(/([^。.]*学群[^。.]*?)(?:の)?(?:正規)?(?:学生|生)に限る/);
-    if (collegeLimit && college && !collegeLimit[1].includes(college)) return true;
+    if (deptLimit && !deptLimit[1].includes("本学類") && !hasExactMention(deptLimit[1], department)) return true;
+    const collegeLimit = sentence.match(/([^。.]*学群[^。.]*?)(?:の)?(?:([1-6])年生?(?:以上)?|正規)?(?:学生|生)?に限る/);
+    if (collegeLimit && college && !hasExactMention(collegeLimit[1], college)) return true;
+    if (collegeLimit && collegeLimit[2] && offering - admitYear + 1 < Number(collegeLimit[2])) return true;
     if (!remarks.includes("相談")) {
       const deptOnly = sentence.match(/([^。.]*学類[^。.]*?)(?:の)?(?:正規)?(?:学生|生)のみ(?:対象|受講可|履修可|履修可能)/);
-      if (deptOnly && !deptOnly[1].includes(department)) return true;
+      if (deptOnly && !hasExactMention(deptOnly[1], department)) return true;
       const collegeOnly = sentence.match(/([^。.]*学群[^。.]*?)(?:の)?(?:正規)?(?:学生|生|3学類生)のみ(?:対象|受講可|履修可|履修可能)/);
-      if (collegeOnly && college && !collegeOnly[1].includes(college)) return true;
+      if (collegeOnly && college && !hasExactMention(collegeOnly[1], college)) return true;
     }
-    // 「○○学類生以外は履修不可」は当該学類生を対象外にしない。
-    if (sentence.includes(department) &&
+    // 「○○学類生以外は履修不可」や重複履修防止注記（既修・修得済）は除外しない。
+    if (hasExactMention(sentence, department) &&
         !sentence.includes(department + "生以外") && !sentence.includes(department + "の学生以外") &&
         !sentence.includes(department + "以外") &&
         !sentence.includes("学群コアカリキュラムとしては履修できない") &&
         !sentence.includes("が特別に認めた者以外は履修できない") &&
-        /履修不可|履修できない|受講できない|卒業要件(?:には|に)?含まない|卒業単位(?:には|に)?算入しない/.test(sentence)) return true;
+        !/修得(?:済|した)|履修済|取得(?:済|した)/.test(sentence) &&
+        /履修不可|履修できない|受講できない|履修(?:は|を)認めない|卒業要件(?:には|に)?含まない|卒業要件とならない|卒業単位(?:には|に)?算入しない|卒業単位とならない/.test(sentence)) return true;
   }
   if (/卒業論文|卒業研究|卒業予備研究|特別研究|特別卒業研究|GraduationResearch/i.test(title) &&
       !directCodeRules.graduationThesisAllowed[audit]?.test(id)) return true;
@@ -647,7 +682,7 @@ for (const dep of supportedDepartments) for (const major of dep.majors) for (con
     if (!route.columns.length) issues.push("細則の列分離不可");
     const mismatches = [];
     for (const [i, value] of reg.rangeTokens.split("/").entries()) {
-      if (!/^\d+-\d+$/.test(value)) continue;
+      if (!/^\d+(?:\.\d+)?-\d+(?:\.\d+)?$/.test(value)) continue;
       const groupsForCategory = def.groups.filter(([group]) => groups.get(group) === categories[i]);
       const range = [1, 2].map(index => groupsForCategory.reduce((sum, g) => sum + g[index], 0)).join("-");
       if (range !== value) mismatches.push(categories[i] + " " + range + " / PDF " + value);
@@ -656,7 +691,7 @@ for (const dep of supportedDepartments) for (const major of dep.majors) for (con
       totalToken: def.compulsorySumUnit + def.selectMinimumUnit,
       compulsoryToken: def.compulsorySumUnit, selectToken: def.selectMinimumUnit
     })) {
-      if (/^\d+$/.test(reg[key]) && Number(reg[key]) !== value) mismatches.push(key);
+      if (/^\d+(?:\.\d+)?$/.test(reg[key]) && Number(reg[key]) !== value) mismatches.push(key);
     }
     if (mismatches.length) issues.push("細則との不一致 " + mismatches.join(","));
     const stats = report.routes[snapshotId] = {
@@ -671,7 +706,7 @@ for (const dep of supportedDepartments) for (const major of dep.majors) for (con
     const biologyCorrectionPending = dep.key === "biology" && year === 2024;
     if (biologyCorrectionPending) issues.push("2024年度履修細則2026/10/29訂正版 p.44・49 の専門選択を要反映");
     const data = {
-      schema: 1, snapshotId, requirementId,
+      schema: 2, snapshotId, requirementId, auditStatus: snapshot.review.status, issues,
       requirementSha256: hash(serializeRequirement(runtimeDefinitions[requirementId])),
       review: !snapshot.publishable || issues.length > 0, years: {},
     };
@@ -739,7 +774,29 @@ for (const dep of supportedDepartments) for (const major of dep.majors) for (con
         return missing || (biologyCorrectionPending && groups.get(group) === "specialized") ? [`select-${i}`] : [];
       }),
     ];
-    data.review ||= !!stats.missingRequired.length || !!stats.emptySelect.length;
+    // A numbered candidate does not settle a disputed designation or an unpublished list.
+    def.compulsory.forEach((entry, i) => {
+      if (entry.includes("指定候補") || (reg.audit === "international" && /^国際学(?:I{1,3}|IV)$/.test(entry)))
+        data.reviewRequirementIds.push("compulsory-" + i);
+    });
+    def.select.forEach(([codes, , , complement, label, group], i) => {
+      const category = groups.get(group);
+      const pending =
+        (complement && reg.audit !== "coins") ||
+        (major.key === "social-economics" && (label.includes("別途") || category === "related" && /BC|F/.test(label))) ||
+        (dep.key === "biology" && year === 2023 && category === "specialized") ||
+        (reg.audit === "comparative-culture" && /比較文化学類専門|比較文化研究/.test(label)) ||
+        (reg.audit === "applied-science" && category === "specialized") ||
+        (reg.audit === "esys" && codes.includes("FJ")) ||
+        (reg.audit === "disability" && codes.includes("CE")) ||
+        (dep.key === "medical-science" && (category === "specialized" || category === "specializedFoundation")) ||
+        /学類長|別途指定|指定候補|要確認/.test(label);
+      if (pending) data.reviewRequirementIds.push("select-" + i);
+    });
+    data.reviewRequirementIds = [...new Set(data.reviewRequirementIds)];
+    data.review ||= !!data.reviewRequirementIds.length || !!stats.missingRequired.length || !!stats.emptySelect.length;
+    stats.reviewRequirementIds = data.reviewRequirementIds;
+    assets[major.key + "-" + year] = hash(JSON.stringify(data));
     stats.bytes = save(output + "/" + major.key + "-" + year + ".json", data);
     report.bytes += stats.bytes;
   }
@@ -756,5 +813,6 @@ for (const key of ["required", "select"]) {
 }
 for (const route of routes) for (const counts of Object.values(route.years))
   for (const [key, n] of Object.entries(counts)) totals[key] = (totals[key] ?? 0) + n;
+save(root + "/data/annualAssetHashes.json", assets, 2);
 save(root + "/curriculum/links-report.json", report, 2);
 console.log(totals, report.bytes, "bytes");

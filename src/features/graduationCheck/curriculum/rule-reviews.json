@@ -408,7 +408,8 @@
         "tsukuba-graduation-requirements-2024"
       ],
       "blockingIssues": [
-        "実験・実習の固定分類表の独立承認、旧コース指定・他学類専門指定、関連小区分・横断上限・言語属性の対応が未完了"
+        "実験・実習の固定分類表の独立承認、旧コース指定・他学類専門指定、関連小区分・横断上限・言語属性の対応が未完了",
+        "2024年度履修細則2026/10/29訂正版でコース別指定（8〜54）が復活しており未対応（5分類の必要単位数40/84・計124には影響なし）"
       ]
     },
     "biology/biology/2025": {
@@ -682,7 +683,7 @@
       ]
     },
     "social/social-economics/2023": {
-      "status": "needs_review",
+      "status": "unsupported",
       "humanReviewIds": [
         "HR-006"
       ],
@@ -690,11 +691,11 @@
         "tsukuba-graduation-requirements-2023"
       ],
       "blockingIssues": [
-        "実装済み内数条件・経済学指定科目一覧の独立レビューが未完了"
+        "経済学主専攻の別途掲示BC・FH指定科目一覧が未取得のため専門・関連の厳密判定が不十分、独立レビュー未完了"
       ]
     },
     "social/social-economics/2024": {
-      "status": "needs_review",
+      "status": "unsupported",
       "humanReviewIds": [
         "HR-006"
       ],
@@ -702,11 +703,11 @@
         "tsukuba-graduation-requirements-2024"
       ],
       "blockingIssues": [
-        "実装済み内数条件・経済学指定科目一覧の独立レビューが未完了"
+        "経済学主専攻の別途掲示BC・FH指定科目一覧が未取得のため専門・関連の厳密判定が不十分、独立レビュー未完了"
       ]
     },
     "social/social-economics/2025": {
-      "status": "needs_review",
+      "status": "unsupported",
       "humanReviewIds": [
         "HR-006"
       ],
@@ -714,11 +715,11 @@
         "tsukuba-graduation-requirements-2025"
       ],
       "blockingIssues": [
-        "実装済み内数条件・経済学指定科目一覧の独立レビューが未完了"
+        "経済学主専攻の別途掲示BC・FH指定科目一覧が未取得のため専門・関連の厳密判定が不十分、独立レビュー未完了"
       ]
     },
     "social/social-economics/2026": {
-      "status": "needs_review",
+      "status": "unsupported",
       "humanReviewIds": [
         "HR-006"
       ],
@@ -726,7 +727,7 @@
         "tsukuba-graduation-requirements-2026"
       ],
       "blockingIssues": [
-        "実装済み内数条件・経済学指定科目一覧の独立レビューが未完了"
+        "経済学主専攻の別途掲示BC・FH指定科目一覧が未取得のため専門・関連の厳密判定が不十分、独立レビュー未完了"
       ]
     },
     "international/international-relations/2023": {
@@ -738,7 +739,8 @@
         "tsukuba-graduation-requirements-2023"
       ],
       "blockingIssues": [
-        "実装済みの親条件・内数条件・小区分について独立した人手レビューが未完了"
+        "実装済みの親条件・内数条件・小区分について独立した人手レビューが未完了",
+        "国際学I〜IVのマップBC500系表記と実開講BC501系の矛盾について公的解釈の大学確認、独立レビューが未完了"
       ]
     },
     "international/international-relations/2024": {
@@ -750,7 +752,8 @@
         "tsukuba-graduation-requirements-2024"
       ],
       "blockingIssues": [
-        "実装済みの親条件・内数条件・小区分について独立した人手レビューが未完了"
+        "実装済みの親条件・内数条件・小区分について独立した人手レビューが未完了",
+        "国際学I〜IVのマップBC500系表記と実開講BC501系の矛盾について公的解釈の大学確認、独立レビューが未完了"
       ]
     },
     "international/international-relations/2025": {
@@ -762,7 +765,8 @@
         "tsukuba-graduation-requirements-2025"
       ],
       "blockingIssues": [
-        "実装済みの親条件・内数条件・小区分について独立した人手レビューが未完了"
+        "実装済みの親条件・内数条件・小区分について独立した人手レビューが未完了",
+        "国際学I〜IVのマップBC500系表記と実開講BC501系の矛盾について公的解釈の大学確認、独立レビューが未完了"
       ]
     },
     "international/international-relations/2026": {
@@ -774,7 +778,8 @@
         "tsukuba-graduation-requirements-2026"
       ],
       "blockingIssues": [
-        "実装済みの親条件・内数条件・小区分について独立した人手レビューが未完了"
+        "実装済みの親条件・内数条件・小区分について独立した人手レビューが未完了",
+        "国際学I〜IVのマップBC500系表記と実開講BC501系の矛盾について公的解釈の大学確認、独立レビューが未完了"
       ]
     },
     "international/international-development/2023": {
@@ -786,7 +791,8 @@
         "tsukuba-graduation-requirements-2023"
       ],
       "blockingIssues": [
-        "実装済みの親条件・内数条件・小区分について独立した人手レビューが未完了"
+        "実装済みの親条件・内数条件・小区分について独立した人手レビューが未完了",
+        "国際学I〜IVのマップBC500系表記と実開講BC501系の矛盾について公的解釈の大学確認、独立レビューが未完了"
       ]
     },
     "international/international-development/2024": {
@@ -798,7 +804,8 @@
         "tsukuba-graduation-requirements-2024"
       ],
       "blockingIssues": [
-        "実装済みの親条件・内数条件・小区分について独立した人手レビューが未完了"
+        "実装済みの親条件・内数条件・小区分について独立した人手レビューが未完了",
+        "国際学I〜IVのマップBC500系表記と実開講BC501系の矛盾について公的解釈の大学確認、独立レビューが未完了"
       ]
     },
     "international/international-development/2025": {
@@ -810,7 +817,8 @@
         "tsukuba-graduation-requirements-2025"
       ],
       "blockingIssues": [
-        "実装済みの親条件・内数条件・小区分について独立した人手レビューが未完了"
+        "実装済みの親条件・内数条件・小区分について独立した人手レビューが未完了",
+        "国際学I〜IVのマップBC500系表記と実開講BC501系の矛盾について公的解釈の大学確認、独立レビューが未完了"
       ]
     },
     "international/international-development/2026": {
@@ -822,7 +830,8 @@
         "tsukuba-graduation-requirements-2026"
       ],
       "blockingIssues": [
-        "実装済みの親条件・内数条件・小区分について独立した人手レビューが未完了"
+        "実装済みの親条件・内数条件・小区分について独立した人手レビューが未完了",
+        "国際学I〜IVのマップBC500系表記と実開講BC501系の矛盾について公的解釈の大学確認、独立レビューが未完了"
       ]
     },
     "education/education/2023": {
@@ -1782,7 +1791,8 @@
         "tsukuba-graduation-requirements-2026"
       ],
       "blockingIssues": [
-        "利用者指定で必修43・選択81を採用。卒業論文の正式番号、共通開設・同一授業・認定・言語・配分・移行者特例・履修開始時点・独立レビューが未完了"
+        "利用者指定で必修43・選択81を採用。卒業論文の正式番号、共通開設・同一授業・認定・言語・配分・移行者特例・履修開始時点・独立レビューが未完了",
+        "2026/9/10訂正版で必修43・選択81・計124は公式確定済。卒業論文2単位は2026年時点未開講（2029年度開講予定）"
       ]
     },
     "klis/klis-kis/2026": {
@@ -1794,7 +1804,8 @@
         "tsukuba-graduation-requirements-2026"
       ],
       "blockingIssues": [
-        "利用者指定で必修43・選択81を採用。卒業論文の正式番号、共通開設・同一授業・認定・言語・配分・移行者特例・履修開始時点・独立レビューが未完了"
+        "利用者指定で必修43・選択81を採用。卒業論文の正式番号、共通開設・同一授業・認定・言語・配分・移行者特例・履修開始時点・独立レビューが未完了",
+        "2026/9/10訂正版で必修43・選択81・計124は公式確定済。卒業論文2単位は2026年時点未開講（2029年度開講予定）"
       ]
     },
     "klis/klis-irm/2026": {
@@ -1806,7 +1817,8 @@
         "tsukuba-graduation-requirements-2026"
       ],
       "blockingIssues": [
-        "利用者指定で必修43・選択81を採用。卒業論文の正式番号、共通開設・同一授業・認定・言語・配分・移行者特例・履修開始時点・独立レビューが未完了"
+        "利用者指定で必修43・選択81を採用。卒業論文の正式番号、共通開設・同一授業・認定・言語・配分・移行者特例・履修開始時点・独立レビューが未完了",
+        "2026/9/10訂正版で必修43・選択81・計124は公式確定済。卒業論文2単位は2026年時点未開講（2029年度開講予定）"
       ]
     },
     "esys/esys-ies/2023": {

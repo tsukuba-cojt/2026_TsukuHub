@@ -182,14 +182,14 @@
       "fileName": "international/international-development.json",
       "requirementId": "international-development-23",
       "publishable": false,
-      "sha256": "09ea0bcdd951247951e42ef9ac54eed0954cbb326182ebf0baf8a3cfcc3da69e"
+      "sha256": "e14de6aec62cb94f26e29ff6a7fdd3f1879d7716efec6e9403cb8ae0daeb4cf6"
     },
     {
       "snapshotId": "international/international-relations/2026",
       "fileName": "international/international-relations.json",
       "requirementId": "international-relations-23",
       "publishable": false,
-      "sha256": "3c9205214255f21578b16b05b19536a3923bef86e22fdc444da322af2606cc3d"
+      "sha256": "632bafa888e5f73fd14b0213d476a2879e23916579bdbcc3bea5e68798823ccf"
     },
     {
       "snapshotId": "japanese-culture/japanese-culture/2026",
@@ -203,21 +203,21 @@
       "fileName": "klis/klis-irm.json",
       "requirementId": "klis-irm-26",
       "publishable": false,
-      "sha256": "de90a10ed418a0408f6f28035cc499ca35cc9920b5478dd9ebcb8b6233847b33"
+      "sha256": "197e70c3af70db8a779d574893ba403f2371d8e2202e26aa7bc31f8ea900dbc0"
     },
     {
       "snapshotId": "klis/klis-kis/2026",
       "fileName": "klis/klis-kis.json",
       "requirementId": "klis-kis-26",
       "publishable": false,
-      "sha256": "c5a985807bd5da0e686fd0fc23c465a54384f4c836aefae8d52b99ecadeedf03"
+      "sha256": "553a1c7c40a6e774dd8a1b810a0d22effc5d2d8d2cb4541af07e8954220e8c56"
     },
     {
       "snapshotId": "klis/klis-ksc/2026",
       "fileName": "klis/klis-ksc.json",
       "requirementId": "klis-ksc-26",
       "publishable": false,
-      "sha256": "03bb836ed72c295bd1c938e677e19d2bef3bd158f75da96eb8dd53e3d17ac749"
+      "sha256": "df5af8d12aa08443dcbb8564a2da352d2c36e6a39ea1444b3160f3b67b1a43bc"
     },
     {
       "snapshotId": "mast/mast/2026",
@@ -322,7 +322,7 @@
       "fileName": "social/social-economics.json",
       "requirementId": "social-economics-24",
       "publishable": false,
-      "sha256": "dc66ddb9113ebe1736e00aeec64d4a9f40f3768cf9346a093420d6b11cbc71d7"
+      "sha256": "13cfacbe9c51667da415b7fc461a262f496419307b07c66f5a54478a7c5d24b5"
     },
     {
       "snapshotId": "social/social-law/2026",

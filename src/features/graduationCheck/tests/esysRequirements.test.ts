@@ -105,5 +105,6 @@ test("必修69の履修例と専門49・共通10・関連15上限、各小区分
   const report = checkGraduation([...required, course("FG99001", "専門", 49), course("1200011", "学士基盤", 1), course("BA20001", "他学群", 6)],
     resolveRequirementId("esys", "esys-ies", 2026)!, undefined, "five-category");
   expect(report.categories.map((c) => c.earnedUnits)).toEqual([69, 49, 0, 1, 6]);
-  expect(report.summary).toMatchObject({ earnedUnits: 125, shortageUnits: 0, isSatisfied: true });
+  expect(report.summary).toMatchObject({ earnedUnits: 125, shortageUnits: 0, isSatisfied: false });
+  expect(report.summary.unsatisfiedRequirementCount).toBeGreaterThan(0);
 });

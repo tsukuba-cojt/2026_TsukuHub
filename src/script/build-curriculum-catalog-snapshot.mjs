@@ -1,3 +1,4 @@
+import { extractSameCourseCodes } from "./same-course-codes.mjs";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -11,8 +12,6 @@ const expectedSourceHashes = new Map([
   [2025, "ed59d7f92b9faf6e60d9adbb7d50747027e4cdc9469b3a3e6154254205fdf13b"],
   [2026, "b46050ba62c0ffa989402ef688321144118ea461262a68534b529f8c04988ca5"],
 ]);
-const courseCodePattern = /(?<![0-9A-Z])[0-9A-Z]{7}(?![0-9A-Z])/g;
-const sameCoursePhrasePattern = /([^。\n]{0,160})と同一/g;
 const scriptDirectory = dirname(fileURLToPath(import.meta.url));
 const courseDirectory = resolve(scriptDirectory, "../../public/data/courses");
 const outputDirectory = resolve(
@@ -20,25 +19,15 @@ const outputDirectory = resolve(
   "../features/graduationCheck/curriculum/catalog/snapshots",
 );
 
-const extractSameCourseCodes = (courseCode, remarks) => {
-  const codes = new Set();
-  for (const phrase of remarks.matchAll(sameCoursePhrasePattern)) {
-    for (const rawCode of phrase[1].match(courseCodePattern) ?? []) {
-      const code = rawCode.trim().toUpperCase();
-      if (code !== courseCode) codes.add(code);
-    }
-  }
-  return codes;
-};
-
 const buildLinks = (courses) => {
   const linkKeys = new Set();
   const links = [];
+  const ids = new Set(courses.map(c => c.course_number));
   for (const course of courses) {
     const courseCode = course.course_number.trim().toUpperCase();
     for (const sameCourseCode of extractSameCourseCodes(
       courseCode,
-      course.remarks ?? "",
+      course.remarks ?? "", ids,
     )) {
       const pair = [courseCode, sameCourseCode].sort();
       const key = pair.join("\0");

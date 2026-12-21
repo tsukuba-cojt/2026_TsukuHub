@@ -4,7 +4,7 @@ import { checkGraduationWithCatalog } from "../checkGraduation";
 import { categoryOrder } from "../categoryMapping";
 import { resolveRequirementId, supportedDepartments } from "../data/supportedDepartments";
 import { classifyUncountedCourse } from "../manualClassification";
-import { parseGradesCsv } from "../parseCsv";
+import { decodeGradesCsv, parseGradesCsv } from "../parseCsv";
 import { distribute } from "../allocateLinks";
 import { calculateGraduationProgress } from "../progress";
 import { loadAnnualLinks } from "../annualLinks";
@@ -26,6 +26,97 @@ describe("年度別の対応表からの判定", () => {
     vi.stubGlobal("fetch", vi.fn(async (url: string) => new Response(readFileSync("public" + url, "utf8"))));
   });
   afterEach(() => { vi.unstubAllGlobals(); });
+
+  // 2026 履修細則 PDF p.85, 情報科学類マップ, KdB 情報クラス。対応表を使わず構成。
+  test("SSの必修54単位を全て照合し、実験Bの再履修と不足を区別する", async () => {
+    const required = [
+      ...["GB26403", "GB26503", "GB19948", "GB19958", "GB11964", "GB11931"].map(id => row(id, 3)),
+      ...["GB19091", "GB19101", "GA15211", "GB10234", "GA15311", "GB10444", "GA15111",
+        "GA18212", "GB11956", "GB10804", "GB12017", "6524102"].map(id => row(id, 2)),
+      ...["GB19061", "GA18312", "1118102", "1227571", "31HG012", "31JG012", "31KG012", "31LG012",
+        "6124101", "6424102"].map(id => row(id)),
+      ...["2111183", "2111193", "2211263", "2211273"].map(id => row(id, 0.5)),
+    ];
+    const full = await run("coins-ss", 2026, required);
+    expect(full.categories.map(c => c.requiredUnits)).toEqual([54, 34, 26, 1, 6]);
+    expect(full.categories[0]).toMatchObject({ earnedUnits: 54, unsatisfiedRequirementCount: 0, reviewRequirementCount: 0 });
+    expect(full.summary.requiredUnits).toBe(125);
+    const failed = { ...required[1], grade: "D" as const };
+    const missing = await run("coins-ss", 2026, [failed, ...required.filter(c => c.id !== failed.id)]);
+    expect(missing.categories[0]).toMatchObject({ earnedUnits: 51, unsatisfiedRequirementCount: 1 });
+    const halfShort = await run("coins-ss", 2026, required.slice(0, -1));
+    expect(halfShort.categories[0]).toMatchObject({ earnedUnits: 53.5, isSatisfied: false });
+    const repeated = await run("coins-ss", 2026, [failed, ...required, required[1]]);
+    expect(repeated.categories[0]).toEqual(full.categories[0]);
+  });
+
+  test("GB20・30・40の16単位内数を境界の前後で確認し、総単位に再加算しない", async () => {
+    const ids = ["GB20201", "GB20301", "GB20401", "GB20601", "GB30101", "GB30201", "GB30401", "GB30601", "GB40111"];
+    for (const n of [7, 8, 9]) {
+      const report = await run("coins-ss", 2026, ids.slice(0, n).map(id => row(id, 2)));
+      expect(report.summary.earnedUnits).toBe(2 * n);
+      expect(report.details.requirementItems.find(i => i.id === "select-0-included-0"))
+        .toMatchObject({ minimumUnits: 16, earnedUnits: 2 * n, isSatisfied: n >= 8 });
+    }
+  });
+
+  test("国際学のマップ番号と開講番号が不一致でも5分類には仮算入し、条件は保留する", async () => {
+    for (const y of [2023, 2024, 2025, 2026]) {
+      const result = await run("international-relations", y, ["BC50111", "BC50121", "BC50131", "BC50141"].map(id => row(id, 1, y)));
+      expect(result.categories[0].earnedUnits).toBe(4);
+      expect(result.details.requirementItems.slice(1, 5).map(i => requirementItemStatus(i))).toEqual(Array(4).fill("unknown"));
+      expect(result.auditStatus).toBe("needs_review");
+      expect(result.summary.isSatisfied).toBe(false);
+    }
+  });
+
+  test("独立論文と卒業論文は同年度のときだけ特例を確認する", async () => {
+    for (const year of [2025, 2026]) {
+      const report = await run("international-relations", 2025, [row("BC13312", 3, year), row("BC14908", 6)]);
+      for (const id of ["compulsory-0", "select-1"]) {
+        expect(report.reviewRequirementIds?.includes(id)).toBe(year === 2026);
+      }
+    }
+  });
+
+  test("年度をまたぐ選択再履修は1回。資料不足・単位数不一致は要確認", async () => {
+    const result = await run("coins-ss", 2023, [row("GB20201", 2, 2024), row("GB20201", 2), row("GB26403", 1)]);
+    expect(result.categories[1].earnedUnits).toBe(2);
+    expect(requirementItemStatus(result.details.requirementItems[0])).toBe("unknown");
+    expect(result.reviewReasons?.join()).toContain("GB26403");
+    const economics = await run("social-economics", 2026, []);
+    expect(economics.auditStatus).toBe("unsupported");
+    expect(economics.reviewRequirementIds).toEqual(expect.arrayContaining(["select-0", "select-7", "select-8"]));
+  });
+
+  test.each(["coins-ss-2026", "2026"])("番号一覧や年度が変わらなくても改変した%sを拒否", async name => {
+    vi.stubGlobal("fetch", async (url: string) => {
+      const data = JSON.parse(readFileSync("public" + url, "utf8"));
+      if (url.endsWith("/" + name + ".json")) {
+        if (data.credits) data.credits[0] = 99;
+        else data.review = false;
+      }
+      return Response.json(data);
+    });
+    await expect(run("coins-ss", 2026, [row("GB26403", 3)])).rejects.toThrow("一致しません");
+  });
+
+  test("学類長指定範囲が未確定の専門選択と、指定候補のみの人文学は保留する", async () => {
+    for (const key of ["medical-science", "humanities-history"]) {
+      const report = await run(key, 2026, []);
+      expect(report.details.requirementItems.some(i =>
+        i.category === "specialized" && requirementItemStatus(i) === "unknown")).toBe(true);
+    }
+  });
+
+  test("合成TWINS行の全角表記・引用符と不正値、Shift_JISの読込み", () => {
+    expect(decodeGradesCsv(new Uint8Array([0x89, 0xc8, 0x96, 0xda]).buffer)).toBe("科目");
+    const csv = [CSV_HEADER, csvRow("ＧＢ２６４０３", '"実験,A"', "３．０", "Ａ＋", "２０２６"),
+      ...["1 2", "0x10", "1e2", ""].map(u => csvRow("GB26403", "実験", u, "A", "2026"))].join("\r\n");
+    const parsed = parseGradesCsv(decodeGradesCsv(new TextEncoder().encode(csv).buffer));
+    expect(parsed.courses).toEqual([course("GB26403", "実験,A", 3, "A+", 2026)]);
+    expect(parsed.errors).toHaveLength(4);
+  });
 
   test("情報科学の両クラスを必修に対応させ、創成・知識向け番号を混ぜない", async () => {
     for (const major of ["coins-ss", "coins-is", "coins-im"]) {
@@ -197,7 +288,7 @@ describe("年度別の対応表からの判定", () => {
     const original = await run("coins-ss", 2026, [row("", 100)]);
     const classified = classifyUncountedCourse(original, 0, "compulsory");
     expect(classified.categories[0]).toMatchObject({
-      earnedUnits: original.categories[0].requiredUnits, isSatisfied: false,
+      earnedUnits: original.categories[0].requiredUnits, isSatisfied: true,
     });
     expect(classified.categories[0].unsatisfiedRequirementCount).toBeGreaterThan(0);
     expect(classified.details.requirementItems.filter(item => !item.isManualClassification))

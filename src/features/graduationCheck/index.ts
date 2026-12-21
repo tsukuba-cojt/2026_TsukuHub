@@ -14,7 +14,7 @@
  * 詳細は同ディレクトリの README.md を参照。
  */
 
-export { parseGradesCsv } from "./parseCsv";
+export { decodeGradesCsv, parseGradesCsv } from "./parseCsv";
 export { GraduationCatalogError } from "./graduationCatalog";
 export {
   checkGraduationWithCatalog,

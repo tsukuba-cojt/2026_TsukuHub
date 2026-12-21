@@ -101,7 +101,8 @@ export function distribute(candidates: Candidate[], results: SelectResult[], gro
 }
 
 export function allocateLinks(matches: Map<Course, Link | Missing>, requirement: GradRequirement,
-  context?: GraduationStudentContext, minimumCourses?: Record<number, number>) {
+  context?: GraduationStudentContext, minimumCourses?: Record<number, number>,
+  revisions?: ReadonlyMap<number, Record<string, number>>) {
   const def = requirement.courses;
   const categories = categoryByGroup(requirement);
   const compulsoryResults = def.compulsory.map((entry): CompulsoryResult => {
@@ -135,16 +136,13 @@ export function allocateLinks(matches: Map<Course, Link | Missing>, requirement:
       });
     }
   }
-  // Same-year cross-listings share one credit. No equivalence is inferred from a title.
+  // Only automatic matches participate. Reused numbers have distinct KdB revisions.
   const kept: Course[] = [];
-  for (const year of new Set([...links.keys()].map(c => c.year))) {
-    const rows = [...links.keys()].filter(c => c.year === year);
-    for (const group of groupEquivalentCourses(rows)) {
-      const ordered = group.sort((a, b) => rank(a) - rank(b) ||
-        Number(links.get(a)?.slot === undefined) - Number(links.get(b)?.slot === undefined) || compare(a, b));
-      kept.push(ordered[0]);
-      for (const duplicate of ordered.slice(1)) trace.delete(duplicate);
-    }
+  for (const group of groupEquivalentCourses([...links.keys()], revisions)) {
+    const ordered = group.sort((a, b) => rank(a) - rank(b) ||
+      Number(links.get(a)?.slot === undefined) - Number(links.get(b)?.slot === undefined) || compare(a, b));
+    kept.push(ordered[0]);
+    for (const duplicate of ordered.slice(1)) trace.delete(duplicate);
   }
   const altMembersBySlot = def.compulsory.map((entry, i) => {
     const alt = entry.split("//")[1];
@@ -192,11 +190,6 @@ export function allocateLinks(matches: Map<Course, Link | Missing>, requirement:
         trace.get(course)!.assigned = { kind: "compulsory", label: result.name };
         continue;
       }
-    }
-    if (requirement.header.department === "生物学類" && !isFailed(course.grade)) {
-      const key = course.id.trim();
-      if (seen.has(key)) { trace.delete(course); continue; }
-      seen.add(key);
     }
     candidates.push({ course, choices });
   }

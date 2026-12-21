@@ -139,34 +139,6 @@ export const tsukuba2023CatalogSnapshot = {
       "sameCourseCode": "0ANA044"
     },
     {
-      "courseCode": "01AB328",
-      "sameCourseCode": "0ANB417"
-    },
-    {
-      "courseCode": "01AB565",
-      "sameCourseCode": "0ANB520"
-    },
-    {
-      "courseCode": "01AB774",
-      "sameCourseCode": "0ANB804"
-    },
-    {
-      "courseCode": "01AD112",
-      "sameCourseCode": "0AND001"
-    },
-    {
-      "courseCode": "01AD112",
-      "sameCourseCode": "0AQT003"
-    },
-    {
-      "courseCode": "01AH301",
-      "sameCourseCode": "0ANE341"
-    },
-    {
-      "courseCode": "01AH302",
-      "sameCourseCode": "0ANE342"
-    },
-    {
       "courseCode": "01BA001",
       "sameCourseCode": "0AJ0010"
     },
@@ -193,202 +165,6 @@ export const tsukuba2023CatalogSnapshot = {
     {
       "courseCode": "01BA009",
       "sameCourseCode": "0AH0114"
-    },
-    {
-      "courseCode": "01BB001",
-      "sameCourseCode": "0AJA011"
-    },
-    {
-      "courseCode": "01BB002",
-      "sameCourseCode": "0AJA012"
-    },
-    {
-      "courseCode": "01BB003",
-      "sameCourseCode": "0AJA021"
-    },
-    {
-      "courseCode": "01BB004",
-      "sameCourseCode": "0AJA022"
-    },
-    {
-      "courseCode": "01BB005",
-      "sameCourseCode": "0AJA031"
-    },
-    {
-      "courseCode": "01BB006",
-      "sameCourseCode": "0AJA032"
-    },
-    {
-      "courseCode": "01BB007",
-      "sameCourseCode": "0AJA041"
-    },
-    {
-      "courseCode": "01BB008",
-      "sameCourseCode": "0AJA042"
-    },
-    {
-      "courseCode": "01BB010",
-      "sameCourseCode": "0AJAA02"
-    },
-    {
-      "courseCode": "01BB011",
-      "sameCourseCode": "0AJAA03"
-    },
-    {
-      "courseCode": "01BB014",
-      "sameCourseCode": "0AJAA01"
-    },
-    {
-      "courseCode": "01BB045",
-      "sameCourseCode": "0AJAB02"
-    },
-    {
-      "courseCode": "01BB048",
-      "sameCourseCode": "0AJAB03"
-    },
-    {
-      "courseCode": "01BB050",
-      "sameCourseCode": "0AJAB01"
-    },
-    {
-      "courseCode": "01BB071",
-      "sameCourseCode": "0AJAC02"
-    },
-    {
-      "courseCode": "01BB072",
-      "sameCourseCode": "0AJAC03"
-    },
-    {
-      "courseCode": "01BB076",
-      "sameCourseCode": "0AJAC01"
-    },
-    {
-      "courseCode": "01BB077",
-      "sameCourseCode": "0AJAC04"
-    },
-    {
-      "courseCode": "01BB079",
-      "sameCourseCode": "0AJA060"
-    },
-    {
-      "courseCode": "01BB099",
-      "sameCourseCode": "0AJAD02"
-    },
-    {
-      "courseCode": "01BB101",
-      "sameCourseCode": "0AJAD03"
-    },
-    {
-      "courseCode": "01BB156",
-      "sameCourseCode": "0AJAD01"
-    },
-    {
-      "courseCode": "01BB158",
-      "sameCourseCode": "0AJAD04"
-    },
-    {
-      "courseCode": "01BB160",
-      "sameCourseCode": "0AJA051"
-    },
-    {
-      "courseCode": "01BB161",
-      "sameCourseCode": "0AJA052"
-    },
-    {
-      "courseCode": "01BB205",
-      "sameCourseCode": "0AJAA11"
-    },
-    {
-      "courseCode": "01BB206",
-      "sameCourseCode": "0AJBA11"
-    },
-    {
-      "courseCode": "01BB207",
-      "sameCourseCode": "0AJBA12"
-    },
-    {
-      "courseCode": "01BB208",
-      "sameCourseCode": "0AJAA12"
-    },
-    {
-      "courseCode": "01BB209",
-      "sameCourseCode": "0AJAA21"
-    },
-    {
-      "courseCode": "01BB210",
-      "sameCourseCode": "0AJBA21"
-    },
-    {
-      "courseCode": "01BB211",
-      "sameCourseCode": "0AJBA22"
-    },
-    {
-      "courseCode": "01BB212",
-      "sameCourseCode": "0AJAA22"
-    },
-    {
-      "courseCode": "01BB311",
-      "sameCourseCode": "0AJAB11"
-    },
-    {
-      "courseCode": "01BB312",
-      "sameCourseCode": "0AJBB11"
-    },
-    {
-      "courseCode": "01BB313",
-      "sameCourseCode": "0AJBB12"
-    },
-    {
-      "courseCode": "01BB314",
-      "sameCourseCode": "0AJAB12"
-    },
-    {
-      "courseCode": "01BB315",
-      "sameCourseCode": "0AJAB21"
-    },
-    {
-      "courseCode": "01BB316",
-      "sameCourseCode": "0AJBB21"
-    },
-    {
-      "courseCode": "01BB317",
-      "sameCourseCode": "0AJBB22"
-    },
-    {
-      "courseCode": "01BB318",
-      "sameCourseCode": "0AJAB22"
-    },
-    {
-      "courseCode": "01BB415",
-      "sameCourseCode": "0AJAC11"
-    },
-    {
-      "courseCode": "01BB416",
-      "sameCourseCode": "0AJBC11"
-    },
-    {
-      "courseCode": "01BB417",
-      "sameCourseCode": "0AJBC12"
-    },
-    {
-      "courseCode": "01BB418",
-      "sameCourseCode": "0AJAC12"
-    },
-    {
-      "courseCode": "01BB419",
-      "sameCourseCode": "0AJAC21"
-    },
-    {
-      "courseCode": "01BB420",
-      "sameCourseCode": "0AJBC21"
-    },
-    {
-      "courseCode": "01BB421",
-      "sameCourseCode": "0AJBC22"
-    },
-    {
-      "courseCode": "01BB422",
-      "sameCourseCode": "0AJAC22"
     },
     {
       "courseCode": "01BC001",
@@ -512,19 +288,11 @@ export const tsukuba2023CatalogSnapshot = {
     },
     {
       "courseCode": "01BC311",
-      "sameCourseCode": "01BD211"
-    },
-    {
-      "courseCode": "01BC311",
       "sameCourseCode": "01BG094"
     },
     {
       "courseCode": "01BC311",
       "sameCourseCode": "0AJJA37"
-    },
-    {
-      "courseCode": "01BC314",
-      "sameCourseCode": "01BD214"
     },
     {
       "courseCode": "01BC314",
@@ -537,10 +305,6 @@ export const tsukuba2023CatalogSnapshot = {
     {
       "courseCode": "01BC314",
       "sameCourseCode": "0AJJA32"
-    },
-    {
-      "courseCode": "01BC315",
-      "sameCourseCode": "01BD215"
     },
     {
       "courseCode": "01BC315",
@@ -1355,270 +1119,6 @@ export const tsukuba2023CatalogSnapshot = {
       "sameCourseCode": "0AJCJ02"
     },
     {
-      "courseCode": "01BD001",
-      "sameCourseCode": "0AJE011"
-    },
-    {
-      "courseCode": "01BD002",
-      "sameCourseCode": "0AJE012"
-    },
-    {
-      "courseCode": "01BD004",
-      "sameCourseCode": "0AJE013"
-    },
-    {
-      "courseCode": "01BD005",
-      "sameCourseCode": "0AJE014"
-    },
-    {
-      "courseCode": "01BD006",
-      "sameCourseCode": "0AJE015"
-    },
-    {
-      "courseCode": "01BD007",
-      "sameCourseCode": "0AJE016"
-    },
-    {
-      "courseCode": "01BD010",
-      "sameCourseCode": "0AJE017"
-    },
-    {
-      "courseCode": "01BD011",
-      "sameCourseCode": "0AJE018"
-    },
-    {
-      "courseCode": "01BD012",
-      "sameCourseCode": "0AJED13"
-    },
-    {
-      "courseCode": "01BD012",
-      "sameCourseCode": "0AJRQ01"
-    },
-    {
-      "courseCode": "01BD013",
-      "sameCourseCode": "0AJED14"
-    },
-    {
-      "courseCode": "01BD021",
-      "sameCourseCode": "0AJEA01"
-    },
-    {
-      "courseCode": "01BD022",
-      "sameCourseCode": "0AJEB01"
-    },
-    {
-      "courseCode": "01BD023",
-      "sameCourseCode": "0AJEC01"
-    },
-    {
-      "courseCode": "01BD024",
-      "sameCourseCode": "0AJEC02"
-    },
-    {
-      "courseCode": "01BD025",
-      "sameCourseCode": "0AJFAA1"
-    },
-    {
-      "courseCode": "01BD064",
-      "sameCourseCode": "0AJED01"
-    },
-    {
-      "courseCode": "01BD065",
-      "sameCourseCode": "0AJED02"
-    },
-    {
-      "courseCode": "01BD066",
-      "sameCourseCode": "0AJED03"
-    },
-    {
-      "courseCode": "01BD106",
-      "sameCourseCode": "0AJED04"
-    },
-    {
-      "courseCode": "01BD120",
-      "sameCourseCode": "0AJED05"
-    },
-    {
-      "courseCode": "01BD151",
-      "sameCourseCode": "0AJED16"
-    },
-    {
-      "courseCode": "01BD156",
-      "sameCourseCode": "0AJED17"
-    },
-    {
-      "courseCode": "01BD173",
-      "sameCourseCode": "0AJED18"
-    },
-    {
-      "courseCode": "01BD179",
-      "sameCourseCode": "0AJED07"
-    },
-    {
-      "courseCode": "01BD200",
-      "sameCourseCode": "0AJEC10"
-    },
-    {
-      "courseCode": "01BD201",
-      "sameCourseCode": "0AJEC11"
-    },
-    {
-      "courseCode": "01BD202",
-      "sameCourseCode": "0AJEC12"
-    },
-    {
-      "courseCode": "01BD203",
-      "sameCourseCode": "0AJEC13"
-    },
-    {
-      "courseCode": "01BD204",
-      "sameCourseCode": "0AJEC14"
-    },
-    {
-      "courseCode": "01BD205",
-      "sameCourseCode": "0AJEC15"
-    },
-    {
-      "courseCode": "01BD206",
-      "sameCourseCode": "0AJEC16"
-    },
-    {
-      "courseCode": "01BD207",
-      "sameCourseCode": "0AJEC17"
-    },
-    {
-      "courseCode": "01BD210",
-      "sameCourseCode": "0AJED22"
-    },
-    {
-      "courseCode": "01BD211",
-      "sameCourseCode": "01BG094"
-    },
-    {
-      "courseCode": "01BD211",
-      "sameCourseCode": "0AJJA37"
-    },
-    {
-      "courseCode": "01BD214",
-      "sameCourseCode": "01BG083"
-    },
-    {
-      "courseCode": "01BD214",
-      "sameCourseCode": "02BQ204"
-    },
-    {
-      "courseCode": "01BD214",
-      "sameCourseCode": "0AJJA32"
-    },
-    {
-      "courseCode": "01BD215",
-      "sameCourseCode": "01BG084"
-    },
-    {
-      "courseCode": "01BD215",
-      "sameCourseCode": "0AJJA30"
-    },
-    {
-      "courseCode": "01BD324",
-      "sameCourseCode": "0AJED21"
-    },
-    {
-      "courseCode": "01BD350",
-      "sameCourseCode": "0AJED15"
-    },
-    {
-      "courseCode": "01BD351",
-      "sameCourseCode": "0AJED19"
-    },
-    {
-      "courseCode": "01BD352",
-      "sameCourseCode": "0AJED20"
-    },
-    {
-      "courseCode": "01BD401",
-      "sameCourseCode": "0AJJL01"
-    },
-    {
-      "courseCode": "01BD410",
-      "sameCourseCode": "0AJED11"
-    },
-    {
-      "courseCode": "01BD411",
-      "sameCourseCode": "0AJED10"
-    },
-    {
-      "courseCode": "01BD660",
-      "sameCourseCode": "0AJED12"
-    },
-    {
-      "courseCode": "01BD951",
-      "sameCourseCode": "0AJEJ00"
-    },
-    {
-      "courseCode": "01BD952",
-      "sameCourseCode": "0AJFJ01"
-    },
-    {
-      "courseCode": "01BD953",
-      "sameCourseCode": "0AJFJ02"
-    },
-    {
-      "courseCode": "01BD954",
-      "sameCourseCode": "0AJEJ01"
-    },
-    {
-      "courseCode": "01BD955",
-      "sameCourseCode": "0AJEJ02"
-    },
-    {
-      "courseCode": "01BD956",
-      "sameCourseCode": "0AJFJ03"
-    },
-    {
-      "courseCode": "01BD957",
-      "sameCourseCode": "0AJFJ04"
-    },
-    {
-      "courseCode": "01BD958",
-      "sameCourseCode": "0AJEJ03"
-    },
-    {
-      "courseCode": "01BD959",
-      "sameCourseCode": "0AJEJ10"
-    },
-    {
-      "courseCode": "01BD960",
-      "sameCourseCode": "0AJFJ05"
-    },
-    {
-      "courseCode": "01BD961",
-      "sameCourseCode": "0AJFJ06"
-    },
-    {
-      "courseCode": "01BD962",
-      "sameCourseCode": "0AJEJ11"
-    },
-    {
-      "courseCode": "01BD963",
-      "sameCourseCode": "0AJEJ12"
-    },
-    {
-      "courseCode": "01BD964",
-      "sameCourseCode": "0AJFJ07"
-    },
-    {
-      "courseCode": "01BD965",
-      "sameCourseCode": "0AJFJ08"
-    },
-    {
-      "courseCode": "01BD966",
-      "sameCourseCode": "0AJEJ13"
-    },
-    {
-      "courseCode": "01BF260",
-      "sameCourseCode": "0AJJA01"
-    },
-    {
       "courseCode": "01BG001",
       "sameCourseCode": "0AJG451"
     },
@@ -2121,26 +1621,6 @@ export const tsukuba2023CatalogSnapshot = {
     {
       "courseCode": "01CA502",
       "sameCourseCode": "0AH0202"
-    },
-    {
-      "courseCode": "01CF120",
-      "sameCourseCode": "0AL0300"
-    },
-    {
-      "courseCode": "01CF212",
-      "sameCourseCode": "0AL0302"
-    },
-    {
-      "courseCode": "01CF214",
-      "sameCourseCode": "0AL5303"
-    },
-    {
-      "courseCode": "01CF910",
-      "sameCourseCode": "0AL5319"
-    },
-    {
-      "courseCode": "01CH219",
-      "sameCourseCode": "0AL0302"
     },
     {
       "courseCode": "01CN053",
@@ -3361,246 +2841,6 @@ export const tsukuba2023CatalogSnapshot = {
     {
       "courseCode": "01EJ666",
       "sameCourseCode": "0ATE329"
-    },
-    {
-      "courseCode": "01EK001",
-      "sameCourseCode": "0ATS011"
-    },
-    {
-      "courseCode": "01EK002",
-      "sameCourseCode": "0AS0603"
-    },
-    {
-      "courseCode": "01EK003",
-      "sameCourseCode": "0ATS021"
-    },
-    {
-      "courseCode": "01EK004",
-      "sameCourseCode": "0ATS032"
-    },
-    {
-      "courseCode": "01EK005",
-      "sameCourseCode": "0ATS033"
-    },
-    {
-      "courseCode": "01EK101",
-      "sameCourseCode": "0ATS110"
-    },
-    {
-      "courseCode": "01EK105",
-      "sameCourseCode": "0ATS113"
-    },
-    {
-      "courseCode": "01EK106",
-      "sameCourseCode": "0ATS120"
-    },
-    {
-      "courseCode": "01EK110",
-      "sameCourseCode": "0ATS123"
-    },
-    {
-      "courseCode": "01EK112",
-      "sameCourseCode": "0ATS111"
-    },
-    {
-      "courseCode": "01EK113",
-      "sameCourseCode": "0ATS112"
-    },
-    {
-      "courseCode": "01EK114",
-      "sameCourseCode": "0ATS121"
-    },
-    {
-      "courseCode": "01EK115",
-      "sameCourseCode": "0ATS122"
-    },
-    {
-      "courseCode": "01EK116",
-      "sameCourseCode": "0ATS164"
-    },
-    {
-      "courseCode": "01EK117",
-      "sameCourseCode": "0ATS165"
-    },
-    {
-      "courseCode": "01EK201",
-      "sameCourseCode": "0ATS210"
-    },
-    {
-      "courseCode": "01EK205",
-      "sameCourseCode": "0ATS213"
-    },
-    {
-      "courseCode": "01EK206",
-      "sameCourseCode": "0ATS220"
-    },
-    {
-      "courseCode": "01EK210",
-      "sameCourseCode": "0ATS223"
-    },
-    {
-      "courseCode": "01EK212",
-      "sameCourseCode": "0ATS211"
-    },
-    {
-      "courseCode": "01EK213",
-      "sameCourseCode": "0ATS212"
-    },
-    {
-      "courseCode": "01EK214",
-      "sameCourseCode": "0ATS221"
-    },
-    {
-      "courseCode": "01EK215",
-      "sameCourseCode": "0ATS222"
-    },
-    {
-      "courseCode": "01EK216",
-      "sameCourseCode": "0ATS264"
-    },
-    {
-      "courseCode": "01EK217",
-      "sameCourseCode": "0ATS265"
-    },
-    {
-      "courseCode": "01EK302",
-      "sameCourseCode": "0ATS311"
-    },
-    {
-      "courseCode": "01EK311",
-      "sameCourseCode": "0ATS371"
-    },
-    {
-      "courseCode": "01EK320",
-      "sameCourseCode": "0ATS352"
-    },
-    {
-      "courseCode": "01EK321",
-      "sameCourseCode": "0ATS312"
-    },
-    {
-      "courseCode": "01EK322",
-      "sameCourseCode": "0ATS313"
-    },
-    {
-      "courseCode": "01EK323",
-      "sameCourseCode": "0ATS314"
-    },
-    {
-      "courseCode": "01EK324",
-      "sameCourseCode": "0ATS315"
-    },
-    {
-      "courseCode": "01EK325",
-      "sameCourseCode": "0ATS316"
-    },
-    {
-      "courseCode": "01EK401",
-      "sameCourseCode": "0ATS410"
-    },
-    {
-      "courseCode": "01EK405",
-      "sameCourseCode": "0ATS413"
-    },
-    {
-      "courseCode": "01EK406",
-      "sameCourseCode": "0ATS420"
-    },
-    {
-      "courseCode": "01EK410",
-      "sameCourseCode": "0ATS423"
-    },
-    {
-      "courseCode": "01EK412",
-      "sameCourseCode": "0ATS411"
-    },
-    {
-      "courseCode": "01EK413",
-      "sameCourseCode": "0ATS412"
-    },
-    {
-      "courseCode": "01EK414",
-      "sameCourseCode": "0ATS421"
-    },
-    {
-      "courseCode": "01EK415",
-      "sameCourseCode": "0ATS422"
-    },
-    {
-      "courseCode": "01EK416",
-      "sameCourseCode": "0ATS464"
-    },
-    {
-      "courseCode": "01EK417",
-      "sameCourseCode": "0ATS465"
-    },
-    {
-      "courseCode": "01EK501",
-      "sameCourseCode": "0ATS510"
-    },
-    {
-      "courseCode": "01EK505",
-      "sameCourseCode": "0ATS513"
-    },
-    {
-      "courseCode": "01EK512",
-      "sameCourseCode": "0ATS511"
-    },
-    {
-      "courseCode": "01EK513",
-      "sameCourseCode": "0ATS512"
-    },
-    {
-      "courseCode": "01EK516",
-      "sameCourseCode": "0ATS564"
-    },
-    {
-      "courseCode": "01EK517",
-      "sameCourseCode": "0ATS565"
-    },
-    {
-      "courseCode": "01EK521",
-      "sameCourseCode": "0ATS520"
-    },
-    {
-      "courseCode": "01EK525",
-      "sameCourseCode": "0ATS523"
-    },
-    {
-      "courseCode": "01EK607",
-      "sameCourseCode": "0ATS616"
-    },
-    {
-      "courseCode": "01EK608",
-      "sameCourseCode": "0ATS671"
-    },
-    {
-      "courseCode": "01EK611",
-      "sameCourseCode": "0ATS651"
-    },
-    {
-      "courseCode": "01EK621",
-      "sameCourseCode": "0ATS611"
-    },
-    {
-      "courseCode": "01EK622",
-      "sameCourseCode": "0ATS612"
-    },
-    {
-      "courseCode": "01EK623",
-      "sameCourseCode": "0ATS613"
-    },
-    {
-      "courseCode": "01EK624",
-      "sameCourseCode": "0ATS614"
-    },
-    {
-      "courseCode": "01EK625",
-      "sameCourseCode": "0ATS615"
-    },
-    {
-      "courseCode": "01EK631",
-      "sameCourseCode": "0ATS617"
     },
     {
       "courseCode": "01KA051",
@@ -5975,10 +5215,6 @@ export const tsukuba2023CatalogSnapshot = {
       "sameCourseCode": "0BJMD52"
     },
     {
-      "courseCode": "02BN109",
-      "sameCourseCode": "0BJND51"
-    },
-    {
       "courseCode": "02BP001",
       "sameCourseCode": "0BJPA01"
     },
@@ -6072,19 +5308,11 @@ export const tsukuba2023CatalogSnapshot = {
     },
     {
       "courseCode": "02CA101",
-      "sameCourseCode": "02CA117"
-    },
-    {
-      "courseCode": "02CA101",
       "sameCourseCode": "0AL0000"
     },
     {
       "courseCode": "02CA101",
       "sameCourseCode": "0AL0001"
-    },
-    {
-      "courseCode": "02CA101",
-      "sameCourseCode": "0AL0012"
     },
     {
       "courseCode": "02CA102",
@@ -6105,10 +5333,6 @@ export const tsukuba2023CatalogSnapshot = {
     {
       "courseCode": "02CA104",
       "sameCourseCode": "0AL0002"
-    },
-    {
-      "courseCode": "02CA117",
-      "sameCourseCode": "0AL0000"
     },
     {
       "courseCode": "02CF201",
@@ -8775,10 +7999,6 @@ export const tsukuba2023CatalogSnapshot = {
       "sameCourseCode": "0AL0001"
     },
     {
-      "courseCode": "0AL0000",
-      "sameCourseCode": "0AL0012"
-    },
-    {
       "courseCode": "0AL0002",
       "sameCourseCode": "0AL0003"
     },
@@ -8895,10 +8115,6 @@ export const tsukuba2023CatalogSnapshot = {
       "sameCourseCode": "0BTX102"
     },
     {
-      "courseCode": "1205011",
-      "sameCourseCode": "BA20021"
-    },
-    {
       "courseCode": "1226041",
       "sameCourseCode": "1226091"
     },
@@ -8909,10 +8125,6 @@ export const tsukuba2023CatalogSnapshot = {
     {
       "courseCode": "1490221",
       "sameCourseCode": "1D90221"
-    },
-    {
-      "courseCode": "8050001",
-      "sameCourseCode": "TSUKUBA"
     },
     {
       "courseCode": "AC50G31",
@@ -9199,14 +8411,6 @@ export const tsukuba2023CatalogSnapshot = {
       "sameCourseCode": "BE22021"
     },
     {
-      "courseCode": "BC12031",
-      "sameCourseCode": "BC51181"
-    },
-    {
-      "courseCode": "BC12031",
-      "sameCourseCode": "BE22321"
-    },
-    {
       "courseCode": "BC12061",
       "sameCourseCode": "BE22231"
     },
@@ -9379,102 +8583,6 @@ export const tsukuba2023CatalogSnapshot = {
       "sameCourseCode": "FH25051"
     },
     {
-      "courseCode": "CA10141",
-      "sameCourseCode": "CB11111"
-    },
-    {
-      "courseCode": "CA10161",
-      "sameCourseCode": "CE12101"
-    },
-    {
-      "courseCode": "CE31031",
-      "sameCourseCode": "CE31741"
-    },
-    {
-      "courseCode": "CE31041",
-      "sameCourseCode": "CE31701"
-    },
-    {
-      "courseCode": "CE31091",
-      "sameCourseCode": "CE31681"
-    },
-    {
-      "courseCode": "CE31101",
-      "sameCourseCode": "CE31451"
-    },
-    {
-      "courseCode": "CE31111",
-      "sameCourseCode": "CE31601"
-    },
-    {
-      "courseCode": "CE31131",
-      "sameCourseCode": "CE31661"
-    },
-    {
-      "courseCode": "CE31151",
-      "sameCourseCode": "CE31401"
-    },
-    {
-      "courseCode": "CE31161",
-      "sameCourseCode": "CE31431"
-    },
-    {
-      "courseCode": "CE31171",
-      "sameCourseCode": "CE31411"
-    },
-    {
-      "courseCode": "CE31191",
-      "sameCourseCode": "CE31571"
-    },
-    {
-      "courseCode": "CE31192",
-      "sameCourseCode": "CE31802"
-    },
-    {
-      "courseCode": "CE31201",
-      "sameCourseCode": "CE31581"
-    },
-    {
-      "courseCode": "CE31211",
-      "sameCourseCode": "CE31761"
-    },
-    {
-      "courseCode": "CE31241",
-      "sameCourseCode": "CE31641"
-    },
-    {
-      "courseCode": "CE31263",
-      "sameCourseCode": "CE31893"
-    },
-    {
-      "courseCode": "CE31271",
-      "sameCourseCode": "CE31721"
-    },
-    {
-      "courseCode": "CE31273",
-      "sameCourseCode": "CE31873"
-    },
-    {
-      "courseCode": "CE31301",
-      "sameCourseCode": "CE31421"
-    },
-    {
-      "courseCode": "CE31331",
-      "sameCourseCode": "CE31551"
-    },
-    {
-      "courseCode": "CE31372",
-      "sameCourseCode": "CE31822"
-    },
-    {
-      "courseCode": "CE31461",
-      "sameCourseCode": "CE31501"
-    },
-    {
-      "courseCode": "CE31591",
-      "sameCourseCode": "CE31851"
-    },
-    {
       "courseCode": "CE31802",
       "sameCourseCode": "CE33012"
     },
@@ -9569,18 +8677,6 @@ export const tsukuba2023CatalogSnapshot = {
     {
       "courseCode": "EC41143",
       "sameCourseCode": "EG50033"
-    },
-    {
-      "courseCode": "FA00011",
-      "sameCourseCode": "FF00101"
-    },
-    {
-      "courseCode": "FA00021",
-      "sameCourseCode": "FG00501"
-    },
-    {
-      "courseCode": "FA00021",
-      "sameCourseCode": "FG06501"
     },
     {
       "courseCode": "FF25001",
@@ -10195,22 +9291,6 @@ export const tsukuba2023CatalogSnapshot = {
       "sameCourseCode": "FG54381"
     },
     {
-      "courseCode": "FG18313",
-      "sameCourseCode": "FG29203"
-    },
-    {
-      "courseCode": "FG18313",
-      "sameCourseCode": "FG39203"
-    },
-    {
-      "courseCode": "FG18313",
-      "sameCourseCode": "FG49593"
-    },
-    {
-      "courseCode": "FG18313",
-      "sameCourseCode": "FG59593"
-    },
-    {
       "courseCode": "FG19103",
       "sameCourseCode": "FG29193"
     },
@@ -10307,14 +9387,6 @@ export const tsukuba2023CatalogSnapshot = {
       "sameCourseCode": "FG51241"
     },
     {
-      "courseCode": "FG21291",
-      "sameCourseCode": "FG21321"
-    },
-    {
-      "courseCode": "FG21291",
-      "sameCourseCode": "FG31321"
-    },
-    {
       "courseCode": "FG21311",
       "sameCourseCode": "FG31311"
     },
@@ -10328,15 +9400,7 @@ export const tsukuba2023CatalogSnapshot = {
     },
     {
       "courseCode": "FG21321",
-      "sameCourseCode": "FG31291"
-    },
-    {
-      "courseCode": "FG21321",
       "sameCourseCode": "FG31321"
-    },
-    {
-      "courseCode": "FG21321",
-      "sameCourseCode": "FG35361"
     },
     {
       "courseCode": "FG21331",
@@ -10607,20 +9671,12 @@ export const tsukuba2023CatalogSnapshot = {
       "sameCourseCode": "FG51241"
     },
     {
-      "courseCode": "FG31291",
-      "sameCourseCode": "FG31321"
-    },
-    {
       "courseCode": "FG31311",
       "sameCourseCode": "FG41251"
     },
     {
       "courseCode": "FG31311",
       "sameCourseCode": "FG51251"
-    },
-    {
-      "courseCode": "FG31321",
-      "sameCourseCode": "FG35361"
     },
     {
       "courseCode": "FG31331",
@@ -10927,18 +9983,6 @@ export const tsukuba2023CatalogSnapshot = {
       "sameCourseCode": "FG59978"
     },
     {
-      "courseCode": "FH60474",
-      "sameCourseCode": "FH60574"
-    },
-    {
-      "courseCode": "FH60484",
-      "sameCourseCode": "FH60584"
-    },
-    {
-      "courseCode": "FH60494",
-      "sameCourseCode": "FH60594"
-    },
-    {
       "courseCode": "GA15131",
       "sameCourseCode": "GC11591"
     },
@@ -10949,18 +9993,6 @@ export const tsukuba2023CatalogSnapshot = {
     {
       "courseCode": "GA15231",
       "sameCourseCode": "GC11391"
-    },
-    {
-      "courseCode": "GA18212",
-      "sameCourseCode": "GA18312"
-    },
-    {
-      "courseCode": "GA18222",
-      "sameCourseCode": "GA18322"
-    },
-    {
-      "courseCode": "GA18232",
-      "sameCourseCode": "GA18332"
     },
     {
       "courseCode": "GB13704",
@@ -10985,10 +10017,6 @@ export const tsukuba2023CatalogSnapshot = {
     {
       "courseCode": "GB22031",
       "sameCourseCode": "GC54301"
-    },
-    {
-      "courseCode": "GB22501",
-      "sameCourseCode": "GC52201"
     },
     {
       "courseCode": "GB22501",
@@ -11019,10 +10047,6 @@ export const tsukuba2023CatalogSnapshot = {
       "sameCourseCode": "GC53601"
     },
     {
-      "courseCode": "GC14401",
-      "sameCourseCode": "GC24501"
-    },
-    {
       "courseCode": "GC20101",
       "sameCourseCode": "GE21401"
     },
@@ -11041,10 +10065,6 @@ export const tsukuba2023CatalogSnapshot = {
     {
       "courseCode": "GC51901",
       "sameCourseCode": "GE71901"
-    },
-    {
-      "courseCode": "GC52201",
-      "sameCourseCode": "GC54601"
     },
     {
       "courseCode": "GC53401",
@@ -11097,10 +10117,6 @@ export const tsukuba2023CatalogSnapshot = {
     {
       "courseCode": "GE72101",
       "sameCourseCode": "GE80401"
-    },
-    {
-      "courseCode": "HB33137",
-      "sameCourseCode": "HE39012"
     },
     {
       "courseCode": "HC21151",

@@ -27,7 +27,8 @@ test("解析力学を必修へ戻し、同名他学類卒研を除き、33＋91�
   const input=[...required,course("FCC2991","専門",59),course("FA19991","基礎",25),course("1200011","学士基盤",1),course("BA20001","ABC",6)];
   const report=checkGraduation(input,id,undefined,"five-category");
   expect(report.categories.map((c)=>c.earnedUnits)).toEqual([33,59,25,1,6]);
-  expect(report.summary).toMatchObject({earnedUnits:124,isSatisfied:true});
+  expect(report.summary).toMatchObject({earnedUnits:124,shortageUnits:0,isSatisfied:false});
+  expect(report.summary.unsatisfiedRequirementCount).toBeGreaterThan(0);
   expect(checkGraduation(input.slice(0,-1),id,undefined,"five-category").summary.isSatisfied).toBe(false);
   const foreign=course("EB19008","卒業研究",10);
   expect(collectCategoryCourses(checkGraduation([foreign,required[2]],id)).compulsory).toEqual([required[2]]);

@@ -49,7 +49,7 @@
       "fileName": "biology/biology.json",
       "requirementId": "biology-24",
       "publishable": false,
-      "sha256": "1ef96ed69d8497b3a7814a1cb9099fa4b1b4ad1c444cd617d8fb3143287eb447"
+      "sha256": "4ed0161075c8d2ea74e68654a51370b0b5fe64fdbe1cb78835ec0f7a3586fef2"
     },
     {
       "snapshotId": "bioresources/bioresources-interdisciplinary/2024",
@@ -182,14 +182,14 @@
       "fileName": "international/international-development.json",
       "requirementId": "international-development-23",
       "publishable": false,
-      "sha256": "75acc30329b85d62b9adefdc3e9b9979baa48b0c6634694f8df7190ba4dead20"
+      "sha256": "ed111193e802a37340cdfebf814a27f5b0cbe716ea83194bc3dcbd7c0a113764"
     },
     {
       "snapshotId": "international/international-relations/2024",
       "fileName": "international/international-relations.json",
       "requirementId": "international-relations-23",
       "publishable": false,
-      "sha256": "4daca481e4d4c4bb0290f0315313b1f29772a7d62b667b46000117743f514386"
+      "sha256": "a4cddb8e43370eac7f6f5152c75765ee4589685b71656737b6e3372f6bc3e2da"
     },
     {
       "snapshotId": "japanese-culture/japanese-culture/2024",
@@ -322,7 +322,7 @@
       "fileName": "social/social-economics.json",
       "requirementId": "social-economics-24",
       "publishable": false,
-      "sha256": "b0e877bc817dc3762a3d692fdd1eaa72590f5684403f6266428824d5f09ab277"
+      "sha256": "144c27d65442d24a35ce7794db6bc296ec890faf9a55793afa99c2b2e52695a9"
     },
     {
       "snapshotId": "social/social-law/2024",

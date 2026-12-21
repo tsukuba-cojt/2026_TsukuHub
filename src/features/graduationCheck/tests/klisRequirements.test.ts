@@ -42,7 +42,8 @@ test("既存画面APIの5分類・年度カタログ・手動分類で2026の81�
     const classified = classifyUncountedCourse(initial, 0, "compulsory");
     expect(classified.evaluationMode).toBe("five-category");
     expect(classified.categories.map((c) => c.earnedUnits)).toEqual([43, 44, 30, 1, 6]);
-    expect(classified.summary).toMatchObject({ earnedUnits: 124, shortageUnits: 0, isSatisfied: true });
+    expect(classified.summary).toMatchObject({ earnedUnits: 124, shortageUnits: 0, isSatisfied: false });
+    expect(classified.summary.unsatisfiedRequirementCount).toBeGreaterThan(0);
     const unrelated = course("AA90001", "卒業論文", 2);
     expect(collectCategoryCourses(checkGraduation([unrelated], id)).compulsory).toEqual([]);
   }

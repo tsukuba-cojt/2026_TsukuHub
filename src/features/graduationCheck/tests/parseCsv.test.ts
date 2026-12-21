@@ -3,6 +3,12 @@ import { parseGradesCsv } from "../parseCsv";
 import { CSV_HEADER, csvRow } from "./helpers";
 
 describe("parseGradesCsv", () => {
+  test("授業区分と履修年度を見出しから識別し、学期評価を合否に使わない", () => {
+    const result = parseGradesCsv("科目名,科目番号,春学期,取得単位数,総合評価,履修年度,授業区分\n実験,GB26403,A,3,F,2025,C0");
+    expect(result.errors).toEqual([]);
+    expect(result.courses[0]).toMatchObject({ id: "GB26403", grade: "F", year: 2025, transcriptCourseCategory: "C0" });
+  });
+
   test("ヘッダーをスキップし、列位置で科目を読み取る", () => {
     const csv = [
       CSV_HEADER,

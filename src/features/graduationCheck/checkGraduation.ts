@@ -53,17 +53,18 @@ export const resolveRequirementIds = (
 /** 入学年度はルール版の末尾から推測しない。 */
 export async function checkGraduationWithCatalog(
   courses: Course[], requirementId: RequirementId, universitySlug: string,
-  admissionYear: number, studentContext?: GraduationStudentContext,
+  admissionYear: number, studentContext?: GraduationStudentContext, csvErrorCount = 0,
 ): Promise<GraduationCheckReport> {
   if (universitySlug !== "tsukuba") throw new GraduationCatalogError("対象大学の対応表がありません。");
   const requirement = gradRequirementData[requirementId];
   const prepared = await attachCatalogEquivalencies(courses, universitySlug);
-  const { matches, review, reviewRequirementIds, minimumCourses, conditionalRequired } = await loadAnnualLinks(prepared.courses, requirementId, admissionYear, requirement);
-  const allocation = allocateLinks(matches, requirement, studentContext, minimumCourses);
+  const { matches, revisions, auditStatus, issues, review, reviewRequirementIds, minimumCourses, conditionalRequired } = await loadAnnualLinks(prepared.courses, requirementId, admissionYear, requirement);
+  const allocation = allocateLinks(matches, requirement, studentContext, minimumCourses, revisions);
   for (const i of conditionalRequired ?? []) allocation.compulsoryResults[i].conditional = true;
   const progress = calculateGraduationProgress(requirement, allocation.compulsoryResults,
     allocation.selectResults, "five-category", reviewRequirementIds);
-  const needsReview = review || allocation.uncountedCourses.length > 0 ||
+  if (csvErrorCount) issues.push(`CSVの${csvErrorCount}行を集計できませんでした。`);
+  const needsReview = csvErrorCount > 0 || review || allocation.uncountedCourses.length > 0 ||
     progress.requirementItems.some(item =>
       requirementItemStatus(item) === "unknown" || requirementItemStatus(item, true) === "unknown");
   const gpa = calcGpa(courses);
@@ -71,6 +72,8 @@ export async function checkGraduationWithCatalog(
     evaluationMode: "five-category",
     studentContext,
     needsReview,
+    auditStatus,
+    reviewReasons: issues,
     reviewRequirementIds,
     requirement: { id: requirementId, ...requirement.header, enrollYear: admissionYear },
     catalogVerification: prepared.verification,

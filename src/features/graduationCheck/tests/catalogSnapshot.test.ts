@@ -81,7 +81,7 @@ describe("KDB course catalog snapshot", () => {
         courses: 15_943,
         skipped: 67,
         warnings: 6,
-        links: 2_774,
+        links: 2_528,
       },
       {
         year: 2024,
@@ -90,7 +90,7 @@ describe("KDB course catalog snapshot", () => {
         courses: 14_822,
         skipped: 0,
         warnings: 6,
-        links: 2_201,
+        links: 2_056,
       },
       {
         year: 2025,
@@ -99,7 +99,7 @@ describe("KDB course catalog snapshot", () => {
         courses: 13_888,
         skipped: 0,
         warnings: 5,
-        links: 1_500,
+        links: 1_339,
       },
       {
         year: 2026,
@@ -108,7 +108,7 @@ describe("KDB course catalog snapshot", () => {
         courses: 13_496,
         skipped: 0,
         warnings: 0,
-        links: 1_470,
+        links: 1_319,
       },
     ]);
     expect(
@@ -126,7 +126,6 @@ describe("KDB course catalog snapshot", () => {
       isExcludedCategory
     );
     expect(exclusions).toEqual([
-      "BA20021",
       "BC12601",
       "BC12621",
       "BC12624",
@@ -137,7 +136,6 @@ describe("KDB course catalog snapshot", () => {
       "BC12881",
       "BC12883",
       "BC12893",
-      "YBJ5412",
       "YBJ5422",
       "YBN13A2",
     ]);
@@ -191,7 +189,6 @@ describe("KDB course catalog snapshot", () => {
       "0AJG061",
       "0AJG062",
       "0AJG063",
-      "BA20021",
       "BB11531",
       "BB41281",
       "BB41341",
@@ -265,7 +262,6 @@ describe("KDB course catalog snapshot", () => {
       "0AJG061",
       "0AJG062",
       "0AJG063",
-      "BA20021",
       "BB11531",
       "BB41281",
       "BB41341",
@@ -335,7 +331,6 @@ describe("KDB course catalog snapshot", () => {
       "0AJG061",
       "0AJG062",
       "0AJG063",
-      "BA20021",
       "BB11531",
       "BB41281",
       "BB41341",
@@ -365,7 +360,6 @@ describe("KDB course catalog snapshot", () => {
       "BC12883",
       "BC12893",
       "BE22271",
-      "YBJ5412",
       "YBJ5422",
       "YBL5302",
       "YBN1372",

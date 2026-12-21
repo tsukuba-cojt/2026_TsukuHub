@@ -453,9 +453,9 @@ export type CategoryResult = UnitProgress & {
   label: string;
   /** 選択区分の上限単位数（必修は undefined） */
   maxUnits?: number;
-  /** 区分合計と、その区分内の全個別要件を確定単位で満たしたか */
+  /** 区分下限（詳細モードでは個別条件も含む）を確定単位で満たしたか */
   isSatisfied: boolean;
-  /** 区分合計と、その区分内の全個別要件を見込み単位で満たしたか */
+  /** 区分下限（詳細モードでは個別条件も含む）を見込み単位で満たしたか */
   isProspectivelySatisfied: boolean;
   /** 未充足の個別要件数（区分合計の不足は含めない） */
   unsatisfiedRequirementCount: number;
@@ -467,6 +467,8 @@ export type CategoryResult = UnitProgress & {
 
 export type GraduationCheckReport = {
   needsReview?: boolean;
+  auditStatus?: "approved" | "needs_review" | "unsupported";
+  reviewReasons?: string[];
   reviewRequirementIds?: string[];
   /** 省略時は従来の詳細判定。画面では five-category を使用する。 */
   evaluationMode?: "five-category" | "detailed";

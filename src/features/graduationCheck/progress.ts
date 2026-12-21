@@ -421,9 +421,8 @@ const calculateFiveCategoryProgress = (
     return {
       category, label: categoryLabels[category], maxUnits: maximum,
       ...makeProgress(required, earned, prospective),
-      isSatisfied: earned >= required && !counts.unsatisfiedRequirementCount && !counts.reviewRequirementCount,
-      isProspectivelySatisfied: prospective >= required &&
-        !counts.prospectivelyUnsatisfiedRequirementCount && !counts.prospectivelyReviewRequirementCount,
+      isSatisfied: earned >= required,
+      isProspectivelySatisfied: prospective >= required,
       ...counts,
     };
   });

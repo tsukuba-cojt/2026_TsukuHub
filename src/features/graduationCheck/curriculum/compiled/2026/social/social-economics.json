@@ -29,7 +29,7 @@
     "ruleSemanticSha256": "28a60dc7497db8b9427fd20942b03baafef9ed70fb75ee5b2d52fad381b52359",
     "snapshotSha256": "1403d7e9a7903010ba3d854528e597d0af4303c155a63749305090b09fae0400",
     "review": {
-      "status": "needs_review",
+      "status": "unsupported",
       "humanReviewIds": [
         "HR-006"
       ],
@@ -37,7 +37,7 @@
         "tsukuba-graduation-requirements-2026"
       ],
       "blockingIssues": [
-        "実装済み内数条件・経済学指定科目一覧の独立レビューが未完了"
+        "経済学主専攻の別途掲示BC・FH指定科目一覧が未取得のため専門・関連の厳密判定が不十分、独立レビュー未完了"
       ]
     },
     "publishable": false,

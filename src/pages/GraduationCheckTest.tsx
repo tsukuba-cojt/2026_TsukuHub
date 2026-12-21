@@ -20,6 +20,7 @@ import {
   listStudentCourseOptions,
   listDepartmentAdmissionYears,
   listMajorAdmissionYears,
+  decodeGradesCsv,
   parseGradesCsv,
   resolveRequirementId,
   supportedDepartments,
@@ -140,7 +141,7 @@ function GraduationCheckTest() {
     processingRef.current = true;
     setIsProcessing(true);
     try {
-      const { courses, errors } = parseGradesCsv(await file.text());
+      const { courses, errors } = parseGradesCsv(decodeGradesCsv(await file.arrayBuffer()));
       setIsConsentOpen(false);
       if (courses.length === 0) {
         setCsvError(
@@ -154,6 +155,7 @@ function GraduationCheckTest() {
         university?.slug ?? "tsukuba",
         Number(admissionYear),
         selectedCourse ? { courseKey: selectedCourse.key } : undefined,
+        errors.length,
       );
       const departmentLabel = department?.label ?? "";
       const majorLabel = major?.label ?? departmentLabel;

@@ -1,3 +1,5 @@
+import { extractSameCourseCodes } from "./same-course-codes.mjs";
+import { createHash } from "node:crypto";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -7,21 +9,6 @@ const UNIVERSITY = "tsukuba";
 const scriptDirectory = dirname(fileURLToPath(import.meta.url));
 const courseDirectory = resolve(scriptDirectory, "../../public/data/courses");
 const outputDirectory = resolve(scriptDirectory, "../../public/data/graduation");
-const courseCodePattern = /(?<![0-9A-Z])[0-9A-Z]{7}(?![0-9A-Z])/g;
-// プログラミング入門A・Bの「と同一年度に履修」は別科目間の履修時期の指定。
-const sameCoursePhrasePattern = /([^。\n]{0,160})と同一(?!年度)/g;
-
-const extractSameCourseCodes = (courseCode, remarks) => {
-  const matches = new Set();
-  for (const phrase of remarks.matchAll(sameCoursePhrasePattern)) {
-    for (const rawCode of phrase[1].match(courseCodePattern) ?? []) {
-      const code = rawCode.trim().toUpperCase();
-      if (code !== courseCode) matches.add(code);
-    }
-  }
-  return matches;
-};
-
 const buildGroups = (courses) => {
   const parent = new Map();
   const find = (code) => {
@@ -41,11 +28,12 @@ const buildGroups = (courses) => {
     if (leftRoot !== rightRoot) parent.set(rightRoot, leftRoot);
   };
 
+  const ids = new Set(courses.map(c => c.course_number));
   for (const course of courses) {
     const courseCode = course.course_number.trim().toUpperCase();
     for (const sameCourseCode of extractSameCourseCodes(
       courseCode,
-      course.remarks ?? "",
+      course.remarks ?? "", ids,
     )) {
       union(courseCode, sameCourseCode);
     }
@@ -104,6 +92,7 @@ for (const academicYear of ACADEMIC_YEARS) {
     schema_version: "graduation-cross-listings-1.0.0",
     university: UNIVERSITY,
     academic_year: academicYear,
+    catalog_sha256: createHash("sha256").update(JSON.stringify(catalog)).digest("hex"),
     source_updated: catalog.updated,
     source_sha256: catalog.source_sha256,
     source_url: catalog.source_url,

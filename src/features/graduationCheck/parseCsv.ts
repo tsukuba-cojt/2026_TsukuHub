@@ -1,7 +1,7 @@
 /**
  * TWINS 成績CSVのパース
  *
- * 列は位置で読む（参考: Mimori256/Graduation-Checker src/features/loadCSV.ts,
+ * 列名が揃う場合は見出しを優先し、それ以外は位置で読む（参考: Mimori256/Graduation-Checker src/features/loadCSV.ts,
  * https://github.com/Mimori256/Graduation-Checker, MPL-2.0）。
  * 1行目はヘッダーとしてスキップする。
  *
@@ -10,6 +10,14 @@
 
 import Papa from "papaparse";
 import type { Course, CsvRowError, Grade, ParseCsvResult } from "./types";
+
+export function decodeGradesCsv(buffer: ArrayBuffer): string {
+  try {
+    return new TextDecoder("utf-8", { fatal: true }).decode(buffer);
+  } catch {
+    return new TextDecoder("shift_jis", { fatal: true }).decode(buffer);
+  }
+}
 
 const COL_ID = 2;
 const COL_NAME = 3;
@@ -42,7 +50,7 @@ const isGrade = (value: string): value is Grade =>
 export const parseGradesCsv = (csvText: string): ParseCsvResult => {
   // 先頭のBOMを除去してからパースする
   const parsed = Papa.parse<string[]>(csvText.replace(/^\uFEFF/, ""), {
-    skipEmptyLines: true,
+    skipEmptyLines: true, delimiter: ",",
   });
 
   const courses: Course[] = [];
@@ -52,26 +60,40 @@ export const parseGradesCsv = (csvText: string): ParseCsvResult => {
     errors.push({ rowNumber, reason, raw: row.join(",").slice(0, 200) });
   };
 
+  const header = parsed.data[0]?.map(cell => cell.normalize("NFKC").replace(/\s/g, "")) ?? [];
+  const columns = [
+    ["科目番号"], ["科目名"], ["単位数", "取得単位数"], ["総合評価"],
+    ["科目区分", "授業区分"], ["開講年度", "履修年度"],
+  ].map(names => header.findIndex(cell => names.includes(cell)));
+  const named = columns.every(index => index >= 0);
+  const [idCol, nameCol, unitCol, gradeCol, categoryCol, yearCol] = named ? columns :
+    [COL_ID, COL_NAME, COL_UNIT, COL_GRADE, COL_COURSE_CATEGORY, COL_YEAR];
+  const minimumColumns = named ? Math.max(...columns) + 1 : MIN_COLUMNS;
+  const malformed = new Set(parsed.errors.map(error => error.row));
   parsed.data.forEach((row, index) => {
     // 1行目はヘッダー
     if (index === 0) return;
     const rowNumber = index + 1;
 
-    if (row.length < MIN_COLUMNS) {
+    if (malformed.has(index)) {
+      pushError(rowNumber, "CSVの引用符が不正です", row);
+      return;
+    }
+    if (row.length < minimumColumns) {
       pushError(
         rowNumber,
-        `列数が不足しています（${row.length}列。${MIN_COLUMNS}列以上が必要）`,
+        `列数が不足しています（${row.length}列。${minimumColumns}列以上が必要）`,
         row
       );
       return;
     }
 
-    const id = row[COL_ID].trim();
-    const name = row[COL_NAME].trim();
-    const unitText = row[COL_UNIT].replaceAll(" ", "");
-    const gradeText = row[COL_GRADE].trim();
-    const transcriptCourseCategory = row[COL_COURSE_CATEGORY].trim();
-    const yearText = row[COL_YEAR].trim();
+    const id = row[idCol].normalize("NFKC").trim();
+    const name = row[nameCol].trim();
+    const unitText = row[unitCol].normalize("NFKC").trim();
+    const gradeText = row[gradeCol].normalize("NFKC").trim();
+    const transcriptCourseCategory = row[categoryCol].trim();
+    const yearText = row[yearCol].normalize("NFKC").trim();
 
     if (name === "") {
       pushError(rowNumber, "科目名が空です", row);
@@ -79,7 +101,7 @@ export const parseGradesCsv = (csvText: string): ParseCsvResult => {
     }
 
     const unit = Number(unitText);
-    if (!unitText || !Number.isFinite(unit) || unit < 0) {
+    if (!/^\d+(?:\.\d+)?$/.test(unitText) || !Number.isFinite(unit) || unit < 0) {
       pushError(rowNumber, `単位数を数値として読めません（"${unitText}"）`, row);
       return;
     }

@@ -144,6 +144,44 @@ describe("特殊卒業要件・同名別科目除外・配分順序非依存の�
     expect(lookupLink("new-medicine", 2022, "YBW2933", 2022)).toBe("ambiguous");
   });
 
+  test("第6段階前半で修正した過剰分類8パターンを除外し、対象所属・重複防止注記は維持する", () => {
+    // 1. 化学類の部分一致バグ（「比較文化学類」「日本語・日本文化学類」）修正と自学類履修不可（FE00031）
+    expect(lookupLink("chem", 2026, "AC51582")).toBe("ambiguous");
+    expect(lookupLink("chem", 2026, "AB84E12")).toBe("ambiguous");
+    expect(lookupLink("chem", 2025, "AE13G91")).toBe("ambiguous");
+    expect(lookupLink("chem", 2026, "FE00031")).toBe("ambiguous");
+    expect(lookupLink("comparative-culture", 2026, "AC51582")).not.toBe("ambiguous");
+
+    // 2. 芸術専門学群14領域限定科目の他学群流出排除（芸術学主専攻では維持）
+    expect(lookupLink("humanities-philosophy", 2026, "YBA9047")).toBe("ambiguous");
+    expect(lookupLink("physics", 2026, "YBD1202")).toBe("ambiguous");
+    expect(lookupLink("art-studies", 2026, "YBA9047")).not.toBe("ambiguous");
+    expect(lookupLink("art-studies", 2026, "YBD1202")).not.toBe("ambiguous");
+
+    // 3. 体育専門学群2年生以上限定（他学群は除外、体育2年次開講は維持）
+    expect(lookupLink("humanities-philosophy", 2026, "W150181")).toBe("ambiguous");
+    expect(lookupLink("physics", 2026, "W890081")).toBe("ambiguous");
+    expect(lookupLink("physical-education", 2025, "W150181", 2026)).not.toBe("ambiguous");
+
+    // 4. 国際医療科学主専攻G30コース限定（他学群は除外、国際医療科学では維持）
+    expect(lookupLink("humanities-philosophy", 2026, "HE40263")).toBe("ambiguous");
+    expect(lookupLink("international-medical-science", 2026, "HE40263")).not.toBe("ambiguous");
+
+    // 5. 英語プログラム学生限定（日本語課程は除外、生命環境学際では維持）
+    expect(lookupLink("humanities-philosophy", 2026, "1290171")).toBe("ambiguous");
+    expect(lookupLink("earth-interdisciplinary", 2026, "1290171")).not.toBe("ambiguous");
+
+    // 6. 旧入学者必修・コース限定（FH60013, Y221023）
+    expect(lookupLink("humanities-philosophy", 2023, "FH60013")).toBe("ambiguous");
+    expect(lookupLink("humanities-philosophy", 2023, "Y221023")).toBe("ambiguous");
+
+    // 7. 医学類編入・移行専用（HB32235）
+    expect(lookupLink("humanities-philosophy", 2026, "HB32235")).toBe("ambiguous");
+
+    // 8. 履修制限と卒業単位算入条件の区別：重複履修防止注記のみの一般科目は除外しない
+    expect(lookupLink("physics", 2026, "FCC2444")).not.toBe("ambiguous");
+  });
+
   test("複数選択候補の単位配分と必修overflowTagsで入力順序によらず有効算入単位を最大化する", () => {
     const choice = (index: number): Choice => ({ index, included: [], limits: [], counts: [], tracks: [] });
     // 小区分下限はいずれも0だが、枠0は上限2、枠1は上限6、グループ下限は6。

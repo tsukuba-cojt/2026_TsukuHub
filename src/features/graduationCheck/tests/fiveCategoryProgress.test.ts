@@ -34,8 +34,8 @@ describe("プロトタイプの5分類集計", () => {
     ];
     const coarse = calculateGraduationProgress(requirement, compulsory, selected, "five-category");
     expect(coarse.categories.map((item) => item.category)).toEqual(categoryOrder);
-    expect(coarse.categories[0]).toMatchObject({ earnedUnits: 2, isSatisfied: false, unsatisfiedRequirementCount: 1 });
-    expect(coarse.categories[1]).toMatchObject({ earnedUnits: 8, isSatisfied: false, unsatisfiedRequirementCount: 2 });
+    expect(coarse.categories[0]).toMatchObject({ earnedUnits: 2, isSatisfied: true, unsatisfiedRequirementCount: 1 });
+    expect(coarse.categories[1]).toMatchObject({ earnedUnits: 8, isSatisfied: true, unsatisfiedRequirementCount: 2 });
     expect(coarse.summary).toMatchObject({ earnedUnits: 12, shortageUnits: 0, isSatisfied: false, unsatisfiedRequirementCount: 3 });
     expect(coarse.requirementItems.some((item) => !item.isSatisfied)).toBe(true);
     expect(calculateGraduationProgress(requirement, compulsory, selected).summary.isSatisfied).toBe(false);
@@ -85,7 +85,7 @@ describe("プロトタイプの5分類集計", () => {
   test("所属コース・授業形態が不明な場合は専門の単位を表示して個別条件を保留する", () => {
     const report = checkGraduation([course("EC31001", "専門科目", 53)],
       "bioresources-24", undefined, "five-category");
-    expect(report.categories[1]).toMatchObject({ earnedUnits: 53, isSatisfied: false, reviewRequirementCount: 2 });
+    expect(report.categories[1]).toMatchObject({ earnedUnits: 53, isSatisfied: true, reviewRequirementCount: 2 });
     expect(report.details.requirementItems.some((item) =>
       item.attributeEvaluation?.status === "unknown")).toBe(true);
   });

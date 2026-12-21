@@ -182,14 +182,14 @@
       "fileName": "international/international-development.json",
       "requirementId": "international-development-23",
       "publishable": false,
-      "sha256": "41967682400cb73f6b8d280c927c68e9ddcb1b0d4f13c08917dab28c0343c1dc"
+      "sha256": "31d8dcebd2ea44273500e06658e5f22c8d1394bd0d86ba79b05c01dc89b39e99"
     },
     {
       "snapshotId": "international/international-relations/2025",
       "fileName": "international/international-relations.json",
       "requirementId": "international-relations-23",
       "publishable": false,
-      "sha256": "a6e368cdfcab51d8c072995100315cf7b583d102d98e337dbb15c9a273690ea1"
+      "sha256": "234514d7f3ae5473f381e32ea1d74e4e0e54b462e2c623899ec11fe0b4053fd7"
     },
     {
       "snapshotId": "japanese-culture/japanese-culture/2025",
@@ -322,7 +322,7 @@
       "fileName": "social/social-economics.json",
       "requirementId": "social-economics-24",
       "publishable": false,
-      "sha256": "40fe34e7c38136b8d5f9851c6a899472d766e69ea3616195c4eb698e2e3af99c"
+      "sha256": "780304275ff3c154bb60a06f885769469f28fc9dc98e72044b318ca2080ba629"
     },
     {
       "snapshotId": "social/social-law/2025",

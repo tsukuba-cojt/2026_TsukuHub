@@ -1,31 +1,46 @@
 import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
-import { describe, expect, test } from "vitest";
+import { attachCatalogEquivalencies } from "../graduationCatalog";
+import { describe, expect, test, vi } from "vitest";
 
 const expectedAssets = [
   {
     year: 2023,
-    groups: 2_286,
+    groups: 2_084,
     sha256: "8aca44f7c164d35bbb4449a5198610260c96713a759de0d1f295d36127cbbeff",
   },
   {
     year: 2024,
-    groups: 1_867,
+    groups: 1_761,
     sha256: "3a74de3ea118a85c420cf67728a42f7155c834f6afff8682b8d15142139fbe15",
   },
   {
     year: 2025,
-    groups: 1_287,
+    groups: 1_161,
     sha256: "ed59d7f92b9faf6e60d9adbb7d50747027e4cdc9469b3a3e6154254205fdf13b",
   },
   {
     year: 2026,
-    groups: 1_247,
+    groups: 1_121,
     sha256: "b46050ba62c0ffa989402ef688321144118ea461262a68534b529f8c04988ca5",
   },
 ] as const;
 
 describe("graduation catalog assets", () => {
+  test("同一授業だけの変更も検出し、失敗した取得をキャッシュしない", async () => {
+    const file = await readFile("public/data/graduation/tsukuba-2022-cross-listings.json", "utf8");
+    const course = { id: "HB31141", year: 2022, unit: 1, grade: "A" as const, name: "確認用" };
+    const fetch = vi.fn().mockResolvedValueOnce(Response.json({ ...JSON.parse(file), groups: [] }))
+      .mockResolvedValueOnce(new Response(file));
+    vi.stubGlobal("fetch", fetch);
+    try {
+      await expect(attachCatalogEquivalencies([course], "tsukuba")).rejects.toThrow("一致しません");
+      await expect(attachCatalogEquivalencies([course], "tsukuba")).resolves.toBeDefined();
+      expect(fetch).toHaveBeenCalledTimes(2);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
   test.each(expectedAssets)(
     "$year年度の同一授業グループを年度別授業JSONから保持する",
     async ({ year, groups, sha256 }) => {

@@ -2,7 +2,11 @@ import type { Course, GradRequirement } from "./types";
 import { isFailed, isPassed } from "./utils";
 
 /** 年度をまたぐ再履修と、固定カタログが示す同一授業を連結する。名称だけでは統合しない。 */
-export const groupEquivalentCourses = (courses: readonly Course[]): Course[][] => {
+export const groupEquivalentCourses = (
+  courses: readonly Course[],
+  revisions?: ReadonlyMap<number, Record<string, number>>,
+): Course[][] => {
+  const identity = (id: string, year: number) => id + "/" + (revisions?.get(year)?.[id] ?? 0);
   const parent = new Map<string, string>();
   const find = (id: string): string => {
     const current = parent.get(id);
@@ -12,11 +16,11 @@ export const groupEquivalentCourses = (courses: readonly Course[]): Course[][] =
     parent.set(id, root);
     return root;
   };
-  const ids = courses.map((course, index) => course.id.trim() || `unnumbered:${index}`);
+  const ids = courses.map((course, index) => course.id.trim() ? identity(course.id.trim(), course.year) : `unnumbered:${index}`);
   courses.forEach((course, index) => {
     const root = find(ids[index]);
     for (const equivalent of course.equivalentCourseIds ?? []) {
-      if (equivalent.trim()) parent.set(find(equivalent.trim()), root);
+      if (equivalent.trim()) parent.set(find(identity(equivalent.trim(), course.year)), root);
     }
   });
   const groups = new Map<string, Course[]>();

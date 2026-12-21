@@ -353,13 +353,18 @@ function GraduationCheckResult() {
             <span className="gradCheckBetaBadge">β版</span>
           </h1>
           <p className="gradCheckLead">
-            TWINSの成績csvをアップロードすると、卒業要件の充足状況を確認できます
+            TWINSの成績CSVをもとに、5分類の単位数と個別条件の照合結果を表示します。
           </p>
         </div>
 
         {report?.needsReview && (
           <p role="status">
-            卒業判定は要確認です。未確認の履修条件があるため、表示単位は目安です。
+            卒業判定は要確認です。5分類の単位数は目安です。
+            {report.auditStatus && <><br />資料監査 {{
+              unsupported: "資料不足・未対応条件あり", needs_review: "確認中", approved: "承認済み",
+            }[report.auditStatus]}</>}
+            {report.reviewReasons?.map(reason => <span key={reason}><br />{reason}</span>)}
+            <br />
             未分類科目は手動で区分の単位数に加算できます。個別条件の照合には自動分類の結果を使います。
           </p>
         )}
@@ -436,7 +441,7 @@ function GraduationCheckResult() {
               <SummaryCard
                 tone="blue"
                 icon={<GraduationCap />}
-                label="取得済み単位"
+                label="5分類の算入単位"
                 value={String(report.summary.earnedUnits)}
                 valueSub={`/ ${report.summary.requiredUnits} 単位`}
                 meta={{
@@ -449,7 +454,7 @@ function GraduationCheckResult() {
               <SummaryCard
                 tone="pink"
                 icon={<TriangleAlert />}
-                label="不足単位"
+                label="5分類の不足単位"
                 value={String(report.summary.shortageUnits)}
                 valueSub="単位"
               />
