@@ -14,6 +14,7 @@ import { supportedDepartments } from "./data/supportedDepartments";
 import { attachCatalogEquivalencies } from "./graduationCatalog";
 import { calcARatePercent, calcGpa, GPA_MAX } from "./gpa";
 import { calculateGraduationProgress } from "./progress";
+import { requirementItemStatus } from "./requirementStatus";
 import type { Course, GraduationCheckReport, GraduationStudentContext, RequirementId } from "./types";
 
 export const listStudentCourseOptions = (requirementId: RequirementId | null) =>
@@ -57,19 +58,20 @@ export async function checkGraduationWithCatalog(
   if (universitySlug !== "tsukuba") throw new GraduationCatalogError("対象大学の対応表がありません。");
   const requirement = gradRequirementData[requirementId];
   const prepared = await attachCatalogEquivalencies(courses, universitySlug);
-  const { matches, review, minimumCourses, conditionalRequired } = await loadAnnualLinks(prepared.courses, requirementId, admissionYear, requirement);
+  const { matches, review, reviewRequirementIds, minimumCourses, conditionalRequired } = await loadAnnualLinks(prepared.courses, requirementId, admissionYear, requirement);
   const allocation = allocateLinks(matches, requirement, studentContext, minimumCourses);
   for (const i of conditionalRequired ?? []) allocation.compulsoryResults[i].conditional = true;
   const progress = calculateGraduationProgress(requirement, allocation.compulsoryResults,
-    allocation.selectResults, "five-category");
+    allocation.selectResults, "five-category", reviewRequirementIds);
   const needsReview = review || allocation.uncountedCourses.length > 0 ||
-    progress.requirementItems.some(item => item.attributeEvaluation?.status === "unknown" ||
-      item.courseCount?.status === "unknown");
+    progress.requirementItems.some(item =>
+      requirementItemStatus(item) === "unknown" || requirementItemStatus(item, true) === "unknown");
   const gpa = calcGpa(courses);
   return {
     evaluationMode: "five-category",
     studentContext,
     needsReview,
+    reviewRequirementIds,
     requirement: { id: requirementId, ...requirement.header, enrollYear: admissionYear },
     catalogVerification: prepared.verification,
     summary: {

@@ -20,6 +20,8 @@ const load = file => vite.ssrLoadModule("/" + root + "/" + file + ".ts");
 const { courseCodeTypes: tags } = await load("data/courseCodeTypes");
 const { supportedDepartments } = await load("data/supportedDepartments");
 const { gradRequirementData } = await load("data/gradRequirementData");
+const { gradRequirementData: runtimeDefinitions } = await load("data/requirementDefinitions");
+const { serializeRequirement } = await load("requirementVersion");
 const { categoryByGroup } = await load("requirementGroups");
 const { matchesSelectRequirement } = await load("selectMatcher");
 await vite.close();
@@ -666,7 +668,14 @@ for (const dep of supportedDepartments) for (const major of dep.majors) for (con
     };
     if (reg.audit === "medicine") issues.push("総合学域群移行者の※印・単位差の個別確認");
     if (def.select.some(rule => rule[3]) && reg.audit !== "coins") issues.push("否定条件の対象範囲未確認");
-    const data = { schema: 1, snapshotId, requirementId, review: !snapshot.publishable || issues.length > 0, years: {} };
+    const biologyCorrectionPending = dep.key === "biology" && year === 2024;
+    if (biologyCorrectionPending) issues.push("2024年度履修細則2026/10/29訂正版 p.44・49 の専門選択を要反映");
+    const data = {
+      schema: 1, snapshotId, requirementId,
+      requirementSha256: hash(serializeRequirement(runtimeDefinitions[requirementId])),
+      review: !snapshot.publishable || issues.length > 0, years: {},
+    };
+    const replacementSlots = new Set();
     if (reg.audit === "medicine") {
       stats.conditionalRequired = def.compulsory.flatMap((name, i) =>
         ["医療概論I-B", "医学の基礎B", "医科分子生物学"].includes(name) ? [i] : []);
@@ -692,6 +701,7 @@ for (const dep of supportedDepartments) for (const major of dep.majors) for (con
         } else {
           counts.confirmed++;
           if (result.replace) {
+            for (const index of result.replace) replacementSlots.add(index);
             stats.categories.compulsory++;
             counts.links += result.replace.length;
           } else if (result.slot !== undefined) {
@@ -721,6 +731,14 @@ for (const dep of supportedDepartments) for (const major of dep.majors) for (con
       Object.values(stats.years).reduce((s, counts) => s + counts.confirmed, 0));
     stats.missingRequired = stats.required.flatMap((n, i) => n ? [] : [def.compulsory[i]]);
     stats.emptySelect = stats.select.flatMap((n, i) => n ? [] : [def.select[i][4]]);
+    data.reviewRequirementIds = [
+      ...stats.required.flatMap((n, i) => n || replacementSlots.has(i) ? [] : [`compulsory-${i}`]),
+      ...stats.select.flatMap((n, i) => {
+        const [, minimum, , , , group, options] = def.select[i];
+        const missing = !n && (minimum > 0 || options?.minimumIncludedUnits?.length || data.minimumCourses?.[i]);
+        return missing || (biologyCorrectionPending && groups.get(group) === "specialized") ? [`select-${i}`] : [];
+      }),
+    ];
     data.review ||= !!stats.missingRequired.length || !!stats.emptySelect.length;
     stats.bytes = save(output + "/" + major.key + "-" + year + ".json", data);
     report.bytes += stats.bytes;

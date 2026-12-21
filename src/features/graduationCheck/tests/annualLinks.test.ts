@@ -7,6 +7,9 @@ import { classifyUncountedCourse } from "../manualClassification";
 import { parseGradesCsv } from "../parseCsv";
 import { distribute } from "../allocateLinks";
 import { calculateGraduationProgress } from "../progress";
+import { loadAnnualLinks } from "../annualLinks";
+import { gradRequirementData } from "../data/requirementDefinitions";
+import { requirementItemStatus } from "../requirementStatus";
 import type { Course, GradRequirement, SelectResult } from "../types";
 import { course, CSV_HEADER, csvRow } from "./helpers";
 
@@ -169,6 +172,38 @@ describe("年度別の対応表からの判定", () => {
   test("対応表の取り違えを拒否する", async () => {
     vi.stubGlobal("fetch", async () => new Response(JSON.stringify(read("graduation/links/coins-is-2026"))));
     await expect(run("coins-ss", 2026, [])).rejects.toThrow("一致しません");
+  });
+
+  test("同じ版IDでも必修欄の並びが異なる対応表を拒否する", async () => {
+    const id = resolveRequirementId("coins", "coins-ss", 2026)!;
+    const changed = structuredClone(gradRequirementData[id]);
+    changed.courses.compulsory.reverse();
+    await expect(loadAnnualLinks([row("GB26403")], id, 2026, changed)).rejects.toThrow("一致しません");
+    expect(vi.mocked(fetch).mock.calls.map(([url]) => url))
+      .toEqual(["/data/graduation/links/coins-ss-2026.json"]);
+  });
+
+  test("訂正版未反映の生物学類専門選択を判定保留にする", async () => {
+    const report = await run("biology", 2024, [row("EB16913", 1, 2024)]);
+    expect(report.needsReview).toBe(true);
+    expect(report.summary.isSatisfied).toBe(false);
+    expect(report.categories[1].isSatisfied).toBe(false);
+    expect(report.categories[1].reviewRequirementCount).toBeGreaterThan(0);
+    expect(report.details.requirementItems.some(item =>
+      item.category === "specialized" && item.requiresReview && requirementItemStatus(item) === "unknown")).toBe(true);
+  });
+
+  test("手動分類で必修単位が足りても個別必修は満たさない", async () => {
+    const original = await run("coins-ss", 2026, [row("", 100)]);
+    const classified = classifyUncountedCourse(original, 0, "compulsory");
+    expect(classified.categories[0]).toMatchObject({
+      earnedUnits: original.categories[0].requiredUnits, isSatisfied: false,
+    });
+    expect(classified.categories[0].unsatisfiedRequirementCount).toBeGreaterThan(0);
+    expect(classified.details.requirementItems.filter(item => !item.isManualClassification))
+      .toEqual(original.details.requirementItems);
+    expect(classified.summary.isSatisfied).toBe(false);
+    expect(classified.categories.map(item => item.category)).toEqual(categoryOrder);
   });
 });
 

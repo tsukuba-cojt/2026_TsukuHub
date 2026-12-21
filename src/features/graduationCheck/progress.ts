@@ -10,6 +10,7 @@ import { categoryLabels, categoryOrder } from "./categoryMapping";
 import { courseCountRequirementItems } from "./courseCount";
 import { countCompulsoryUnits } from "./checkCompulsory";
 import { listRequirementGroups } from "./requirementGroups";
+import { requirementItemStatus } from "./requirementStatus";
 import type {
   CategoryKey,
   CategoryResult,
@@ -172,9 +173,10 @@ export const calculateGraduationProgress = (
   compulsoryResults: CompulsoryResult[],
   selectResults: SelectResult[],
   evaluationMode: "five-category" | "detailed" = "detailed",
+  reviewRequirementIds?: readonly string[],
 ): GraduationProgressResult => {
   if (evaluationMode === "five-category") {
-    return calculateFiveCategoryProgress(requirement, compulsoryResults, selectResults);
+    return calculateFiveCategoryProgress(requirement, compulsoryResults, selectResults, reviewRequirementIds);
   }
   const { compulsorySumUnit, selectMinimumUnit, enforceSelectMinimums } =
     requirement.courses;
@@ -366,9 +368,25 @@ const calculateFiveCategoryProgress = (
   requirement: GradRequirement,
   compulsoryResults: CompulsoryResult[],
   selectResults: SelectResult[],
+  reviewRequirementIds?: readonly string[],
 ): GraduationProgressResult => {
   const groups = listRequirementGroups(requirement);
   const mapped = selectResults.some(result => result.mapped);
+  const automaticOnly = mapped || reviewRequirementIds !== undefined;
+  const detailed = calculateGraduationProgress(requirement,
+    automaticOnly ? compulsoryResults.filter(r => !r.isManualClassification) : compulsoryResults,
+    automaticOnly ? selectResults.filter(r => !r.isManualClassification) : selectResults);
+  const pending = new Set(reviewRequirementIds);
+  const requirementItems = detailed.requirementItems.map(item =>
+    pending.has(item.id) || pending.has(item.id.split("-included-")[0])
+      ? { ...item, requiresReview: true, isSatisfied: false, isProspectivelySatisfied: false }
+      : item);
+  const itemCounts = (items: RequirementItemProgress[]) => ({
+    unsatisfiedRequirementCount: items.filter(item => requirementItemStatus(item) === "unsatisfied").length,
+    prospectivelyUnsatisfiedRequirementCount: items.filter(item => requirementItemStatus(item, true) === "unsatisfied").length,
+    reviewRequirementCount: items.filter(item => requirementItemStatus(item) === "unknown").length,
+    prospectivelyReviewRequirementCount: items.filter(item => requirementItemStatus(item, true) === "unknown").length,
+  });
   const categories = categoryOrder.map((category): CategoryResult => {
     const categoryGroups = groups.filter((group) => group.category === category);
     const required = category === "compulsory" ? requirement.courses.compulsorySumUnit
@@ -399,11 +417,14 @@ const calculateFiveCategoryProgress = (
     };
     const earned = countUnits(false);
     const prospective = countUnits(true);
+    const counts = itemCounts(requirementItems.filter(item => item.category === category));
     return {
       category, label: categoryLabels[category], maxUnits: maximum,
       ...makeProgress(required, earned, prospective),
-      isSatisfied: earned >= required, isProspectivelySatisfied: prospective >= required,
-      unsatisfiedRequirementCount: 0, prospectivelyUnsatisfiedRequirementCount: 0,
+      isSatisfied: earned >= required && !counts.unsatisfiedRequirementCount && !counts.reviewRequirementCount,
+      isProspectivelySatisfied: prospective >= required &&
+        !counts.prospectivelyUnsatisfiedRequirementCount && !counts.prospectivelyReviewRequirementCount,
+      ...counts,
     };
   });
   const required = requirement.courses.compulsorySumUnit + requirement.courses.selectMinimumUnit;
@@ -418,23 +439,19 @@ const calculateFiveCategoryProgress = (
     categories.reduce((sum, category) => sum + Math.max(category.requiredUnits -
       (prospective ? category.prospectiveUnits : category.earnedUnits), 0), 0),
   );
-  const detailed = calculateGraduationProgress(requirement,
-    mapped ? compulsoryResults.filter(r => !r.isManualClassification) : compulsoryResults,
-    mapped ? selectResults.filter(r => !r.isManualClassification) : selectResults);
-  if (mapped) return {
-    categories,
-    summary: { ...detailed.summary, ...summary, shortageUnits: shortage(false), prospectiveShortageUnits: shortage(true) },
-    requirementItems: detailed.requirementItems,
-    unmappedGroupUnits: detailed.unmappedGroupUnits,
-  };
+  const counts = itemCounts(requirementItems);
+  const shortageUnits = shortage(false);
+  const prospectiveShortageUnits = shortage(true);
   return {
     categories,
     summary: {
-      ...summary, shortageUnits: shortage(false), prospectiveShortageUnits: shortage(true),
-      isSatisfied: shortage(false) === 0, isProspectivelySatisfied: shortage(true) === 0,
-      unsatisfiedRequirementCount: 0, prospectivelyUnsatisfiedRequirementCount: 0,
+      ...summary, shortageUnits, prospectiveShortageUnits, ...counts,
+      isSatisfied: shortageUnits === 0 && !counts.unsatisfiedRequirementCount && !counts.reviewRequirementCount &&
+        (!automaticOnly || detailed.summary.isSatisfied),
+      isProspectivelySatisfied: prospectiveShortageUnits === 0 && !counts.prospectivelyUnsatisfiedRequirementCount &&
+        !counts.prospectivelyReviewRequirementCount && (!automaticOnly || detailed.summary.isProspectivelySatisfied),
     },
-    requirementItems: detailed.requirementItems,
+    requirementItems,
     unmappedGroupUnits: detailed.unmappedGroupUnits,
   };
 };

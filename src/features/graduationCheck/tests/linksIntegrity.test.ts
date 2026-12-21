@@ -4,6 +4,7 @@ import { expect, test } from "vitest";
 import { supportedDepartments } from "../data/supportedDepartments";
 import { gradRequirementData } from "../data/requirementDefinitions";
 import { categoryByGroup } from "../requirementGroups";
+import { serializeRequirement } from "../requirementVersion";
 import type { Link, Missing } from "../annualLinks";
 
 type AnnualCatalog = {
@@ -12,6 +13,7 @@ type AnnualCatalog = {
 type Route = {
   snapshotId: string;
   requirementId: string;
+  requirementSha256: string;
   schema: number;
   years: Record<string, { version: string; blocks: [Link | Missing, number[]][] }>;
 };
@@ -59,6 +61,9 @@ test("全開講年度の辞書と全入学年度の参照先、集計を独立�
       expect(route.schema).toBe(1);
       expect(route.snapshotId).toBe([dep.key, major.key, year].join("/"));
       expect(route.requirementId).toBe(entry.requirementId);
+      expect(route.requirementSha256, route.snapshotId + " の対応表を再生成してください").toBe(
+        createHash("sha256").update(serializeRequirement(gradRequirementData[entry.requirementId])).digest("hex"),
+      );
       expect(Object.keys(route.years).map(Number)).toEqual([...sizes.keys()].filter(y => y >= year));
       const admission = year;
       routes++;

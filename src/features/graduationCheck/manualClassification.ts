@@ -64,6 +64,7 @@ export const classifyUncountedCourse = (
     compulsoryResults,
     selectResults,
     report.evaluationMode,
+    report.reviewRequirementIds,
   );
   const assigned =
     classification === "compulsory"

@@ -5,6 +5,7 @@ import GraduationCheckLeaveConfirmModal from "./GraduationCheckLeaveConfirmModal
 import ProgressBar from "./GraduationProgressBar";
 import GraduationClassificationReportView from "./GraduationClassificationReportView";
 import { useReviewedCourseCodes } from "./useReviewedCourseCodes";
+import { categoryRequirementMessage, requirementItemStatus } from "../../features/graduationCheck/requirementStatus";
 import {
   formatPercent,
   levelClass,
@@ -201,6 +202,7 @@ function GraduationCheckDetailView({ report, onBack, disableDatabase = false }: 
         割合は取得済み％（取得済み＋取得見込み％）です。
       </p>
       {report.categories.map((category) => {
+        const conditionMessage = categoryRequirementMessage(category);
         const level = category.isSatisfied
           ? "ok"
           : category.percent >= 100
@@ -252,6 +254,7 @@ function GraduationCheckDetailView({ report, onBack, disableDatabase = false }: 
               </p>
             </div>
 
+            {conditionMessage && <p className="gradResultNotes">{conditionMessage}</p>}
             {hasManualClassification && (
               <p className="gradDetailManualClassificationNote" role="note">
                 この区分には、ご自身で分類した未分類科目の単位が含まれています。
@@ -274,8 +277,11 @@ function GraduationCheckDetailView({ report, onBack, disableDatabase = false }: 
                       {item.courseCount && (
                         <span>{item.courseCount.earned} / {item.courseCount.minimum} 科目 </span>
                       )}
-                      {item.isSatisfied ? "充足" : item.isProspectivelySatisfied ? "履修中を含めて充足見込み"
-                        : report.needsReview ? "要確認" : "未充足"}
+                      {requirementItemStatus(item) === "unknown" ? "要確認"
+                        : item.isSatisfied ? "充足"
+                        : item.isProspectivelySatisfied ? "履修中を含めて充足見込み"
+                        : requirementItemStatus(item, true) === "unknown" ? "未充足（履修中を含む判定は要確認）"
+                        : "未充足"}
                     </li>
                   ))}
                 </ul>

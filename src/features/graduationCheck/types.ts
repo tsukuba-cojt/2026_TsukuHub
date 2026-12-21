@@ -411,6 +411,8 @@ export type UnitProgress = {
  * 必修科目名だけでは必要単位数を特定できないため、その場合の minimumUnits は null とする。
  */
 export type RequirementItemProgress = {
+  /** 資料未確定のため暫定照合結果からは充足を判断できない。 */
+  requiresReview?: boolean;
   /** 同一レポート内で安定した識別子 */
   id: string;
   kind: "compulsory" | "select";
@@ -444,6 +446,8 @@ export type RequirementItemProgress = {
 };
 
 export type CategoryResult = UnitProgress & {
+  reviewRequirementCount?: number;
+  prospectivelyReviewRequirementCount?: number;
   category: CategoryKey;
   /** 表示名（例: 必修科目 / 選択科目（専門）） */
   label: string;
@@ -463,6 +467,7 @@ export type CategoryResult = UnitProgress & {
 
 export type GraduationCheckReport = {
   needsReview?: boolean;
+  reviewRequirementIds?: string[];
   /** 省略時は従来の詳細判定。画面では five-category を使用する。 */
   evaluationMode?: "five-category" | "detailed";
   studentContext?: GraduationStudentContext;

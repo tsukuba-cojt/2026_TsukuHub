@@ -1,5 +1,6 @@
 import { supportedDepartments } from "./data/supportedDepartments";
 import { GraduationCatalogError } from "./graduationCatalog";
+import { serializeRequirement } from "./requirementVersion";
 import type { Course, GradRequirement, RequirementId } from "./types";
 
 export type Choice = {
@@ -16,7 +17,9 @@ type Route = {
   schema: number;
   snapshotId: string;
   requirementId: RequirementId;
+  requirementSha256: string;
   review: boolean;
+  reviewRequirementIds: string[];
   conditionalRequired?: number[];
   minimumCourses?: Record<number, number>;
   years: Record<number, { version: string; blocks: Block[] }>;
@@ -43,7 +46,14 @@ export async function loadAnnualLinks(
   const [{ dep, major }] = routes;
   const route = await load<Route>(major.key + "-" + year);
   validate(route.schema === 1 && route.snapshotId === [dep.key, major.key, year].join("/") &&
-    route.requirementId === id && typeof route.review === "boolean");
+    route.requirementId === id && typeof route.review === "boolean" &&
+    Array.isArray(route.reviewRequirementIds) && /^[a-f0-9]{64}$/.test(route.requirementSha256));
+  if (!globalThis.crypto?.subtle) {
+    throw new GraduationCatalogError("対応表を検証できません。HTTPSでページを開いてください。");
+  }
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(serializeRequirement(requirement)));
+  validate(route.requirementSha256 === Array.from(new Uint8Array(digest), byte =>
+    byte.toString(16).padStart(2, "0")).join(""));
   const matches = new Map<Course, Link | Missing>();
   const def = requirement.courses;
   await Promise.all([...new Set(courses.map(c => c.year))].map(async offering => {
@@ -81,6 +91,7 @@ export async function loadAnnualLinks(
   return {
     matches: new Map(courses.map(c => [c, matches.get(c) ?? "invalid"] as const)),
     review: route.review,
+    reviewRequirementIds: route.reviewRequirementIds,
     minimumCourses: route.minimumCourses,
     conditionalRequired: route.conditionalRequired,
   };

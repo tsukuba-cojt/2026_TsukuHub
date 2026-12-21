@@ -1,4 +1,5 @@
 import { graduationCheckTestEnabled } from "../features/graduationCheck/testMode";
+import { categoryRequirementMessage } from "../features/graduationCheck/requirementStatus";
 import { useAuth } from "../components/auth/authContextValue";
 import { useEffect, useState } from "react";
 import type { ReactNode } from "react";
@@ -149,6 +150,7 @@ function RequirementRow({
   item: CategoryResult;
   onOpenDetail: (category: CategoryKey) => void;
 }) {
+  const conditionMessage = categoryRequirementMessage(item);
   const level = item.isSatisfied
     ? "ok"
     : item.percent >= 100
@@ -166,7 +168,10 @@ function RequirementRow({
         >
           {level === "ok" ? <Check /> : "！"}
         </span>
-        {item.label}
+        <span>
+          {item.label}
+          {conditionMessage && <small className="gradResultReqConditions">{conditionMessage}</small>}
+        </span>
       </div>
       <p className="gradResultReqUnits">
         <span className="gradResultReqEarned gradResultNumFont">
@@ -355,7 +360,7 @@ function GraduationCheckResult() {
         {report?.needsReview && (
           <p role="status">
             卒業判定は要確認です。未確認の履修条件があるため、表示単位は目安です。
-            未分類科目は手動で区分に加算できますが、個別の必修条件の充足には使いません。
+            未分類科目は手動で区分の単位数に加算できます。個別条件の照合には自動分類の結果を使います。
           </p>
         )}
         {report && view === "detail" ? (
@@ -467,6 +472,11 @@ function GraduationCheckResult() {
             </div>
 
             {/* 要件項目リスト */}
+            {report.summary.unsatisfiedRequirementCount > 0 && (
+              <p className="gradResultNotes">
+                未充足の個別条件が{report.summary.unsatisfiedRequirementCount}件あります。
+              </p>
+            )}
             <p className="gradResultNotes" role="note">
               この結果は5分類ごとの単位数の目安です。必修科目の内訳、所属コースの指定科目、
               実験・実習などの詳細条件は、入学年度の履修細則でご自身でも確認してください。

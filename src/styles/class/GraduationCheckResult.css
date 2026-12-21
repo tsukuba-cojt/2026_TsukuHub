@@ -259,6 +259,12 @@
   font-weight: 700;
 }
 
+.gradResultReqConditions {
+  display: block;
+  margin-top: 4px;
+  font-size: 12px;
+}
+
 /* ステータスアイコン（色付き丸＋白抜きアイコン） */
 .gradResultReqBadge {
   width: 26px;

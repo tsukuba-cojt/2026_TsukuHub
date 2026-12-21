@@ -38,3 +38,7 @@ supabase/.temp/
 
 # Derived from the tracked annual course catalogs by Vite.
 public/data/course-pages/
+
+# Python bytecode
+__pycache__/
+*.pyc

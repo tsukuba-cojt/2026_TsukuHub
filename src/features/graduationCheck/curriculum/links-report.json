@@ -178,7 +178,7 @@
         "外国語::8"
       ],
       "emptySelect": [],
-      "bytes": 60783
+      "bytes": 60955
     },
     "humanities/humanities-philosophy/2024": {
       "requirementId": "humanities-philosophy-24",
@@ -262,7 +262,7 @@
         "外国語::8"
       ],
       "emptySelect": [],
-      "bytes": 43831
+      "bytes": 44003
     },
     "humanities/humanities-philosophy/2025": {
       "requirementId": "humanities-philosophy-25",
@@ -338,7 +338,7 @@
         "外国語::8"
       ],
       "emptySelect": [],
-      "bytes": 28568
+      "bytes": 28740
     },
     "humanities/humanities-philosophy/2026": {
       "requirementId": "humanities-philosophy-25",
@@ -405,7 +405,7 @@
         "外国語::8"
       ],
       "emptySelect": [],
-      "bytes": 14361
+      "bytes": 14533
     },
     "humanities/humanities-history/2023": {
       "requirementId": "humanities-history-22",
@@ -498,7 +498,7 @@
         "外国語::8"
       ],
       "emptySelect": [],
-      "bytes": 62283
+      "bytes": 62455
     },
     "humanities/humanities-history/2024": {
       "requirementId": "humanities-history-24",
@@ -582,7 +582,7 @@
         "外国語::8"
       ],
       "emptySelect": [],
-      "bytes": 44577
+      "bytes": 44749
     },
     "humanities/humanities-history/2025": {
       "requirementId": "humanities-history-25",
@@ -658,7 +658,7 @@
         "外国語::8"
       ],
       "emptySelect": [],
-      "bytes": 29190
+      "bytes": 29362
     },
     "humanities/humanities-history/2026": {
       "requirementId": "humanities-history-25",
@@ -725,7 +725,7 @@
         "外国語::8"
       ],
       "emptySelect": [],
-      "bytes": 14637
+      "bytes": 14809
     },
     "humanities/humanities-archaeology/2023": {
       "requirementId": "humanities-archaeology-22",
@@ -819,7 +819,7 @@
         "外国語::8"
       ],
       "emptySelect": [],
-      "bytes": 62379
+      "bytes": 62551
     },
     "humanities/humanities-archaeology/2024": {
       "requirementId": "humanities-archaeology-24",
@@ -904,7 +904,7 @@
         "外国語::8"
       ],
       "emptySelect": [],
-      "bytes": 44775
+      "bytes": 44947
     },
     "humanities/humanities-archaeology/2025": {
       "requirementId": "humanities-archaeology-25",
@@ -980,7 +980,7 @@
         "外国語::8"
       ],
       "emptySelect": [],
-      "bytes": 29100
+      "bytes": 29272
     },
     "humanities/humanities-archaeology/2026": {
       "requirementId": "humanities-archaeology-25",
@@ -1047,7 +1047,7 @@
         "外国語::8"
       ],
       "emptySelect": [],
-      "bytes": 14683
+      "bytes": 14855
     },
     "humanities/humanities-linguistics/2023": {
       "requirementId": "humanities-linguistics-22",
@@ -1140,7 +1140,7 @@
         "外国語::8"
       ],
       "emptySelect": [],
-      "bytes": 62530
+      "bytes": 62702
     },
     "humanities/humanities-linguistics/2024": {
       "requirementId": "humanities-linguistics-24",
@@ -1224,7 +1224,7 @@
         "外国語::8"
       ],
       "emptySelect": [],
-      "bytes": 44682
+      "bytes": 44854
     },
     "humanities/humanities-linguistics/2025": {
       "requirementId": "humanities-linguistics-25",
@@ -1300,7 +1300,7 @@
         "外国語::8"
       ],
       "emptySelect": [],
-      "bytes": 29060
+      "bytes": 29232
     },
     "humanities/humanities-linguistics/2026": {
       "requirementId": "humanities-linguistics-25",
@@ -1367,7 +1367,7 @@
         "外国語::8"
       ],
       "emptySelect": [],
-      "bytes": 14623
+      "bytes": 14795
     },
     "comparative-culture/comparative-culture/2023": {
       "requirementId": "comparative-culture-23",
@@ -1462,7 +1462,7 @@
         "外国語::8"
       ],
       "emptySelect": [],
-      "bytes": 69537
+      "bytes": 69679
     },
     "comparative-culture/comparative-culture/2024": {
       "requirementId": "comparative-culture-23",
@@ -1548,7 +1548,7 @@
         "外国語::8"
       ],
       "emptySelect": [],
-      "bytes": 50498
+      "bytes": 50640
     },
     "comparative-culture/comparative-culture/2025": {
       "requirementId": "comparative-culture-23",
@@ -1625,7 +1625,7 @@
         "外国語::8"
       ],
       "emptySelect": [],
-      "bytes": 32649
+      "bytes": 32791
     },
     "comparative-culture/comparative-culture/2026": {
       "requirementId": "comparative-culture-26",
@@ -1693,7 +1693,7 @@
         "外国語::8"
       ],
       "emptySelect": [],
-      "bytes": 16259
+      "bytes": 16401
     },
     "japanese-culture/japanese-culture/2023": {
       "requirementId": "japanese-culture-23",
@@ -1789,7 +1789,7 @@
         "外国語::8"
       ],
       "emptySelect": [],
-      "bytes": 71346
+      "bytes": 71473
     },
     "japanese-culture/japanese-culture/2024": {
       "requirementId": "japanese-culture-23",
@@ -1876,7 +1876,7 @@
         "外国語::8"
       ],
       "emptySelect": [],
-      "bytes": 51843
+      "bytes": 51970
     },
     "japanese-culture/japanese-culture/2025": {
       "requirementId": "japanese-culture-23",
@@ -1954,7 +1954,7 @@
         "外国語::8"
       ],
       "emptySelect": [],
-      "bytes": 33500
+      "bytes": 33627
     },
     "japanese-culture/japanese-culture/2026": {
       "requirementId": "japanese-culture-26",
@@ -2023,7 +2023,7 @@
         "外国語::8"
       ],
       "emptySelect": [],
-      "bytes": 16666
+      "bytes": 16793
     },
     "social/social-sociology/2023": {
       "requirementId": "social-sociology-23",
@@ -2117,7 +2117,7 @@
         "外国語::8"
       ],
       "emptySelect": [],
-      "bytes": 70979
+      "bytes": 71106
     },
     "social/social-sociology/2024": {
       "requirementId": "social-sociology-24",
@@ -2204,7 +2204,7 @@
       "emptySelect": [
         "社会学類4主専攻の最前線チュートリアル"
       ],
-      "bytes": 51768
+      "bytes": 51895
     },
     "social/social-sociology/2025": {
       "requirementId": "social-sociology-24",
@@ -2282,7 +2282,7 @@
       "emptySelect": [
         "社会学類4主専攻の最前線チュートリアル"
       ],
-      "bytes": 33403
+      "bytes": 33530
     },
     "social/social-sociology/2026": {
       "requirementId": "social-sociology-24",
@@ -2351,7 +2351,7 @@
       "emptySelect": [
         "社会学類4主専攻の最前線チュートリアル"
       ],
-      "bytes": 16606
+      "bytes": 16733
     },
     "social/social-law/2023": {
       "requirementId": "social-law-23",
@@ -2442,7 +2442,7 @@
         "外国語::8"
       ],
       "emptySelect": [],
-      "bytes": 70757
+      "bytes": 70884
     },
     "social/social-law/2024": {
       "requirementId": "social-law-24",
@@ -2526,7 +2526,7 @@
       "emptySelect": [
         "社会学類4主専攻の最前線チュートリアル"
       ],
-      "bytes": 51638
+      "bytes": 51765
     },
     "social/social-law/2025": {
       "requirementId": "social-law-24",
@@ -2601,7 +2601,7 @@
       "emptySelect": [
         "社会学類4主専攻の最前線チュートリアル"
       ],
-      "bytes": 33323
+      "bytes": 33450
     },
     "social/social-law/2026": {
       "requirementId": "social-law-24",
@@ -2667,7 +2667,7 @@
       "emptySelect": [
         "社会学類4主専攻の最前線チュートリアル"
       ],
-      "bytes": 16544
+      "bytes": 16671
     },
     "social/social-politics/2023": {
       "requirementId": "social-politics-23",
@@ -2758,7 +2758,7 @@
         "外国語::8"
       ],
       "emptySelect": [],
-      "bytes": 69611
+      "bytes": 69738
     },
     "social/social-politics/2024": {
       "requirementId": "social-politics-24",
@@ -2842,7 +2842,7 @@
       "emptySelect": [
         "社会学類4主専攻の最前線チュートリアル"
       ],
-      "bytes": 50747
+      "bytes": 50874
     },
     "social/social-politics/2025": {
       "requirementId": "social-politics-24",
@@ -2917,7 +2917,7 @@
       "emptySelect": [
         "社会学類4主専攻の最前線チュートリアル"
       ],
-      "bytes": 32729
+      "bytes": 32856
     },
     "social/social-politics/2026": {
       "requirementId": "social-politics-24",
@@ -2983,7 +2983,7 @@
       "emptySelect": [
         "社会学類4主専攻の最前線チュートリアル"
       ],
-      "bytes": 16263
+      "bytes": 16390
     },
     "social/social-economics/2023": {
       "requirementId": "social-economics-23",
@@ -3073,7 +3073,7 @@
         "外国語::8"
       ],
       "emptySelect": [],
-      "bytes": 70323
+      "bytes": 70450
     },
     "social/social-economics/2024": {
       "requirementId": "social-economics-24",
@@ -3156,7 +3156,7 @@
       "emptySelect": [
         "社会学類4主専攻の最前線チュートリアル"
       ],
-      "bytes": 51267
+      "bytes": 51394
     },
     "social/social-economics/2025": {
       "requirementId": "social-economics-24",
@@ -3230,7 +3230,7 @@
       "emptySelect": [
         "社会学類4主専攻の最前線チュートリアル"
       ],
-      "bytes": 33093
+      "bytes": 33220
     },
     "social/social-economics/2026": {
       "requirementId": "social-economics-24",
@@ -3295,7 +3295,7 @@
       "emptySelect": [
         "社会学類4主専攻の最前線チュートリアル"
       ],
-      "bytes": 16421
+      "bytes": 16548
     },
     "international/international-relations/2023": {
       "requirementId": "international-relations-23",
@@ -3395,7 +3395,7 @@
         "外国語::8"
       ],
       "emptySelect": [],
-      "bytes": 72983
+      "bytes": 73110
     },
     "international/international-relations/2024": {
       "requirementId": "international-relations-23",
@@ -3486,7 +3486,7 @@
         "外国語::8"
       ],
       "emptySelect": [],
-      "bytes": 53148
+      "bytes": 53275
     },
     "international/international-relations/2025": {
       "requirementId": "international-relations-23",
@@ -3568,7 +3568,7 @@
         "外国語::8"
       ],
       "emptySelect": [],
-      "bytes": 34395
+      "bytes": 34522
     },
     "international/international-relations/2026": {
       "requirementId": "international-relations-23",
@@ -3641,7 +3641,7 @@
         "外国語::8"
       ],
       "emptySelect": [],
-      "bytes": 17072
+      "bytes": 17199
     },
     "international/international-development/2023": {
       "requirementId": "international-development-23",
@@ -3741,7 +3741,7 @@
         "外国語::8"
       ],
       "emptySelect": [],
-      "bytes": 72987
+      "bytes": 73114
     },
     "international/international-development/2024": {
       "requirementId": "international-development-23",
@@ -3832,7 +3832,7 @@
         "外国語::8"
       ],
       "emptySelect": [],
-      "bytes": 53152
+      "bytes": 53279
     },
     "international/international-development/2025": {
       "requirementId": "international-development-23",
@@ -3914,7 +3914,7 @@
         "外国語::8"
       ],
       "emptySelect": [],
-      "bytes": 34399
+      "bytes": 34526
     },
     "international/international-development/2026": {
       "requirementId": "international-development-23",
@@ -3987,7 +3987,7 @@
         "外国語::8"
       ],
       "emptySelect": [],
-      "bytes": 17076
+      "bytes": 17203
     },
     "education/education/2023": {
       "requirementId": "education-23",
@@ -4083,7 +4083,7 @@
         "外国語::7"
       ],
       "emptySelect": [],
-      "bytes": 71439
+      "bytes": 71567
     },
     "education/education/2024": {
       "requirementId": "education-23",
@@ -4170,7 +4170,7 @@
         "外国語::7"
       ],
       "emptySelect": [],
-      "bytes": 51986
+      "bytes": 52114
     },
     "education/education/2025": {
       "requirementId": "education-23",
@@ -4248,7 +4248,7 @@
         "外国語::7"
       ],
       "emptySelect": [],
-      "bytes": 33589
+      "bytes": 33717
     },
     "education/education/2026": {
       "requirementId": "education-23",
@@ -4317,7 +4317,7 @@
         "外国語::7"
       ],
       "emptySelect": [],
-      "bytes": 16711
+      "bytes": 16839
     },
     "psychology/psychology/2023": {
       "requirementId": "psychology-23",
@@ -4424,7 +4424,7 @@
         "外国語::7"
       ],
       "emptySelect": [],
-      "bytes": 73072
+      "bytes": 73216
     },
     "psychology/psychology/2024": {
       "requirementId": "psychology-23",
@@ -4522,7 +4522,7 @@
         "外国語::7"
       ],
       "emptySelect": [],
-      "bytes": 53241
+      "bytes": 53385
     },
     "psychology/psychology/2025": {
       "requirementId": "psychology-23",
@@ -4611,7 +4611,7 @@
         "外国語::7"
       ],
       "emptySelect": [],
-      "bytes": 34434
+      "bytes": 34578
     },
     "psychology/psychology/2026": {
       "requirementId": "psychology-23",
@@ -4691,7 +4691,7 @@
         "外国語::7"
       ],
       "emptySelect": [],
-      "bytes": 17206
+      "bytes": 17350
     },
     "disability/disability/2023": {
       "requirementId": "disability-23",
@@ -4795,7 +4795,7 @@
         "外国語::7"
       ],
       "emptySelect": [],
-      "bytes": 72168
+      "bytes": 72311
     },
     "disability/disability/2024": {
       "requirementId": "disability-23",
@@ -4890,7 +4890,7 @@
         "外国語::7"
       ],
       "emptySelect": [],
-      "bytes": 52491
+      "bytes": 52634
     },
     "disability/disability/2025": {
       "requirementId": "disability-25",
@@ -4976,7 +4976,7 @@
         "外国語::7"
       ],
       "emptySelect": [],
-      "bytes": 33932
+      "bytes": 34075
     },
     "disability/disability/2026": {
       "requirementId": "disability-25",
@@ -5053,7 +5053,7 @@
         "外国語::7"
       ],
       "emptySelect": [],
-      "bytes": 16919
+      "bytes": 17062
     },
     "medicine/medicine/2022": {
       "requirementId": "medicine-22",
@@ -5182,7 +5182,7 @@
         "M5クリニカル・クラークシップ (Phase IB、Phase IIA)"
       ],
       "emptySelect": [],
-      "bytes": 91557
+      "bytes": 91746
     },
     "medicine/medicine/2023": {
       "requirementId": "medicine-22",
@@ -5301,7 +5301,7 @@
         "アドヴァンストコース"
       ],
       "emptySelect": [],
-      "bytes": 72399
+      "bytes": 72572
     },
     "medicine/medicine/2024": {
       "requirementId": "medicine-22",
@@ -5412,7 +5412,7 @@
         "アドヴァンストコース"
       ],
       "emptySelect": [],
-      "bytes": 52533
+      "bytes": 52722
     },
     "medicine/medicine/2025": {
       "requirementId": "medicine-22",
@@ -5514,7 +5514,7 @@
         "アドヴァンストコース"
       ],
       "emptySelect": [],
-      "bytes": 33939
+      "bytes": 34128
     },
     "medicine/medicine/2026": {
       "requirementId": "medicine-26",
@@ -5607,7 +5607,7 @@
         "アドヴァンストコース"
       ],
       "emptySelect": [],
-      "bytes": 17012
+      "bytes": 17201
     },
     "medicine/new-medicine/2022": {
       "requirementId": "new-medicine-22",
@@ -5735,7 +5735,7 @@
         "M5クリニカル・クラークシップ (Phase IB、Phase IIA)"
       ],
       "emptySelect": [],
-      "bytes": 90928
+      "bytes": 91117
     },
     "medicine/new-medicine/2023": {
       "requirementId": "new-medicine-22",
@@ -5853,7 +5853,7 @@
         "アドヴァンストコース"
       ],
       "emptySelect": [],
-      "bytes": 71895
+      "bytes": 72068
     },
     "medicine/new-medicine/2024": {
       "requirementId": "new-medicine-22",
@@ -5963,7 +5963,7 @@
         "アドヴァンストコース"
       ],
       "emptySelect": [],
-      "bytes": 52166
+      "bytes": 52355
     },
     "medicine/new-medicine/2025": {
       "requirementId": "new-medicine-22",
@@ -6064,7 +6064,7 @@
         "アドヴァンストコース"
       ],
       "emptySelect": [],
-      "bytes": 33697
+      "bytes": 33886
     },
     "medicine/new-medicine/2026": {
       "requirementId": "new-medicine-26",
@@ -6156,7 +6156,7 @@
         "アドヴァンストコース"
       ],
       "emptySelect": [],
-      "bytes": 16895
+      "bytes": 17084
     },
     "nursing/nursing/2023": {
       "requirementId": "nursing-22",
@@ -6307,7 +6307,7 @@
       "emptySelect": [
         "その他の共通科目"
       ],
-      "bytes": 55526
+      "bytes": 55639
     },
     "nursing/nursing/2024": {
       "requirementId": "nursing-22",
@@ -6448,7 +6448,7 @@
       "emptySelect": [
         "その他の共通科目"
       ],
-      "bytes": 41213
+      "bytes": 41326
     },
     "nursing/nursing/2025": {
       "requirementId": "nursing-25",
@@ -6580,7 +6580,7 @@
       "emptySelect": [
         "その他の共通科目"
       ],
-      "bytes": 41009
+      "bytes": 41122
     },
     "nursing/nursing/2026": {
       "requirementId": "nursing-26",
@@ -6703,7 +6703,7 @@
       "emptySelect": [
         "その他の共通科目"
       ],
-      "bytes": 20374
+      "bytes": 20487
     },
     "nursing/public-health-nursing/2023": {
       "requirementId": "public-health-nursing-22",
@@ -6858,7 +6858,7 @@
       "emptySelect": [
         "その他の共通科目"
       ],
-      "bytes": 57236
+      "bytes": 57349
     },
     "nursing/public-health-nursing/2024": {
       "requirementId": "public-health-nursing-22",
@@ -7004,7 +7004,7 @@
       "emptySelect": [
         "その他の共通科目"
       ],
-      "bytes": 42522
+      "bytes": 42635
     },
     "nursing/public-health-nursing/2025": {
       "requirementId": "public-health-nursing-25",
@@ -7142,7 +7142,7 @@
       "emptySelect": [
         "その他の共通科目"
       ],
-      "bytes": 41905
+      "bytes": 42018
     },
     "nursing/public-health-nursing/2026": {
       "requirementId": "public-health-nursing-26",
@@ -7270,7 +7270,7 @@
       "emptySelect": [
         "その他の共通科目"
       ],
-      "bytes": 20830
+      "bytes": 20943
     },
     "medical-science/medical-science/2023": {
       "requirementId": "medical-science-22",
@@ -7409,7 +7409,7 @@
       "emptySelect": [
         "その他の共通科目"
       ],
-      "bytes": 81232
+      "bytes": 81345
     },
     "medical-science/medical-science/2024": {
       "requirementId": "medical-science-24",
@@ -7539,7 +7539,7 @@
       "emptySelect": [
         "その他の共通科目"
       ],
-      "bytes": 59282
+      "bytes": 59395
     },
     "medical-science/medical-science/2025": {
       "requirementId": "medical-science-25",
@@ -7660,7 +7660,7 @@
       "emptySelect": [
         "その他の共通科目"
       ],
-      "bytes": 38485
+      "bytes": 38598
     },
     "medical-science/medical-science/2026": {
       "requirementId": "medical-science-26",
@@ -7772,7 +7772,7 @@
       "emptySelect": [
         "その他の共通科目"
       ],
-      "bytes": 19163
+      "bytes": 19276
     },
     "medical-science/international-medical-science/2023": {
       "requirementId": "international-medical-science-22",
@@ -7866,7 +7866,7 @@
       "emptySelect": [
         "その他の共通科目"
       ],
-      "bytes": 68676
+      "bytes": 68789
     },
     "medical-science/international-medical-science/2024": {
       "requirementId": "international-medical-science-24",
@@ -7951,7 +7951,7 @@
       "emptySelect": [
         "その他の共通科目"
       ],
-      "bytes": 49861
+      "bytes": 49974
     },
     "medical-science/international-medical-science/2025": {
       "requirementId": "international-medical-science-25",
@@ -8027,7 +8027,7 @@
       "emptySelect": [
         "その他の共通科目"
       ],
-      "bytes": 32115
+      "bytes": 32228
     },
     "medical-science/international-medical-science/2026": {
       "requirementId": "international-medical-science-26",
@@ -8094,7 +8094,7 @@
       "emptySelect": [
         "その他の共通科目"
       ],
-      "bytes": 15992
+      "bytes": 16105
     },
     "physical-education/physical-education/2023": {
       "requirementId": "physical-education-22",
@@ -8191,7 +8191,7 @@
         "外国語::4"
       ],
       "emptySelect": [],
-      "bytes": 73676
+      "bytes": 73820
     },
     "physical-education/physical-education/2024": {
       "requirementId": "physical-education-22",
@@ -8279,7 +8279,7 @@
         "外国語::4"
       ],
       "emptySelect": [],
-      "bytes": 53683
+      "bytes": 53827
     },
     "physical-education/physical-education/2025": {
       "requirementId": "physical-education-22",
@@ -8358,7 +8358,7 @@
         "外国語::4"
       ],
       "emptySelect": [],
-      "bytes": 34656
+      "bytes": 34800
     },
     "physical-education/physical-education/2026": {
       "requirementId": "physical-education-26",
@@ -8428,7 +8428,7 @@
         "外国語::4"
       ],
       "emptySelect": [],
-      "bytes": 17229
+      "bytes": 17388
     },
     "art/art-studies/2023": {
       "requirementId": "art-studies-22",
@@ -8528,7 +8528,7 @@
       "conflicts": {},
       "missingRequired": [],
       "emptySelect": [],
-      "bytes": 78645
+      "bytes": 78758
     },
     "art/art-studies/2024": {
       "requirementId": "art-studies-22",
@@ -8619,7 +8619,7 @@
       "conflicts": {},
       "missingRequired": [],
       "emptySelect": [],
-      "bytes": 57258
+      "bytes": 57371
     },
     "art/art-studies/2025": {
       "requirementId": "art-studies-22",
@@ -8701,7 +8701,7 @@
       "conflicts": {},
       "missingRequired": [],
       "emptySelect": [],
-      "bytes": 36991
+      "bytes": 37104
     },
     "art/art-studies/2026": {
       "requirementId": "art-studies-22",
@@ -8774,7 +8774,7 @@
       "conflicts": {},
       "missingRequired": [],
       "emptySelect": [],
-      "bytes": 18407
+      "bytes": 18520
     },
     "art/japanese-art/2023": {
       "requirementId": "japanese-art-22",
@@ -8881,7 +8881,7 @@
       "emptySelect": [
         "Japan-Expert共通科目（芸術を除く・指定一覧要確認）"
       ],
-      "bytes": 79327
+      "bytes": 79467
     },
     "art/japanese-art/2024": {
       "requirementId": "japanese-art-22",
@@ -8979,7 +8979,7 @@
       "emptySelect": [
         "Japan-Expert共通科目（芸術を除く・指定一覧要確認）"
       ],
-      "bytes": 57768
+      "bytes": 57908
     },
     "art/japanese-art/2025": {
       "requirementId": "japanese-art-22",
@@ -9068,7 +9068,7 @@
       "emptySelect": [
         "Japan-Expert共通科目（芸術を除く・指定一覧要確認）"
       ],
-      "bytes": 37337
+      "bytes": 37477
     },
     "art/japanese-art/2026": {
       "requirementId": "japanese-art-22",
@@ -9148,7 +9148,7 @@
       "emptySelect": [
         "Japan-Expert共通科目（芸術を除く・指定一覧要確認）"
       ],
-      "bytes": 18581
+      "bytes": 18721
     },
     "mast/mast/2023": {
       "requirementId": "mast-23",
@@ -9253,7 +9253,7 @@
       "conflicts": {},
       "missingRequired": [],
       "emptySelect": [],
-      "bytes": 75942
+      "bytes": 76055
     },
     "mast/mast/2024": {
       "requirementId": "mast-23",
@@ -9349,7 +9349,7 @@
       "conflicts": {},
       "missingRequired": [],
       "emptySelect": [],
-      "bytes": 55404
+      "bytes": 55517
     },
     "mast/mast/2025": {
       "requirementId": "mast-25",
@@ -9437,7 +9437,7 @@
       "conflicts": {},
       "missingRequired": [],
       "emptySelect": [],
-      "bytes": 35895
+      "bytes": 36008
     },
     "mast/mast/2026": {
       "requirementId": "mast-25",
@@ -9516,7 +9516,7 @@
       "conflicts": {},
       "missingRequired": [],
       "emptySelect": [],
-      "bytes": 17922
+      "bytes": 18035
     },
     "coins/coins-ss/2023": {
       "requirementId": "coins-ss-23",
@@ -9619,7 +9619,7 @@
       "conflicts": {},
       "missingRequired": [],
       "emptySelect": [],
-      "bytes": 75721
+      "bytes": 75834
     },
     "coins/coins-ss/2024": {
       "requirementId": "coins-ss-23",
@@ -9713,7 +9713,7 @@
       "conflicts": {},
       "missingRequired": [],
       "emptySelect": [],
-      "bytes": 55147
+      "bytes": 55260
     },
     "coins/coins-ss/2025": {
       "requirementId": "coins-ss-23",
@@ -9798,7 +9798,7 @@
       "conflicts": {},
       "missingRequired": [],
       "emptySelect": [],
-      "bytes": 35581
+      "bytes": 35694
     },
     "coins/coins-ss/2026": {
       "requirementId": "coins-ss-26",
@@ -9874,7 +9874,7 @@
       "conflicts": {},
       "missingRequired": [],
       "emptySelect": [],
-      "bytes": 17774
+      "bytes": 17887
     },
     "coins/coins-is/2023": {
       "requirementId": "coins-is-23",
@@ -9977,7 +9977,7 @@
       "conflicts": {},
       "missingRequired": [],
       "emptySelect": [],
-      "bytes": 75601
+      "bytes": 75714
     },
     "coins/coins-is/2024": {
       "requirementId": "coins-is-23",
@@ -10071,7 +10071,7 @@
       "conflicts": {},
       "missingRequired": [],
       "emptySelect": [],
-      "bytes": 55057
+      "bytes": 55170
     },
     "coins/coins-is/2025": {
       "requirementId": "coins-is-23",
@@ -10156,7 +10156,7 @@
       "conflicts": {},
       "missingRequired": [],
       "emptySelect": [],
-      "bytes": 35521
+      "bytes": 35634
     },
     "coins/coins-is/2026": {
       "requirementId": "coins-is-26",
@@ -10232,7 +10232,7 @@
       "conflicts": {},
       "missingRequired": [],
       "emptySelect": [],
-      "bytes": 17744
+      "bytes": 17857
     },
     "coins/coins-im/2023": {
       "requirementId": "coins-im-23",
@@ -10335,7 +10335,7 @@
       "conflicts": {},
       "missingRequired": [],
       "emptySelect": [],
-      "bytes": 75695
+      "bytes": 75808
     },
     "coins/coins-im/2024": {
       "requirementId": "coins-im-23",
@@ -10429,7 +10429,7 @@
       "conflicts": {},
       "missingRequired": [],
       "emptySelect": [],
-      "bytes": 55127
+      "bytes": 55240
     },
     "coins/coins-im/2025": {
       "requirementId": "coins-im-23",
@@ -10514,7 +10514,7 @@
       "conflicts": {},
       "missingRequired": [],
       "emptySelect": [],
-      "bytes": 35567
+      "bytes": 35680
     },
     "coins/coins-im/2026": {
       "requirementId": "coins-im-26",
@@ -10590,7 +10590,7 @@
       "conflicts": {},
       "missingRequired": [],
       "emptySelect": [],
-      "bytes": 17766
+      "bytes": 17879
     },
     "esys/esys-ies/2023": {
       "requirementId": "esys-ies-23",
@@ -10717,7 +10717,7 @@
       "conflicts": {},
       "missingRequired": [],
       "emptySelect": [],
-      "bytes": 80640
+      "bytes": 80753
     },
     "esys/esys-ies/2024": {
       "requirementId": "esys-ies-24",
@@ -10838,7 +10838,7 @@
         "プログラミング序論B::1//['プログラミング序論B']"
       ],
       "emptySelect": [],
-      "bytes": 58350
+      "bytes": 58494
     },
     "esys/esys-ies/2025": {
       "requirementId": "esys-ies-24",
@@ -10950,7 +10950,7 @@
         "プログラミング序論B::1//['プログラミング序論B']"
       ],
       "emptySelect": [],
-      "bytes": 37734
+      "bytes": 37878
     },
     "esys/esys-ies/2026": {
       "requirementId": "esys-ies-24",
@@ -11053,7 +11053,7 @@
         "プログラミング序論B::1//['プログラミング序論B']"
       ],
       "emptySelect": [],
-      "bytes": 18821
+      "bytes": 18965
     },
     "esys/esys-eme/2023": {
       "requirementId": "esys-eme-23",
@@ -11180,7 +11180,7 @@
       "conflicts": {},
       "missingRequired": [],
       "emptySelect": [],
-      "bytes": 78208
+      "bytes": 78321
     },
     "esys/esys-eme/2024": {
       "requirementId": "esys-eme-24",
@@ -11300,7 +11300,7 @@
         "プログラミング序論B::1//['プログラミング序論B']"
       ],
       "emptySelect": [],
-      "bytes": 56460
+      "bytes": 56588
     },
     "esys/esys-eme/2025": {
       "requirementId": "esys-eme-24",
@@ -11411,7 +11411,7 @@
         "プログラミング序論B::1//['プログラミング序論B']"
       ],
       "emptySelect": [],
-      "bytes": 36598
+      "bytes": 36726
     },
     "esys/esys-eme/2026": {
       "requirementId": "esys-eme-24",
@@ -11513,7 +11513,7 @@
         "プログラミング序論B::1//['プログラミング序論B']"
       ],
       "emptySelect": [],
-      "bytes": 18139
+      "bytes": 18267
     },
     "math/math/2023": {
       "requirementId": "math-23",
@@ -11605,7 +11605,7 @@
         "必修英語::4"
       ],
       "emptySelect": [],
-      "bytes": 68170
+      "bytes": 68328
     },
     "math/math/2024": {
       "requirementId": "math-24",
@@ -11687,7 +11687,7 @@
         "必修英語::4"
       ],
       "emptySelect": [],
-      "bytes": 49373
+      "bytes": 49531
     },
     "math/math/2025": {
       "requirementId": "math-24",
@@ -11760,7 +11760,7 @@
         "必修英語::4"
       ],
       "emptySelect": [],
-      "bytes": 32358
+      "bytes": 32516
     },
     "math/math/2026": {
       "requirementId": "math-24",
@@ -11824,7 +11824,7 @@
         "必修英語::4"
       ],
       "emptySelect": [],
-      "bytes": 15884
+      "bytes": 16042
     },
     "biology/biology/2023": {
       "requirementId": "biology-22",
@@ -11925,7 +11925,7 @@
       "conflicts": {},
       "missingRequired": [],
       "emptySelect": [],
-      "bytes": 64016
+      "bytes": 64129
     },
     "biology/biology/2024": {
       "requirementId": "biology-24",
@@ -11937,7 +11937,8 @@
       "issues": [
         "実験・実習の固定分類表の独立承認、旧コース指定・他学類専門指定、関連小区分・横断上限・言語属性の対応が未完了",
         "細則の列分離不可",
-        "否定条件の対象範囲未確認"
+        "否定条件の対象範囲未確認",
+        "2024年度履修細則2026/10/29訂正版 p.44・49 の専門選択を要反映"
       ],
       "conditions": "40-62/?/?/?",
       "totals": [
@@ -12016,7 +12017,7 @@
       "conflicts": {},
       "missingRequired": [],
       "emptySelect": [],
-      "bytes": 46278
+      "bytes": 46401
     },
     "biology/biology/2025": {
       "requirementId": "biology-24",
@@ -12098,7 +12099,7 @@
       "conflicts": {},
       "missingRequired": [],
       "emptySelect": [],
-      "bytes": 29761
+      "bytes": 29874
     },
     "biology/biology/2026": {
       "requirementId": "biology-24",
@@ -12171,7 +12172,7 @@
       "conflicts": {},
       "missingRequired": [],
       "emptySelect": [],
-      "bytes": 14823
+      "bytes": 14936
     },
     "bioresources/bioresources/2023": {
       "requirementId": "bioresources-24",
@@ -12265,7 +12266,7 @@
         "国語I::1//['国語I', '国語Ⅰ']"
       ],
       "emptySelect": [],
-      "bytes": 71852
+      "bytes": 72010
     },
     "bioresources/bioresources/2024": {
       "requirementId": "bioresources-24",
@@ -12350,7 +12351,7 @@
         "国語I::1//['国語I', '国語Ⅰ']"
       ],
       "emptySelect": [],
-      "bytes": 52879
+      "bytes": 53037
     },
     "bioresources/bioresources/2025": {
       "requirementId": "bioresources-25",
@@ -12424,7 +12425,7 @@
         "国語I::1//['国語I', '国語Ⅰ']"
       ],
       "emptySelect": [],
-      "bytes": 33750
+      "bytes": 33908
     },
     "bioresources/bioresources/2026": {
       "requirementId": "bioresources-26",
@@ -12489,7 +12490,7 @@
         "国語I::1//['国語I', '国語Ⅰ']"
       ],
       "emptySelect": [],
-      "bytes": 16816
+      "bytes": 16974
     },
     "bioresources/bioresources-interdisciplinary/2023": {
       "requirementId": "bioresources-interdisciplinary-24",
@@ -12584,7 +12585,7 @@
         "芸術::1"
       ],
       "emptySelect": [],
-      "bytes": 69002
+      "bytes": 69175
     },
     "bioresources/bioresources-interdisciplinary/2024": {
       "requirementId": "bioresources-interdisciplinary-24",
@@ -12670,7 +12671,7 @@
         "芸術::1"
       ],
       "emptySelect": [],
-      "bytes": 50349
+      "bytes": 50522
     },
     "bioresources/bioresources-interdisciplinary/2025": {
       "requirementId": "bioresources-interdisciplinary-25",
@@ -12746,7 +12747,7 @@
         "芸術::1"
       ],
       "emptySelect": [],
-      "bytes": 32096
+      "bytes": 32284
     },
     "bioresources/bioresources-interdisciplinary/2026": {
       "requirementId": "bioresources-interdisciplinary-25",
@@ -12813,7 +12814,7 @@
         "芸術::1"
       ],
       "emptySelect": [],
-      "bytes": 15933
+      "bytes": 16121
     },
     "earth/earth-environment/2023": {
       "requirementId": "earth-environment-23",
@@ -12907,7 +12908,7 @@
       "conflicts": {},
       "missingRequired": [],
       "emptySelect": [],
-      "bytes": 70945
+      "bytes": 71058
     },
     "earth/earth-environment/2024": {
       "requirementId": "earth-environment-24",
@@ -12991,7 +12992,7 @@
       "conflicts": {},
       "missingRequired": [],
       "emptySelect": [],
-      "bytes": 51383
+      "bytes": 51496
     },
     "earth/earth-environment/2025": {
       "requirementId": "earth-environment-25",
@@ -13066,7 +13067,7 @@
       "conflicts": {},
       "missingRequired": [],
       "emptySelect": [],
-      "bytes": 32955
+      "bytes": 33068
     },
     "earth/earth-environment/2026": {
       "requirementId": "earth-environment-26",
@@ -13132,7 +13133,7 @@
       "conflicts": {},
       "missingRequired": [],
       "emptySelect": [],
-      "bytes": 16445
+      "bytes": 16558
     },
     "earth/earth-evolution/2023": {
       "requirementId": "earth-evolution-23",
@@ -13226,7 +13227,7 @@
       "conflicts": {},
       "missingRequired": [],
       "emptySelect": [],
-      "bytes": 70617
+      "bytes": 70730
     },
     "earth/earth-evolution/2024": {
       "requirementId": "earth-evolution-24",
@@ -13310,7 +13311,7 @@
       "conflicts": {},
       "missingRequired": [],
       "emptySelect": [],
-      "bytes": 51379
+      "bytes": 51492
     },
     "earth/earth-evolution/2025": {
       "requirementId": "earth-evolution-26",
@@ -13385,7 +13386,7 @@
       "conflicts": {},
       "missingRequired": [],
       "emptySelect": [],
-      "bytes": 32951
+      "bytes": 33064
     },
     "earth/earth-evolution/2026": {
       "requirementId": "earth-evolution-26",
@@ -13451,7 +13452,7 @@
       "conflicts": {},
       "missingRequired": [],
       "emptySelect": [],
-      "bytes": 16436
+      "bytes": 16549
     },
     "earth/earth-interdisciplinary/2023": {
       "requirementId": "earth-interdisciplinary-23",
@@ -13548,7 +13549,7 @@
         "芸術::1"
       ],
       "emptySelect": [],
-      "bytes": 68915
+      "bytes": 69089
     },
     "earth/earth-interdisciplinary/2024": {
       "requirementId": "earth-interdisciplinary-24",
@@ -13633,7 +13634,7 @@
         "芸術::1"
       ],
       "emptySelect": [],
-      "bytes": 49286
+      "bytes": 49430
     },
     "earth/earth-interdisciplinary/2025": {
       "requirementId": "earth-interdisciplinary-24",
@@ -13709,7 +13710,7 @@
         "芸術::1"
       ],
       "emptySelect": [],
-      "bytes": 31835
+      "bytes": 31979
     },
     "earth/earth-interdisciplinary/2026": {
       "requirementId": "earth-interdisciplinary-26",
@@ -13776,7 +13777,7 @@
         "芸術::1"
       ],
       "emptySelect": [],
-      "bytes": 15925
+      "bytes": 16069
     },
     "physics/physics/2023": {
       "requirementId": "physics-23",
@@ -13863,7 +13864,7 @@
       "conflicts": {},
       "missingRequired": [],
       "emptySelect": [],
-      "bytes": 72927
+      "bytes": 73040
     },
     "physics/physics/2024": {
       "requirementId": "physics-24",
@@ -13941,7 +13942,7 @@
       "conflicts": {},
       "missingRequired": [],
       "emptySelect": [],
-      "bytes": 52975
+      "bytes": 53088
     },
     "physics/physics/2025": {
       "requirementId": "physics-25",
@@ -14010,7 +14011,7 @@
       "conflicts": {},
       "missingRequired": [],
       "emptySelect": [],
-      "bytes": 34149
+      "bytes": 34262
     },
     "physics/physics/2026": {
       "requirementId": "physics-26",
@@ -14070,7 +14071,7 @@
       "conflicts": {},
       "missingRequired": [],
       "emptySelect": [],
-      "bytes": 16970
+      "bytes": 17083
     },
     "chem/chem/2023": {
       "requirementId": "chem-23",
@@ -14160,7 +14161,7 @@
         "化学卒業研究::14"
       ],
       "emptySelect": [],
-      "bytes": 70376
+      "bytes": 70503
     },
     "chem/chem/2024": {
       "requirementId": "chem-24",
@@ -14241,7 +14242,7 @@
         "化学卒業研究::14"
       ],
       "emptySelect": [],
-      "bytes": 51165
+      "bytes": 51292
     },
     "chem/chem/2025": {
       "requirementId": "chem-25",
@@ -14314,7 +14315,7 @@
         "化学卒業研究::14"
       ],
       "emptySelect": [],
-      "bytes": 33316
+      "bytes": 33443
     },
     "chem/chem/2026": {
       "requirementId": "chem-26",
@@ -14378,7 +14379,7 @@
         "化学卒業研究::14"
       ],
       "emptySelect": [],
-      "bytes": 16628
+      "bytes": 16755
     },
     "applied-science/applied-physics/2023": {
       "requirementId": "applied-physics-23",
@@ -14503,7 +14504,7 @@
       "conflicts": {},
       "missingRequired": [],
       "emptySelect": [],
-      "bytes": 80892
+      "bytes": 81005
     },
     "applied-science/applied-physics/2024": {
       "requirementId": "applied-physics-24",
@@ -14603,7 +14604,7 @@
       "conflicts": {},
       "missingRequired": [],
       "emptySelect": [],
-      "bytes": 55053
+      "bytes": 55166
     },
     "applied-science/applied-physics/2025": {
       "requirementId": "applied-physics-24",
@@ -14694,7 +14695,7 @@
       "conflicts": {},
       "missingRequired": [],
       "emptySelect": [],
-      "bytes": 35637
+      "bytes": 35750
     },
     "applied-science/applied-physics/2026": {
       "requirementId": "applied-physics-24",
@@ -14776,7 +14777,7 @@
       "conflicts": {},
       "missingRequired": [],
       "emptySelect": [],
-      "bytes": 17754
+      "bytes": 17867
     },
     "applied-science/applied-electron/2023": {
       "requirementId": "applied-electron-23",
@@ -14901,7 +14902,7 @@
       "conflicts": {},
       "missingRequired": [],
       "emptySelect": [],
-      "bytes": 80894
+      "bytes": 81007
     },
     "applied-science/applied-electron/2024": {
       "requirementId": "applied-electron-24",
@@ -15001,7 +15002,7 @@
       "conflicts": {},
       "missingRequired": [],
       "emptySelect": [],
-      "bytes": 55055
+      "bytes": 55168
     },
     "applied-science/applied-electron/2025": {
       "requirementId": "applied-electron-24",
@@ -15092,7 +15093,7 @@
       "conflicts": {},
       "missingRequired": [],
       "emptySelect": [],
-      "bytes": 35639
+      "bytes": 35752
     },
     "applied-science/applied-electron/2026": {
       "requirementId": "applied-electron-24",
@@ -15174,7 +15175,7 @@
       "conflicts": {},
       "missingRequired": [],
       "emptySelect": [],
-      "bytes": 17756
+      "bytes": 17869
     },
     "applied-science/applied-materials/2023": {
       "requirementId": "applied-materials-23",
@@ -15299,7 +15300,7 @@
       "conflicts": {},
       "missingRequired": [],
       "emptySelect": [],
-      "bytes": 80896
+      "bytes": 81009
     },
     "applied-science/applied-materials/2024": {
       "requirementId": "applied-materials-24",
@@ -15399,7 +15400,7 @@
       "conflicts": {},
       "missingRequired": [],
       "emptySelect": [],
-      "bytes": 55057
+      "bytes": 55170
     },
     "applied-science/applied-materials/2025": {
       "requirementId": "applied-materials-24",
@@ -15490,7 +15491,7 @@
       "conflicts": {},
       "missingRequired": [],
       "emptySelect": [],
-      "bytes": 35641
+      "bytes": 35754
     },
     "applied-science/applied-materials/2026": {
       "requirementId": "applied-materials-24",
@@ -15572,7 +15573,7 @@
       "conflicts": {},
       "missingRequired": [],
       "emptySelect": [],
-      "bytes": 17758
+      "bytes": 17871
     },
     "applied-science/applied-molecule/2023": {
       "requirementId": "applied-molecule-23",
@@ -15697,7 +15698,7 @@
       "conflicts": {},
       "missingRequired": [],
       "emptySelect": [],
-      "bytes": 80942
+      "bytes": 81055
     },
     "applied-science/applied-molecule/2024": {
       "requirementId": "applied-molecule-24",
@@ -15797,7 +15798,7 @@
       "conflicts": {},
       "missingRequired": [],
       "emptySelect": [],
-      "bytes": 55091
+      "bytes": 55204
     },
     "applied-science/applied-molecule/2025": {
       "requirementId": "applied-molecule-24",
@@ -15888,7 +15889,7 @@
       "conflicts": {},
       "missingRequired": [],
       "emptySelect": [],
-      "bytes": 35663
+      "bytes": 35776
     },
     "applied-science/applied-molecule/2026": {
       "requirementId": "applied-molecule-24",
@@ -15970,7 +15971,7 @@
       "conflicts": {},
       "missingRequired": [],
       "emptySelect": [],
-      "bytes": 17768
+      "bytes": 17881
     },
     "policy/policy-economics/2023": {
       "requirementId": "policy-economics-23",
@@ -16060,7 +16061,7 @@
       "conflicts": {},
       "missingRequired": [],
       "emptySelect": [],
-      "bytes": 70614
+      "bytes": 70727
     },
     "policy/policy-economics/2024": {
       "requirementId": "policy-economics-23",
@@ -16141,7 +16142,7 @@
       "conflicts": {},
       "missingRequired": [],
       "emptySelect": [],
-      "bytes": 51225
+      "bytes": 51338
     },
     "policy/policy-economics/2025": {
       "requirementId": "policy-economics-23",
@@ -16213,7 +16214,7 @@
       "conflicts": {},
       "missingRequired": [],
       "emptySelect": [],
-      "bytes": 33132
+      "bytes": 33245
     },
     "policy/policy-economics/2026": {
       "requirementId": "policy-economics-23",
@@ -16276,7 +16277,7 @@
       "conflicts": {},
       "missingRequired": [],
       "emptySelect": [],
-      "bytes": 16464
+      "bytes": 16577
     },
     "policy/policy-engineering/2023": {
       "requirementId": "policy-engineering-23",
@@ -16367,7 +16368,7 @@
       "conflicts": {},
       "missingRequired": [],
       "emptySelect": [],
-      "bytes": 70910
+      "bytes": 71023
     },
     "policy/policy-engineering/2024": {
       "requirementId": "policy-engineering-23",
@@ -16449,7 +16450,7 @@
       "conflicts": {},
       "missingRequired": [],
       "emptySelect": [],
-      "bytes": 51448
+      "bytes": 51561
     },
     "policy/policy-engineering/2025": {
       "requirementId": "policy-engineering-23",
@@ -16522,7 +16523,7 @@
       "conflicts": {},
       "missingRequired": [],
       "emptySelect": [],
-      "bytes": 33282
+      "bytes": 33395
     },
     "policy/policy-engineering/2026": {
       "requirementId": "policy-engineering-26",
@@ -16587,7 +16588,7 @@
       "conflicts": {},
       "missingRequired": [],
       "emptySelect": [],
-      "bytes": 16609
+      "bytes": 16722
     },
     "policy/policy-urban/2023": {
       "requirementId": "policy-urban-23",
@@ -16679,7 +16680,7 @@
       "conflicts": {},
       "missingRequired": [],
       "emptySelect": [],
-      "bytes": 71178
+      "bytes": 71291
     },
     "policy/policy-urban/2024": {
       "requirementId": "policy-urban-23",
@@ -16762,7 +16763,7 @@
       "conflicts": {},
       "missingRequired": [],
       "emptySelect": [],
-      "bytes": 51643
+      "bytes": 51756
     },
     "policy/policy-urban/2025": {
       "requirementId": "policy-urban-23",
@@ -16836,7 +16837,7 @@
       "conflicts": {},
       "missingRequired": [],
       "emptySelect": [],
-      "bytes": 33404
+      "bytes": 33517
     },
     "policy/policy-urban/2026": {
       "requirementId": "policy-urban-26",
@@ -16901,7 +16902,7 @@
       "conflicts": {},
       "missingRequired": [],
       "emptySelect": [],
-      "bytes": 16590
+      "bytes": 16703
     },
     "klis/klis-ksc/2023": {
       "requirementId": "klis-ksc-23",
@@ -17002,7 +17003,7 @@
       "conflicts": {},
       "missingRequired": [],
       "emptySelect": [],
-      "bytes": 72758
+      "bytes": 72871
     },
     "klis/klis-ksc/2024": {
       "requirementId": "klis-ksc-23",
@@ -17094,7 +17095,7 @@
       "conflicts": {},
       "missingRequired": [],
       "emptySelect": [],
-      "bytes": 52967
+      "bytes": 53080
     },
     "klis/klis-ksc/2025": {
       "requirementId": "klis-ksc-23",
@@ -17177,7 +17178,7 @@
       "conflicts": {},
       "missingRequired": [],
       "emptySelect": [],
-      "bytes": 34180
+      "bytes": 34293
     },
     "klis/klis-ksc/2026": {
       "requirementId": "klis-ksc-26",
@@ -17254,7 +17255,7 @@
         "卒業論文（番号確認待ち）::2//[]"
       ],
       "emptySelect": [],
-      "bytes": 17053
+      "bytes": 17180
     },
     "klis/klis-kis/2023": {
       "requirementId": "klis-kis-23",
@@ -17355,7 +17356,7 @@
       "conflicts": {},
       "missingRequired": [],
       "emptySelect": [],
-      "bytes": 72728
+      "bytes": 72841
     },
     "klis/klis-kis/2024": {
       "requirementId": "klis-kis-23",
@@ -17447,7 +17448,7 @@
       "conflicts": {},
       "missingRequired": [],
       "emptySelect": [],
-      "bytes": 52913
+      "bytes": 53026
     },
     "klis/klis-kis/2025": {
       "requirementId": "klis-kis-23",
@@ -17530,7 +17531,7 @@
       "conflicts": {},
       "missingRequired": [],
       "emptySelect": [],
-      "bytes": 34138
+      "bytes": 34251
     },
     "klis/klis-kis/2026": {
       "requirementId": "klis-kis-26",
@@ -17607,7 +17608,7 @@
         "卒業論文（番号確認待ち）::2//[]"
       ],
       "emptySelect": [],
-      "bytes": 17065
+      "bytes": 17192
     },
     "klis/klis-irm/2023": {
       "requirementId": "klis-irm-23",
@@ -17708,7 +17709,7 @@
       "conflicts": {},
       "missingRequired": [],
       "emptySelect": [],
-      "bytes": 72506
+      "bytes": 72619
     },
     "klis/klis-irm/2024": {
       "requirementId": "klis-irm-23",
@@ -17800,7 +17801,7 @@
       "conflicts": {},
       "missingRequired": [],
       "emptySelect": [],
-      "bytes": 52763
+      "bytes": 52876
     },
     "klis/klis-irm/2025": {
       "requirementId": "klis-irm-23",
@@ -17883,7 +17884,7 @@
       "conflicts": {},
       "missingRequired": [],
       "emptySelect": [],
-      "bytes": 34048
+      "bytes": 34161
     },
     "klis/klis-irm/2026": {
       "requirementId": "klis-irm-26",
@@ -17960,10 +17961,10 @@
         "卒業論文（番号確認待ち）::2//[]"
       ],
       "emptySelect": [],
-      "bytes": 16981
+      "bytes": 17108
     }
   },
-  "bytes": 9508179,
+  "bytes": 9534314,
   "totals": {
     "departments": 25,
     "majors": 49,

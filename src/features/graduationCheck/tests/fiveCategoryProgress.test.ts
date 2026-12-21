@@ -18,9 +18,10 @@ const requirement: GradRequirement = {
 };
 
 describe("プロトタイプの5分類集計", () => {
-  test("小区分不足・上限と必修個別条件を進捗に混ぜず、区分上限は守る", () => {
+  test("単位数が足りていても個別必修と指定科目群の不足を表示する", () => {
     const compulsory = [{ name: "必修群", isCourseGroup: true, minimumUnit: 1,
-      passed: false, courses: [course("REQ", "必修", 2)] }];
+      passed: false, courses: [course("REQ", "必修", 2)] },
+    { name: "個別必修", isCourseGroup: false, passed: false, courses: [] }];
     const selected = [
       { codes: [], minimum: 4, maximum: 1, isExcludeRequirement: false,
         message: "小区分", group: 0, courses: [course("SP", "専門", 9)] },
@@ -33,9 +34,9 @@ describe("プロトタイプの5分類集計", () => {
     ];
     const coarse = calculateGraduationProgress(requirement, compulsory, selected, "five-category");
     expect(coarse.categories.map((item) => item.category)).toEqual(categoryOrder);
-    expect(coarse.categories[0].earnedUnits).toBe(2);
-    expect(coarse.categories[1]).toMatchObject({ earnedUnits: 8, isSatisfied: true });
-    expect(coarse.summary).toMatchObject({ earnedUnits: 12, shortageUnits: 0, isSatisfied: true });
+    expect(coarse.categories[0]).toMatchObject({ earnedUnits: 2, isSatisfied: false, unsatisfiedRequirementCount: 1 });
+    expect(coarse.categories[1]).toMatchObject({ earnedUnits: 8, isSatisfied: false, unsatisfiedRequirementCount: 2 });
+    expect(coarse.summary).toMatchObject({ earnedUnits: 12, shortageUnits: 0, isSatisfied: false, unsatisfiedRequirementCount: 3 });
     expect(coarse.requirementItems.some((item) => !item.isSatisfied)).toBe(true);
     expect(calculateGraduationProgress(requirement, compulsory, selected).summary.isSatisfied).toBe(false);
   });
@@ -81,10 +82,10 @@ describe("プロトタイプの5分類集計", () => {
     expect(checkGraduation(courses, "biology-24").details.uncountedCourses).toHaveLength(1);
   });
 
-  test("所属コース・授業形態が不明でも専門の粗い単位充足を妨げない", () => {
+  test("所属コース・授業形態が不明な場合は専門の単位を表示して個別条件を保留する", () => {
     const report = checkGraduation([course("EC31001", "専門科目", 53)],
       "bioresources-24", undefined, "five-category");
-    expect(report.categories[1]).toMatchObject({ earnedUnits: 53, isSatisfied: true });
+    expect(report.categories[1]).toMatchObject({ earnedUnits: 53, isSatisfied: false, reviewRequirementCount: 2 });
     expect(report.details.requirementItems.some((item) =>
       item.attributeEvaluation?.status === "unknown")).toBe(true);
   });
