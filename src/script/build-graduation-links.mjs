@@ -150,7 +150,7 @@ function parseEraYear(token) {
   assert(match, token);
   return (match[1] === "平成" ? 1988 : 2018) + (match[2] === "元" ? 1 : Number(match[2]));
 }
-// 国際総合学類2026年度入学のBC13（2科目以上）の構成科目。
+// 国際総合学類2023〜2026年度入学のBC13（2科目以上）の構成科目。
 const internationalSeminars = ["国際学ゼミナールI", "国際学ゼミナールII", "独立論文"];
 // Japan-Expert(学士)プログラムの備考・タイトル。空白除去後は「プログラム」「・」「コース名」「の」が連続する。
 // 例: Japan-Expert(学士)プログラム生に限る / Japan-Expert(学士)プログラムヘルスケアコースの学生に限る /
@@ -174,6 +174,8 @@ function isIneligibleForSelection(c, route, offering) {
   if (/外国人留学生のうち特別聴講学生(?:[(（]学群[)）])?が受講できる|特別聴講学生(?:[(（][^）)]*[)）])?のみ履修可/.test(remarks)) return true;
   // 日本芸術主専攻はJapan-Expert(学士)プログラム日本芸術コースの受入先のため、
   // コース指定なし・日本芸術コース限定の科目は対象外にしない。
+  // YBW2933は2023〜2026年度KdBおよび2025年度芸術開設一覧でJE学生限定と確認済み（2022年度備考空欄の補完）。
+  if (id === "YBW2933" && !isJapaneseArt) return true;
   const japanExpert = remarks.match(japanExpertLimit);
   if (japanExpert && !(isJapaneseArt && (!japanExpert[1] || japanExpert[1] === "日本芸術"))) return true;
   const jeTitleCourse = title.match(japanExpertTitleCourse);
@@ -503,9 +505,9 @@ function classifier(snapshot, route, year) {
     [science, id => /^[ABCEFGHWY89]/.test(id) || (reg.audit === "math" && /^[1-6]/.test(id))],
     [remaining, id => /^[1-6ABCEFGHVWY89]/.test(id)],
   ].filter(([select]) => select);
-  // 国際総合学類2026年度のBC13は構成科目の番号(member)を付ける。3単位以外は保留。
+  // 国際総合学類2023〜2026年度のBC13は構成科目の番号(member)を付ける。3単位以外は保留。
   const withMember = (result, c) => {
-    if (reg.audit !== "international" || reg.year !== "2026" || !c.id.startsWith("BC13")) return result;
+    if (reg.audit !== "international" || !["2023", "2024", "2025", "2026"].includes(reg.year) || !c.id.startsWith("BC13")) return result;
     const member = internationalSeminars.indexOf(c.title);
     if (member < 0 || c.units !== 3) return "ambiguous";
     return { ...result, member };
@@ -670,11 +672,11 @@ for (const dep of supportedDepartments) for (const major of dep.majors) for (con
         ["医療概論I-B", "医学の基礎B", "医科分子生物学"].includes(name) ? [i] : []);
       data.conditionalRequired = stats.conditionalRequired;
     }
-    if (reg.audit === "international" && year === 2026) {
+    if (reg.audit === "international" && year >= 2023 && year <= 2026) {
       const index = def.select.findIndex(rule => rule[0].includes("BC13"));
       assert(index >= 0 && def.select[index][1] === 6);
       data.minimumCourses = { [index]: 2 };
-      stats.courseCount = { index, minimum: 2, source: "国際総合_履修ガイド2026.pdf", page: 23 };
+      stats.courseCount = { index, minimum: 2, source: `国際総合_履修ガイド${year}.pdf`, page: year === 2026 ? 23 : 24 };
     }
     for (const [offering, { rows, version }] of catalogs) {
       if (offering < year) continue;

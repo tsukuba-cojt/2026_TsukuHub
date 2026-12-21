@@ -6,12 +6,15 @@
     "2023.pdf": "e3ba733af90a4e273fce25959f00bf6a07ab32c762153c5e69ce4213ef2ca647",
     "2024.pdf": "506f814c8dfc630f414cff49f440ac59cf1fda64306d1581cbd605152ef94c54",
     "2025.pdf": "54030f8fe0e8d9e096a20e408300381d8f03ccaec08efab0412833c95e890174",
-    "2026.pdf": "745bab5a17c7612ccdf8aa3e6df3b670e2f224b434e895c3d01b36c0d313030b",
+    "2026.pdf": "1c9cafb142a1d9f0928e67fec2deee95ae3aad90f11d56393486fad54d32bb65",
     "JapanExpert_共通科目表_取得20261028.pdf": "4e641c943dded7f7ba9c5dd699b805f9c926f97be2aff9a95d6714bc41204c00",
     "人文_履修の手引2023.pdf": "82056393a931c99491ddf3d699008ae27fa2b86afa94f374a2084d07cfadca94",
     "人文_履修の手引2024.pdf": "eb1be25a13eea9bbedf774e87f0658fbdc59d003350235fa0f8dfa420b9acf44",
     "人文_履修の手引2025.pdf": "5e00259ec815ee11354a4b4a6a156e0390664cd279f26a1914942c58e724f0e2",
     "人文_履修の手引2026.pdf": "dc1fc3922ffaea330803beb61283b9c43754d265dea2847626a41b06c9204929",
+    "国際総合_履修ガイド2023.pdf": "e3642f2ea95b6d71bd4aa1da2f01e52f13b6e448a606e45495f26edc004f30f2",
+    "国際総合_履修ガイド2024.pdf": "fb1245874d15d119088379e738d3f4b99aee1dbb143d2da75f5ab54bb787c00c",
+    "国際総合_履修ガイド2025.pdf": "1ee810aaa74a7e41e2d16116c1b60e71d6dc43e34df5874120d3aa14be93bf24",
     "国際総合_履修ガイド2026.pdf": "fb13e9327eeae0c406e0b5f10639e110ffe21229220b6e9b76c7e175f1e205f3",
     "工学システム_建築士履修手引き2024.pdf": "a86c303d1b4d66b48297d26f28f35c4dce4a4aa18a7dfc7f2f6946b4ea33505f",
     "工学システム_建築士履修手引き2026.pdf": "5c2f808806f756f6f101f7f12d99ce97e7c0a4d979bc902d1d9a778054401bac",
@@ -25,11 +28,11 @@
     "資格取得_2024.pdf": "ddfa2581579c5856258df4653f8a22887181825beca41fbd238b94a8b3c175bb",
     "資格取得_2025.pdf": "2f351c8dd6abc7ad61135aa660de11f3f88fb11c8da73ffd64a69f3a51bc0901",
     "資格取得_2026.pdf": "2d61139b67d25efcca4bb24eb64af499466a2ca205fed3b9d8d5cb5d391b5949",
-    "sources.tsv": "fa6400d33ed858c686fba8c0b02b5bcdee4831e2ca1319db8f24d44ed0b9b45f",
-    "course-categories.tsv": "65c0a3c669eec113342413e262e63f39746d6b96ba5d411808d9aafc745e0a67",
+    "sources.tsv": "56da986199ecda03f4d1134b43e81c4739e429ecab6de01f2046b4a61753ea51",
+    "course-categories.tsv": "780fae399c2da31be27fccac21f871bfef27a12a3cfb5d01f0afd0345df09431",
     "regulations.tsv": "52eb439eb10486da549862743f36625ab01d41ed5a16551ab634b4ac5ce9761a",
     "compulsory.tsv": "5689be390c91558d8b61021018802b77b0297041e872760e699517716bd8acdb",
-    "required-evidence.tsv": "6d61f02f4f237d5bf17fee96f03792f500974524dc9bd0591bc7ad8b0b2378a2"
+    "required-evidence.tsv": "567d662b4837ef84f1ed3e3e1ac0b7324be8776624ee9700ee061cce8d9e96ba"
   },
   "catalogs": {
     "2022": {
@@ -88,11 +91,11 @@
       "requirementId": "humanities-philosophy-23",
       "sha256": "297eb2a4d7476f6c740658edfc35a17e5f559ea7fa189cded628e53d5548623c",
       "page": "4",
+      "map": "2023/人文学類_ug-curriculum-2.pdf",
       "commonMap": "2023/学群教養教育_ug-curriculum-1.pdf",
       "review": "unsupported",
       "issues": [
-        "学類長指定一覧、必修の同一領域組合せ、第一・第二外国語、専門基礎と余剰の配分、旧CSV表記と独立レビューが未完了",
-        "専用マップなし"
+        "学類長指定一覧、必修の同一領域組合せ、第一・第二外国語、専門基礎と余剰の配分、旧CSV表記と独立レビューが未完了"
       ],
       "conditions": "44-78/11-15/1-17/6-34",
       "totals": [
@@ -408,11 +411,11 @@
       "requirementId": "humanities-history-22",
       "sha256": "eb3791862ff6ac53df161e63e0e07d547053d61d6ff29a547f7038e02b6dbc67",
       "page": "5",
+      "map": "2023/人文学類_ug-curriculum-2.pdf",
       "commonMap": "2023/学群教養教育_ug-curriculum-1.pdf",
       "review": "unsupported",
       "issues": [
-        "学類長指定一覧、必修の同一領域組合せ、第一・第二外国語、専門基礎と余剰の配分、旧CSV表記と独立レビューが未完了",
-        "専用マップなし"
+        "学類長指定一覧、必修の同一領域組合せ、第一・第二外国語、専門基礎と余剰の配分、旧CSV表記と独立レビューが未完了"
       ],
       "conditions": "44-78/11-17/1-17/6-34",
       "totals": [
@@ -728,11 +731,11 @@
       "requirementId": "humanities-archaeology-22",
       "sha256": "cde43a1bca12842744fa8c14b9580c69b7c4da063297b4f24ac572a2ad5ecf9d",
       "page": "6",
+      "map": "2023/人文学類_ug-curriculum-2.pdf",
       "commonMap": "2023/学群教養教育_ug-curriculum-1.pdf",
       "review": "unsupported",
       "issues": [
-        "学類長指定一覧、必修の同一領域組合せ、第一・第二外国語、専門基礎と余剰の配分、旧CSV表記と独立レビューが未完了",
-        "専用マップなし"
+        "学類長指定一覧、必修の同一領域組合せ、第一・第二外国語、専門基礎と余剰の配分、旧CSV表記と独立レビューが未完了"
       ],
       "conditions": "44-78/11-13/1-17/6-34",
       "totals": [
@@ -1050,11 +1053,11 @@
       "requirementId": "humanities-linguistics-22",
       "sha256": "f0d797dfc759edc75d78eb1e9b2cddef6c8a2b92b0cbca16ee824ce1299a5050",
       "page": "7",
+      "map": "2023/人文学類_ug-curriculum-2.pdf",
       "commonMap": "2023/学群教養教育_ug-curriculum-1.pdf",
       "review": "unsupported",
       "issues": [
-        "学類長指定一覧、必修の同一領域組合せ、第一・第二外国語、専門基礎と余剰の配分、旧CSV表記と独立レビューが未完了",
-        "専用マップなし"
+        "学類長指定一覧、必修の同一領域組合せ、第一・第二外国語、専門基礎と余剰の配分、旧CSV表記と独立レビューが未完了"
       ],
       "conditions": "44-78/11-18/1-17/6-34",
       "totals": [
@@ -1370,11 +1373,11 @@
       "requirementId": "comparative-culture-23",
       "sha256": "f77e3a4ba752acf0e8546ac1ba30e19e6d19cc0174ffe3f77afbde96721dac4d",
       "page": "8",
+      "map": "2023/比較文化学類_ug-curriculum-3.pdf",
       "commonMap": "2023/学群教養教育_ug-curriculum-1.pdf",
       "review": "unsupported",
       "issues": [
         "AC67の春AB・秋AB各1単位、演習・実習8単位、所属領域10単位、所属班対象科目を現行型で完全には表現できない",
-        "専用マップなし",
         "否定条件の対象範囲未確認"
       ],
       "conditions": "44-76/11-43/1-19/6-38",
@@ -1696,11 +1699,11 @@
       "requirementId": "japanese-culture-23",
       "sha256": "513fcb594ddd1b79184fd38e325158a364d43f2a82554418827cd528fdac9da6",
       "page": "9",
+      "map": "2023/日本語・日本文化学類_ug-curriculum-4.pdf",
       "commonMap": "2023/学群教養教育_ug-curriculum-1.pdf",
       "review": "needs_review",
       "issues": [
-        "実装済みの全行・AE14内数条件・年度差について独立した人手レビューが未完了",
-        "専用マップなし"
+        "実装済みの全行・AE14内数条件・年度差について独立した人手レビューが未完了"
       ],
       "conditions": "48-75/16-30/1-11/6-34",
       "totals": [
@@ -2026,11 +2029,11 @@
       "requirementId": "social-sociology-23",
       "sha256": "7112bb83ed0d82c88edae5672e4bd709babc068fcbec24e527130611bbf90d94",
       "page": "17",
+      "map": "2023/社会学類_ug-curriculum-5.pdf",
       "commonMap": "2023/学群教養教育_ug-curriculum-1.pdf",
       "review": "needs_review",
       "issues": [
-        "実装済み内数条件・経済学指定科目一覧の独立レビューが未完了",
-        "専用マップなし"
+        "実装済み内数条件・経済学指定科目一覧の独立レビューが未完了"
       ],
       "conditions": "49-74/8-20/1-15/12-36",
       "totals": [
@@ -2354,11 +2357,11 @@
       "requirementId": "social-law-23",
       "sha256": "d4992e37938c0065f317e543e7d13d7fc659c5186e3ca840f0e377092165af53",
       "page": "18",
+      "map": "2023/社会学類_ug-curriculum-5.pdf",
       "commonMap": "2023/学群教養教育_ug-curriculum-1.pdf",
       "review": "needs_review",
       "issues": [
-        "実装済み内数条件・経済学指定科目一覧の独立レビューが未完了",
-        "専用マップなし"
+        "実装済み内数条件・経済学指定科目一覧の独立レビューが未完了"
       ],
       "conditions": "61-84/8-20/1-15/12-36",
       "totals": [
@@ -2670,11 +2673,11 @@
       "requirementId": "social-politics-23",
       "sha256": "1cc99da685eb41f2405299914dae7fd0fdee9f3910c4bbf4f374eeffa55f59f1",
       "page": "19",
+      "map": "2023/社会学類_ug-curriculum-5.pdf",
       "commonMap": "2023/学群教養教育_ug-curriculum-1.pdf",
       "review": "needs_review",
       "issues": [
-        "実装済み内数条件・経済学指定科目一覧の独立レビューが未完了",
-        "専用マップなし"
+        "実装済み内数条件・経済学指定科目一覧の独立レビューが未完了"
       ],
       "conditions": "61-84/8-20/1-15/12-36",
       "totals": [
@@ -2986,11 +2989,11 @@
       "requirementId": "social-economics-23",
       "sha256": "ad90226c5e94f8be116b11f6b7d300932fc814e8a04c74795bd785aa417c71ae",
       "page": "20",
+      "map": "2023/社会学類_ug-curriculum-5.pdf",
       "commonMap": "2023/学群教養教育_ug-curriculum-1.pdf",
       "review": "needs_review",
       "issues": [
-        "実装済み内数条件・経済学指定科目一覧の独立レビューが未完了",
-        "専用マップなし"
+        "実装済み内数条件・経済学指定科目一覧の独立レビューが未完了"
       ],
       "conditions": "61-84/8-20/1-15/12-36",
       "totals": [
@@ -3298,11 +3301,11 @@
       "requirementId": "international-relations-23",
       "sha256": "ac79ba45bb07457328265f1b1d67a3a8cc222fe82c7d3befdfbf734a746222ce",
       "page": "21",
+      "map": "2023/国際総合学類_ug-curriculum-6.pdf",
       "commonMap": "2023/学群教養教育_ug-curriculum-1.pdf",
       "review": "needs_review",
       "issues": [
-        "実装済みの親条件・内数条件・小区分について独立した人手レビューが未完了",
-        "専用マップなし"
+        "実装済みの親条件・内数条件・小区分について独立した人手レビューが未完了"
       ],
       "conditions": "38-83/14-46/1-15/6-35",
       "totals": [
@@ -3311,7 +3314,7 @@
         "126"
       ],
       "categories": {
-        "compulsory": 1490,
+        "compulsory": 1506,
         "specialized": 444,
         "specializedFoundation": 221,
         "common": 2120,
@@ -3319,10 +3322,10 @@
       },
       "required": [
         8,
-        0,
-        0,
-        0,
-        0,
+        4,
+        4,
+        4,
+        4,
         8,
         8,
         941,
@@ -3346,51 +3349,53 @@
       "years": {
         "2023": {
           "examined": 15943,
-          "confirmed": 4911,
-          "links": 4911,
-          "ambiguous": 1676,
+          "confirmed": 4915,
+          "links": 4915,
+          "ambiguous": 1672,
           "conflict": 0,
           "excluded": 1164,
           "unrelated": 8192
         },
         "2024": {
           "examined": 14822,
-          "confirmed": 4767,
-          "links": 4767,
-          "ambiguous": 1609,
+          "confirmed": 4771,
+          "links": 4771,
+          "ambiguous": 1605,
           "conflict": 0,
           "excluded": 977,
           "unrelated": 7469
         },
         "2025": {
           "examined": 13888,
-          "confirmed": 4725,
-          "links": 4725,
-          "ambiguous": 1600,
+          "confirmed": 4729,
+          "links": 4729,
+          "ambiguous": 1596,
           "conflict": 0,
           "excluded": 725,
           "unrelated": 6838
         },
         "2026": {
           "examined": 13496,
-          "confirmed": 4664,
-          "links": 4664,
-          "ambiguous": 1558,
+          "confirmed": 4668,
+          "links": 4668,
+          "ambiguous": 1554,
           "conflict": 0,
           "excluded": 774,
           "unrelated": 6500
         }
       },
       "conflicts": {},
+      "courseCount": {
+        "index": 1,
+        "minimum": 2,
+        "source": "国際総合_履修ガイド2023.pdf",
+        "page": 24
+      },
       "missingRequired": [
-        "国際学I",
-        "国際学II",
-        "国際学III",
-        "国際学IV",
         "外国語::8"
       ],
       "emptySelect": [],
-      "bytes": 71156
+      "bytes": 72983
     },
     "international/international-relations/2024": {
       "requirementId": "international-relations-23",
@@ -3409,7 +3414,7 @@
         "126"
       ],
       "categories": {
-        "compulsory": 1105,
+        "compulsory": 1117,
         "specialized": 323,
         "specializedFoundation": 162,
         "common": 1584,
@@ -3417,10 +3422,10 @@
       },
       "required": [
         6,
-        0,
-        0,
-        0,
-        0,
+        3,
+        3,
+        3,
+        3,
         6,
         6,
         691,
@@ -3444,42 +3449,44 @@
       "years": {
         "2024": {
           "examined": 14822,
-          "confirmed": 4761,
-          "links": 4761,
-          "ambiguous": 1615,
+          "confirmed": 4765,
+          "links": 4765,
+          "ambiguous": 1611,
           "conflict": 0,
           "excluded": 977,
           "unrelated": 7469
         },
         "2025": {
           "examined": 13888,
-          "confirmed": 4723,
-          "links": 4723,
-          "ambiguous": 1602,
+          "confirmed": 4727,
+          "links": 4727,
+          "ambiguous": 1598,
           "conflict": 0,
           "excluded": 725,
           "unrelated": 6838
         },
         "2026": {
           "examined": 13496,
-          "confirmed": 4661,
-          "links": 4661,
-          "ambiguous": 1561,
+          "confirmed": 4665,
+          "links": 4665,
+          "ambiguous": 1557,
           "conflict": 0,
           "excluded": 774,
           "unrelated": 6500
         }
       },
       "conflicts": {},
+      "courseCount": {
+        "index": 1,
+        "minimum": 2,
+        "source": "国際総合_履修ガイド2024.pdf",
+        "page": 24
+      },
       "missingRequired": [
-        "国際学I",
-        "国際学II",
-        "国際学III",
-        "国際学IV",
         "外国語::8"
       ],
       "emptySelect": [],
-      "bytes": 51774
+      "bytes": 53148
     },
     "international/international-relations/2025": {
       "requirementId": "international-relations-23",
@@ -3498,7 +3505,7 @@
         "126"
       ],
       "categories": {
-        "compulsory": 737,
+        "compulsory": 745,
         "specialized": 217,
         "specializedFoundation": 100,
         "common": 1051,
@@ -3506,10 +3513,10 @@
       },
       "required": [
         4,
-        0,
-        0,
-        0,
-        0,
+        2,
+        2,
+        2,
+        2,
         4,
         4,
         461,
@@ -3533,33 +3540,35 @@
       "years": {
         "2025": {
           "examined": 13888,
-          "confirmed": 4712,
-          "links": 4712,
-          "ambiguous": 1613,
+          "confirmed": 4716,
+          "links": 4716,
+          "ambiguous": 1609,
           "conflict": 0,
           "excluded": 725,
           "unrelated": 6838
         },
         "2026": {
           "examined": 13496,
-          "confirmed": 4653,
-          "links": 4653,
-          "ambiguous": 1569,
+          "confirmed": 4657,
+          "links": 4657,
+          "ambiguous": 1565,
           "conflict": 0,
           "excluded": 774,
           "unrelated": 6500
         }
       },
       "conflicts": {},
+      "courseCount": {
+        "index": 1,
+        "minimum": 2,
+        "source": "国際総合_履修ガイド2025.pdf",
+        "page": 24
+      },
       "missingRequired": [
-        "国際学I",
-        "国際学II",
-        "国際学III",
-        "国際学IV",
         "外国語::8"
       ],
       "emptySelect": [],
-      "bytes": 33474
+      "bytes": 34395
     },
     "international/international-relations/2026": {
       "requirementId": "international-relations-23",
@@ -3578,7 +3587,7 @@
         "126"
       ],
       "categories": {
-        "compulsory": 368,
+        "compulsory": 372,
         "specialized": 108,
         "specializedFoundation": 54,
         "common": 527,
@@ -3586,10 +3595,10 @@
       },
       "required": [
         2,
-        0,
-        0,
-        0,
-        0,
+        1,
+        1,
+        1,
+        1,
         2,
         2,
         230,
@@ -3613,9 +3622,9 @@
       "years": {
         "2026": {
           "examined": 13496,
-          "confirmed": 4652,
-          "links": 4652,
-          "ambiguous": 1570,
+          "confirmed": 4656,
+          "links": 4656,
+          "ambiguous": 1566,
           "conflict": 0,
           "excluded": 774,
           "unrelated": 6500
@@ -3629,24 +3638,20 @@
         "page": 23
       },
       "missingRequired": [
-        "国際学I",
-        "国際学II",
-        "国際学III",
-        "国際学IV",
         "外国語::8"
       ],
       "emptySelect": [],
-      "bytes": 16842
+      "bytes": 17072
     },
     "international/international-development/2023": {
       "requirementId": "international-development-23",
       "sha256": "dbe489ad5202198f1ac24d4f0f6e7c1f80fe320e0fbe4934df8a4bcfe1a60380",
       "page": "22",
+      "map": "2023/国際総合学類_ug-curriculum-6.pdf",
       "commonMap": "2023/学群教養教育_ug-curriculum-1.pdf",
       "review": "needs_review",
       "issues": [
-        "実装済みの親条件・内数条件・小区分について独立した人手レビューが未完了",
-        "専用マップなし"
+        "実装済みの親条件・内数条件・小区分について独立した人手レビューが未完了"
       ],
       "conditions": "38-83/14-46/1-15/6-35",
       "totals": [
@@ -3655,7 +3660,7 @@
         "126"
       ],
       "categories": {
-        "compulsory": 1490,
+        "compulsory": 1506,
         "specialized": 444,
         "specializedFoundation": 221,
         "common": 2120,
@@ -3663,10 +3668,10 @@
       },
       "required": [
         8,
-        0,
-        0,
-        0,
-        0,
+        4,
+        4,
+        4,
+        4,
         8,
         8,
         941,
@@ -3690,51 +3695,53 @@
       "years": {
         "2023": {
           "examined": 15943,
-          "confirmed": 4911,
-          "links": 4911,
-          "ambiguous": 1676,
+          "confirmed": 4915,
+          "links": 4915,
+          "ambiguous": 1672,
           "conflict": 0,
           "excluded": 1164,
           "unrelated": 8192
         },
         "2024": {
           "examined": 14822,
-          "confirmed": 4767,
-          "links": 4767,
-          "ambiguous": 1609,
+          "confirmed": 4771,
+          "links": 4771,
+          "ambiguous": 1605,
           "conflict": 0,
           "excluded": 977,
           "unrelated": 7469
         },
         "2025": {
           "examined": 13888,
-          "confirmed": 4725,
-          "links": 4725,
-          "ambiguous": 1600,
+          "confirmed": 4729,
+          "links": 4729,
+          "ambiguous": 1596,
           "conflict": 0,
           "excluded": 725,
           "unrelated": 6838
         },
         "2026": {
           "examined": 13496,
-          "confirmed": 4664,
-          "links": 4664,
-          "ambiguous": 1558,
+          "confirmed": 4668,
+          "links": 4668,
+          "ambiguous": 1554,
           "conflict": 0,
           "excluded": 774,
           "unrelated": 6500
         }
       },
       "conflicts": {},
+      "courseCount": {
+        "index": 1,
+        "minimum": 2,
+        "source": "国際総合_履修ガイド2023.pdf",
+        "page": 24
+      },
       "missingRequired": [
-        "国際学I",
-        "国際学II",
-        "国際学III",
-        "国際学IV",
         "外国語::8"
       ],
       "emptySelect": [],
-      "bytes": 71160
+      "bytes": 72987
     },
     "international/international-development/2024": {
       "requirementId": "international-development-23",
@@ -3753,7 +3760,7 @@
         "126"
       ],
       "categories": {
-        "compulsory": 1105,
+        "compulsory": 1117,
         "specialized": 323,
         "specializedFoundation": 162,
         "common": 1584,
@@ -3761,10 +3768,10 @@
       },
       "required": [
         6,
-        0,
-        0,
-        0,
-        0,
+        3,
+        3,
+        3,
+        3,
         6,
         6,
         691,
@@ -3788,42 +3795,44 @@
       "years": {
         "2024": {
           "examined": 14822,
-          "confirmed": 4761,
-          "links": 4761,
-          "ambiguous": 1615,
+          "confirmed": 4765,
+          "links": 4765,
+          "ambiguous": 1611,
           "conflict": 0,
           "excluded": 977,
           "unrelated": 7469
         },
         "2025": {
           "examined": 13888,
-          "confirmed": 4723,
-          "links": 4723,
-          "ambiguous": 1602,
+          "confirmed": 4727,
+          "links": 4727,
+          "ambiguous": 1598,
           "conflict": 0,
           "excluded": 725,
           "unrelated": 6838
         },
         "2026": {
           "examined": 13496,
-          "confirmed": 4661,
-          "links": 4661,
-          "ambiguous": 1561,
+          "confirmed": 4665,
+          "links": 4665,
+          "ambiguous": 1557,
           "conflict": 0,
           "excluded": 774,
           "unrelated": 6500
         }
       },
       "conflicts": {},
+      "courseCount": {
+        "index": 1,
+        "minimum": 2,
+        "source": "国際総合_履修ガイド2024.pdf",
+        "page": 24
+      },
       "missingRequired": [
-        "国際学I",
-        "国際学II",
-        "国際学III",
-        "国際学IV",
         "外国語::8"
       ],
       "emptySelect": [],
-      "bytes": 51778
+      "bytes": 53152
     },
     "international/international-development/2025": {
       "requirementId": "international-development-23",
@@ -3842,7 +3851,7 @@
         "126"
       ],
       "categories": {
-        "compulsory": 737,
+        "compulsory": 745,
         "specialized": 217,
         "specializedFoundation": 100,
         "common": 1051,
@@ -3850,10 +3859,10 @@
       },
       "required": [
         4,
-        0,
-        0,
-        0,
-        0,
+        2,
+        2,
+        2,
+        2,
         4,
         4,
         461,
@@ -3877,33 +3886,35 @@
       "years": {
         "2025": {
           "examined": 13888,
-          "confirmed": 4712,
-          "links": 4712,
-          "ambiguous": 1613,
+          "confirmed": 4716,
+          "links": 4716,
+          "ambiguous": 1609,
           "conflict": 0,
           "excluded": 725,
           "unrelated": 6838
         },
         "2026": {
           "examined": 13496,
-          "confirmed": 4653,
-          "links": 4653,
-          "ambiguous": 1569,
+          "confirmed": 4657,
+          "links": 4657,
+          "ambiguous": 1565,
           "conflict": 0,
           "excluded": 774,
           "unrelated": 6500
         }
       },
       "conflicts": {},
+      "courseCount": {
+        "index": 1,
+        "minimum": 2,
+        "source": "国際総合_履修ガイド2025.pdf",
+        "page": 24
+      },
       "missingRequired": [
-        "国際学I",
-        "国際学II",
-        "国際学III",
-        "国際学IV",
         "外国語::8"
       ],
       "emptySelect": [],
-      "bytes": 33478
+      "bytes": 34399
     },
     "international/international-development/2026": {
       "requirementId": "international-development-23",
@@ -3922,7 +3933,7 @@
         "126"
       ],
       "categories": {
-        "compulsory": 368,
+        "compulsory": 372,
         "specialized": 108,
         "specializedFoundation": 54,
         "common": 527,
@@ -3930,10 +3941,10 @@
       },
       "required": [
         2,
-        0,
-        0,
-        0,
-        0,
+        1,
+        1,
+        1,
+        1,
         2,
         2,
         230,
@@ -3957,9 +3968,9 @@
       "years": {
         "2026": {
           "examined": 13496,
-          "confirmed": 4652,
-          "links": 4652,
-          "ambiguous": 1570,
+          "confirmed": 4656,
+          "links": 4656,
+          "ambiguous": 1566,
           "conflict": 0,
           "excluded": 774,
           "unrelated": 6500
@@ -3973,24 +3984,20 @@
         "page": 23
       },
       "missingRequired": [
-        "国際学I",
-        "国際学II",
-        "国際学III",
-        "国際学IV",
         "外国語::8"
       ],
       "emptySelect": [],
-      "bytes": 16846
+      "bytes": 17076
     },
     "education/education/2023": {
       "requirementId": "education-23",
       "sha256": "63e784c1013bfb6805f03b5a1863a57192f7526f0911016caa58e324ab5c2c4f",
       "page": "34",
+      "map": "2023/教育学類_ug-curriculum-8.pdf",
       "commonMap": "2023/学群教養教育_ug-curriculum-1.pdf",
       "review": "needs_review",
       "issues": [
-        "実装済みの末尾2内数条件とCC・CE専門分類について独立した人手レビューが未完了",
-        "専用マップなし"
+        "実装済みの末尾2内数条件とCC・CE専門分類について独立した人手レビューが未完了"
       ],
       "conditions": "42-79/0-20/1-38/6-43",
       "totals": [
@@ -4316,11 +4323,11 @@
       "requirementId": "psychology-23",
       "sha256": "b3198ccf0b16495742bc2666e065fb5d3995895443a9cad7aa9f89ffb294cc10",
       "page": "35",
+      "map": "2023/心理学類_ug-curriculum-9.pdf",
       "commonMap": "2023/学群教養教育_ug-curriculum-1.pdf",
       "review": "unsupported",
       "issues": [
-        "第一・第二外国語と留学生特例、必修超過の配分・二重開設、旧CSV表記、独立レビューが未完了",
-        "専用マップなし"
+        "第一・第二外国語と留学生特例、必修超過の配分・二重開設、旧CSV表記、独立レビューが未完了"
       ],
       "conditions": "21-58/0-13/1-28/6-33",
       "totals": [
@@ -4329,8 +4336,8 @@
         "124"
       ],
       "categories": {
-        "compulsory": 1554,
-        "specialized": 841,
+        "compulsory": 1565,
+        "specialized": 837,
         "specializedFoundation": 28,
         "common": 2108,
         "related": 14947
@@ -4344,9 +4351,9 @@
         4,
         4,
         4,
-        0,
+        7,
         4,
-        0,
+        4,
         0,
         4,
         4,
@@ -4366,7 +4373,7 @@
       "select": [
         4,
         24,
-        136,
+        132,
         705,
         244,
         1864,
@@ -4376,36 +4383,36 @@
       "years": {
         "2023": {
           "examined": 15943,
-          "confirmed": 5012,
-          "links": 5012,
-          "ambiguous": 1575,
+          "confirmed": 5014,
+          "links": 5014,
+          "ambiguous": 1573,
           "conflict": 0,
           "excluded": 1164,
           "unrelated": 8192
         },
         "2024": {
           "examined": 14822,
-          "confirmed": 4862,
-          "links": 4862,
-          "ambiguous": 1514,
+          "confirmed": 4864,
+          "links": 4864,
+          "ambiguous": 1512,
           "conflict": 0,
           "excluded": 977,
           "unrelated": 7469
         },
         "2025": {
           "examined": 13888,
-          "confirmed": 4836,
-          "links": 4836,
-          "ambiguous": 1489,
+          "confirmed": 4837,
+          "links": 4837,
+          "ambiguous": 1488,
           "conflict": 0,
           "excluded": 725,
           "unrelated": 6838
         },
         "2026": {
           "examined": 13496,
-          "confirmed": 4768,
-          "links": 4768,
-          "ambiguous": 1454,
+          "confirmed": 4770,
+          "links": 4770,
+          "ambiguous": 1452,
           "conflict": 0,
           "excluded": 774,
           "unrelated": 6500
@@ -4413,13 +4420,11 @@
       },
       "conflicts": {},
       "missingRequired": [
-        "心理学卒業研究::6",
-        "心理学類概論::2",
         "教育科目::2//['教育基礎論', '学校の経営・制度・社会']",
         "外国語::7"
       ],
       "emptySelect": [],
-      "bytes": 72576
+      "bytes": 73072
     },
     "psychology/psychology/2024": {
       "requirementId": "psychology-23",
@@ -4692,11 +4697,11 @@
       "requirementId": "disability-23",
       "sha256": "d5c50b6ed43c786f11aa248aebaae8967d66223460cd762a15e2a12435a20466",
       "page": "36",
+      "map": "2023/障害科学類_ug-curriculum-10.pdf",
       "commonMap": "2023/学群教養教育_ug-curriculum-1.pdf",
       "review": "unsupported",
       "issues": [
-        "CEの短期留学生対象科目一覧、第一・第二外国語・必修超過配分・二重開設、独立レビューが未完了",
-        "専用マップなし"
+        "CEの短期留学生対象科目一覧、第一・第二外国語・必修超過配分・二重開設、独立レビューが未完了"
       ],
       "conditions": "32-71/0-10/1-40/6-45",
       "totals": [
@@ -4705,8 +4710,8 @@
         "124"
       ],
       "categories": {
-        "compulsory": 1548,
-        "specialized": 826,
+        "compulsory": 1556,
+        "specialized": 822,
         "specializedFoundation": 20,
         "common": 2108,
         "related": 14987
@@ -4718,9 +4723,9 @@
         4,
         4,
         4,
+        4,
         0,
-        0,
-        0,
+        4,
         4,
         4,
         4,
@@ -4740,7 +4745,7 @@
       "select": [
         20,
         321,
-        505,
+        501,
         244,
         1864,
         13999,
@@ -4749,36 +4754,36 @@
       "years": {
         "2023": {
           "examined": 15943,
-          "confirmed": 5015,
-          "links": 5015,
-          "ambiguous": 1572,
+          "confirmed": 5016,
+          "links": 5016,
+          "ambiguous": 1571,
           "conflict": 0,
           "excluded": 1164,
           "unrelated": 8192
         },
         "2024": {
           "examined": 14822,
-          "confirmed": 4865,
-          "links": 4865,
-          "ambiguous": 1511,
+          "confirmed": 4866,
+          "links": 4866,
+          "ambiguous": 1510,
           "conflict": 0,
           "excluded": 977,
           "unrelated": 7469
         },
         "2025": {
           "examined": 13888,
-          "confirmed": 4839,
-          "links": 4839,
-          "ambiguous": 1486,
+          "confirmed": 4840,
+          "links": 4840,
+          "ambiguous": 1485,
           "conflict": 0,
           "excluded": 725,
           "unrelated": 6838
         },
         "2026": {
           "examined": 13496,
-          "confirmed": 4770,
-          "links": 4770,
-          "ambiguous": 1452,
+          "confirmed": 4771,
+          "links": 4771,
+          "ambiguous": 1451,
           "conflict": 0,
           "excluded": 774,
           "unrelated": 6500
@@ -4786,13 +4791,11 @@
       },
       "conflicts": {},
       "missingRequired": [
-        "Current Topics in Disability Sciences",
         "教育科目::2//['教育基礎論', '学校の経営・制度・社会']",
-        "心理学類概論::2",
         "外国語::7"
       ],
       "emptySelect": [],
-      "bytes": 71588
+      "bytes": 72168
     },
     "disability/disability/2024": {
       "requirementId": "disability-23",
@@ -4811,7 +4814,7 @@
         "124"
       ],
       "categories": {
-        "compulsory": 1151,
+        "compulsory": 1154,
         "specialized": 604,
         "specializedFoundation": 15,
         "common": 1575,
@@ -4824,7 +4827,7 @@
         3,
         3,
         3,
-        0,
+        3,
         0,
         3,
         3,
@@ -4855,27 +4858,27 @@
       "years": {
         "2024": {
           "examined": 14822,
-          "confirmed": 4861,
-          "links": 4861,
-          "ambiguous": 1515,
+          "confirmed": 4862,
+          "links": 4862,
+          "ambiguous": 1514,
           "conflict": 0,
           "excluded": 977,
           "unrelated": 7469
         },
         "2025": {
           "examined": 13888,
-          "confirmed": 4838,
-          "links": 4838,
-          "ambiguous": 1487,
+          "confirmed": 4839,
+          "links": 4839,
+          "ambiguous": 1486,
           "conflict": 0,
           "excluded": 725,
           "unrelated": 6838
         },
         "2026": {
           "examined": 13496,
-          "confirmed": 4770,
-          "links": 4770,
-          "ambiguous": 1452,
+          "confirmed": 4771,
+          "links": 4771,
+          "ambiguous": 1451,
           "conflict": 0,
           "excluded": 774,
           "unrelated": 6500
@@ -4883,12 +4886,11 @@
       },
       "conflicts": {},
       "missingRequired": [
-        "Current Topics in Disability Sciences",
         "教育科目::2//['教育基礎論', '学校の経営・制度・社会']",
         "外国語::7"
       ],
       "emptySelect": [],
-      "bytes": 52263
+      "bytes": 52491
     },
     "disability/disability/2025": {
       "requirementId": "disability-25",
@@ -4907,7 +4909,7 @@
         "124"
       ],
       "categories": {
-        "compulsory": 767,
+        "compulsory": 769,
         "specialized": 396,
         "specializedFoundation": 10,
         "common": 1045,
@@ -4920,7 +4922,7 @@
         2,
         2,
         2,
-        0,
+        2,
         0,
         2,
         2,
@@ -4951,18 +4953,18 @@
       "years": {
         "2025": {
           "examined": 13888,
-          "confirmed": 4833,
-          "links": 4833,
-          "ambiguous": 1492,
+          "confirmed": 4834,
+          "links": 4834,
+          "ambiguous": 1491,
           "conflict": 0,
           "excluded": 725,
           "unrelated": 6838
         },
         "2026": {
           "examined": 13496,
-          "confirmed": 4768,
-          "links": 4768,
-          "ambiguous": 1454,
+          "confirmed": 4769,
+          "links": 4769,
+          "ambiguous": 1453,
           "conflict": 0,
           "excluded": 774,
           "unrelated": 6500
@@ -4970,12 +4972,11 @@
       },
       "conflicts": {},
       "missingRequired": [
-        "Current Topics in Disability Sciences",
         "教育科目::2//['教育基礎論', '学校の経営・制度・社会']",
         "外国語::7"
       ],
       "emptySelect": [],
-      "bytes": 33780
+      "bytes": 33932
     },
     "disability/disability/2026": {
       "requirementId": "disability-25",
@@ -4994,7 +4995,7 @@
         "124"
       ],
       "categories": {
-        "compulsory": 383,
+        "compulsory": 384,
         "specialized": 192,
         "specializedFoundation": 5,
         "common": 524,
@@ -5007,7 +5008,7 @@
         1,
         1,
         1,
-        0,
+        1,
         0,
         1,
         1,
@@ -5038,9 +5039,9 @@
       "years": {
         "2026": {
           "examined": 13496,
-          "confirmed": 4760,
-          "links": 4760,
-          "ambiguous": 1462,
+          "confirmed": 4761,
+          "links": 4761,
+          "ambiguous": 1461,
           "conflict": 0,
           "excluded": 774,
           "unrelated": 6500
@@ -5048,12 +5049,11 @@
       },
       "conflicts": {},
       "missingRequired": [
-        "Current Topics in Disability Sciences",
         "教育科目::2//['教育基礎論', '学校の経営・制度・社会']",
         "外国語::7"
       ],
       "emptySelect": [],
-      "bytes": 16843
+      "bytes": 16919
     },
     "medicine/medicine/2022": {
       "requirementId": "medicine-22",
@@ -5077,7 +5077,7 @@
         "specialized": 0,
         "specializedFoundation": 45,
         "common": 290,
-        "related": 18604
+        "related": 18603
       },
       "required": [
         5,
@@ -5119,14 +5119,14 @@
         49,
         5226,
         5116,
-        18604
+        18603
       ],
       "years": {
         "2022": {
           "examined": 18672,
-          "confirmed": 4640,
-          "links": 6821,
-          "ambiguous": 1207,
+          "confirmed": 4639,
+          "links": 6820,
+          "ambiguous": 1208,
           "conflict": 0,
           "excluded": 1792,
           "unrelated": 11033
@@ -5182,7 +5182,7 @@
         "M5クリニカル・クラークシップ (Phase IB、Phase IIA)"
       ],
       "emptySelect": [],
-      "bytes": 91581
+      "bytes": 91557
     },
     "medicine/medicine/2023": {
       "requirementId": "medicine-22",
@@ -5631,7 +5631,7 @@
         "specialized": 0,
         "specializedFoundation": 45,
         "common": 290,
-        "related": 18604
+        "related": 18603
       },
       "required": [
         5,
@@ -5672,14 +5672,14 @@
         49,
         5226,
         5116,
-        18604
+        18603
       ],
       "years": {
         "2022": {
           "examined": 18672,
-          "confirmed": 4639,
-          "links": 6820,
-          "ambiguous": 1208,
+          "confirmed": 4638,
+          "links": 6819,
+          "ambiguous": 1209,
           "conflict": 0,
           "excluded": 1792,
           "unrelated": 11033
@@ -5735,7 +5735,7 @@
         "M5クリニカル・クラークシップ (Phase IB、Phase IIA)"
       ],
       "emptySelect": [],
-      "bytes": 90952
+      "bytes": 90928
     },
     "medicine/new-medicine/2023": {
       "requirementId": "new-medicine-22",
@@ -6162,11 +6162,11 @@
       "requirementId": "nursing-22",
       "sha256": "a8e9e4d05f55fbb3f72b041763088b3736c7425a4b45851db4d5eeb914f7d6a6",
       "page": "97",
+      "map": "2023/看護学類_ug-curriculum-25.pdf",
       "commonMap": "2023/学群教養教育_ug-curriculum-1.pdf",
       "review": "needs_review",
       "issues": [
         "関連選択のAB61〜63・AC65対応と履修前提の独立レビューが未完了",
-        "専用マップなし",
         "細則の列分離不可"
       ],
       "conditions": "?/?/?/?",
@@ -6176,7 +6176,7 @@
         "124"
       ],
       "categories": {
-        "compulsory": 2971,
+        "compulsory": 2979,
         "specialized": 0,
         "specializedFoundation": 36,
         "common": 244,
@@ -6250,7 +6250,7 @@
         4,
         4,
         4,
-        0,
+        8,
         14,
         18,
         941,
@@ -6267,49 +6267,47 @@
       "years": {
         "2023": {
           "examined": 15943,
-          "confirmed": 1335,
-          "links": 1335,
-          "ambiguous": 5256,
+          "confirmed": 1337,
+          "links": 1337,
+          "ambiguous": 5254,
           "conflict": 0,
           "excluded": 1164,
           "unrelated": 8188
         },
         "2024": {
           "examined": 14822,
-          "confirmed": 1305,
-          "links": 1305,
-          "ambiguous": 5074,
+          "confirmed": 1307,
+          "links": 1307,
+          "ambiguous": 5072,
           "conflict": 0,
           "excluded": 977,
           "unrelated": 7466
         },
         "2025": {
           "examined": 13888,
-          "confirmed": 1308,
-          "links": 1308,
-          "ambiguous": 5020,
+          "confirmed": 1310,
+          "links": 1310,
+          "ambiguous": 5018,
           "conflict": 0,
           "excluded": 725,
           "unrelated": 6835
         },
         "2026": {
           "examined": 13496,
-          "confirmed": 1275,
-          "links": 1275,
-          "ambiguous": 4950,
+          "confirmed": 1277,
+          "links": 1277,
+          "ambiguous": 4948,
           "conflict": 0,
           "excluded": 774,
           "unrelated": 6497
         }
       },
       "conflicts": {},
-      "missingRequired": [
-        "哲学通論（全学群対象）::2//['哲学通論BII', '哲学通論CI', '哲学通論-a', '哲学通論-b']"
-      ],
+      "missingRequired": [],
       "emptySelect": [
         "その他の共通科目"
       ],
-      "bytes": 54876
+      "bytes": 55526
     },
     "nursing/nursing/2024": {
       "requirementId": "nursing-22",
@@ -6328,7 +6326,7 @@
         "124"
       ],
       "categories": {
-        "compulsory": 2214,
+        "compulsory": 2220,
         "specialized": 0,
         "specializedFoundation": 27,
         "common": 187,
@@ -6402,7 +6400,7 @@
         3,
         3,
         3,
-        0,
+        6,
         10,
         13,
         691,
@@ -6419,40 +6417,38 @@
       "years": {
         "2024": {
           "examined": 14822,
-          "confirmed": 1305,
-          "links": 1305,
-          "ambiguous": 5074,
+          "confirmed": 1307,
+          "links": 1307,
+          "ambiguous": 5072,
           "conflict": 0,
           "excluded": 977,
           "unrelated": 7466
         },
         "2025": {
           "examined": 13888,
-          "confirmed": 1307,
-          "links": 1307,
-          "ambiguous": 5021,
+          "confirmed": 1309,
+          "links": 1309,
+          "ambiguous": 5019,
           "conflict": 0,
           "excluded": 725,
           "unrelated": 6835
         },
         "2026": {
           "examined": 13496,
-          "confirmed": 1275,
-          "links": 1275,
-          "ambiguous": 4950,
+          "confirmed": 1277,
+          "links": 1277,
+          "ambiguous": 4948,
           "conflict": 0,
           "excluded": 774,
           "unrelated": 6497
         }
       },
       "conflicts": {},
-      "missingRequired": [
-        "哲学通論（全学群対象）::2//['哲学通論BII', '哲学通論CI', '哲学通論-a', '哲学通論-b']"
-      ],
+      "missingRequired": [],
       "emptySelect": [
         "その他の共通科目"
       ],
-      "bytes": 40730
+      "bytes": 41213
     },
     "nursing/nursing/2025": {
       "requirementId": "nursing-25",
@@ -6471,7 +6467,7 @@
         "124"
       ],
       "categories": {
-        "compulsory": 1477,
+        "compulsory": 1485,
         "specialized": 0,
         "specializedFoundation": 18,
         "common": 127,
@@ -6533,19 +6529,19 @@
         2,
         2,
         2,
-        0,
-        2,
-        2,
-        2,
-        2,
-        0,
         2,
         2,
         2,
         2,
         2,
         2,
-        0,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        4,
         6,
         8,
         461,
@@ -6562,33 +6558,29 @@
       "years": {
         "2025": {
           "examined": 13888,
-          "confirmed": 4454,
-          "links": 4454,
-          "ambiguous": 1874,
+          "confirmed": 4458,
+          "links": 4458,
+          "ambiguous": 1870,
           "conflict": 0,
           "excluded": 725,
           "unrelated": 6835
         },
         "2026": {
           "examined": 13496,
-          "confirmed": 4379,
-          "links": 4379,
-          "ambiguous": 1846,
+          "confirmed": 4383,
+          "links": 4383,
+          "ambiguous": 1842,
           "conflict": 0,
           "excluded": 774,
           "unrelated": 6497
         }
       },
       "conflicts": {},
-      "missingRequired": [
-        "微生物学",
-        "医療・生命科学とテクノロジー",
-        "哲学通論（全学群対象）::2//['哲学通論BII', '哲学通論CI', '哲学通論-a', '哲学通論-b']"
-      ],
+      "missingRequired": [],
       "emptySelect": [
         "その他の共通科目"
       ],
-      "bytes": 40459
+      "bytes": 41009
     },
     "nursing/nursing/2026": {
       "requirementId": "nursing-26",
@@ -6607,7 +6599,7 @@
         "124"
       ],
       "categories": {
-        "compulsory": 740,
+        "compulsory": 742,
         "specialized": 0,
         "specializedFoundation": 9,
         "common": 67,
@@ -6681,7 +6673,7 @@
         1,
         1,
         1,
-        0,
+        2,
         3,
         4,
         230,
@@ -6698,32 +6690,30 @@
       "years": {
         "2026": {
           "examined": 13496,
-          "confirmed": 4377,
-          "links": 4377,
-          "ambiguous": 1848,
+          "confirmed": 4379,
+          "links": 4379,
+          "ambiguous": 1846,
           "conflict": 0,
           "excluded": 774,
           "unrelated": 6497
         }
       },
       "conflicts": {},
-      "missingRequired": [
-        "哲学通論（全学群対象）::2//['哲学通論BII', '哲学通論CI', '哲学通論-a', '哲学通論-b']"
-      ],
+      "missingRequired": [],
       "emptySelect": [
         "その他の共通科目"
       ],
-      "bytes": 20233
+      "bytes": 20374
     },
     "nursing/public-health-nursing/2023": {
       "requirementId": "public-health-nursing-22",
       "sha256": "e76e3afa377823ec67da3f75afb61a54fc0bbc56bf327092cbf058becf46e8da",
       "page": "98",
+      "map": "2023/看護学類_ug-curriculum-25.pdf",
       "commonMap": "2023/学群教養教育_ug-curriculum-1.pdf",
       "review": "needs_review",
       "issues": [
-        "保健師科目、関連選択のAB61〜63・AC65対応、履修前提の独立レビューが未完了",
-        "専用マップなし"
+        "保健師科目、関連選択のAB61〜63・AC65対応、履修前提の独立レビューが未完了"
       ],
       "conditions": "?/?/?/?",
       "totals": [
@@ -6732,7 +6722,7 @@
         "137"
       ],
       "categories": {
-        "compulsory": 2987,
+        "compulsory": 3003,
         "specialized": 0,
         "specializedFoundation": 12,
         "common": 244,
@@ -6810,8 +6800,8 @@
         4,
         4,
         4,
-        0,
-        0,
+        8,
+        8,
         14,
         18,
         941,
@@ -6828,50 +6818,47 @@
       "years": {
         "2023": {
           "examined": 15943,
-          "confirmed": 1333,
-          "links": 1333,
-          "ambiguous": 5258,
+          "confirmed": 1337,
+          "links": 1337,
+          "ambiguous": 5254,
           "conflict": 0,
           "excluded": 1164,
           "unrelated": 8188
         },
         "2024": {
           "examined": 14822,
-          "confirmed": 1303,
-          "links": 1303,
-          "ambiguous": 5076,
+          "confirmed": 1307,
+          "links": 1307,
+          "ambiguous": 5072,
           "conflict": 0,
           "excluded": 977,
           "unrelated": 7466
         },
         "2025": {
           "examined": 13888,
-          "confirmed": 1306,
-          "links": 1306,
-          "ambiguous": 5022,
+          "confirmed": 1310,
+          "links": 1310,
+          "ambiguous": 5018,
           "conflict": 0,
           "excluded": 725,
           "unrelated": 6835
         },
         "2026": {
           "examined": 13496,
-          "confirmed": 1273,
-          "links": 1273,
-          "ambiguous": 4952,
+          "confirmed": 1277,
+          "links": 1277,
+          "ambiguous": 4948,
           "conflict": 0,
           "excluded": 774,
           "unrelated": 6497
         }
       },
       "conflicts": {},
-      "missingRequired": [
-        "日本国憲法",
-        "哲学通論（全学群対象）::2//['哲学通論BII', '哲学通論CI', '哲学通論-a', '哲学通論-b']"
-      ],
+      "missingRequired": [],
       "emptySelect": [
         "その他の共通科目"
       ],
-      "bytes": 56190
+      "bytes": 57236
     },
     "nursing/public-health-nursing/2024": {
       "requirementId": "public-health-nursing-22",
@@ -6890,7 +6877,7 @@
         "137"
       ],
       "categories": {
-        "compulsory": 2226,
+        "compulsory": 2238,
         "specialized": 0,
         "specializedFoundation": 9,
         "common": 187,
@@ -6968,8 +6955,8 @@
         3,
         3,
         3,
-        0,
-        0,
+        6,
+        6,
         10,
         13,
         691,
@@ -6986,41 +6973,38 @@
       "years": {
         "2024": {
           "examined": 14822,
-          "confirmed": 1303,
-          "links": 1303,
-          "ambiguous": 5076,
+          "confirmed": 1307,
+          "links": 1307,
+          "ambiguous": 5072,
           "conflict": 0,
           "excluded": 977,
           "unrelated": 7466
         },
         "2025": {
           "examined": 13888,
-          "confirmed": 1305,
-          "links": 1305,
-          "ambiguous": 5023,
+          "confirmed": 1309,
+          "links": 1309,
+          "ambiguous": 5019,
           "conflict": 0,
           "excluded": 725,
           "unrelated": 6835
         },
         "2026": {
           "examined": 13496,
-          "confirmed": 1273,
-          "links": 1273,
-          "ambiguous": 4952,
+          "confirmed": 1277,
+          "links": 1277,
+          "ambiguous": 4948,
           "conflict": 0,
           "excluded": 774,
           "unrelated": 6497
         }
       },
       "conflicts": {},
-      "missingRequired": [
-        "日本国憲法",
-        "哲学通論（全学群対象）::2//['哲学通論BII', '哲学通論CI', '哲学通論-a', '哲学通論-b']"
-      ],
+      "missingRequired": [],
       "emptySelect": [
         "その他の共通科目"
       ],
-      "bytes": 41746
+      "bytes": 42522
     },
     "nursing/public-health-nursing/2025": {
       "requirementId": "public-health-nursing-25",
@@ -7040,7 +7024,7 @@
         "137"
       ],
       "categories": {
-        "compulsory": 1485,
+        "compulsory": 1497,
         "specialized": 0,
         "specializedFoundation": 6,
         "common": 127,
@@ -7106,20 +7090,20 @@
         2,
         2,
         2,
-        0,
-        2,
-        2,
-        2,
-        2,
-        0,
         2,
         2,
         2,
         2,
         2,
         2,
-        0,
-        0,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        4,
+        4,
         6,
         8,
         461,
@@ -7136,34 +7120,29 @@
       "years": {
         "2025": {
           "examined": 13888,
-          "confirmed": 4452,
-          "links": 4452,
-          "ambiguous": 1876,
+          "confirmed": 4458,
+          "links": 4458,
+          "ambiguous": 1870,
           "conflict": 0,
           "excluded": 725,
           "unrelated": 6835
         },
         "2026": {
           "examined": 13496,
-          "confirmed": 4377,
-          "links": 4377,
-          "ambiguous": 1848,
+          "confirmed": 4383,
+          "links": 4383,
+          "ambiguous": 1842,
           "conflict": 0,
           "excluded": 774,
           "unrelated": 6497
         }
       },
       "conflicts": {},
-      "missingRequired": [
-        "微生物学",
-        "医療・生命科学とテクノロジー",
-        "日本国憲法",
-        "哲学通論（全学群対象）::2//['哲学通論BII', '哲学通論CI', '哲学通論-a', '哲学通論-b']"
-      ],
+      "missingRequired": [],
       "emptySelect": [
         "その他の共通科目"
       ],
-      "bytes": 41185
+      "bytes": 41905
     },
     "nursing/public-health-nursing/2026": {
       "requirementId": "public-health-nursing-26",
@@ -7182,7 +7161,7 @@
         "137"
       ],
       "categories": {
-        "compulsory": 744,
+        "compulsory": 748,
         "specialized": 0,
         "specializedFoundation": 3,
         "common": 67,
@@ -7260,8 +7239,8 @@
         1,
         1,
         1,
-        0,
-        0,
+        2,
+        2,
         3,
         4,
         230,
@@ -7278,33 +7257,30 @@
       "years": {
         "2026": {
           "examined": 13496,
-          "confirmed": 4375,
-          "links": 4375,
-          "ambiguous": 1850,
+          "confirmed": 4379,
+          "links": 4379,
+          "ambiguous": 1846,
           "conflict": 0,
           "excluded": 774,
           "unrelated": 6497
         }
       },
       "conflicts": {},
-      "missingRequired": [
-        "日本国憲法",
-        "哲学通論（全学群対象）::2//['哲学通論BII', '哲学通論CI', '哲学通論-a', '哲学通論-b']"
-      ],
+      "missingRequired": [],
       "emptySelect": [
         "その他の共通科目"
       ],
-      "bytes": 20604
+      "bytes": 20830
     },
     "medical-science/medical-science/2023": {
       "requirementId": "medical-science-22",
       "sha256": "99c6c350e95ed837db3fb80a5a870cecb660f7bab17bca30a5b358e010a8dc24",
       "page": "100",
+      "map": "2023/医療科学類_ug-curriculum-26.pdf",
       "commonMap": "2023/学群教養教育_ug-curriculum-1.pdf",
       "review": "needs_review",
       "issues": [
-        "全必修行、専門選択表、学類長指定科目、臨床実習前提の独立レビューが未完了",
-        "専用マップなし"
+        "全必修行、専門選択表、学類長指定科目、臨床実習前提の独立レビューが未完了"
       ],
       "conditions": "?/?/?/?",
       "totals": [
@@ -7313,7 +7289,7 @@
         "127"
       ],
       "categories": {
-        "compulsory": 2784,
+        "compulsory": 2802,
         "specialized": 48,
         "specializedFoundation": 60,
         "common": 244,
@@ -7354,15 +7330,15 @@
         4,
         4,
         4,
-        0,
+        2,
         4,
-        0,
         4,
-        0,
         4,
-        0,
         4,
-        0,
+        4,
+        4,
+        4,
+        4,
         4,
         4,
         4,
@@ -7393,53 +7369,47 @@
       "years": {
         "2023": {
           "examined": 15943,
-          "confirmed": 4596,
-          "links": 4596,
-          "ambiguous": 1999,
+          "confirmed": 4600,
+          "links": 4600,
+          "ambiguous": 1995,
           "conflict": 0,
           "excluded": 1164,
           "unrelated": 8184
         },
         "2024": {
           "examined": 14822,
-          "confirmed": 4430,
-          "links": 4430,
-          "ambiguous": 1951,
+          "confirmed": 4434,
+          "links": 4434,
+          "ambiguous": 1947,
           "conflict": 0,
           "excluded": 977,
           "unrelated": 7464
         },
         "2025": {
           "examined": 13888,
-          "confirmed": 4423,
-          "links": 4423,
-          "ambiguous": 1907,
+          "confirmed": 4428,
+          "links": 4428,
+          "ambiguous": 1902,
           "conflict": 0,
           "excluded": 725,
           "unrelated": 6833
         },
         "2026": {
           "examined": 13496,
-          "confirmed": 4345,
-          "links": 4345,
-          "ambiguous": 1881,
+          "confirmed": 4350,
+          "links": 4350,
+          "ambiguous": 1876,
           "conflict": 0,
           "excluded": 774,
           "unrelated": 6496
         }
       },
       "conflicts": {},
-      "missingRequired": [
-        "臨床実習",
-        "人体構造学",
-        "人体機能学",
-        "医科生化学",
-        "医科分子生物学"
-      ],
+      "missingRequired": [],
       "emptySelect": [
         "その他の共通科目"
       ],
-      "bytes": 80032
+      "bytes": 81232
     },
     "medical-science/medical-science/2024": {
       "requirementId": "medical-science-24",
@@ -7458,7 +7428,7 @@
         "127"
       ],
       "categories": {
-        "compulsory": 2075,
+        "compulsory": 2080,
         "specialized": 47,
         "specializedFoundation": 45,
         "common": 187,
@@ -7499,11 +7469,11 @@
         3,
         3,
         3,
-        0,
+        2,
         3,
         3,
         3,
-        0,
+        3,
         3,
         3,
         3,
@@ -7538,41 +7508,38 @@
       "years": {
         "2024": {
           "examined": 14822,
-          "confirmed": 4430,
-          "links": 4430,
-          "ambiguous": 1951,
+          "confirmed": 4431,
+          "links": 4431,
+          "ambiguous": 1950,
           "conflict": 0,
           "excluded": 977,
           "unrelated": 7464
         },
         "2025": {
           "examined": 13888,
-          "confirmed": 4427,
-          "links": 4427,
-          "ambiguous": 1903,
+          "confirmed": 4429,
+          "links": 4429,
+          "ambiguous": 1901,
           "conflict": 0,
           "excluded": 725,
           "unrelated": 6833
         },
         "2026": {
           "examined": 13496,
-          "confirmed": 4349,
-          "links": 4349,
-          "ambiguous": 1877,
+          "confirmed": 4351,
+          "links": 4351,
+          "ambiguous": 1875,
           "conflict": 0,
           "excluded": 774,
           "unrelated": 6496
         }
       },
       "conflicts": {},
-      "missingRequired": [
-        "臨床実習",
-        "人体機能学"
-      ],
+      "missingRequired": [],
       "emptySelect": [
         "その他の共通科目"
       ],
-      "bytes": 58977
+      "bytes": 59282
     },
     "medical-science/medical-science/2025": {
       "requirementId": "medical-science-25",
@@ -7591,7 +7558,7 @@
         "127"
       ],
       "categories": {
-        "compulsory": 1385,
+        "compulsory": 1393,
         "specialized": 34,
         "specializedFoundation": 30,
         "common": 127,
@@ -7625,18 +7592,18 @@
         2,
         2,
         2,
-        0,
-        0,
         2,
         2,
         2,
         2,
         2,
-        0,
         2,
         2,
         2,
-        0,
+        2,
+        2,
+        2,
+        2,
         2,
         2,
         2,
@@ -7671,34 +7638,29 @@
       "years": {
         "2025": {
           "examined": 13888,
-          "confirmed": 4420,
-          "links": 4420,
-          "ambiguous": 1910,
+          "confirmed": 4424,
+          "links": 4424,
+          "ambiguous": 1906,
           "conflict": 0,
           "excluded": 725,
           "unrelated": 6833
         },
         "2026": {
           "examined": 13496,
-          "confirmed": 4345,
-          "links": 4345,
-          "ambiguous": 1881,
+          "confirmed": 4349,
+          "links": 4349,
+          "ambiguous": 1877,
           "conflict": 0,
           "excluded": 774,
           "unrelated": 6496
         }
       },
       "conflicts": {},
-      "missingRequired": [
-        "検査機器学",
-        "検査情報管理学",
-        "臨床実習",
-        "人体機能学"
-      ],
+      "missingRequired": [],
       "emptySelect": [
         "その他の共通科目"
       ],
-      "bytes": 38015
+      "bytes": 38485
     },
     "medical-science/medical-science/2026": {
       "requirementId": "medical-science-26",
@@ -7717,7 +7679,7 @@
         "127"
       ],
       "categories": {
-        "compulsory": 695,
+        "compulsory": 696,
         "specialized": 17,
         "specializedFoundation": 15,
         "common": 67,
@@ -7762,7 +7724,7 @@
         1,
         1,
         1,
-        0,
+        1,
         1,
         1,
         1,
@@ -7797,32 +7759,30 @@
       "years": {
         "2026": {
           "examined": 13496,
-          "confirmed": 4344,
-          "links": 4344,
-          "ambiguous": 1882,
+          "confirmed": 4345,
+          "links": 4345,
+          "ambiguous": 1881,
           "conflict": 0,
           "excluded": 774,
           "unrelated": 6496
         }
       },
       "conflicts": {},
-      "missingRequired": [
-        "人体機能学"
-      ],
+      "missingRequired": [],
       "emptySelect": [
         "その他の共通科目"
       ],
-      "bytes": 19096
+      "bytes": 19163
     },
     "medical-science/international-medical-science/2023": {
       "requirementId": "international-medical-science-22",
       "sha256": "1c6a6f8b358877db5f8f94186a7889b85fc61b2c462563947f5e21db6d6be03a",
       "page": "101",
+      "map": "2023/医療科学類_ug-curriculum-26.pdf",
       "commonMap": "2023/学群教養教育_ug-curriculum-1.pdf",
       "review": "needs_review",
       "issues": [
-        "主専攻必修名、専門・専門基礎選択群、国際研修名称、臨床実習前提の独立レビューが未完了",
-        "専用マップなし"
+        "主専攻必修名、専門・専門基礎選択群、国際研修名称、臨床実習前提の独立レビューが未完了"
       ],
       "conditions": "?/?/?/?",
       "totals": [
@@ -8140,11 +8100,11 @@
       "requirementId": "physical-education-22",
       "sha256": "5c7e78fbcc08489d5badef8e8add0024cdc3b2637ea212f129b91875e3565600",
       "page": "109",
+      "map": "2023/体育専門学群_ug-curriculum-27.pdf",
       "commonMap": "2023/学群教養教育_ug-curriculum-1.pdf",
       "review": "needs_review",
       "issues": [
         "科目群下限、関連欄の内訳、成績CSV名称の独立レビューが未完了",
-        "専用マップなし",
         "否定条件の対象範囲未確認"
       ],
       "conditions": "28-43/31-39/1-10/12-25",
@@ -8154,7 +8114,7 @@
         "124"
       ],
       "categories": {
-        "compulsory": 859,
+        "compulsory": 879,
         "specialized": 665,
         "specializedFoundation": 370,
         "common": 2949,
@@ -8163,17 +8123,17 @@
       "required": [
         71,
         4,
-        0,
-        0,
+        4,
+        8,
         3,
         3,
         3,
         48,
-        0,
+        4,
         4,
         0,
         3,
-        0,
+        4,
         40,
         40,
         0,
@@ -8190,36 +8150,36 @@
       "years": {
         "2023": {
           "examined": 15943,
-          "confirmed": 4820,
-          "links": 4820,
-          "ambiguous": 1767,
+          "confirmed": 4825,
+          "links": 4825,
+          "ambiguous": 1762,
           "conflict": 0,
           "excluded": 1164,
           "unrelated": 8192
         },
         "2024": {
           "examined": 14822,
-          "confirmed": 4666,
-          "links": 4666,
-          "ambiguous": 1710,
+          "confirmed": 4671,
+          "links": 4671,
+          "ambiguous": 1705,
           "conflict": 0,
           "excluded": 977,
           "unrelated": 7469
         },
         "2025": {
           "examined": 13888,
-          "confirmed": 4642,
-          "links": 4642,
-          "ambiguous": 1683,
+          "confirmed": 4647,
+          "links": 4647,
+          "ambiguous": 1678,
           "conflict": 0,
           "excluded": 725,
           "unrelated": 6838
         },
         "2026": {
           "examined": 13496,
-          "confirmed": 4571,
-          "links": 4577,
-          "ambiguous": 1651,
+          "confirmed": 4576,
+          "links": 4582,
+          "ambiguous": 1646,
           "conflict": 0,
           "excluded": 774,
           "unrelated": 6500
@@ -8227,15 +8187,11 @@
       },
       "conflicts": {},
       "missingRequired": [
-        "保健体育科(体力づくり運動)指導法",
-        "種目別コーチング演習I～II::3//['種目別コーチング演習I', '種目別コーチング演習II']",
-        "体育専門基礎共通演習::1",
         "体育専門英語基礎演習::1",
-        "テーピング・マッサージ",
         "外国語::4"
       ],
       "emptySelect": [],
-      "bytes": 72016
+      "bytes": 73676
     },
     "physical-education/physical-education/2024": {
       "requirementId": "physical-education-22",
@@ -8255,7 +8211,7 @@
         "124"
       ],
       "categories": {
-        "compulsory": 647,
+        "compulsory": 662,
         "specialized": 495,
         "specializedFoundation": 277,
         "common": 2191,
@@ -8264,17 +8220,17 @@
       "required": [
         54,
         3,
-        0,
-        0,
+        3,
+        6,
         2,
         2,
         2,
         36,
-        0,
+        3,
         3,
         0,
         2,
-        0,
+        3,
         30,
         30,
         0,
@@ -8291,27 +8247,27 @@
       "years": {
         "2024": {
           "examined": 14822,
-          "confirmed": 4662,
-          "links": 4662,
-          "ambiguous": 1714,
+          "confirmed": 4667,
+          "links": 4667,
+          "ambiguous": 1709,
           "conflict": 0,
           "excluded": 977,
           "unrelated": 7469
         },
         "2025": {
           "examined": 13888,
-          "confirmed": 4641,
-          "links": 4641,
-          "ambiguous": 1684,
+          "confirmed": 4646,
+          "links": 4646,
+          "ambiguous": 1679,
           "conflict": 0,
           "excluded": 725,
           "unrelated": 6838
         },
         "2026": {
           "examined": 13496,
-          "confirmed": 4571,
-          "links": 4577,
-          "ambiguous": 1651,
+          "confirmed": 4576,
+          "links": 4582,
+          "ambiguous": 1646,
           "conflict": 0,
           "excluded": 774,
           "unrelated": 6500
@@ -8319,15 +8275,11 @@
       },
       "conflicts": {},
       "missingRequired": [
-        "保健体育科(体力づくり運動)指導法",
-        "種目別コーチング演習I～II::3//['種目別コーチング演習I', '種目別コーチング演習II']",
-        "体育専門基礎共通演習::1",
         "体育専門英語基礎演習::1",
-        "テーピング・マッサージ",
         "外国語::4"
       ],
       "emptySelect": [],
-      "bytes": 52438
+      "bytes": 53683
     },
     "physical-education/physical-education/2025": {
       "requirementId": "physical-education-22",
@@ -8347,7 +8299,7 @@
         "124"
       ],
       "categories": {
-        "compulsory": 431,
+        "compulsory": 441,
         "specialized": 325,
         "specializedFoundation": 184,
         "common": 1456,
@@ -8356,17 +8308,17 @@
       "required": [
         36,
         2,
-        0,
-        0,
+        2,
+        4,
         1,
         1,
         1,
         24,
-        0,
+        2,
         2,
         0,
         1,
-        0,
+        2,
         20,
         20,
         0,
@@ -8383,18 +8335,18 @@
       "years": {
         "2025": {
           "examined": 13888,
-          "confirmed": 4637,
-          "links": 4637,
-          "ambiguous": 1688,
+          "confirmed": 4642,
+          "links": 4642,
+          "ambiguous": 1683,
           "conflict": 0,
           "excluded": 725,
           "unrelated": 6838
         },
         "2026": {
           "examined": 13496,
-          "confirmed": 4568,
-          "links": 4574,
-          "ambiguous": 1654,
+          "confirmed": 4573,
+          "links": 4579,
+          "ambiguous": 1649,
           "conflict": 0,
           "excluded": 774,
           "unrelated": 6500
@@ -8402,15 +8354,11 @@
       },
       "conflicts": {},
       "missingRequired": [
-        "保健体育科(体力づくり運動)指導法",
-        "種目別コーチング演習I～II::3//['種目別コーチング演習I', '種目別コーチング演習II']",
-        "体育専門基礎共通演習::1",
         "体育専門英語基礎演習::1",
-        "テーピング・マッサージ",
         "外国語::4"
       ],
       "emptySelect": [],
-      "bytes": 33814
+      "bytes": 34656
     },
     "physical-education/physical-education/2026": {
       "requirementId": "physical-education-26",
@@ -8430,7 +8378,7 @@
         "124"
       ],
       "categories": {
-        "compulsory": 213,
+        "compulsory": 219,
         "specialized": 157,
         "specializedFoundation": 92,
         "common": 729,
@@ -8439,16 +8387,16 @@
       "required": [
         18,
         1,
-        0,
-        0,
         1,
-        0,
+        2,
+        1,
+        1,
         12,
-        0,
+        1,
         1,
         0,
         0,
-        0,
+        1,
         10,
         10,
         0,
@@ -8465,9 +8413,9 @@
       "years": {
         "2026": {
           "examined": 13496,
-          "confirmed": 4563,
-          "links": 4563,
-          "ambiguous": 1659,
+          "confirmed": 4569,
+          "links": 4569,
+          "ambiguous": 1653,
           "conflict": 0,
           "excluded": 774,
           "unrelated": 6500
@@ -8475,27 +8423,22 @@
       },
       "conflicts": {},
       "missingRequired": [
-        "保健体育科(体力づくり運動)指導法",
-        "種目別コーチング演習I～II::3//['種目別コーチング演習I', '種目別コーチング演習II']",
-        "スポーツキャリア形成B",
-        "体育専門基礎共通演習::1",
         "体育専門英語基礎演習::1",
         "体育実技H群::2",
-        "テーピング・マッサージ",
         "外国語::4"
       ],
       "emptySelect": [],
-      "bytes": 16744
+      "bytes": 17229
     },
     "art/art-studies/2023": {
       "requirementId": "art-studies-22",
       "sha256": "57fefa1b517b550b0f26408dce5dca27bf1e36d5b922b318b013d06f52aebd49",
       "page": "113",
+      "map": "2023/芸術専門学群_ug-curriculum-28.pdf",
       "commonMap": "2023/学群教養教育_ug-curriculum-1.pdf",
       "review": "unsupported",
       "issues": [
         "Japan-Expert共通指定の年度別適用、言語選択・必修超過配分・領域組合せの詳細実装・他学群読み替え・独立レビューが未完了",
-        "専用マップなし",
         "否定条件の対象範囲未確認"
       ],
       "conditions": "?/?/?/6-24",
@@ -8837,11 +8780,11 @@
       "requirementId": "japanese-art-22",
       "sha256": "6775ba903e0d2620d58d628f24951d82c709a77b0a7e1956186e7b3c55d68e13",
       "page": "114",
+      "map": "2023/芸術専門学群_ug-curriculum-28.pdf",
       "commonMap": "2023/学群教養教育_ug-curriculum-1.pdf",
       "review": "unsupported",
       "issues": [
         "Japan-Expert共通指定の年度別適用、言語選択・必修超過配分・領域組合せの詳細実装・他学群読み替え・独立レビューが未完了",
-        "専用マップなし",
         "否定条件の対象範囲未確認"
       ],
       "conditions": "?/?/?/6-24",
@@ -9211,11 +9154,11 @@
       "requirementId": "mast-23",
       "sha256": "6d2ea1d9bb2eefdff69704224d066d212c6954a226dd0e3d966093174a4534d1",
       "page": "86",
+      "map": "2023/情報メディア創成学類_ug-curriculum-22.pdf",
       "commonMap": "2023/学群教養教育_ug-curriculum-1.pdf",
       "review": "unsupported",
       "issues": [
         "同一授業・個別認定、移行者の読み替え・同名必修・超過振替、語学・教職の範囲、卒研履修開始時の前提、独立レビューが未完了",
-        "専用マップなし",
         "否定条件の対象範囲未確認"
       ],
       "conditions": "20-35/32-47/1-10/6-15",
@@ -9579,11 +9522,11 @@
       "requirementId": "coins-ss-23",
       "sha256": "b6a551121ed9cc29fcf34e532e0dd8a058b0e476e3569e85749d73cb9ecdd96d",
       "page": "83",
+      "map": "2023/情報科学類_ug-curriculum-21.pdf",
       "commonMap": "2023/学群教養教育_ug-curriculum-1.pdf",
       "review": "unsupported",
       "issues": [
-        "学類長の重複認定・単位互換、履修開始時の前提、語学・移行者読み替え・同名必修・超過配分・独立レビューが未完了。SS正規化と実行時の全条件比較はHR-019で継続",
-        "専用マップなし"
+        "学類長の重複認定・単位互換、履修開始時の前提、語学・移行者読み替え・同名必修・超過配分・独立レビューが未完了。SS正規化と実行時の全条件比較はHR-019で継続"
       ],
       "conditions": "?/?/1-5/6-10",
       "totals": [
@@ -9937,11 +9880,11 @@
       "requirementId": "coins-is-23",
       "sha256": "c7df66268a4fbe12f7b8dfde015072af939d89beeb75bf76b3ba0d236d1f3772",
       "page": "84",
+      "map": "2023/情報科学類_ug-curriculum-21.pdf",
       "commonMap": "2023/学群教養教育_ug-curriculum-1.pdf",
       "review": "unsupported",
       "issues": [
-        "学類長の重複認定・単位互換、履修開始時の前提、語学・移行者読み替え・同名必修・超過配分・独立レビューが未完了。SS正規化と実行時の全条件比較はHR-019で継続",
-        "専用マップなし"
+        "学類長の重複認定・単位互換、履修開始時の前提、語学・移行者読み替え・同名必修・超過配分・独立レビューが未完了。SS正規化と実行時の全条件比較はHR-019で継続"
       ],
       "conditions": "?/?/1-5/6-10",
       "totals": [
@@ -10295,11 +10238,11 @@
       "requirementId": "coins-im-23",
       "sha256": "a5404f4528b8799a7cc615232f7263ea070640c16ed3f0c4a06a7c18e1251f1b",
       "page": "85",
+      "map": "2023/情報科学類_ug-curriculum-21.pdf",
       "commonMap": "2023/学群教養教育_ug-curriculum-1.pdf",
       "review": "unsupported",
       "issues": [
-        "学類長の重複認定・単位互換、履修開始時の前提、語学・移行者読み替え・同名必修・超過配分・独立レビューが未完了。SS正規化と実行時の全条件比較はHR-019で継続",
-        "専用マップなし"
+        "学類長の重複認定・単位互換、履修開始時の前提、語学・移行者読み替え・同名必修・超過配分・独立レビューが未完了。SS正規化と実行時の全条件比較はHR-019で継続"
       ],
       "conditions": "?/?/1-5/6-10",
       "totals": [
@@ -10653,11 +10596,11 @@
       "requirementId": "esys-ies-23",
       "sha256": "9e32b2d8421bed12d6567d4917d9ffb0829e2719fb40282ab4fe0f4324177982",
       "page": "69",
+      "map": "2023/工学システム学類_ug-curriculum-18.pdf",
       "commonMap": "2023/学群教養教育_ug-curriculum-1.pdf",
       "review": "unsupported",
       "issues": [
         "FJの学類長指定一覧、新旧必修番号・同一授業・単位互換、語学・超過振替・移行前取得に限る読み替え、卒研履修開始時の前提と独立レビューが未完了",
-        "専用マップなし",
         "否定条件の対象範囲未確認"
       ],
       "conditions": "40-49/?/1-10/6-15",
@@ -10667,7 +10610,7 @@
         "125"
       ],
       "categories": {
-        "compulsory": 2809,
+        "compulsory": 2813,
         "specialized": 1403,
         "specializedFoundation": 0,
         "common": 1962,
@@ -10683,7 +10626,7 @@
         10,
         4,
         8,
-        8,
+        12,
         8,
         8,
         8,
@@ -10736,36 +10679,36 @@
       "years": {
         "2023": {
           "examined": 15943,
-          "confirmed": 5030,
-          "links": 5030,
-          "ambiguous": 1471,
+          "confirmed": 5031,
+          "links": 5031,
+          "ambiguous": 1470,
           "conflict": 0,
           "excluded": 1164,
           "unrelated": 8278
         },
         "2024": {
           "examined": 14822,
-          "confirmed": 4854,
-          "links": 4854,
-          "ambiguous": 1449,
+          "confirmed": 4855,
+          "links": 4855,
+          "ambiguous": 1448,
           "conflict": 0,
           "excluded": 977,
           "unrelated": 7542
         },
         "2025": {
           "examined": 13888,
-          "confirmed": 4835,
-          "links": 4835,
-          "ambiguous": 1419,
+          "confirmed": 4836,
+          "links": 4836,
+          "ambiguous": 1418,
           "conflict": 0,
           "excluded": 725,
           "unrelated": 6909
         },
         "2026": {
           "examined": 13496,
-          "confirmed": 4777,
-          "links": 4777,
-          "ambiguous": 1381,
+          "confirmed": 4778,
+          "links": 4778,
+          "ambiguous": 1380,
           "conflict": 0,
           "excluded": 774,
           "unrelated": 6564
@@ -10774,7 +10717,7 @@
       "conflicts": {},
       "missingRequired": [],
       "emptySelect": [],
-      "bytes": 80556
+      "bytes": 80640
     },
     "esys/esys-ies/2024": {
       "requirementId": "esys-ies-24",
@@ -11116,11 +11059,11 @@
       "requirementId": "esys-eme-23",
       "sha256": "1c2f86f90a6f517de1a6eb17801ddcc921498318a6eee3e84a8a50c762c77490",
       "page": "70",
+      "map": "2023/工学システム学類_ug-curriculum-18.pdf",
       "commonMap": "2023/学群教養教育_ug-curriculum-1.pdf",
       "review": "unsupported",
       "issues": [
         "FJの学類長指定一覧、建築士表と固定DBの未確認名称・旧番号・同一授業・認定・語学・移行前取得・超過振替・履修開始時点・独立レビューが未完了。建築士対応FH/YA/YBの33番号は年度別公式表で照合し算入済み。",
-        "専用マップなし",
         "否定条件の対象範囲未確認"
       ],
       "conditions": "40-49/?/1-10/6-15",
@@ -11130,7 +11073,7 @@
         "125"
       ],
       "categories": {
-        "compulsory": 2809,
+        "compulsory": 2815,
         "specialized": 1535,
         "specializedFoundation": 0,
         "common": 1962,
@@ -11141,11 +11084,11 @@
         4,
         4,
         4,
-        10,
-        10,
+        11,
+        11,
         4,
         8,
-        8,
+        12,
         8,
         4,
         8,
@@ -11199,36 +11142,36 @@
       "years": {
         "2023": {
           "examined": 15943,
-          "confirmed": 4518,
-          "links": 4518,
-          "ambiguous": 1983,
+          "confirmed": 4521,
+          "links": 4521,
+          "ambiguous": 1980,
           "conflict": 0,
           "excluded": 1164,
           "unrelated": 8278
         },
         "2024": {
           "examined": 14822,
-          "confirmed": 4353,
-          "links": 4353,
-          "ambiguous": 1950,
+          "confirmed": 4354,
+          "links": 4354,
+          "ambiguous": 1949,
           "conflict": 0,
           "excluded": 977,
           "unrelated": 7542
         },
         "2025": {
           "examined": 13888,
-          "confirmed": 4338,
-          "links": 4338,
-          "ambiguous": 1916,
+          "confirmed": 4339,
+          "links": 4339,
+          "ambiguous": 1915,
           "conflict": 0,
           "excluded": 725,
           "unrelated": 6909
         },
         "2026": {
           "examined": 13496,
-          "confirmed": 4284,
-          "links": 4284,
-          "ambiguous": 1874,
+          "confirmed": 4285,
+          "links": 4285,
+          "ambiguous": 1873,
           "conflict": 0,
           "excluded": 774,
           "unrelated": 6564
@@ -11237,7 +11180,7 @@
       "conflicts": {},
       "missingRequired": [],
       "emptySelect": [],
-      "bytes": 78136
+      "bytes": 78208
     },
     "esys/esys-eme/2024": {
       "requirementId": "esys-eme-24",
@@ -11576,12 +11519,12 @@
       "requirementId": "math-23",
       "sha256": "ddb9ceef960b22b8a9d017570a03760cd85cd36e8c1bff022523eb573a94f241",
       "page": "62",
+      "map": "2023/数学類_ug-curriculum-14.pdf",
       "commonMap": "2023/学群教養教育_ug-curriculum-1.pdf",
       "review": "unsupported",
       "issues": [
         "旧名称と数字科目の各組1単位上限、移行者の微積分1/2/3・線形代数1/2/3の認定条件を完全には表現できない",
         "数学の教科指導法の正式な番号対応、学類長・他大学認定、第一外国語・超過振替、総合学域群所属時の取得条件、卒研履修開始時の前提、独立レビューが未完了",
-        "専用マップなし",
         "否定条件の対象範囲未確認"
       ],
       "conditions": "46-70/15-47/1-17/6-16",
@@ -11591,16 +11534,16 @@
         "124"
       ],
       "categories": {
-        "compulsory": 1494,
-        "specialized": 207,
+        "compulsory": 1510,
+        "specialized": 195,
         "specializedFoundation": 1172,
         "common": 2124,
         "related": 13007
       },
       "required": [
         4,
-        0,
-        0,
+        4,
+        12,
         0,
         0,
         8,
@@ -11612,7 +11555,7 @@
         525
       ],
       "select": [
-        207,
+        195,
         1172,
         2124,
         13007
@@ -11620,36 +11563,36 @@
       "years": {
         "2023": {
           "examined": 15943,
-          "confirmed": 4661,
-          "links": 4661,
-          "ambiguous": 1908,
+          "confirmed": 4662,
+          "links": 4662,
+          "ambiguous": 1907,
           "conflict": 0,
           "excluded": 1164,
           "unrelated": 8210
         },
         "2024": {
           "examined": 14822,
-          "confirmed": 4493,
-          "links": 4493,
-          "ambiguous": 1865,
+          "confirmed": 4494,
+          "links": 4494,
+          "ambiguous": 1864,
           "conflict": 0,
           "excluded": 977,
           "unrelated": 7487
         },
         "2025": {
           "examined": 13888,
-          "confirmed": 4466,
-          "links": 4466,
-          "ambiguous": 1841,
+          "confirmed": 4467,
+          "links": 4467,
+          "ambiguous": 1840,
           "conflict": 0,
           "excluded": 725,
           "unrelated": 6856
         },
         "2026": {
           "examined": 13496,
-          "confirmed": 4384,
-          "links": 4384,
-          "ambiguous": 1814,
+          "confirmed": 4385,
+          "links": 4385,
+          "ambiguous": 1813,
           "conflict": 0,
           "excluded": 774,
           "unrelated": 6524
@@ -11657,14 +11600,12 @@
       },
       "conflicts": {},
       "missingRequired": [
-        "数学卒業予備研究::3",
-        "数学外書輪講II::2",
         "微積分系::2//[\"微積分1\",\"微積分2\",\"微分積分A\",\"微積分I\",\"微積分II\",\"微積分Ⅰ\",\"微積分Ⅱ\"]",
         "線形代数系::2//[\"線形代数1\",\"線形代数2\",\"線形代数A\",\"線形代数I\",\"線形代数II\",\"線形代数Ⅰ\",\"線形代数Ⅱ\"]",
         "必修英語::4"
       ],
       "emptySelect": [],
-      "bytes": 67574
+      "bytes": 68170
     },
     "math/math/2024": {
       "requirementId": "math-24",
@@ -11839,7 +11780,7 @@
         "124"
       ],
       "categories": {
-        "compulsory": 372,
+        "compulsory": 373,
         "specialized": 48,
         "specializedFoundation": 298,
         "common": 527,
@@ -11847,7 +11788,7 @@
       },
       "required": [
         1,
-        0,
+        1,
         3,
         0,
         0,
@@ -11868,9 +11809,9 @@
       "years": {
         "2026": {
           "examined": 13496,
-          "confirmed": 4389,
-          "links": 4389,
-          "ambiguous": 1809,
+          "confirmed": 4390,
+          "links": 4390,
+          "ambiguous": 1808,
           "conflict": 0,
           "excluded": 774,
           "unrelated": 6524
@@ -11878,23 +11819,22 @@
       },
       "conflicts": {},
       "missingRequired": [
-        "数学卒業予備研究::3",
         "微積分系::2//[\"微積分1\",\"微積分2\",\"微分積分A\"]",
         "線形代数系::2//[\"線形代数1\",\"線形代数2\",\"線形代数A\"]",
         "必修英語::4"
       ],
       "emptySelect": [],
-      "bytes": 15809
+      "bytes": 15884
     },
     "biology/biology/2023": {
       "requirementId": "biology-22",
       "sha256": "b614327c031ac367b2439308687b47ded4a26a138b8b07de4e4bf54d550117a5",
       "page": "43",
+      "map": "2023/生物学類_ug-curriculum-11.pdf",
       "commonMap": "2023/学群教養教育_ug-curriculum-1.pdf",
       "review": "unsupported",
       "issues": [
         "実験・実習の固定分類表の独立承認、旧コース指定・他学類専門指定、関連小区分・横断上限・言語属性の対応が未完了",
-        "専用マップなし",
         "細則の列分離不可",
         "否定条件の対象範囲未確認"
       ],
@@ -12237,11 +12177,11 @@
       "requirementId": "bioresources-24",
       "sha256": "bd43aab96347c5c293b0e75b7459525bd6f949160fbfd483d9999bc7769705ea",
       "page": "44",
+      "map": "2023/生物資源学類_ug-curriculum-12.pdf",
       "commonMap": "2023/学群教養教育_ug-curriculum-1.pdf",
       "review": "unsupported",
       "issues": [
         "所属コース・授業形態・基幹対応表の独立承認、基幹上限と配分、旧CSVの読み替え、教職上限・言語・学類長指定・組合せ制限が未完了",
-        "専用マップなし",
         "否定条件の対象範囲未確認"
       ],
       "conditions": "53-62/18-25/1-9/10-26",
@@ -12555,11 +12495,11 @@
       "requirementId": "bioresources-interdisciplinary-24",
       "sha256": "82ce12a4c95e46757b040309333d4b009f30d2cb495c83d224164fe6054a05c0",
       "page": "49",
+      "map": "2023/生物資源学類_ug-curriculum-12.pdf",
       "commonMap": "2023/学群教養教育_ug-curriculum-1.pdf",
       "review": "unsupported",
       "issues": [
         "所属コース・授業形態・基幹対応表の独立承認、基幹上限と配分、旧CSVの読み替え、教職上限・言語・学類長指定・組合せ制限が未完了",
-        "専用マップなし",
         "否定条件の対象範囲未確認"
       ],
       "conditions": "45-59/15-28/1-9/13-21",
@@ -12879,11 +12819,11 @@
       "requirementId": "earth-environment-23",
       "sha256": "12085df3fc4a84a83af4cfe9dfad162d4cb8dc75f1efcbdb92accbea43827b35",
       "page": "46",
+      "map": "2023/地球学類_ug-curriculum-13.pdf",
       "commonMap": "2023/学群教養教育_ug-curriculum-1.pdf",
       "review": "unsupported",
       "issues": [
         "学類長特認・特別指定一覧、履修前提・同時履修、言語特例・超過配分・読み替え、独立レビューが未完了",
-        "専用マップなし",
         "細則の列分離不可",
         "否定条件の対象範囲未確認"
       ],
@@ -13198,11 +13138,11 @@
       "requirementId": "earth-evolution-23",
       "sha256": "81af8b1efe9a43b789a80d8b5bcd22923734fd96129e179d1e13c4a9fcb8ce20",
       "page": "47",
+      "map": "2023/地球学類_ug-curriculum-13.pdf",
       "commonMap": "2023/学群教養教育_ug-curriculum-1.pdf",
       "review": "unsupported",
       "issues": [
         "学類長特認・特別指定一覧、履修前提・同時履修、言語特例・超過配分・読み替え、独立レビューが未完了",
-        "専用マップなし",
         "細則の列分離不可",
         "否定条件の対象範囲未確認"
       ],
@@ -13517,11 +13457,11 @@
       "requirementId": "earth-interdisciplinary-23",
       "sha256": "7e1b36c61de280c4758ac455fc4313d59d7cd9c7a1efe65e5c5cce2e2490897d",
       "page": "50",
+      "map": "2023/地球学類_ug-curriculum-13.pdf",
       "commonMap": "2023/学群教養教育_ug-curriculum-1.pdf",
       "review": "unsupported",
       "issues": [
         "学類長特認・特別指定一覧、履修前提・同時履修、言語特例・超過配分・読み替え、独立レビューが未完了。論文作成等の固定DB番号と2023選択・自由の詳細配分も未確認",
-        "専用マップなし",
         "否定条件の対象範囲未確認"
       ],
       "conditions": "?/?/1-15/6-14",
@@ -13531,7 +13471,7 @@
         "124"
       ],
       "categories": {
-        "compulsory": 1542,
+        "compulsory": 1550,
         "specialized": 1516,
         "specializedFoundation": 152,
         "common": 1934,
@@ -13542,7 +13482,7 @@
         8,
         8,
         16,
-        0,
+        8,
         4,
         4,
         4,
@@ -13565,36 +13505,36 @@
       "years": {
         "2023": {
           "examined": 15943,
-          "confirmed": 4581,
-          "links": 4581,
-          "ambiguous": 2006,
+          "confirmed": 4583,
+          "links": 4583,
+          "ambiguous": 2004,
           "conflict": 0,
           "excluded": 1164,
           "unrelated": 8192
         },
         "2024": {
           "examined": 14822,
-          "confirmed": 4436,
-          "links": 4436,
-          "ambiguous": 1940,
+          "confirmed": 4438,
+          "links": 4438,
+          "ambiguous": 1938,
           "conflict": 0,
           "excluded": 977,
           "unrelated": 7469
         },
         "2025": {
           "examined": 13888,
-          "confirmed": 4421,
-          "links": 4421,
-          "ambiguous": 1904,
+          "confirmed": 4423,
+          "links": 4423,
+          "ambiguous": 1902,
           "conflict": 0,
           "excluded": 725,
           "unrelated": 6838
         },
         "2026": {
           "examined": 13496,
-          "confirmed": 4350,
-          "links": 4350,
-          "ambiguous": 1872,
+          "confirmed": 4352,
+          "links": 4352,
+          "ambiguous": 1870,
           "conflict": 0,
           "excluded": 774,
           "unrelated": 6500
@@ -13602,14 +13542,13 @@
       },
       "conflicts": {},
       "missingRequired": [
-        "論文作成",
         "地球学ファーストイヤーセミナーI//['地球学ファーストイヤーセミナーⅠ']",
         "地球学ファーストイヤーセミナーII//['地球学ファーストイヤーセミナーⅡ']",
         "外国語::4",
         "芸術::1"
       ],
       "emptySelect": [],
-      "bytes": 68711
+      "bytes": 68915
     },
     "earth/earth-interdisciplinary/2024": {
       "requirementId": "earth-interdisciplinary-24",
@@ -13629,7 +13568,7 @@
         "124"
       ],
       "categories": {
-        "compulsory": 1144,
+        "compulsory": 1150,
         "specialized": 1086,
         "specializedFoundation": 94,
         "common": 1444,
@@ -13640,7 +13579,7 @@
         6,
         6,
         12,
-        0,
+        6,
         3,
         3,
         3,
@@ -13662,27 +13601,27 @@
       "years": {
         "2024": {
           "examined": 14822,
-          "confirmed": 4414,
-          "links": 4414,
-          "ambiguous": 1962,
+          "confirmed": 4416,
+          "links": 4416,
+          "ambiguous": 1960,
           "conflict": 0,
           "excluded": 977,
           "unrelated": 7469
         },
         "2025": {
           "examined": 13888,
-          "confirmed": 4397,
-          "links": 4397,
-          "ambiguous": 1928,
+          "confirmed": 4399,
+          "links": 4399,
+          "ambiguous": 1926,
           "conflict": 0,
           "excluded": 725,
           "unrelated": 6838
         },
         "2026": {
           "examined": 13496,
-          "confirmed": 4331,
-          "links": 4331,
-          "ambiguous": 1891,
+          "confirmed": 4333,
+          "links": 4333,
+          "ambiguous": 1889,
           "conflict": 0,
           "excluded": 774,
           "unrelated": 6500
@@ -13690,12 +13629,11 @@
       },
       "conflicts": {},
       "missingRequired": [
-        "論文作成",
         "外国語::4",
         "芸術::1"
       ],
       "emptySelect": [],
-      "bytes": 49109
+      "bytes": 49286
     },
     "earth/earth-interdisciplinary/2025": {
       "requirementId": "earth-interdisciplinary-24",
@@ -13715,7 +13653,7 @@
         "124"
       ],
       "categories": {
-        "compulsory": 763,
+        "compulsory": 767,
         "specialized": 715,
         "specializedFoundation": 62,
         "common": 957,
@@ -13726,7 +13664,7 @@
         4,
         4,
         8,
-        0,
+        4,
         2,
         2,
         2,
@@ -13748,18 +13686,18 @@
       "years": {
         "2025": {
           "examined": 13888,
-          "confirmed": 4392,
-          "links": 4392,
-          "ambiguous": 1933,
+          "confirmed": 4394,
+          "links": 4394,
+          "ambiguous": 1931,
           "conflict": 0,
           "excluded": 725,
           "unrelated": 6838
         },
         "2026": {
           "examined": 13496,
-          "confirmed": 4329,
-          "links": 4329,
-          "ambiguous": 1893,
+          "confirmed": 4331,
+          "links": 4331,
+          "ambiguous": 1891,
           "conflict": 0,
           "excluded": 774,
           "unrelated": 6500
@@ -13767,12 +13705,11 @@
       },
       "conflicts": {},
       "missingRequired": [
-        "論文作成",
         "外国語::4",
         "芸術::1"
       ],
       "emptySelect": [],
-      "bytes": 31709
+      "bytes": 31835
     },
     "earth/earth-interdisciplinary/2026": {
       "requirementId": "earth-interdisciplinary-26",
@@ -13792,7 +13729,7 @@
         "124"
       ],
       "categories": {
-        "compulsory": 381,
+        "compulsory": 383,
         "specialized": 351,
         "specializedFoundation": 31,
         "common": 480,
@@ -13803,7 +13740,7 @@
         2,
         2,
         4,
-        0,
+        2,
         1,
         1,
         1,
@@ -13825,9 +13762,9 @@
       "years": {
         "2026": {
           "examined": 13496,
-          "confirmed": 4321,
-          "links": 4321,
-          "ambiguous": 1901,
+          "confirmed": 4323,
+          "links": 4323,
+          "ambiguous": 1899,
           "conflict": 0,
           "excluded": 774,
           "unrelated": 6500
@@ -13835,22 +13772,21 @@
       },
       "conflicts": {},
       "missingRequired": [
-        "論文作成",
         "外国語::4",
         "芸術::1"
       ],
       "emptySelect": [],
-      "bytes": 15862
+      "bytes": 15925
     },
     "physics/physics/2023": {
       "requirementId": "physics-23",
       "sha256": "2aae8d1fc3fa8e171766c19473253782e702570884f3df6e7e432a91c9d8d355",
       "page": "63",
+      "map": "2023/物理学類_ug-curriculum-15.pdf",
       "commonMap": "2023/学群教養教育_ug-curriculum-1.pdf",
       "review": "unsupported",
       "issues": [
         "欄間の厳密な科目配分・指導法の正式対応、学類長認定・特認・移行者・語学・旧番号・超過配分・履修開始時点・独立レビューが未完了",
-        "専用マップなし",
         "否定条件の対象範囲未確認"
       ],
       "conditions": "35-59/25-49/1-24/6-24",
@@ -13860,7 +13796,7 @@
         "124"
       ],
       "categories": {
-        "compulsory": 2596,
+        "compulsory": 2600,
         "specialized": 166,
         "specializedFoundation": 1528,
         "common": 2108,
@@ -13871,7 +13807,7 @@
         4,
         4,
         4,
-        0,
+        4,
         4,
         4,
         941,
@@ -13889,47 +13825,45 @@
       "years": {
         "2023": {
           "examined": 15943,
-          "confirmed": 4986,
-          "links": 4986,
-          "ambiguous": 1578,
+          "confirmed": 4987,
+          "links": 4987,
+          "ambiguous": 1577,
           "conflict": 0,
           "excluded": 1164,
           "unrelated": 8215
         },
         "2024": {
           "examined": 14822,
-          "confirmed": 4815,
-          "links": 4815,
-          "ambiguous": 1530,
+          "confirmed": 4816,
+          "links": 4816,
+          "ambiguous": 1529,
           "conflict": 0,
           "excluded": 977,
           "unrelated": 7500
         },
         "2025": {
           "examined": 13888,
-          "confirmed": 4800,
-          "links": 4800,
-          "ambiguous": 1496,
+          "confirmed": 4801,
+          "links": 4801,
+          "ambiguous": 1495,
           "conflict": 0,
           "excluded": 725,
           "unrelated": 6867
         },
         "2026": {
           "examined": 13496,
-          "confirmed": 4721,
-          "links": 4721,
-          "ambiguous": 1466,
+          "confirmed": 4722,
+          "links": 4722,
+          "ambiguous": 1465,
           "conflict": 0,
           "excluded": 774,
           "unrelated": 6535
         }
       },
       "conflicts": {},
-      "missingRequired": [
-        "物理解析力学::2"
-      ],
+      "missingRequired": [],
       "emptySelect": [],
-      "bytes": 72699
+      "bytes": 72927
     },
     "physics/physics/2024": {
       "requirementId": "physics-24",
@@ -14142,11 +14076,11 @@
       "requirementId": "chem-23",
       "sha256": "7fe0851ea9f536bf38d7d698f9115a7befe961bc32f39efaaaee6c0a1ed96064",
       "page": "64",
+      "map": "2023/化学類_ug-curriculum-16.pdf",
       "commonMap": "2023/学群教養教育_ug-curriculum-1.pdf",
       "review": "unsupported",
       "issues": [
         "欄間配分・組合せ・旧実験読み替え・専門導入／指導法の正式一覧・高年次学士・認定・語学・履修開始時点・独立レビューが未完了",
-        "専用マップなし",
         "否定条件の対象範囲未確認"
       ],
       "conditions": "42-52/17-30/1-2/9-11",
@@ -14156,9 +14090,9 @@
         "124"
       ],
       "categories": {
-        "compulsory": 2594,
+        "compulsory": 2606,
         "specialized": 170,
-        "specializedFoundation": 1581,
+        "specializedFoundation": 1569,
         "common": 244,
         "related": 13053
       },
@@ -14167,9 +14101,9 @@
         2,
         2,
         0,
-        0,
-        0,
-        0,
+        4,
+        4,
+        4,
         8,
         8,
         941,
@@ -14178,7 +14112,7 @@
       ],
       "select": [
         170,
-        1581,
+        1569,
         244,
         4167,
         8886
@@ -14223,13 +14157,10 @@
       },
       "conflicts": {},
       "missingRequired": [
-        "化学卒業研究::14",
-        "化学基礎1::1",
-        "化学基礎2::1",
-        "化学基礎3::1"
+        "化学卒業研究::14"
       ],
       "emptySelect": [],
-      "bytes": 69584
+      "bytes": 70376
     },
     "chem/chem/2024": {
       "requirementId": "chem-24",
@@ -14453,11 +14384,11 @@
       "requirementId": "applied-physics-23",
       "sha256": "fda5a40d366ae069b85e9ba3dfc3b3da64b19d3064e75759a01d318b3bd4b28b",
       "page": "65",
+      "map": "2023/応用理工学類_ug-curriculum-17.pdf",
       "commonMap": "2023/学群教養教育_ug-curriculum-1.pdf",
       "review": "unsupported",
       "issues": [
         "主専攻開設区分・輪講番号・学類長除外指定一覧、旧番号・同一授業・語学・単位互換・早期卒業・移行前取得の読替・超過振替・厳密な欄間配分・実験／卒研開始時点・独立レビューが未完了",
-        "専用マップなし",
         "否定条件の対象範囲未確認"
       ],
       "conditions": "35-39/6-9/1-5/12-16",
@@ -14467,7 +14398,7 @@
         "124"
       ],
       "categories": {
-        "compulsory": 2847,
+        "compulsory": 2863,
         "specialized": 574,
         "specializedFoundation": 44,
         "common": 2108,
@@ -14494,7 +14425,7 @@
         4,
         8,
         8,
-        4,
+        16,
         4,
         4,
         8,
@@ -14505,7 +14436,7 @@
         8,
         8,
         8,
-        4,
+        8,
         4,
         4,
         4,
@@ -14534,36 +14465,36 @@
       "years": {
         "2023": {
           "examined": 15943,
-          "confirmed": 5194,
-          "links": 5194,
-          "ambiguous": 1357,
+          "confirmed": 5198,
+          "links": 5198,
+          "ambiguous": 1353,
           "conflict": 0,
           "excluded": 1164,
           "unrelated": 8228
         },
         "2024": {
           "examined": 14822,
-          "confirmed": 4976,
-          "links": 4976,
-          "ambiguous": 1364,
+          "confirmed": 4980,
+          "links": 4980,
+          "ambiguous": 1360,
           "conflict": 0,
           "excluded": 977,
           "unrelated": 7505
         },
         "2025": {
           "examined": 13888,
-          "confirmed": 4960,
-          "links": 4960,
-          "ambiguous": 1331,
+          "confirmed": 4964,
+          "links": 4964,
+          "ambiguous": 1327,
           "conflict": 0,
           "excluded": 725,
           "unrelated": 6872
         },
         "2026": {
           "examined": 13496,
-          "confirmed": 4887,
-          "links": 4887,
-          "ambiguous": 1295,
+          "confirmed": 4891,
+          "links": 4891,
+          "ambiguous": 1291,
           "conflict": 0,
           "excluded": 774,
           "unrelated": 6540
@@ -14572,7 +14503,7 @@
       "conflicts": {},
       "missingRequired": [],
       "emptySelect": [],
-      "bytes": 80556
+      "bytes": 80892
     },
     "applied-science/applied-physics/2024": {
       "requirementId": "applied-physics-24",
@@ -14851,11 +14782,11 @@
       "requirementId": "applied-electron-23",
       "sha256": "ab2f8f7db3802a2ba229b61bdbf4df56ea957d7ad2bf1527ba529c9961f5ead2",
       "page": "66",
+      "map": "2023/応用理工学類_ug-curriculum-17.pdf",
       "commonMap": "2023/学群教養教育_ug-curriculum-1.pdf",
       "review": "unsupported",
       "issues": [
         "主専攻開設区分・輪講番号・学類長除外指定一覧、旧番号・同一授業・語学・単位互換・早期卒業・移行前取得の読替・超過振替・厳密な欄間配分・実験／卒研開始時点・独立レビューが未完了",
-        "専用マップなし",
         "否定条件の対象範囲未確認"
       ],
       "conditions": "35-39/6-9/1-5/12-16",
@@ -14865,7 +14796,7 @@
         "124"
       ],
       "categories": {
-        "compulsory": 2847,
+        "compulsory": 2863,
         "specialized": 574,
         "specializedFoundation": 44,
         "common": 2108,
@@ -14892,7 +14823,7 @@
         4,
         8,
         8,
-        4,
+        16,
         4,
         4,
         8,
@@ -14903,7 +14834,7 @@
         8,
         8,
         8,
-        4,
+        8,
         4,
         4,
         4,
@@ -14932,36 +14863,36 @@
       "years": {
         "2023": {
           "examined": 15943,
-          "confirmed": 5194,
-          "links": 5194,
-          "ambiguous": 1357,
+          "confirmed": 5198,
+          "links": 5198,
+          "ambiguous": 1353,
           "conflict": 0,
           "excluded": 1164,
           "unrelated": 8228
         },
         "2024": {
           "examined": 14822,
-          "confirmed": 4976,
-          "links": 4976,
-          "ambiguous": 1364,
+          "confirmed": 4980,
+          "links": 4980,
+          "ambiguous": 1360,
           "conflict": 0,
           "excluded": 977,
           "unrelated": 7505
         },
         "2025": {
           "examined": 13888,
-          "confirmed": 4960,
-          "links": 4960,
-          "ambiguous": 1331,
+          "confirmed": 4964,
+          "links": 4964,
+          "ambiguous": 1327,
           "conflict": 0,
           "excluded": 725,
           "unrelated": 6872
         },
         "2026": {
           "examined": 13496,
-          "confirmed": 4887,
-          "links": 4887,
-          "ambiguous": 1295,
+          "confirmed": 4891,
+          "links": 4891,
+          "ambiguous": 1291,
           "conflict": 0,
           "excluded": 774,
           "unrelated": 6540
@@ -14970,7 +14901,7 @@
       "conflicts": {},
       "missingRequired": [],
       "emptySelect": [],
-      "bytes": 80606
+      "bytes": 80894
     },
     "applied-science/applied-electron/2024": {
       "requirementId": "applied-electron-24",
@@ -15249,11 +15180,11 @@
       "requirementId": "applied-materials-23",
       "sha256": "e101fa50b1ccd14b8eb00d4f38486aba9a2f4a978ed96e6482eeab657a7494c7",
       "page": "67",
+      "map": "2023/応用理工学類_ug-curriculum-17.pdf",
       "commonMap": "2023/学群教養教育_ug-curriculum-1.pdf",
       "review": "unsupported",
       "issues": [
         "主専攻開設区分・輪講番号・学類長除外指定一覧、旧番号・同一授業・語学・単位互換・早期卒業・移行前取得の読替・超過振替・厳密な欄間配分・実験／卒研開始時点・独立レビューが未完了",
-        "専用マップなし",
         "否定条件の対象範囲未確認"
       ],
       "conditions": "35-39/6-9/1-5/12-16",
@@ -15263,7 +15194,7 @@
         "124"
       ],
       "categories": {
-        "compulsory": 2847,
+        "compulsory": 2863,
         "specialized": 574,
         "specializedFoundation": 44,
         "common": 2108,
@@ -15290,7 +15221,7 @@
         4,
         8,
         8,
-        4,
+        16,
         4,
         4,
         8,
@@ -15301,7 +15232,7 @@
         8,
         8,
         8,
-        4,
+        8,
         4,
         4,
         4,
@@ -15330,36 +15261,36 @@
       "years": {
         "2023": {
           "examined": 15943,
-          "confirmed": 5194,
-          "links": 5194,
-          "ambiguous": 1357,
+          "confirmed": 5198,
+          "links": 5198,
+          "ambiguous": 1353,
           "conflict": 0,
           "excluded": 1164,
           "unrelated": 8228
         },
         "2024": {
           "examined": 14822,
-          "confirmed": 4976,
-          "links": 4976,
-          "ambiguous": 1364,
+          "confirmed": 4980,
+          "links": 4980,
+          "ambiguous": 1360,
           "conflict": 0,
           "excluded": 977,
           "unrelated": 7505
         },
         "2025": {
           "examined": 13888,
-          "confirmed": 4960,
-          "links": 4960,
-          "ambiguous": 1331,
+          "confirmed": 4964,
+          "links": 4964,
+          "ambiguous": 1327,
           "conflict": 0,
           "excluded": 725,
           "unrelated": 6872
         },
         "2026": {
           "examined": 13496,
-          "confirmed": 4887,
-          "links": 4887,
-          "ambiguous": 1295,
+          "confirmed": 4891,
+          "links": 4891,
+          "ambiguous": 1291,
           "conflict": 0,
           "excluded": 774,
           "unrelated": 6540
@@ -15368,7 +15299,7 @@
       "conflicts": {},
       "missingRequired": [],
       "emptySelect": [],
-      "bytes": 80608
+      "bytes": 80896
     },
     "applied-science/applied-materials/2024": {
       "requirementId": "applied-materials-24",
@@ -15647,11 +15578,11 @@
       "requirementId": "applied-molecule-23",
       "sha256": "26ad0a9d1065d49dd1dae320c1f939eefe7b4a5fe6aa4c7c0f79e4876d3814dc",
       "page": "68",
+      "map": "2023/応用理工学類_ug-curriculum-17.pdf",
       "commonMap": "2023/学群教養教育_ug-curriculum-1.pdf",
       "review": "unsupported",
       "issues": [
         "主専攻開設区分・輪講番号・学類長除外指定一覧、旧番号・同一授業・語学・単位互換・早期卒業・移行前取得の読替・超過振替・厳密な欄間配分・実験／卒研開始時点・独立レビューが未完了",
-        "専用マップなし",
         "否定条件の対象範囲未確認"
       ],
       "conditions": "35-39/6-9/1-5/12-16",
@@ -15661,7 +15592,7 @@
         "124"
       ],
       "categories": {
-        "compulsory": 2847,
+        "compulsory": 2863,
         "specialized": 574,
         "specializedFoundation": 44,
         "common": 2108,
@@ -15688,7 +15619,7 @@
         4,
         8,
         8,
-        4,
+        16,
         4,
         4,
         8,
@@ -15699,7 +15630,7 @@
         8,
         8,
         8,
-        4,
+        8,
         4,
         4,
         4,
@@ -15728,36 +15659,36 @@
       "years": {
         "2023": {
           "examined": 15943,
-          "confirmed": 5194,
-          "links": 5194,
-          "ambiguous": 1357,
+          "confirmed": 5198,
+          "links": 5198,
+          "ambiguous": 1353,
           "conflict": 0,
           "excluded": 1164,
           "unrelated": 8228
         },
         "2024": {
           "examined": 14822,
-          "confirmed": 4976,
-          "links": 4976,
-          "ambiguous": 1364,
+          "confirmed": 4980,
+          "links": 4980,
+          "ambiguous": 1360,
           "conflict": 0,
           "excluded": 977,
           "unrelated": 7505
         },
         "2025": {
           "examined": 13888,
-          "confirmed": 4960,
-          "links": 4960,
-          "ambiguous": 1331,
+          "confirmed": 4964,
+          "links": 4964,
+          "ambiguous": 1327,
           "conflict": 0,
           "excluded": 725,
           "unrelated": 6872
         },
         "2026": {
           "examined": 13496,
-          "confirmed": 4887,
-          "links": 4887,
-          "ambiguous": 1295,
+          "confirmed": 4891,
+          "links": 4891,
+          "ambiguous": 1291,
           "conflict": 0,
           "excluded": 774,
           "unrelated": 6540
@@ -15766,7 +15697,7 @@
       "conflicts": {},
       "missingRequired": [],
       "emptySelect": [],
-      "bytes": 80606
+      "bytes": 80942
     },
     "applied-science/applied-molecule/2024": {
       "requirementId": "applied-molecule-24",
@@ -16045,11 +15976,11 @@
       "requirementId": "policy-economics-23",
       "sha256": "b5390b12cd27a0f05a99ea13b2cc4ed0f883b385759c8e063ea4d01720a5bbec",
       "page": "71",
+      "map": "2023/社会工学類_ug-curriculum-19.pdf",
       "commonMap": "2023/学群教養教育_ug-curriculum-1.pdf",
       "review": "unsupported",
       "issues": [
         "演習の正式番号一覧、学類長・他大学認定、早期卒業・移行者・語学・読み替え・超過配分・履修開始時点・独立レビューが未完了",
-        "専用マップなし",
         "否定条件の対象範囲未確認"
       ],
       "conditions": "52-77/11-16/1-7/6-20",
@@ -16351,11 +16282,11 @@
       "requirementId": "policy-engineering-23",
       "sha256": "8b9a9628d22966c73d504316497971d42116c83c1cc608382f7cbdf444f6712e",
       "page": "72",
+      "map": "2023/社会工学類_ug-curriculum-19.pdf",
       "commonMap": "2023/学群教養教育_ug-curriculum-1.pdf",
       "review": "unsupported",
       "issues": [
         "演習の正式番号一覧、学類長・他大学認定、早期卒業・移行者・語学・読み替え・超過配分・履修開始時点・独立レビューが未完了",
-        "専用マップなし",
         "否定条件の対象範囲未確認"
       ],
       "conditions": "50-75/11-16/1-7/6-20",
@@ -16662,11 +16593,11 @@
       "requirementId": "policy-urban-23",
       "sha256": "aed2e8cbc2a1335a141447bd961185fde5357b8305ff7008e1d46324c3616b34",
       "page": "73",
+      "map": "2023/社会工学類_ug-curriculum-19.pdf",
       "commonMap": "2023/学群教養教育_ug-curriculum-1.pdf",
       "review": "unsupported",
       "issues": [
         "演習の正式番号一覧、学類長・他大学認定、早期卒業・移行者・語学・読み替え・超過配分・履修開始時点・独立レビューが未完了",
-        "専用マップなし",
         "否定条件の対象範囲未確認"
       ],
       "conditions": "45-70/11-16/1-7/6-20",
@@ -16976,11 +16907,11 @@
       "requirementId": "klis-ksc-23",
       "sha256": "a485a0839fe0e51997fef75b5bd39bfa657912fdacbcc5a454d8703b499a487e",
       "page": "87",
+      "map": "2023/知識情報・図書館学類_ug-curriculum-23.pdf",
       "commonMap": "2023/学群教養教育_ug-curriculum-1.pdf",
       "review": "unsupported",
       "issues": [
         "主専攻共通開設・同一授業の完全照合、語学・教職・移行者の基礎算入・同名必修・超過振替、卒研履修開始時の前提、独立レビューが未完了",
-        "専用マップなし",
         "否定条件の対象範囲未確認"
       ],
       "conditions": "24-44/32-52/1-21/6-26",
@@ -17329,11 +17260,11 @@
       "requirementId": "klis-kis-23",
       "sha256": "85c3dfb073bcd395f5e556879b0c5b3aec0305aa3405c1fb4832ec5f9c73ca28",
       "page": "87",
+      "map": "2023/知識情報・図書館学類_ug-curriculum-23.pdf",
       "commonMap": "2023/学群教養教育_ug-curriculum-1.pdf",
       "review": "unsupported",
       "issues": [
         "主専攻共通開設・同一授業の完全照合、語学・教職・移行者の基礎算入・同名必修・超過振替、卒研履修開始時の前提、独立レビューが未完了",
-        "専用マップなし",
         "否定条件の対象範囲未確認"
       ],
       "conditions": "24-44/32-52/1-21/6-26",
@@ -17682,11 +17613,11 @@
       "requirementId": "klis-irm-23",
       "sha256": "a0b46de14accce7061e4a9c0ee4aae84c06043f9dea44f7c8c306067eda7d667",
       "page": "88",
+      "map": "2023/知識情報・図書館学類_ug-curriculum-23.pdf",
       "commonMap": "2023/学群教養教育_ug-curriculum-1.pdf",
       "review": "unsupported",
       "issues": [
         "主専攻共通開設・同一授業の完全照合、語学・教職・移行者の基礎算入・同名必修・超過振替、卒研履修開始時の前提、独立レビューが未完了",
-        "専用マップなし",
         "否定条件の対象範囲未確認"
       ],
       "conditions": "24-44/32-52/1-21/6-26",
@@ -18032,13 +17963,13 @@
       "bytes": 16981
     }
   },
-  "bytes": 9483460,
+  "bytes": 9508179,
   "totals": {
     "departments": 25,
     "majors": 49,
     "routes": 198,
     "required": {
-      "identified": 3955,
+      "identified": 4050,
       "total": 4299
     },
     "select": {
@@ -18046,9 +17977,9 @@
       "total": 1703
     },
     "examined": 7074157,
-    "confirmed": 2305650,
-    "links": 2369391,
-    "ambiguous": 808918,
+    "confirmed": 2305999,
+    "links": 2369740,
+    "ambiguous": 808569,
     "conflict": 0,
     "excluded": 421925,
     "unrelated": 3537664

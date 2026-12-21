@@ -83,10 +83,12 @@ def main():
                 "code", "name", "units", "obligation", "officialSection",
                 "evidence", "regulationPage", "courseSource", "mapPDF", "mapPages")})
 
-    with fitz.open(BASE.parent / "国際総合_履修ガイド2026.pdf") as guide:
-        seminar = norm(guide[22].get_text())
-        if not all(term in seminar for term in ("BC13", "2科目", "計6単位", "独立論文")):
-            raise ValueError("Check the 2026 BC13 guide")
+    for gy in ("2023", "2024", "2025", "2026"):
+        page_idx = 22 if gy == "2026" else 23
+        with fitz.open(BASE.parent / f"国際総合_履修ガイド{gy}.pdf") as guide:
+            seminar = norm(guide[page_idx].get_text())
+            if not all(term in seminar for term in ("BC13", "2科目", "計6単位", "独立論文")):
+                raise ValueError(f"Check the {gy} BC13 guide")
     routes = []
     for reg in read_table("regulations.tsv"):
         y, dep, major = reg["year"], reg["department"], reg["major"]

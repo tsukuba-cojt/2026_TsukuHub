@@ -110,6 +110,40 @@ describe("特殊卒業要件・同名別科目除外・配分順序非依存の�
     expect(lookupLink("medicine", 2025, "FCB1211")).toBe("ambiguous");
   });
 
+  test("2023〜2026年度公式資料から確定した必修・BC13 member・YBW2933除外を検証する", () => {
+    // 国際総合学類2023〜2026のBC50111〜BC50141（国際学I〜IV）必修特定、および2023〜2025のBC13 member付与
+    for (const year of [2023, 2024, 2025, 2026]) {
+      expect(lookupLink("international-relations", year, "BC50111")).toMatchObject({ slot: 1, label: "国際学I" });
+      expect(lookupLink("international-relations", year, "BC50121")).toMatchObject({ slot: 2, label: "国際学II" });
+      expect(lookupLink("international-relations", year, "BC50131")).toMatchObject({ slot: 3, label: "国際学III" });
+      expect(lookupLink("international-relations", year, "BC50141")).toMatchObject({ slot: 4, label: "国際学IV" });
+      expect(lookupLink("international-relations", year, "BC13114")).toMatchObject({ choices: [{ index: 1 }], member: 0 });
+    }
+    // 障害科学・地球学際・医療科学・看護・体育・2023マップ確定分の必修特定
+    expect(lookupLink("disability", 2023, "CA10161")).toMatchObject({ slot: 6 });
+    expect(lookupLink("earth-interdisciplinary", 2026, "EG79188")).toMatchObject({ slot: 4, label: "論文作成" });
+    expect(lookupLink("medical-science", 2025, "HE39033")).toMatchObject({ slot: 34, label: "臨床実習" });
+    expect(lookupLink("medical-science", 2023, "HC21071")).toMatchObject({ slot: 38, label: "人体機能学" });
+    expect(lookupLink("medical-science", 2025, "HE35081")).toMatchObject({ slot: 27, label: "検査機器学" });
+    expect(lookupLink("nursing", 2025, "HE21021")).toMatchObject({ slot: 55, label: "微生物学" });
+    expect(lookupLink("nursing", 2025, "HE21051")).toMatchObject({ slot: 60, label: "医療・生命科学とテクノロジー" });
+    expect(lookupLink("public-health-nursing", 2026, "BB00301")).toMatchObject({ slot: 71, label: "日本国憲法" });
+    expect(lookupLink("physical-education", 2026, "W160381")).toMatchObject({ slot: 5, label: "スポーツキャリア形成B" });
+    expect(lookupLink("physical-education", 2023, "W170011")).toMatchObject({ slot: 2 });
+    expect(lookupLink("physical-education", 2023, "W171012")).toMatchObject({ slot: 3 });
+    expect(lookupLink("physical-education", 2023, "W171022")).toMatchObject({ slot: 3 });
+    expect(lookupLink("physical-education", 2023, "W816011")).toMatchObject({ slot: 8 });
+    expect(lookupLink("physical-education", 2023, "W992215")).toMatchObject({ slot: 12 });
+    expect(lookupLink("psychology", 2023, "CC21918")).toMatchObject({ slot: 8 });
+    expect(lookupLink("math", 2023, "FB13901")).toMatchObject({ slot: 1 });
+    expect(lookupLink("math", 2023, "FB13501")).toMatchObject({ slot: 2 });
+    expect(lookupLink("physics", 2023, "FCC2464")).toMatchObject({ slot: 4 });
+
+    // YBW2933（インターンシップ(日本芸術)）は2022年度KdB備考空欄でも医学類一般選択枠から除外する
+    expect(lookupLink("medicine", 2022, "YBW2933", 2022)).toBe("ambiguous");
+    expect(lookupLink("new-medicine", 2022, "YBW2933", 2022)).toBe("ambiguous");
+  });
+
   test("複数選択候補の単位配分と必修overflowTagsで入力順序によらず有効算入単位を最大化する", () => {
     const choice = (index: number): Choice => ({ index, included: [], limits: [], counts: [], tracks: [] });
     // 小区分下限はいずれも0だが、枠0は上限2、枠1は上限6、グループ下限は6。

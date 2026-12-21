@@ -51,7 +51,7 @@ export const officialCurriculumSources = [
     kind: "official_graduation_requirements",
     editionYear: 2026,
     pageCount: 127,
-    sha256: "745bab5a17c7612ccdf8aa3e6df3b670e2f224b434e895c3d01b36c0d313030b",
+    sha256: "1c9cafb142a1d9f0928e67fec2deee95ae3aad90f11d56393486fad54d32bb65",
   },
 ] as const satisfies readonly SourceDocument[];
 
@@ -256,6 +256,39 @@ export const officialSupplementarySources = [
     "retrievedAt": "2026-10-28",
     "provenanceNote": "PDF27頁でもBC/FHを別途掲示指定。全番号一覧は本冊子では確定しない。",
     "editionYear": 2026
+  },
+  {
+    "documentId": "tsukuba-international-guide-2023",
+    "fileName": "国際総合_履修ガイド2023.pdf",
+    "kind": "other",
+    "pageCount": 36,
+    "sha256": "e3642f2ea95b6d71bd4aa1da2f01e52f13b6e448a606e45495f26edc004f30f2",
+    "sourceUrl": "https://www.kokusai.tsukuba.ac.jp/curriculum/pdf/r05guide.pdf",
+    "retrievedAt": "2026-12-21",
+    "provenanceNote": "2023年度入学者用。p.24でBC13「2科目・計6単位」、p.6/12/13/15でBC50「国際学I〜IV」を確認。",
+    "editionYear": 2023
+  },
+  {
+    "documentId": "tsukuba-international-guide-2024",
+    "fileName": "国際総合_履修ガイド2024.pdf",
+    "kind": "other",
+    "pageCount": 36,
+    "sha256": "fb1245874d15d119088379e738d3f4b99aee1dbb143d2da75f5ab54bb787c00c",
+    "sourceUrl": "https://www.kokusai.tsukuba.ac.jp/curriculum/pdf/r06guide.pdf",
+    "retrievedAt": "2026-12-21",
+    "provenanceNote": "2024年度入学者用。p.24でBC13「2科目・計6単位」、p.6/12/13/15でBC50「国際学I〜IV」を確認。",
+    "editionYear": 2024
+  },
+  {
+    "documentId": "tsukuba-international-guide-2025",
+    "fileName": "国際総合_履修ガイド2025.pdf",
+    "kind": "other",
+    "pageCount": 36,
+    "sha256": "1ee810aaa74a7e41e2d16116c1b60e71d6dc43e34df5874120d3aa14be93bf24",
+    "sourceUrl": "https://www.kokusai.tsukuba.ac.jp/curriculum/pdf/r07guide.pdf",
+    "retrievedAt": "2026-12-21",
+    "provenanceNote": "2025年度入学者用。p.24でBC13「2科目・計6単位」、p.6/12/13/15でBC50「国際学I〜IV」を確認。",
+    "editionYear": 2025
   },
   {
     "documentId": "tsukuba-international-guide-2026",
