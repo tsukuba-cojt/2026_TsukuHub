@@ -82,7 +82,15 @@ for (const year of read(root + "/curriculum/compiled/manifest.json").years.map(x
     const revision = [...titles].indexOf(title);
     if (revision) revisions[id] = revision;
   }
-  const dictionary = { schema: 2, year, version, ids, revisions, credits: rows.map(c => c.units) };
+  // 対象班・クラスは開講年度によって変わる。複数学類の指定を含む備考もある。
+  const sectionsByCode = {};
+  for (const { id, remarks } of rows) {
+    const sections = remarks.normalize("NFKC").split(/[。.;；\n]/)
+      .map(sentence => sentence.trim())
+      .filter(sentence => /[0-9A-Z]\s*(?:班|クラス)/.test(sentence));
+    if (sections.length) sectionsByCode[id] = [...new Set(sections)].join("。");
+  }
+  const dictionary = { schema: 2, year, version, ids, revisions, credits: rows.map(c => c.units), sectionsByCode };
   assets[year] = hash(JSON.stringify(dictionary));
   report.bytes += save(output + "/" + year + ".json", dictionary);
   report.catalogs[year] = {
@@ -106,11 +114,26 @@ const general = {
   外国語: "外国語", 芸術: "芸術", 初修外国語: "初修外国語"
 };
 const english = /^English(Reading|Presentation)SkillsI{1,2}$/;
-function commonRequired(tag, c, text) {
+// 2023年度 共通科目の履修方法 p.9。初修外国語は同じ言語で基礎3科目と応用A。
+function comparativeLanguage(c) {
+  if (c.units !== 1) return;
+  if (hasTag(c.id, "必修英語") && english.test(c.title)) {
+    return { member: ["EnglishReadingSkillsI", "EnglishPresentationSkillsI",
+      "EnglishReadingSkillsII", "EnglishPresentationSkillsII"].indexOf(c.title) };
+  }
+  if (!/^3[2-7]/.test(c.id)) return;
+  const basic = /^基礎(.+語)(AI|BI|AII)$/.exec(c.title);
+  const applied = /^(.+語)圏の言語と文化A$/.exec(c.title);
+  if (basic || applied) return {
+    language: basic?.[1] ?? applied[1],
+    member: basic ? 4 + ["AI", "BI", "AII"].indexOf(basic[2]) : 7,
+  };
+}
+function commonRequired(tag, c, text, units) {
   if (!text.includes(general[tag])) return false;
   if (tag === "英語" || tag === "必修英語") return english.test(c.title);
   if (tag === "体育") return /^(基礎|応用)体育/.test(c.title);
-  if (tag === "国語") return c.title === "国語I";
+  if (tag === "国語") return c.title === "国語I" || (units === 2 && c.title === "国語II");
   return tag === "情報" && /^(情報リテラシー|データサイエンス)/.test(c.title);
 }
 
@@ -433,7 +456,7 @@ function requiredSlots(def, rule, year) {
     const [name, units] = main.split("::");
     if (units && !other) {
       assert(tags[name], name);
-      grouped.push({ i, name });
+      grouped.push({ i, name, units: Number(units) });
       return;
     }
     const names = other ? JSON.parse(other.replaceAll("'", '"')) : [];
@@ -498,6 +521,8 @@ function classifier(snapshot, route, year) {
     return { rule, index, cat, section };
   });
   const compulsoryCommon = column(2, "必") || text;
+  const languageSlot = reg.audit === "comparative-culture" && reg.year === "2023"
+    ? def.compulsory.indexOf("外国語::8") : -1;
   const culture = cultureSelection(route, rules, year);
   const science = scienceSelection(route, rules, year);
   const remaining = remainingSelection(route, rules, year);
@@ -535,7 +560,8 @@ function classifier(snapshot, route, year) {
       medicalByName.set(c.title, (medicalByName.get(c.title) ?? 0) + 1);
     }
   }
-  const allowedTags = grouped.filter(t => general[t.name] || tags[t.name].codes.every(code => code.length === 7));
+  const allowedTags = grouped.filter(t => general[t.name] || t.name === "比較文化第一専門外国語" ||
+    tags[t.name].codes.every(code => code.length === 7));
   // 学群別の選択配分。番号の母集団が一致した最初の配分だけを使う。
   const selections = [
     [culture, id => /^[ABCEFGHWY89]/.test(id)],
@@ -564,6 +590,14 @@ function classifier(snapshot, route, year) {
     if (facts.length && !verified.length) return "ambiguous";
     const expected = new Set(verified.map(r => r.obligation === "必修" ? "compulsory" : categories[sections.indexOf(r.officialSection)]));
     if (expected.size > 1) return "conflict";
+    if (languageSlot >= 0 && id.startsWith("3")) {
+      const language = comparativeLanguage(c);
+      if (language) {
+        const choices = rules.filter(({ section, rule }) => section === 2 && rule[0].includes("*外国語"))
+          .map(r => detail(def, r.index, c));
+        return { slot: languageSlot, label: "外国語", ...language, choices };
+      }
+    }
     const inMap = departmentMap?.numbers[id] || generalMap.numbers[id];
     const required = new Map();
     const confirmed = information.get(id);
@@ -586,9 +620,14 @@ function classifier(snapshot, route, year) {
       if (medical || classSection) required.set(slot, def.compulsory[slot].split("//")[0]);
     }
     if (medicine && id === "HB34117" && c.units !== 1 && text.includes("医療概論IV1")) return "ambiguous";
-    for (const { i, name } of allowedTags) {
+    for (const { i, name, units } of allowedTags) {
       if (!hasTag(id, name)) continue;
-      if (commonRequired(name, c, compulsoryCommon) ||
+      // 比較文化の専門基礎必修はAC52。注4の所属班は成績から確定できない。
+      if (name === "比較文化第一専門外国語") {
+        if (compText.includes("AC52")) required.set(i, name);
+        continue;
+      }
+      if (commonRequired(name, c, compulsoryCommon, units) ||
         (inMap && compText.includes(title) && !general[name])) required.set(i, name);
     }
     if (required.size > 1 || required.size && expected.size && !expected.has("compulsory")) return "conflict";
@@ -776,7 +815,8 @@ for (const dep of supportedDepartments) for (const major of dep.majors) for (con
     ];
     // A numbered candidate does not settle a disputed designation or an unpublished list.
     def.compulsory.forEach((entry, i) => {
-      if (entry.includes("指定候補") || (reg.audit === "international" && /^国際学(?:I{1,3}|IV)$/.test(entry)))
+      if (entry.startsWith("比較文化第一専門外国語::") || entry.includes("指定候補") ||
+          (reg.audit === "international" && /^国際学(?:I{1,3}|IV)$/.test(entry)))
         data.reviewRequirementIds.push("compulsory-" + i);
     });
     def.select.forEach(([codes, , , complement, label, group], i) => {

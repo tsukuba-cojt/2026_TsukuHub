@@ -11,7 +11,7 @@ export type Choice = {
   counts: number[];
   tracks: string[];
 };
-export type Link = { member?: number; slot?: number; label?: string; replace?: number[]; onlyIfNone?: boolean; choices: Choice[] };
+export type Link = { member?: number; language?: string; slot?: number; label?: string; replace?: number[]; onlyIfNone?: boolean; choices: Choice[] };
 export type Missing = "invalid" | "missing-year" | "missing-code" | "excluded" | "ambiguous" | "conflict" | "unrelated";
 type Block = [Link | Missing, number[]];
 type Route = {
@@ -27,7 +27,15 @@ type Route = {
   minimumCourses?: Record<number, number>;
   years: Record<number, { version: string; blocks: Block[] }>;
 };
-type Dictionary = { schema: number; year: number; version: string; ids: string[]; credits: (number | null)[]; revisions: Record<string, number> };
+type Dictionary = {
+  schema: number;
+  year: number;
+  version: string;
+  ids: string[];
+  credits: (number | null)[];
+  revisions: Record<string, number>;
+  sectionsByCode?: Record<string, string>;
+};
 
 async function load<T>(name: string): Promise<T> {
   const response = await fetch("/data/graduation/links/" + name + ".json");
@@ -63,6 +71,7 @@ export async function loadAnnualLinks(
   const issues = new Set(route.issues);
   const revisions = new Map<number, Record<string, number>>();
   const matches = new Map<Course, Link | Missing>();
+  const sections = new Map<Course, string>();
   const def = requirement.courses;
   await Promise.all([...new Set(courses.map(c => c.year))].map(async offering => {
     const data = route.years[offering];
@@ -98,6 +107,8 @@ export async function loadAnnualLinks(
       const code = c.id.trim();
       const pos = index.get(code);
       const link = !code ? "invalid" : pos === undefined ? "missing-code" : links[pos] ?? "unrelated";
+      const section = dict.sectionsByCode?.[code];
+      if (typeof link !== "string" && section) sections.set(c, section);
       if (typeof link !== "string" && pos !== undefined && dict.credits[pos] !== c.unit) {
         issues.add(`${offering}年度 ${code} の単位数がKdBと一致しません（成績 ${c.unit}、KdB ${dict.credits[pos] ?? "不明"}）。`);
         if (link.slot !== undefined) reviewIds.add("compulsory-" + link.slot);
@@ -119,6 +130,7 @@ export async function loadAnnualLinks(
   }));
   return {
     matches: new Map(courses.map(c => [c, matches.get(c) ?? "invalid"] as const)),
+    sections,
     revisions,
     auditStatus: route.auditStatus,
     issues: [...issues].sort(),

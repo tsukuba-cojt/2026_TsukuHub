@@ -469,6 +469,7 @@ export type GraduationCheckReport = {
   needsReview?: boolean;
   auditStatus?: "approved" | "needs_review" | "unsupported";
   reviewReasons?: string[];
+  sectionNotices?: string[];
   reviewRequirementIds?: string[];
   /** 省略時は従来の詳細判定。画面では five-category を使用する。 */
   evaluationMode?: "five-category" | "detailed";

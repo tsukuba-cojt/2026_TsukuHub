@@ -9,6 +9,18 @@
   font-family: var(--font-family-logo);
 }
 
+.gradResultSectionNotices summary {
+  cursor: pointer;
+  font-weight: 600;
+  padding-block: 0.75rem;
+}
+
+.gradResultSectionNotices li {
+  margin-block: 0.75rem;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
 /* ── カード上部（丸番号見出し＋再アップロード） ─────────────────── */
 .gradResultCardHeader {
   display: flex;

@@ -40,7 +40,7 @@ describe("未分類科目のローカル分類", () => {
     });
   });
 
-  test("必修へ分類した科目も必修上限を含めて再集計する", () => {
+  test("必修へ分類した科目を再集計する", () => {
     const recognizedCredit = course("", "認定された必修相当科目", 2, "認");
     const original = checkGraduation([recognizedCredit], "mast-22");
 

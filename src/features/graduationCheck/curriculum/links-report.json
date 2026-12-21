@@ -104,7 +104,7 @@
         "124"
       ],
       "categories": {
-        "compulsory": 1618,
+        "compulsory": 1682,
         "specialized": 282,
         "specializedFoundation": 60,
         "common": 3030,
@@ -119,7 +119,7 @@
         941,
         0,
         525,
-        112
+        176
       ],
       "select": [
         60,
@@ -135,39 +135,39 @@
       "years": {
         "2023": {
           "examined": 15943,
-          "confirmed": 4731,
-          "links": 4731,
+          "confirmed": 4747,
+          "links": 4747,
           "ambiguous": 1803,
           "conflict": 0,
           "excluded": 1164,
-          "unrelated": 8245
+          "unrelated": 8229
         },
         "2024": {
           "examined": 14822,
-          "confirmed": 4584,
-          "links": 4584,
+          "confirmed": 4600,
+          "links": 4600,
           "ambiguous": 1739,
           "conflict": 0,
           "excluded": 977,
-          "unrelated": 7522
+          "unrelated": 7506
         },
         "2025": {
           "examined": 13888,
-          "confirmed": 4587,
-          "links": 4587,
+          "confirmed": 4603,
+          "links": 4603,
           "ambiguous": 1688,
           "conflict": 0,
           "excluded": 725,
-          "unrelated": 6888
+          "unrelated": 6872
         },
         "2026": {
           "examined": 13496,
-          "confirmed": 4520,
-          "links": 4520,
+          "confirmed": 4536,
+          "links": 4536,
           "ambiguous": 1646,
           "conflict": 0,
           "excluded": 774,
-          "unrelated": 6556
+          "unrelated": 6540
         }
       },
       "conflicts": {},
@@ -205,7 +205,7 @@
         "124"
       ],
       "categories": {
-        "compulsory": 1201,
+        "compulsory": 1249,
         "specialized": 203,
         "specializedFoundation": 48,
         "common": 2256,
@@ -220,7 +220,7 @@
         691,
         0,
         396,
-        84
+        132
       ],
       "select": [
         48,
@@ -236,30 +236,30 @@
       "years": {
         "2024": {
           "examined": 14822,
-          "confirmed": 4502,
-          "links": 4502,
+          "confirmed": 4518,
+          "links": 4518,
           "ambiguous": 1821,
           "conflict": 0,
           "excluded": 977,
-          "unrelated": 7522
+          "unrelated": 7506
         },
         "2025": {
           "examined": 13888,
-          "confirmed": 4505,
-          "links": 4505,
+          "confirmed": 4521,
+          "links": 4521,
           "ambiguous": 1770,
           "conflict": 0,
           "excluded": 725,
-          "unrelated": 6888
+          "unrelated": 6872
         },
         "2026": {
           "examined": 13496,
-          "confirmed": 4433,
-          "links": 4433,
+          "confirmed": 4449,
+          "links": 4449,
           "ambiguous": 1733,
           "conflict": 0,
           "excluded": 774,
-          "unrelated": 6556
+          "unrelated": 6540
         }
       },
       "conflicts": {},
@@ -297,7 +297,7 @@
         "124"
       ],
       "categories": {
-        "compulsory": 801,
+        "compulsory": 833,
         "specialized": 129,
         "specializedFoundation": 52,
         "common": 1504,
@@ -312,7 +312,7 @@
         461,
         0,
         264,
-        56
+        88
       ],
       "select": [
         22,
@@ -329,21 +329,21 @@
       "years": {
         "2025": {
           "examined": 13888,
-          "confirmed": 4506,
-          "links": 4506,
+          "confirmed": 4522,
+          "links": 4522,
           "ambiguous": 1769,
           "conflict": 0,
           "excluded": 725,
-          "unrelated": 6888
+          "unrelated": 6872
         },
         "2026": {
           "examined": 13496,
-          "confirmed": 4436,
-          "links": 4436,
+          "confirmed": 4452,
+          "links": 4452,
           "ambiguous": 1730,
           "conflict": 0,
           "excluded": 774,
-          "unrelated": 6556
+          "unrelated": 6540
         }
       },
       "conflicts": {},
@@ -382,7 +382,7 @@
         "124"
       ],
       "categories": {
-        "compulsory": 400,
+        "compulsory": 416,
         "specialized": 57,
         "specializedFoundation": 26,
         "common": 752,
@@ -397,7 +397,7 @@
         230,
         0,
         132,
-        28
+        44
       ],
       "select": [
         11,
@@ -414,12 +414,12 @@
       "years": {
         "2026": {
           "examined": 13496,
-          "confirmed": 4429,
-          "links": 4429,
+          "confirmed": 4445,
+          "links": 4445,
           "ambiguous": 1737,
           "conflict": 0,
           "excluded": 774,
-          "unrelated": 6556
+          "unrelated": 6540
         }
       },
       "conflicts": {},
@@ -458,7 +458,7 @@
         "124"
       ],
       "categories": {
-        "compulsory": 1618,
+        "compulsory": 1682,
         "specialized": 390,
         "specializedFoundation": 68,
         "common": 3030,
@@ -473,7 +473,7 @@
         941,
         0,
         525,
-        112
+        176
       ],
       "select": [
         68,
@@ -489,39 +489,39 @@
       "years": {
         "2023": {
           "examined": 15943,
-          "confirmed": 4811,
-          "links": 4811,
+          "confirmed": 4827,
+          "links": 4827,
           "ambiguous": 1723,
           "conflict": 0,
           "excluded": 1164,
-          "unrelated": 8245
+          "unrelated": 8229
         },
         "2024": {
           "examined": 14822,
-          "confirmed": 4653,
-          "links": 4653,
+          "confirmed": 4669,
+          "links": 4669,
           "ambiguous": 1670,
           "conflict": 0,
           "excluded": 977,
-          "unrelated": 7522
+          "unrelated": 7506
         },
         "2025": {
           "examined": 13888,
-          "confirmed": 4657,
-          "links": 4657,
+          "confirmed": 4673,
+          "links": 4673,
           "ambiguous": 1618,
           "conflict": 0,
           "excluded": 725,
-          "unrelated": 6888
+          "unrelated": 6872
         },
         "2026": {
           "examined": 13496,
-          "confirmed": 4599,
-          "links": 4599,
+          "confirmed": 4615,
+          "links": 4615,
           "ambiguous": 1567,
           "conflict": 0,
           "excluded": 774,
-          "unrelated": 6556
+          "unrelated": 6540
         }
       },
       "conflicts": {},
@@ -559,7 +559,7 @@
         "124"
       ],
       "categories": {
-        "compulsory": 1201,
+        "compulsory": 1249,
         "specialized": 282,
         "specializedFoundation": 51,
         "common": 2256,
@@ -574,7 +574,7 @@
         691,
         0,
         396,
-        84
+        132
       ],
       "select": [
         51,
@@ -590,30 +590,30 @@
       "years": {
         "2024": {
           "examined": 14822,
-          "confirmed": 4529,
-          "links": 4529,
+          "confirmed": 4545,
+          "links": 4545,
           "ambiguous": 1794,
           "conflict": 0,
           "excluded": 977,
-          "unrelated": 7522
+          "unrelated": 7506
         },
         "2025": {
           "examined": 13888,
-          "confirmed": 4529,
-          "links": 4529,
+          "confirmed": 4545,
+          "links": 4545,
           "ambiguous": 1746,
           "conflict": 0,
           "excluded": 725,
-          "unrelated": 6888
+          "unrelated": 6872
         },
         "2026": {
           "examined": 13496,
-          "confirmed": 4464,
-          "links": 4464,
+          "confirmed": 4480,
+          "links": 4480,
           "ambiguous": 1702,
           "conflict": 0,
           "excluded": 774,
-          "unrelated": 6556
+          "unrelated": 6540
         }
       },
       "conflicts": {},
@@ -651,7 +651,7 @@
         "124"
       ],
       "categories": {
-        "compulsory": 801,
+        "compulsory": 833,
         "specialized": 186,
         "specializedFoundation": 54,
         "common": 1504,
@@ -666,7 +666,7 @@
         461,
         0,
         264,
-        56
+        88
       ],
       "select": [
         22,
@@ -683,21 +683,21 @@
       "years": {
         "2025": {
           "examined": 13888,
-          "confirmed": 4532,
-          "links": 4532,
+          "confirmed": 4548,
+          "links": 4548,
           "ambiguous": 1743,
           "conflict": 0,
           "excluded": 725,
-          "unrelated": 6888
+          "unrelated": 6872
         },
         "2026": {
           "examined": 13496,
-          "confirmed": 4469,
-          "links": 4469,
+          "confirmed": 4485,
+          "links": 4485,
           "ambiguous": 1697,
           "conflict": 0,
           "excluded": 774,
-          "unrelated": 6556
+          "unrelated": 6540
         }
       },
       "conflicts": {},
@@ -736,7 +736,7 @@
         "124"
       ],
       "categories": {
-        "compulsory": 400,
+        "compulsory": 416,
         "specialized": 95,
         "specializedFoundation": 27,
         "common": 752,
@@ -751,7 +751,7 @@
         230,
         0,
         132,
-        28
+        44
       ],
       "select": [
         11,
@@ -768,12 +768,12 @@
       "years": {
         "2026": {
           "examined": 13496,
-          "confirmed": 4468,
-          "links": 4468,
+          "confirmed": 4484,
+          "links": 4484,
           "ambiguous": 1698,
           "conflict": 0,
           "excluded": 774,
-          "unrelated": 6556
+          "unrelated": 6540
         }
       },
       "conflicts": {},
@@ -812,7 +812,7 @@
         "124"
       ],
       "categories": {
-        "compulsory": 1618,
+        "compulsory": 1682,
         "specialized": 249,
         "specializedFoundation": 52,
         "common": 3030,
@@ -827,7 +827,7 @@
         941,
         0,
         525,
-        112
+        176
       ],
       "select": [
         32,
@@ -844,39 +844,39 @@
       "years": {
         "2023": {
           "examined": 15943,
-          "confirmed": 4741,
-          "links": 4741,
+          "confirmed": 4757,
+          "links": 4757,
           "ambiguous": 1793,
           "conflict": 0,
           "excluded": 1164,
-          "unrelated": 8245
+          "unrelated": 8229
         },
         "2024": {
           "examined": 14822,
-          "confirmed": 4586,
-          "links": 4586,
+          "confirmed": 4602,
+          "links": 4602,
           "ambiguous": 1737,
           "conflict": 0,
           "excluded": 977,
-          "unrelated": 7522
+          "unrelated": 7506
         },
         "2025": {
           "examined": 13888,
-          "confirmed": 4601,
-          "links": 4601,
+          "confirmed": 4617,
+          "links": 4617,
           "ambiguous": 1674,
           "conflict": 0,
           "excluded": 725,
-          "unrelated": 6888
+          "unrelated": 6872
         },
         "2026": {
           "examined": 13496,
-          "confirmed": 4545,
-          "links": 4545,
+          "confirmed": 4561,
+          "links": 4561,
           "ambiguous": 1621,
           "conflict": 0,
           "excluded": 774,
-          "unrelated": 6556
+          "unrelated": 6540
         }
       },
       "conflicts": {},
@@ -915,7 +915,7 @@
         "124"
       ],
       "categories": {
-        "compulsory": 1201,
+        "compulsory": 1249,
         "specialized": 183,
         "specializedFoundation": 39,
         "common": 2256,
@@ -930,7 +930,7 @@
         691,
         0,
         396,
-        84
+        132
       ],
       "select": [
         24,
@@ -947,30 +947,30 @@
       "years": {
         "2024": {
           "examined": 14822,
-          "confirmed": 4485,
-          "links": 4485,
+          "confirmed": 4501,
+          "links": 4501,
           "ambiguous": 1838,
           "conflict": 0,
           "excluded": 977,
-          "unrelated": 7522
+          "unrelated": 7506
         },
         "2025": {
           "examined": 13888,
-          "confirmed": 4494,
-          "links": 4494,
+          "confirmed": 4510,
+          "links": 4510,
           "ambiguous": 1781,
           "conflict": 0,
           "excluded": 725,
-          "unrelated": 6888
+          "unrelated": 6872
         },
         "2026": {
           "examined": 13496,
-          "confirmed": 4432,
-          "links": 4432,
+          "confirmed": 4448,
+          "links": 4448,
           "ambiguous": 1734,
           "conflict": 0,
           "excluded": 774,
-          "unrelated": 6556
+          "unrelated": 6540
         }
       },
       "conflicts": {},
@@ -1009,7 +1009,7 @@
         "124"
       ],
       "categories": {
-        "compulsory": 801,
+        "compulsory": 833,
         "specialized": 123,
         "specializedFoundation": 46,
         "common": 1504,
@@ -1024,7 +1024,7 @@
         461,
         0,
         264,
-        56
+        88
       ],
       "select": [
         38,
@@ -1041,21 +1041,21 @@
       "years": {
         "2025": {
           "examined": 13888,
-          "confirmed": 4495,
-          "links": 4495,
+          "confirmed": 4511,
+          "links": 4511,
           "ambiguous": 1780,
           "conflict": 0,
           "excluded": 725,
-          "unrelated": 6888
+          "unrelated": 6872
         },
         "2026": {
           "examined": 13496,
-          "confirmed": 4435,
-          "links": 4435,
+          "confirmed": 4451,
+          "links": 4451,
           "ambiguous": 1731,
           "conflict": 0,
           "excluded": 774,
-          "unrelated": 6556
+          "unrelated": 6540
         }
       },
       "conflicts": {},
@@ -1094,7 +1094,7 @@
         "124"
       ],
       "categories": {
-        "compulsory": 400,
+        "compulsory": 416,
         "specialized": 59,
         "specializedFoundation": 23,
         "common": 752,
@@ -1109,7 +1109,7 @@
         230,
         0,
         132,
-        28
+        44
       ],
       "select": [
         19,
@@ -1126,12 +1126,12 @@
       "years": {
         "2026": {
           "examined": 13496,
-          "confirmed": 4428,
-          "links": 4428,
+          "confirmed": 4444,
+          "links": 4444,
           "ambiguous": 1738,
           "conflict": 0,
           "excluded": 774,
-          "unrelated": 6556
+          "unrelated": 6540
         }
       },
       "conflicts": {},
@@ -1170,7 +1170,7 @@
         "124"
       ],
       "categories": {
-        "compulsory": 1618,
+        "compulsory": 1682,
         "specialized": 346,
         "specializedFoundation": 69,
         "common": 3030,
@@ -1185,7 +1185,7 @@
         941,
         0,
         525,
-        112
+        176
       ],
       "select": [
         69,
@@ -1201,39 +1201,39 @@
       "years": {
         "2023": {
           "examined": 15943,
-          "confirmed": 4789,
-          "links": 4789,
+          "confirmed": 4805,
+          "links": 4805,
           "ambiguous": 1745,
           "conflict": 0,
           "excluded": 1164,
-          "unrelated": 8245
+          "unrelated": 8229
         },
         "2024": {
           "examined": 14822,
-          "confirmed": 4636,
-          "links": 4636,
+          "confirmed": 4652,
+          "links": 4652,
           "ambiguous": 1687,
           "conflict": 0,
           "excluded": 977,
-          "unrelated": 7522
+          "unrelated": 7506
         },
         "2025": {
           "examined": 13888,
-          "confirmed": 4655,
-          "links": 4655,
+          "confirmed": 4671,
+          "links": 4671,
           "ambiguous": 1620,
           "conflict": 0,
           "excluded": 725,
-          "unrelated": 6888
+          "unrelated": 6872
         },
         "2026": {
           "examined": 13496,
-          "confirmed": 4597,
-          "links": 4597,
+          "confirmed": 4613,
+          "links": 4613,
           "ambiguous": 1569,
           "conflict": 0,
           "excluded": 774,
-          "unrelated": 6556
+          "unrelated": 6540
         }
       },
       "conflicts": {},
@@ -1271,7 +1271,7 @@
         "124"
       ],
       "categories": {
-        "compulsory": 1201,
+        "compulsory": 1249,
         "specialized": 259,
         "specializedFoundation": 51,
         "common": 2256,
@@ -1286,7 +1286,7 @@
         691,
         0,
         396,
-        84
+        132
       ],
       "select": [
         51,
@@ -1302,30 +1302,30 @@
       "years": {
         "2024": {
           "examined": 14822,
-          "confirmed": 4512,
-          "links": 4512,
+          "confirmed": 4528,
+          "links": 4528,
           "ambiguous": 1811,
           "conflict": 0,
           "excluded": 977,
-          "unrelated": 7522
+          "unrelated": 7506
         },
         "2025": {
           "examined": 13888,
-          "confirmed": 4525,
-          "links": 4525,
+          "confirmed": 4541,
+          "links": 4541,
           "ambiguous": 1750,
           "conflict": 0,
           "excluded": 725,
-          "unrelated": 6888
+          "unrelated": 6872
         },
         "2026": {
           "examined": 13496,
-          "confirmed": 4462,
-          "links": 4462,
+          "confirmed": 4478,
+          "links": 4478,
           "ambiguous": 1704,
           "conflict": 0,
           "excluded": 774,
-          "unrelated": 6556
+          "unrelated": 6540
         }
       },
       "conflicts": {},
@@ -1363,7 +1363,7 @@
         "124"
       ],
       "categories": {
-        "compulsory": 801,
+        "compulsory": 833,
         "specialized": 186,
         "specializedFoundation": 54,
         "common": 1504,
@@ -1378,7 +1378,7 @@
         461,
         0,
         264,
-        56
+        88
       ],
       "select": [
         22,
@@ -1395,21 +1395,21 @@
       "years": {
         "2025": {
           "examined": 13888,
-          "confirmed": 4531,
-          "links": 4531,
+          "confirmed": 4547,
+          "links": 4547,
           "ambiguous": 1744,
           "conflict": 0,
           "excluded": 725,
-          "unrelated": 6888
+          "unrelated": 6872
         },
         "2026": {
           "examined": 13496,
-          "confirmed": 4470,
-          "links": 4470,
+          "confirmed": 4486,
+          "links": 4486,
           "ambiguous": 1696,
           "conflict": 0,
           "excluded": 774,
-          "unrelated": 6556
+          "unrelated": 6540
         }
       },
       "conflicts": {},
@@ -1448,7 +1448,7 @@
         "124"
       ],
       "categories": {
-        "compulsory": 400,
+        "compulsory": 416,
         "specialized": 97,
         "specializedFoundation": 27,
         "common": 752,
@@ -1463,7 +1463,7 @@
         230,
         0,
         132,
-        28
+        44
       ],
       "select": [
         11,
@@ -1480,12 +1480,12 @@
       "years": {
         "2026": {
           "examined": 13496,
-          "confirmed": 4470,
-          "links": 4470,
+          "confirmed": 4486,
+          "links": 4486,
           "ambiguous": 1696,
           "conflict": 0,
           "excluded": 774,
-          "unrelated": 6556
+          "unrelated": 6540
         }
       },
       "conflicts": {},
@@ -1525,22 +1525,22 @@
         "124"
       ],
       "categories": {
-        "compulsory": 1618,
+        "compulsory": 3509,
         "specialized": 1063,
         "specializedFoundation": 259,
-        "common": 3094,
+        "common": 1231,
         "related": 14155
       },
       "required": [
         8,
         8,
-        0,
+        28,
         12,
         12,
         941,
-        0,
+        1799,
         525,
-        112
+        176
       ],
       "select": [
         48,
@@ -1551,7 +1551,7 @@
         20,
         77,
         241,
-        2853,
+        2789,
         4192,
         8975,
         988
@@ -1559,55 +1559,51 @@
       "years": {
         "2023": {
           "examined": 15943,
-          "confirmed": 5195,
-          "links": 5195,
-          "ambiguous": 1359,
+          "confirmed": 5202,
+          "links": 5664,
+          "ambiguous": 1352,
           "conflict": 0,
           "excluded": 1164,
           "unrelated": 8225
         },
         "2024": {
           "examined": 14822,
-          "confirmed": 5021,
-          "links": 5021,
-          "ambiguous": 1322,
+          "confirmed": 5028,
+          "links": 5472,
+          "ambiguous": 1315,
           "conflict": 0,
           "excluded": 977,
           "unrelated": 7502
         },
         "2025": {
           "examined": 13888,
-          "confirmed": 5024,
-          "links": 5024,
-          "ambiguous": 1270,
+          "confirmed": 5031,
+          "links": 5478,
+          "ambiguous": 1263,
           "conflict": 0,
           "excluded": 725,
           "unrelated": 6869
         },
         "2026": {
           "examined": 13496,
-          "confirmed": 4949,
-          "links": 4949,
-          "ambiguous": 1236,
+          "confirmed": 4956,
+          "links": 5402,
+          "ambiguous": 1229,
           "conflict": 0,
           "excluded": 774,
           "unrelated": 6537
         }
       },
       "conflicts": {},
-      "missingRequired": [
-        "比較文化第一専門外国語::2",
-        "外国語::8"
-      ],
+      "missingRequired": [],
       "emptySelect": [],
       "reviewRequirementIds": [
         "compulsory-2",
-        "compulsory-6",
         "select-1",
         "select-2",
         "select-11"
       ],
-      "bytes": 70965
+      "bytes": 88562
     },
     "comparative-culture/comparative-culture/2024": {
       "requirementId": "comparative-culture-23",
@@ -1627,22 +1623,22 @@
         "124"
       ],
       "categories": {
-        "compulsory": 1201,
+        "compulsory": 1270,
         "specialized": 773,
         "specializedFoundation": 196,
-        "common": 2304,
+        "common": 2256,
         "related": 10510
       },
       "required": [
         6,
         6,
-        0,
+        21,
         9,
         9,
         691,
         0,
         396,
-        84
+        132
       ],
       "select": [
         36,
@@ -1653,7 +1649,7 @@
         15,
         62,
         184,
-        2120,
+        2072,
         3106,
         6659,
         745
@@ -1661,27 +1657,27 @@
       "years": {
         "2024": {
           "examined": 14822,
-          "confirmed": 5015,
-          "links": 5015,
-          "ambiguous": 1328,
+          "confirmed": 5022,
+          "links": 5022,
+          "ambiguous": 1321,
           "conflict": 0,
           "excluded": 977,
           "unrelated": 7502
         },
         "2025": {
           "examined": 13888,
-          "confirmed": 5023,
-          "links": 5023,
-          "ambiguous": 1271,
+          "confirmed": 5030,
+          "links": 5030,
+          "ambiguous": 1264,
           "conflict": 0,
           "excluded": 725,
           "unrelated": 6869
         },
         "2026": {
           "examined": 13496,
-          "confirmed": 4946,
-          "links": 4946,
-          "ambiguous": 1239,
+          "confirmed": 4953,
+          "links": 4953,
+          "ambiguous": 1232,
           "conflict": 0,
           "excluded": 774,
           "unrelated": 6537
@@ -1689,18 +1685,17 @@
       },
       "conflicts": {},
       "missingRequired": [
-        "比較文化第一専門外国語::2",
         "外国語::8"
       ],
       "emptySelect": [],
       "reviewRequirementIds": [
-        "compulsory-2",
         "compulsory-6",
+        "compulsory-2",
         "select-1",
         "select-2",
         "select-11"
       ],
-      "bytes": 51530
+      "bytes": 51716
     },
     "comparative-culture/comparative-culture/2025": {
       "requirementId": "comparative-culture-23",
@@ -1720,22 +1715,22 @@
         "124"
       ],
       "categories": {
-        "compulsory": 801,
+        "compulsory": 847,
         "specialized": 503,
         "specializedFoundation": 133,
-        "common": 1536,
+        "common": 1504,
         "related": 6984
       },
       "required": [
         4,
         4,
-        0,
+        14,
         6,
         6,
         461,
         0,
         264,
-        56
+        88
       ],
       "select": [
         24,
@@ -1746,7 +1741,7 @@
         10,
         44,
         125,
-        1411,
+        1379,
         2082,
         4403,
         499
@@ -1754,18 +1749,18 @@
       "years": {
         "2025": {
           "examined": 13888,
-          "confirmed": 5016,
-          "links": 5016,
-          "ambiguous": 1278,
+          "confirmed": 5023,
+          "links": 5023,
+          "ambiguous": 1271,
           "conflict": 0,
           "excluded": 725,
           "unrelated": 6869
         },
         "2026": {
           "examined": 13496,
-          "confirmed": 4941,
-          "links": 4941,
-          "ambiguous": 1244,
+          "confirmed": 4948,
+          "links": 4948,
+          "ambiguous": 1237,
           "conflict": 0,
           "excluded": 774,
           "unrelated": 6537
@@ -1773,18 +1768,17 @@
       },
       "conflicts": {},
       "missingRequired": [
-        "比較文化第一専門外国語::2",
         "外国語::8"
       ],
       "emptySelect": [],
       "reviewRequirementIds": [
-        "compulsory-2",
         "compulsory-6",
+        "compulsory-2",
         "select-1",
         "select-2",
         "select-11"
       ],
-      "bytes": 33303
+      "bytes": 33427
     },
     "comparative-culture/comparative-culture/2026": {
       "requirementId": "comparative-culture-26",
@@ -1804,22 +1798,22 @@
         "124"
       ],
       "categories": {
-        "compulsory": 400,
+        "compulsory": 423,
         "specialized": 243,
         "specializedFoundation": 76,
-        "common": 768,
+        "common": 752,
         "related": 3447
       },
       "required": [
         2,
         2,
-        0,
+        7,
         3,
         3,
         230,
         0,
         132,
-        28
+        44
       ],
       "select": [
         12,
@@ -1830,7 +1824,7 @@
         5,
         22,
         66,
-        702,
+        686,
         1012,
         2181,
         254
@@ -1838,9 +1832,9 @@
       "years": {
         "2026": {
           "examined": 13496,
-          "confirmed": 4934,
-          "links": 4934,
-          "ambiguous": 1251,
+          "confirmed": 4941,
+          "links": 4941,
+          "ambiguous": 1244,
           "conflict": 0,
           "excluded": 774,
           "unrelated": 6537
@@ -1848,18 +1842,17 @@
       },
       "conflicts": {},
       "missingRequired": [
-        "比較文化第一専門外国語::2",
         "外国語::8"
       ],
       "emptySelect": [],
       "reviewRequirementIds": [
-        "compulsory-2",
         "compulsory-6",
+        "compulsory-2",
         "select-1",
         "select-2",
         "select-11"
       ],
-      "bytes": 16761
+      "bytes": 16823
     },
     "japanese-culture/japanese-culture/2023": {
       "requirementId": "japanese-culture-23",
@@ -1878,10 +1871,10 @@
         "124"
       ],
       "categories": {
-        "compulsory": 1598,
+        "compulsory": 1662,
         "specialized": 2334,
         "specializedFoundation": 378,
-        "common": 3094,
+        "common": 3030,
         "related": 12821
       },
       "required": [
@@ -1892,7 +1885,7 @@
         941,
         0,
         525,
-        112
+        176
       ],
       "select": [
         277,
@@ -1907,7 +1900,7 @@
         24,
         318,
         241,
-        2853,
+        2789,
         4833,
         7012,
         976
@@ -1958,7 +1951,7 @@
       "reviewRequirementIds": [
         "compulsory-5"
       ],
-      "bytes": 72646
+      "bytes": 72604
     },
     "japanese-culture/japanese-culture/2024": {
       "requirementId": "japanese-culture-23",
@@ -1977,10 +1970,10 @@
         "124"
       ],
       "categories": {
-        "compulsory": 1186,
+        "compulsory": 1234,
         "specialized": 1709,
         "specializedFoundation": 284,
-        "common": 2304,
+        "common": 2256,
         "related": 9537
       },
       "required": [
@@ -1991,7 +1984,7 @@
         691,
         0,
         396,
-        84
+        132
       ],
       "select": [
         197,
@@ -2006,7 +1999,7 @@
         18,
         238,
         184,
-        2120,
+        2072,
         3600,
         5201,
         736
@@ -2048,7 +2041,7 @@
       "reviewRequirementIds": [
         "compulsory-5"
       ],
-      "bytes": 52747
+      "bytes": 52717
     },
     "japanese-culture/japanese-culture/2025": {
       "requirementId": "japanese-culture-23",
@@ -2067,10 +2060,10 @@
         "124"
       ],
       "categories": {
-        "compulsory": 791,
+        "compulsory": 823,
         "specialized": 1127,
         "specializedFoundation": 190,
-        "common": 1536,
+        "common": 1504,
         "related": 6343
       },
       "required": [
@@ -2081,7 +2074,7 @@
         461,
         0,
         264,
-        56
+        88
       ],
       "select": [
         125,
@@ -2096,7 +2089,7 @@
         12,
         158,
         125,
-        1411,
+        1379,
         2410,
         3440,
         493
@@ -2129,7 +2122,7 @@
       "reviewRequirementIds": [
         "compulsory-5"
       ],
-      "bytes": 34026
+      "bytes": 34006
     },
     "japanese-culture/japanese-culture/2026": {
       "requirementId": "japanese-culture-26",
@@ -2148,10 +2141,10 @@
         "124"
       ],
       "categories": {
-        "compulsory": 395,
+        "compulsory": 411,
         "specialized": 551,
         "specializedFoundation": 93,
-        "common": 768,
+        "common": 752,
         "related": 3144
       },
       "required": [
@@ -2162,7 +2155,7 @@
         230,
         0,
         132,
-        28
+        44
       ],
       "select": [
         59,
@@ -2177,7 +2170,7 @@
         6,
         77,
         66,
-        702,
+        686,
         1182,
         1711,
         251
@@ -2201,7 +2194,7 @@
       "reviewRequirementIds": [
         "compulsory-5"
       ],
-      "bytes": 17040
+      "bytes": 17030
     },
     "social/social-sociology/2023": {
       "requirementId": "social-sociology-23",
@@ -8572,10 +8565,10 @@
         "124"
       ],
       "categories": {
-        "compulsory": 879,
+        "compulsory": 943,
         "specialized": 661,
         "specializedFoundation": 369,
-        "common": 2941,
+        "common": 2877,
         "related": 13604
       },
       "required": [
@@ -8596,13 +8589,13 @@
         40,
         0,
         525,
-        112
+        176
       ],
       "select": [
         661,
         369,
         241,
-        2700,
+        2636,
         13604
       ],
       "years": {
@@ -8654,7 +8647,7 @@
         "compulsory-15",
         "select-4"
       ],
-      "bytes": 74964
+      "bytes": 74922
     },
     "physical-education/physical-education/2024": {
       "requirementId": "physical-education-22",
@@ -8674,10 +8667,10 @@
         "124"
       ],
       "categories": {
-        "compulsory": 662,
+        "compulsory": 710,
         "specialized": 492,
         "specializedFoundation": 276,
-        "common": 2184,
+        "common": 2136,
         "related": 10085
       },
       "required": [
@@ -8698,13 +8691,13 @@
         30,
         0,
         396,
-        84
+        132
       ],
       "select": [
         492,
         276,
         184,
-        2000,
+        1952,
         10085
       ],
       "years": {
@@ -8747,7 +8740,7 @@
         "compulsory-15",
         "select-4"
       ],
-      "bytes": 54599
+      "bytes": 54569
     },
     "physical-education/physical-education/2025": {
       "requirementId": "physical-education-22",
@@ -8767,10 +8760,10 @@
         "124"
       ],
       "categories": {
-        "compulsory": 441,
+        "compulsory": 473,
         "specialized": 323,
         "specializedFoundation": 183,
-        "common": 1451,
+        "common": 1419,
         "related": 6704
       },
       "required": [
@@ -8791,13 +8784,13 @@
         20,
         0,
         264,
-        56
+        88
       ],
       "select": [
         323,
         183,
         125,
-        1326,
+        1294,
         6704
       ],
       "years": {
@@ -8831,7 +8824,7 @@
         "compulsory-15",
         "select-4"
       ],
-      "bytes": 35222
+      "bytes": 35202
     },
     "physical-education/physical-education/2026": {
       "requirementId": "physical-education-26",
@@ -8851,10 +8844,10 @@
         "124"
       ],
       "categories": {
-        "compulsory": 219,
+        "compulsory": 235,
         "specialized": 156,
         "specializedFoundation": 91,
-        "common": 725,
+        "common": 709,
         "related": 3320
       },
       "required": [
@@ -8874,13 +8867,13 @@
         10,
         0,
         132,
-        28
+        44
       ],
       "select": [
         156,
         91,
         66,
-        659,
+        643,
         3320
       ],
       "years": {
@@ -8907,7 +8900,7 @@
         "compulsory-14",
         "select-4"
       ],
-      "bytes": 17691
+      "bytes": 17681
     },
     "art/art-studies/2023": {
       "requirementId": "art-studies-22",
@@ -18873,13 +18866,13 @@
       "bytes": 17648
     }
   },
-  "bytes": 9852036,
+  "bytes": 10129081,
   "totals": {
     "departments": 25,
     "majors": 49,
     "routes": 198,
     "required": {
-      "identified": 4050,
+      "identified": 4055,
       "total": 4299
     },
     "select": {
@@ -18887,11 +18880,11 @@
       "total": 1703
     },
     "examined": 7074157,
-    "confirmed": 2276976,
-    "links": 2340671,
-    "ambiguous": 837622,
+    "confirmed": 2277686,
+    "links": 2343180,
+    "ambiguous": 837552,
     "conflict": 0,
     "excluded": 421925,
-    "unrelated": 3537634
+    "unrelated": 3536994
   }
 }

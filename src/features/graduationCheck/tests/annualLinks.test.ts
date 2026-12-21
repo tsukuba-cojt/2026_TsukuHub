@@ -258,6 +258,7 @@ describe("年度別の対応表からの判定", () => {
     const result = await run("coins-ss", 2026, [row("GA15211", 2), row("GA15241", 2)]);
     expect(result.details.compulsoryResults.find(c => c.name === "線形代数A")?.passed).toBe(true);
     expect(result.details.uncountedCourses.map(c => c.id)).toEqual(["GA15241"]);
+    expect(result.sectionNotices).toEqual([expect.stringMatching(/GA15211.*線形代数A.*1・2クラス/s)]);
   });
 
   test("対応表の取り違えを拒否する", async () => {
@@ -284,12 +285,45 @@ describe("年度別の対応表からの判定", () => {
       item.category === "specialized" && item.requiresReview && requirementItemStatus(item) === "unknown")).toBe(true);
   });
 
-  test("手動分類で必修単位が足りても個別必修は満たさない", async () => {
+  test("比較文化の国語I・IIとAC52を必修へ配分し、所属班は要確認とする", async () => {
+    const report = await run("comparative-culture", 2023, [
+      row("5102011", 1, 2023), row("5202011", 1, 2023),
+      row("AC52092", 1, 2024), row("AC52102", 1, 2024),
+    ]);
+    expect(report.categories[0]).toMatchObject({ requiredUnits: 29, earnedUnits: 4 });
+    expect(report.details.requirementItems.find(item => item.label === "国語"))
+      .toMatchObject({ earnedUnits: 2, isSatisfied: true });
+    expect(report.details.requirementItems.find(item => item.label === "比較文化第一専門外国語"))
+      .toMatchObject({ earnedUnits: 2, requiresReview: true });
+    expect(report.details.uncountedCourses).toEqual([]);
+    expect(report.categories[3].earnedUnits).toBe(0);
+    expect(report.sectionNotices).toEqual(expect.arrayContaining([
+      expect.stringMatching(/AC52092.*比較文化第一専門外国語.*2班/s),
+      expect.stringMatching(/AC52102.*比較文化第一専門外国語.*2班/s),
+    ]));
+  });
+
+  test("比較文化2023の外国語は英語4単位と同一の初修外国語3＋1単位を必修にする", async () => {
+    const input = ["31HB072", "31JB072", "31KB072", "31LB072", "32H2022", "32J2012", "32K2022", "32L2012"]
+      .map(id => row(id, 1, 2023));
+    input.push(row("3251112", 1, 2024), row("3254112", 1, 2024));
+    const report = await run("comparative-culture", 2023, input);
+    expect(report.categories[0].earnedUnits).toBe(8);
+    expect(report.categories[3].earnedUnits).toBe(2);
+    const mixed = input.map(c => c.id === "32J2012" ? row("33J1012", 1, 2023) : c);
+    const partial = await run("comparative-culture", 2023, mixed);
+    expect(partial.categories[0].earnedUnits).toBe(7);
+    expect(partial.categories[3].earnedUnits).toBe(3);
+  });
+
+  test("必修合計の超過分を表示しても選択不足や個別必修は満たさない", async () => {
     const original = await run("coins-ss", 2026, [row("", 100)]);
     const classified = classifyUncountedCourse(original, 0, "compulsory");
     expect(classified.categories[0]).toMatchObject({
-      earnedUnits: original.categories[0].requiredUnits, isSatisfied: true,
+      earnedUnits: 100, isSatisfied: true,
     });
+    expect(classified.categories[0].maxUnits).toBeUndefined();
+    expect(classified.summary.shortageUnits).toBe(71);
     expect(classified.categories[0].unsatisfiedRequirementCount).toBeGreaterThan(0);
     expect(classified.details.requirementItems.filter(item => !item.isManualClassification))
       .toEqual(original.details.requirementItems);

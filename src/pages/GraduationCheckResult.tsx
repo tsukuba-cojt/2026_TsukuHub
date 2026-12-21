@@ -368,6 +368,15 @@ function GraduationCheckResult() {
             未分類科目は手動で区分の単位数に加算できます。個別条件の照合には自動分類の結果を使います。
           </p>
         )}
+        {!!report?.sectionNotices?.length && (
+          <details className="gradResultSectionNotices">
+            <summary>対象の班・クラスを確認してください（自動分類済みの{report.sectionNotices.length}件）</summary>
+            <p>科目番号から分類しました。履修当時の所属班・クラスが対象に含まれるか、開講年度のKdBや学類の掲示で確認してください。</p>
+            <ul>
+              {report.sectionNotices.map((notice) => <li key={notice}>{notice}</li>)}
+            </ul>
+          </details>
+        )}
         {report && view === "detail" ? (
           <div className="gradCheckCard">
             <GraduationCheckDetailView

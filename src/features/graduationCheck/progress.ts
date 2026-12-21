@@ -247,14 +247,8 @@ export const calculateGraduationProgress = (
       isManualClassification: false,
     });
   }
-  const compulsoryEarned = Math.min(
-    countCompulsoryUnits(compulsoryResults, false),
-    compulsorySumUnit
-  );
-  const compulsoryProspective = Math.min(
-    countCompulsoryUnits(compulsoryResults, true),
-    compulsorySumUnit
-  );
+  const compulsoryEarned = countCompulsoryUnits(compulsoryResults, false);
+  const compulsoryProspective = countCompulsoryUnits(compulsoryResults, true);
   const categories: CategoryResult[] = [
     (() => {
       const items = requirementItems.filter(
@@ -342,17 +336,14 @@ export const calculateGraduationProgress = (
     categories,
     summary: {
       ...summary,
-      shortageUnits: Math.max(requiredTotal - summary.earnedUnits, 0),
-      prospectiveShortageUnits: Math.max(
-        requiredTotal - summary.prospectiveUnits,
-        0
-      ),
+      shortageUnits: Math.max(compulsorySumUnit - compulsoryEarned, 0) + selectMinimumUnit - selectEarned,
+      prospectiveShortageUnits: Math.max(compulsorySumUnit - compulsoryProspective, 0) + selectMinimumUnit - selectProspective,
       isSatisfied:
-        summary.earnedUnits >= requiredTotal &&
+        compulsoryEarned >= compulsorySumUnit && selectEarned >= selectMinimumUnit &&
         groupsSatisfied &&
         unsatisfiedRequirementCount === 0,
       isProspectivelySatisfied:
-        summary.prospectiveUnits >= requiredTotal &&
+        compulsoryProspective >= compulsorySumUnit && selectProspective >= selectMinimumUnit &&
         groupsProspectivelySatisfied &&
         prospectivelyUnsatisfiedRequirementCount === 0,
       unsatisfiedRequirementCount,
@@ -391,13 +382,12 @@ const calculateFiveCategoryProgress = (
     const categoryGroups = groups.filter((group) => group.category === category);
     const required = category === "compulsory" ? requirement.courses.compulsorySumUnit
       : categoryGroups.reduce((sum, group) => sum + group.minimum, 0);
-    const maximum = category === "compulsory" ? required
-      : categoryGroups.reduce((sum, group) => sum + group.maximum, 0);
+    const maximum = categoryGroups.reduce((sum, group) => sum + group.maximum, 0);
     const countUnits = (includeTaking: boolean) => {
       if (category === "compulsory") {
-        if (mapped) return Math.min(countCompulsoryUnits(compulsoryResults, includeTaking), maximum);
+        if (mapped) return countCompulsoryUnits(compulsoryResults, includeTaking);
         const courses = new Set(compulsoryResults.flatMap((result) => result.courses));
-        return Math.min(sumUnits([...courses], includeTaking), maximum);
+        return sumUnits([...courses], includeTaking);
       }
       let total = 0;
       const seen = new Set<Course>();
@@ -419,7 +409,8 @@ const calculateFiveCategoryProgress = (
     const prospective = countUnits(true);
     const counts = itemCounts(requirementItems.filter(item => item.category === category));
     return {
-      category, label: categoryLabels[category], maxUnits: maximum,
+      category, label: categoryLabels[category],
+      ...(category === "compulsory" ? {} : { maxUnits: maximum }),
       ...makeProgress(required, earned, prospective),
       isSatisfied: earned >= required,
       isProspectivelySatisfied: prospective >= required,
@@ -427,20 +418,26 @@ const calculateFiveCategoryProgress = (
     };
   });
   const required = requirement.courses.compulsorySumUnit + requirement.courses.selectMinimumUnit;
-  const count = (prospective: boolean) => {
+  const totals = (prospective: boolean) => {
     const field = prospective ? "prospectiveUnits" : "earnedUnits";
-    return categories[0][field] + Math.min(requirement.courses.selectMinimumUnit,
+    const compulsory = categories[0][field];
+    const selected = Math.min(requirement.courses.selectMinimumUnit,
       categories.slice(1).reduce((sum, category) => sum + category[field], 0));
+    // 必修の超過分で選択の不足を埋めない。選択全体と各区分の不足は重複する。
+    const compulsoryShortage = Math.max(0, categories[0].requiredUnits - compulsory);
+    const categoryShortage = categories.slice(1).reduce((sum, category) =>
+      sum + Math.max(0, category.requiredUnits - category[field]), 0);
+    return {
+      units: compulsory + selected,
+      shortage: compulsoryShortage + Math.max(requirement.courses.selectMinimumUnit - selected, categoryShortage),
+    };
   };
-  const summary = makeProgress(required, count(false), count(true));
-  const shortage = (prospective: boolean) => Math.max(
-    required - count(prospective),
-    categories.reduce((sum, category) => sum + Math.max(category.requiredUnits -
-      (prospective ? category.prospectiveUnits : category.earnedUnits), 0), 0),
-  );
+  const earned = totals(false);
+  const prospective = totals(true);
+  const summary = makeProgress(required, earned.units, prospective.units);
   const counts = itemCounts(requirementItems);
-  const shortageUnits = shortage(false);
-  const prospectiveShortageUnits = shortage(true);
+  const shortageUnits = earned.shortage;
+  const prospectiveShortageUnits = prospective.shortage;
   return {
     categories,
     summary: {

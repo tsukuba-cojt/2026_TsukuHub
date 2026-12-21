@@ -156,10 +156,26 @@ export function allocateLinks(matches: Map<Course, Link | Missing>, requirement:
     return labels.has(compulsoryResults[slot].name) || members.every(name => labels.has(name));
   };
   const replacements: Course[] = [];
+  // 初修外国語は1言語でそろえる。取得済みの種類数、次に履修中を含む種類数で選ぶ。
+  const languages = new Map<string, { earned: Set<number>; prospective: Set<number> }>();
+  for (const course of kept) {
+    const { language, member } = links.get(course)!;
+    if (!language || member === undefined || isFailed(course.grade)) continue;
+    const units = languages.get(language) ?? { earned: new Set<number>(), prospective: new Set<number>() };
+    if (isPassed(course.grade)) units.earned.add(member);
+    units.prospective.add(member);
+    languages.set(language, units);
+  }
+  const chosenLanguage = [...languages].sort(([a, first], [b, second]) =>
+    second.earned.size - first.earned.size || second.prospective.size - first.prospective.size || a.localeCompare(b))[0]?.[0];
   const overflowBuckets = new Map<number, Course[]>();
   const seen = new Set<string>();
   for (const course of kept.sort(compare)) {
-    const { slot, choices, label, replace, member } = links.get(course)!;
+    const { slot, choices, label, replace, member, language } = links.get(course)!;
+    if (language && language !== chosenLanguage) {
+      candidates.push({ course, choices });
+      continue;
+    }
     if (member !== undefined && !isFailed(course.grade)) {
       const key = slot !== undefined
         ? "slot-member/" + slot + "/" + member

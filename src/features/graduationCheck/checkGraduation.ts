@@ -15,6 +15,7 @@ import { attachCatalogEquivalencies } from "./graduationCatalog";
 import { calcARatePercent, calcGpa, GPA_MAX } from "./gpa";
 import { calculateGraduationProgress } from "./progress";
 import { requirementItemStatus } from "./requirementStatus";
+import { isFailed } from "./utils";
 import type { Course, GraduationCheckReport, GraduationStudentContext, RequirementId } from "./types";
 
 export const listStudentCourseOptions = (requirementId: RequirementId | null) =>
@@ -58,13 +59,19 @@ export async function checkGraduationWithCatalog(
   if (universitySlug !== "tsukuba") throw new GraduationCatalogError("対象大学の対応表がありません。");
   const requirement = gradRequirementData[requirementId];
   const prepared = await attachCatalogEquivalencies(courses, universitySlug);
-  const { matches, revisions, auditStatus, issues, review, reviewRequirementIds, minimumCourses, conditionalRequired } = await loadAnnualLinks(prepared.courses, requirementId, admissionYear, requirement);
+  const { matches, sections, revisions, auditStatus, issues, review, reviewRequirementIds, minimumCourses, conditionalRequired } = await loadAnnualLinks(prepared.courses, requirementId, admissionYear, requirement);
   const allocation = allocateLinks(matches, requirement, studentContext, minimumCourses, revisions);
+  const sectionNotices = allocation.allocationTraces.flatMap(({ course, assigned }) => {
+    if (assigned.kind === "uncounted" || isFailed(course.grade)) return [];
+    const section = sections.get(course);
+    if (!section && assigned.label !== "比較文化第一専門外国語") return [];
+    return [`${course.year}年度 ${course.id} ${course.name} → ${assigned.label}。\n${section ?? "学類の掲示で所属班を確認してください。"}`];
+  });
   for (const i of conditionalRequired ?? []) allocation.compulsoryResults[i].conditional = true;
   const progress = calculateGraduationProgress(requirement, allocation.compulsoryResults,
     allocation.selectResults, "five-category", reviewRequirementIds);
   if (csvErrorCount) issues.push(`CSVの${csvErrorCount}行を集計できませんでした。`);
-  const needsReview = csvErrorCount > 0 || review || allocation.uncountedCourses.length > 0 ||
+  const needsReview = csvErrorCount > 0 || review || sectionNotices.length > 0 || allocation.uncountedCourses.length > 0 ||
     progress.requirementItems.some(item =>
       requirementItemStatus(item) === "unknown" || requirementItemStatus(item, true) === "unknown");
   const gpa = calcGpa(courses);
@@ -74,6 +81,7 @@ export async function checkGraduationWithCatalog(
     needsReview,
     auditStatus,
     reviewReasons: issues,
+    sectionNotices,
     reviewRequirementIds,
     requirement: { id: requirementId, ...requirement.header, enrollYear: admissionYear },
     catalogVerification: prepared.verification,
