@@ -43,6 +43,52 @@ const normalizeCertifiedCourses = (courses: Course[]): Course[] =>
       : course
   );
 
+/**
+ * 必修タグ超過分の選択振替（overflowTags）において、単位を分割せずに
+ * 必修必要単位を満たしつつキャップ切り捨てによる端数損失を最小化する部分集合を選ぶ。
+ */
+export const selectMinimumOverflowSubset = (
+  courses: Course[],
+  minimumUnit: number,
+): Course[] => {
+  const rank = (c: Course) => isPassed(c.grade) ? 0 : isFailed(c.grade) ? 2 : 1;
+  const ordered = [...courses].sort(
+    (a, b) => rank(a) - rank(b) || b.unit - a.unit || a.year - b.year || a.id.localeCompare(b.id) || a.grade.localeCompare(b.grade),
+  );
+  const minSubsetAtLeast = (items: Course[], need: number): Course[] => {
+    if (need <= 1e-9) return [];
+    const total = items.reduce((sum, item) => sum + item.unit, 0);
+    if (total <= need + 1e-9) return items;
+    const scale = 10;
+    const needInt = Math.round(need * scale);
+    const dp = new Map<number, Course[]>([[0, []]]);
+    for (const item of items) {
+      const unitInt = Math.round(item.unit * scale);
+      for (const [sumInt, list] of [...dp.entries()]) {
+        const nextSum = sumInt + unitInt;
+        const prev = dp.get(nextSum);
+        if (!prev || prev.length > list.length + 1) {
+          dp.set(nextSum, [...list, item]);
+        }
+      }
+    }
+    const reachable = [...dp.keys()].filter((sumInt) => sumInt >= needInt).sort((a, b) => a - b);
+    return reachable.length > 0 ? dp.get(reachable[0])! : items;
+  };
+  const passed = ordered.filter((course) => isPassed(course.grade));
+  const taking = ordered.filter((course) => !isPassed(course.grade) && !isFailed(course.grade));
+  const failed = ordered.filter((course) => isFailed(course.grade));
+  const chosenPassed = minSubsetAtLeast(passed, minimumUnit);
+  const remaining = minimumUnit - chosenPassed.reduce((sum, course) => sum + course.unit, 0);
+  const chosenTaking = remaining > 1e-9 ? minSubsetAtLeast(taking, remaining) : [];
+  const remainingAfterTaking = remaining - chosenTaking.reduce((sum, course) => sum + course.unit, 0);
+  const chosen = new Set<Course>([
+    ...chosenPassed,
+    ...chosenTaking,
+    ...(remainingAfterTaking > 1e-9 ? failed : []),
+  ]);
+  return ordered.filter((course) => chosen.has(course));
+};
 /** "微分積分A//['微積分1', '微積分2']" 形式から科目名と代替科目リストを取り出す */
 const parseAlternative = (
   entry: string
@@ -119,15 +165,8 @@ export const checkCompulsory = (
           !beginWithMatch(course.id, except)
       );
       if (requirement.courses.overflowTags?.includes(tag)) {
-        // 単位は分割しない。確定分で必修を先に満たし、残る科目だけを選択へ渡す。
-        const rank = (c: Course) => isPassed(c.grade) ? 0 : isFailed(c.grade) ? 2 : 1;
-        let units = 0;
-        matched = matched.sort((a, b) => rank(a) - rank(b) || a.year - b.year || a.id.localeCompare(b.id))
-          .filter((course) => {
-            if (units >= minimumUnit) return false;
-            if (!isFailed(course.grade)) units += course.unit;
-            return true;
-          });
+        // 単位は分割しない。必修必要単位を満たす最小超過の部分集合を選び、残余を選択へ渡す。
+        matched = selectMinimumOverflowSubset(matched, minimumUnit);
       }
       for (const course of matched) consumed.add(course);
       compulsoryResults.push({

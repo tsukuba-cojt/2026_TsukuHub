@@ -1,0 +1,186 @@
+import { readFileSync } from "node:fs";
+import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
+import type { Choice, Link, Missing } from "../annualLinks";
+import { allocateLinks, distribute } from "../allocateLinks";
+import { checkGraduationWithCatalog } from "../checkGraduation";
+import { resolveRequirementId, supportedDepartments } from "../data/supportedDepartments";
+import { calculateGraduationProgress } from "../progress";
+import type { Course, GradRequirement, SelectResult } from "../types";
+import { course } from "./helpers";
+
+function lookupLink(major: string, admission: number, code: string, offering = admission): Link | Missing | undefined {
+  const root = "public/data/graduation/links/";
+  const { ids } = JSON.parse(readFileSync(root + offering + ".json", "utf8"));
+  const { years } = JSON.parse(readFileSync(root + major + "-" + admission + ".json", "utf8"));
+  const pos = ids.indexOf(code);
+  expect(pos, `${offering}:${code}`).toBeGreaterThanOrEqual(0);
+  const blocks: [Link | Missing, number[]][] = years[offering].blocks;
+  return blocks.find(([, runs]) => runs.some((from, i) => i % 2 === 0 && from <= pos && pos <= runs[i + 1]))?.[0];
+}
+
+const runWithLinks = (major: string, year: number, courses: Course[]) => {
+  const dep = supportedDepartments.find((d) => d.majors.some((m) => m.key === major))!;
+  const id = resolveRequirementId(dep.key, major, year)!;
+  return checkGraduationWithCatalog(courses, id, "tsukuba", year);
+};
+
+describe("特殊卒業要件・同名別科目除外・配分順序非依存の検証", () => {
+  beforeEach(() => {
+    vi.stubGlobal("fetch", vi.fn(async (url: string) => new Response(readFileSync("public" + url, "utf8"))));
+  });
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  test("生物学類の科学コミュニケーションはI・II両方の修得を要求し、片方や特別事情開講では充足しない", async () => {
+    const onlyI = await runWithLinks("biology", 2024, [course("EB13114", "科学コミュニケーションI", 1, "A", 2025)]);
+    expect(onlyI.details.compulsoryResults[3]).toMatchObject({ passed: false });
+    expect(onlyI.details.requirementItems.find((item) => item.id === "compulsory-3")?.isSatisfied).toBe(false);
+
+    const duplicateI = await runWithLinks("biology", 2024, [
+      course("EB13114", "科学コミュニケーションI", 1, "A", 2025),
+      course("EB13214", "科学コミュニケーションI", 1, "A", 2025),
+    ]);
+    expect(duplicateI.details.compulsoryResults[3]).toMatchObject({ passed: false });
+    expect(duplicateI.categories[0].earnedUnits).toBe(1);
+
+    const both = await runWithLinks("biology", 2024, [
+      course("EB13214", "科学コミュニケーションI", 1, "A", 2025),
+      course("EB13224", "科学コミュニケーションII", 1, "A", 2025),
+    ]);
+    expect(both.details.compulsoryResults[3]).toMatchObject({ passed: true, earnedAlternative: true });
+    expect(both.details.requirementItems.find((item) => item.id === "compulsory-3")?.isSatisfied).toBe(true);
+    expect(both.categories[0].earnedUnits).toBe(2);
+
+    const specialOnly = await runWithLinks("biology", 2024, [
+      course("EB13724", "科学コミュニケーションI", 1, "A", 2025),
+      course("EB13734", "科学コミュニケーションII", 1, "A", 2025),
+    ]);
+    expect(specialOnly.details.compulsoryResults[3].passed).toBe(false);
+    expect(specialOnly.details.uncountedCourses.map((c) => c.id)).toEqual(["EB13724", "EB13734"]);
+  });
+
+  test("基礎生物学実験Iの別番号クラス重複では3単位を満たさず、I・II・III全構成科目で充足する", async () => {
+    const dupLabI = await runWithLinks("biology", 2026, [
+      course("EB10013", "基礎生物学実験I", 1, "A", 2026),
+      course("EB10063", "基礎生物学実験I", 1, "A", 2026),
+      course("EB10023", "基礎生物学実験II", 1, "A", 2026),
+    ]);
+    expect(dupLabI.details.compulsoryResults[17].passed).toBe(false);
+    expect(dupLabI.categories[0].earnedUnits).toBe(2);
+
+    const allThree = await runWithLinks("biology", 2026, [
+      course("EB10013", "基礎生物学実験I", 1, "A", 2026),
+      course("EB10023", "基礎生物学実験II", 1, "A", 2026),
+      course("EB10033", "基礎生物学実験III", 1, "A", 2026),
+    ]);
+    expect(allThree.details.compulsoryResults[17].passed).toBe(true);
+    expect(allThree.categories[0].earnedUnits).toBe(3);
+  });
+
+  test("科目名一致による異学類同名科目の混入、和暦・旧入学者限定、短期留学生・個別認定を区別する", () => {
+    // 物理学類・化学類の専門選択に他学類の同名科目（応用理工FF、生物資源EC、生物EB）を混入させない
+    expect(lookupLink("physics", 2026, "FF25001")).toBe("ambiguous");
+    expect(lookupLink("physics", 2026, "FF25021")).toBe("ambiguous");
+    expect(lookupLink("chem", 2026, "EC25031")).toBe("ambiguous");
+    expect(lookupLink("chem", 2026, "EB15321")).toBe("ambiguous");
+
+    // 生物資源学類の化学実験は自学類EC12163を専門基礎とし、化学類FE12143は関連枠、教職専用FE12153は除外
+    expect(lookupLink("bioresources", 2025, "EC12163")).toMatchObject({ choices: [{ index: 1 }] });
+    expect(lookupLink("bioresources", 2025, "FE12143")).toMatchObject({ choices: [{ index: 5 }] });
+    expect(lookupLink("bioresources", 2025, "FE12153")).toBe("ambiguous");
+
+    // 旧入学者限定（西暦・和暦）、短期留学生限定、留学生限定、個別認定開講
+    expect(lookupLink("physics", 2023, "FH60611")).toBe("ambiguous");
+    expect(lookupLink("physics", 2023, "GC11391")).toBe("ambiguous");
+    expect(lookupLink("physics", 2024, "FCC2241", 2025)).toMatchObject({ choices: [{ index: 0 }] });
+    expect(lookupLink("physics", 2025, "FCC2241", 2025)).toBe("ambiguous");
+    expect(lookupLink("medical-science", 2023, "HE39003")).toBe("ambiguous");
+    expect(lookupLink("international-medical-science", 2023, "HE39013")).toBe("ambiguous");
+    expect(lookupLink("international-medical-science", 2024, "HE40011")).toBe("ambiguous");
+    expect(lookupLink("bioresources", 2025, "EC00011")).toBe("ambiguous");
+    expect(lookupLink("applied-physics", 2025, "FF00208")).toBe("ambiguous");
+    // 「短期留学生の場合…」は一般正規生も履修可能なため誤除外しない
+    expect(lookupLink("japanese-culture", 2024, "AE13H92")).toMatchObject({ choices: [{ index: 0 }] });
+
+    // 医学類の専門基礎選択はマップ代表番号に加え、医学類・総合学域群クラス番号を含め他学類クラスを除外
+    expect(lookupLink("medicine", 2025, "FCB1221")).toMatchObject({ choices: [{ index: 0 }] });
+    expect(lookupLink("medicine", 2025, "FCB1231")).toMatchObject({ choices: [{ index: 0 }] });
+    expect(lookupLink("medicine", 2025, "FCB1331")).toMatchObject({ choices: [{ index: 0 }] });
+    expect(lookupLink("medicine", 2025, "FCB1211")).toBe("ambiguous");
+  });
+
+  test("複数選択候補の単位配分と必修overflowTagsで入力順序によらず有効算入単位を最大化する", () => {
+    const choice = (index: number): Choice => ({ index, included: [], limits: [], counts: [], tracks: [] });
+    // 小区分下限はいずれも0だが、枠0は上限2、枠1は上限6、グループ下限は6。
+    const requirement: GradRequirement = {
+      header: { department: "テスト", major: "テスト", enrollYear: 2026 },
+      courses: {
+        compulsory: ["体育::2"],
+        overflowTags: ["体育"],
+        compulsorySumUnit: 2,
+        selectMinimumUnit: 7.5,
+        select: [
+          [[], 0, 2, false, "A枠（上限2）", 0],
+          [[], 0, 6, false, "B枠（上限6）", 0],
+          [["*体育"], 0, 4, false, "選択体育", 2],
+        ],
+        groups: [
+          [0, 6, 8, "専門科目選択"],
+          [2, 1.5, 4, "共通科目選択"],
+        ],
+      },
+    };
+    const fixedA = course("FIX1", "固定A", 2, "A", 2026);
+    const flex1 = course("FLX1", "可変1", 2, "A", 2026);
+    const flex2 = course("FLX2", "可変2", 2, "A", 2026);
+    const peBig = course("PE15", "体育1.5", 1.5, "A", 2026);
+    const pe1 = course("PE10A", "体育1A", 1, "A", 2026);
+    const pe2 = course("PE10B", "体育1B", 1, "A", 2026);
+
+    const linkByCourse = new Map<Course, Link>([
+      [fixedA, { choices: [choice(0)] }],
+      [flex1, { choices: [choice(0), choice(1)] }],
+      [flex2, { choices: [choice(0), choice(1)] }],
+      [peBig, { slot: 0, label: "体育", choices: [choice(2)] }],
+      [pe1, { slot: 0, label: "体育", choices: [choice(2)] }],
+      [pe2, { slot: 0, label: "体育", choices: [choice(2)] }],
+    ]);
+    const permutations = [
+      [fixedA, flex1, flex2, peBig, pe1, pe2],
+      [peBig, pe1, pe2, flex2, flex1, fixedA],
+      [pe1, peBig, pe2, flex1, fixedA, flex2],
+    ];
+    for (const list of permutations) {
+      const matches = new Map<Course, Link | Missing>(
+        list.map((c) => [c, linkByCourse.get(c)!]),
+      );
+      const allocated = allocateLinks(matches, requirement);
+      const progress = calculateGraduationProgress(
+        requirement,
+        allocated.compulsoryResults,
+        allocated.selectResults,
+        "five-category",
+      );
+      // 体育は1+1=2単位が必修へ、1.5単位が選択へ回り、可変2科目は上限6のB枠へ配分されて計9.5単位すべて活きる
+      expect(progress.summary).toMatchObject({ earnedUnits: 9.5, isSatisfied: true });
+    }
+
+    // distribute単体（2引数呼び出し）でも小区分上限で溢れない配分を選択する
+    const results: SelectResult[] = requirement.courses.select.slice(0, 2).map(
+      ([codes, minimum, maximum, isExcludeRequirement, message, group]) => ({
+        codes, minimum, maximum, isExcludeRequirement, message, group, courses: [], mapped: true,
+      }),
+    );
+    const assigned = distribute(
+      [
+        { course: fixedA, choices: [choice(0)] },
+        { course: flex1, choices: [choice(0), choice(1)] },
+        { course: flex2, choices: [choice(0), choice(1)] },
+      ],
+      results,
+    );
+    expect(assigned.get(flex1)?.index).toBe(1);
+    expect(assigned.get(flex2)?.index).toBe(1);
+  });
+});

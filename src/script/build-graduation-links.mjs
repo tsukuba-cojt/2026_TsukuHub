@@ -133,6 +133,10 @@ const directCodeRules = {
   linearAlgebraAExcludedPrefixes: ["FF18"],
   // 生物学類EB62104・生物資源学類EC22101は医療科学類のHE36191/HE21021とは別科目。
   medicalScienceDistinctCodes: ["EB62104", "EC22101"],
+  // 化学類対象の化学実験FE12143は生物資源学類の指定専門基礎（EC12163）とは別科目。
+  bioresourcesExcludedFoundationCodes: ["FE12143"],
+  // 医学類マップ代表番号FCB1201/FCB1301から振り分けられる医学類・総合学域群クラス番号。
+  medicineFoundationClassCodes: ["FCB1221", "FCB1231", "FCB1331"],
   // 国際総合学類EDS選択枠に含めるBC51討論系科目。
   internationalDiscussionPattern: /^(BC513[1-4]4|BC515[78]4)$/,
   // 卒業論文・研究の名称でも正当な選択科目として扱う例外。
@@ -141,6 +145,11 @@ const directCodeRules = {
     "comparative-culture": /^AC67/,
   },
 };
+function parseEraYear(token) {
+  const match = token.match(/^(平成|令和)(元|\d+)$/);
+  assert(match, token);
+  return (match[1] === "平成" ? 1988 : 2018) + (match[2] === "元" ? 1 : Number(match[2]));
+}
 // 国際総合学類2026年度入学のBC13（2科目以上）の構成科目。
 const internationalSeminars = ["国際学ゼミナールI", "国際学ゼミナールII", "独立論文"];
 // Japan-Expert(学士)プログラムの備考・タイトル。空白除去後は「プログラム」「・」「コース名」「の」が連続する。
@@ -170,16 +179,33 @@ function isIneligibleForSelection(c, route, offering) {
   const jeTitleCourse = title.match(japanExpertTitleCourse);
   if (jeTitleCourse && !(isJapaneseArt && jeTitleCourse[1] === "日本芸術")) return true;
   if (/TG\+プログラム生限定|筑波トランスパシフィックプログラム」生に限る|留学等、特別な事情があると認められた学生のみ履修可/.test(remarks)) return true;
+  if (/特別な事情があると認められた者が受講する場合に限り開講|学類長(?:または受け入れ教員)?が(?:特別に|履修を)認めた者に限る/.test(remarks)) return true;
+  if (/編入学者に限る|教職免許取得目的の者対象/.test(remarks)) return true;
+  if (!remarks.includes("短期留学生の場合") && /短期留学生のみ対象|短期留学生に限る/.test(remarks)) return true;
+  const admitYear = Number(year);
   const earlier = remarks.match(/(20\d\d)年度以前入学(?:者|の者)[^。]{0,18}に限る/);
   const later = remarks.match(/(20\d\d)年度以降入学(?:者|の者)に限る/);
-  if (earlier && Number(year) > Number(earlier[1]) || later && Number(year) < Number(later[1])) return true;
-  if (remarks.includes("2019年度および2020年度入学生の必修科目") && Number(year) > 2020) return true;
-  if (/1年次(?:生)?は履修不可|1年次(?:生)?の履修は不可/.test(remarks) && offering === Number(year)) return true;
+  if (earlier && admitYear > Number(earlier[1]) || later && admitYear < Number(later[1])) return true;
+  const legacyReq = remarks.match(/選択必修科目[(（](20\d\d)年度以前入学者[)）]/);
+  if (legacyReq && admitYear > Number(legacyReq[1])) return true;
+  const legacyCode = remarks.match(/(20\d\d)年度以前の入学者は([A-Z0-9]{7})を[,、]?それ以外の学生は[A-Z0-9]{7}を履修/);
+  if (legacyCode && id === legacyCode[2] && admitYear > Number(legacyCode[1])) return true;
+  const eraRange = remarks.match(/(平成\d+|令和(?:元|\d+))年度(?:[~～〜]|から)(平成\d+|令和(?:元|\d+))年度入学者(?:用|対象|に限る)/);
+  if (eraRange && (admitYear < parseEraYear(eraRange[1]) || admitYear > parseEraYear(eraRange[2]))) return true;
+  const eraEarlier = remarks.match(/(平成\d+|令和(?:元|\d+))年度(?:入学者)?(?:以前|まで)(?:の)?(?:入学者|入学生|入学の[^。.]*?(?:学生|生))?(?:対象|用|に限る|が履修対象|向け|の学生を対象とする)/);
+  if (eraEarlier && admitYear > parseEraYear(eraEarlier[1])) return true;
+  const eraLater = remarks.match(/(平成\d+|令和(?:元|\d+))年度以降(?:の)?(?:入学者|入学生|入学の[^。.]*?(?:学生|生))?(?:対象|用|に限る|向け|のみ履修可)/);
+  if (eraLater && admitYear < parseEraYear(eraLater[1])) return true;
+  const eraExact = remarks.match(/(?<![~～〜から])(平成\d+|令和(?:元|\d+))年度入学者(?:対象|用|に限る)/);
+  if (eraExact && admitYear !== parseEraYear(eraExact[1])) return true;
+  if (remarks.includes("2019年度および2020年度入学生の必修科目") && admitYear > 2020) return true;
+  if (/1年次(?:生)?は履修不可|1年次(?:生)?の履修は不可/.test(remarks) && offering === admitYear) return true;
   const migrated = remarks.match(/(20\d\d)年度以降入学(?:者|生)は[A-Z0-9]{7}を履修/);
-  if (migrated && Number(year) >= Number(migrated[1])) return true;
+  if (migrated && admitYear >= Number(migrated[1])) return true;
   const minimumYear = remarks.match(/([2-6])年次以上(?:の学生|の者)?(?:に限る|対象)/);
-  if (minimumYear && offering - Number(year) + 1 < Number(minimumYear[1])) return true;
+  if (minimumYear && offering - admitYear + 1 < Number(minimumYear[1])) return true;
   for (const sentence of remarks.split(/[。.\n]/)) {
+    if (!remarks.includes("短期留学生の場合") && !sentence.includes("短期留学生") && /留学生に限る/.test(sentence)) return true;
     const majorLimit = sentence.match(/([一-龥ぁ-んァ-ヶ・／]+主専攻)(?:の)?(?:正規)?(?:学生|生)に限る/);
     if (majorLimit && !majorLimit[1].includes(major)) return true;
     const deptLimit = sentence.match(/([^。.]*学類[^。.]*?)(?:の)?(?:正規)?(?:学生|生)に限る/);
@@ -259,7 +285,11 @@ function scienceSelection(route, rules, offering) {
       if (isCommonCompulsory(id, title)) return [];
       return rules.filter(r => r.section === 2 && matchesSelectRequirement(c, r.rule));
     }
-    let matches = specialist.filter(r => matchesSelectRequirement(c, r.rule));
+    let matches = specialist.filter(r => {
+      if (r.section === 0 && audit === "physics" && !id.startsWith("FCC")) return false;
+      if (r.section === 0 && audit === "chemistry" && !id.startsWith("FE")) return false;
+      return matchesSelectRequirement(c, r.rule);
+    });
     if (matches.length) {
       if ((audit === "physics" || audit === "chemistry") &&
           starts(id, directCodeRules.linearAlgebraAExcludedPrefixes)) return [];
@@ -327,9 +357,13 @@ function remainingSelection(route, rules, offering) {
     if (audit === "international" && directCodeRules.internationalDiscussionPattern.test(id)) {
       return specialist.filter(r => r.rule[0].includes("EDS"));
     }
-    // 医療科学類の同名別科目を専門・基礎から除外。
+    // 医療科学類・生物資源学類の同名別科目を専門・基礎から除外。
     let matches = audit === "medical-science" && directCodeRules.medicalScienceDistinctCodes.includes(id)
-      ? [] : specialist.filter(r => matchesSelectRequirement(c, r.rule));
+      ? [] : specialist.filter(r => {
+        if (audit === "bioresources" && r.section === 1 &&
+            directCodeRules.bioresourcesExcludedFoundationCodes.includes(id)) return false;
+        return matchesSelectRequirement(c, r.rule);
+      });
     if (matches.length) {
       if ((audit === "earth" || audit === "bioresources") &&
           starts(id, directCodeRules.linearAlgebraAExcludedPrefixes)) return [];
@@ -441,11 +475,18 @@ function classifier(snapshot, route, year) {
   const information = informationRequired(snapshot, year, rows);
   const reviewed = reviewedRequired.get(snapshot.snapshotId + "/" + year) ?? new Map();
   const byId = new Map(rows.filter(course => reviewed.has(course.id)).map(course => [course.id, course]));
+  const compulsoryMeta = def.compulsory.map(entry => {
+    const [main, other] = entry.split("//");
+    const parent = main.split("::")[0];
+    const members = other ? JSON.parse(other.replaceAll("'", '"')) : [];
+    const distinctMembers = main.includes("::") ? [...new Set(members.map(normalize))] : [];
+    return { parent, allowedLabels: new Set([parent, ...members]), distinctMembers };
+  });
   for (const [id, row] of reviewed) {
     const slot = Number(row.slot.split("-")[1]);
     const context = snapshot.snapshotId + "/" + year + " " + id;
     assert.equal(row.regulation, snapshot.admissionYear + ".pdf p." + reg.page, context);
-    assert.equal(def.compulsory[slot]?.split("//")[0].split("::")[0], row.label, context);
+    assert(compulsoryMeta[slot]?.allowedLabels.has(row.label), context);
     assert.equal(byId.get(id)?.title, normalize(row.title), context);
     assert.equal(byId.get(id)?.units, Number(row.units), context);
   }
@@ -516,7 +557,12 @@ function classifier(snapshot, route, year) {
       const [slot, label] = [...required][0];
       const overflow = def.overflowTags?.includes(label) ? rules.filter(({ rule }) =>
         !rule[3] && rule[0].includes("*" + label) && matchesSelectRequirement(c, rule)) : [];
-      return { slot, label, choices: overflow.map(r => detail(def, r.index, c)) };
+      const distinct = compulsoryMeta[slot]?.distinctMembers ?? [];
+      const member = distinct.length > 1 ? distinct.indexOf(title) : -1;
+      return {
+        ...(member >= 0 ? { member } : {}),
+        slot, label, choices: overflow.map(r => detail(def, r.index, c)),
+      };
     }
     if (expected.has("compulsory") || reserved.has(title) || exact.has(id)) return "ambiguous";
     if (factsByCode.get(id)?.courseSource === "番号のみ一致") return "ambiguous";
@@ -557,7 +603,9 @@ function classifier(snapshot, route, year) {
       if (coins && section === 1 && /^(GB1|GA1)/.test(id) && column(1, "選").includes(id.slice(0, 3))) ok = true;
       if (coins && section === 3 && column(3, "選").includes("GC") && column(3, "選").includes("GE")) ok = true;
       if (medicine) {
-        if (section === 1) ok = !!departmentMap?.numbers[id] && text.includes(title) && !title.includes("医科生化学");
+        if (section === 1) ok = (!!departmentMap?.numbers[id] ||
+          (directCodeRules.medicineFoundationClassCodes.includes(id) && /医学類|総合学域群/.test(c.remarks))) &&
+          text.includes(title) && !title.includes("医科生化学");
         if (section === 2) ok = text.includes("学士基盤科目") && hasTag(id, "学士基盤科目");
         if (section === 3) {
           if (id.startsWith("HB")) ok = id.startsWith("HB21") && !!departmentMap?.numbers[id] && !text.includes(title);

@@ -70,7 +70,7 @@ const biologyRequirement = (revised: boolean): GradRequirement => ({
       "専門語学(英語)BI",
       "専門語学(英語)BII",
       "専門語学(英語)BIII",
-      "科学コミュニケーション",
+      "科学コミュニケーション//['科学コミュニケーションI', '科学コミュニケーションII']",
       "専門語学(英語)DI",
       "専門語学(英語)DII",
       "専門語学(英語)DIII",
@@ -92,6 +92,10 @@ const biologyRequirement = (revised: boolean): GradRequirement => ({
       "情報::4",
       ...(!revised ? ["英語::4"] : []),
     ],
+    compulsoryCourseIds: {
+      科学コミュニケーションI: ["EB13114", "EB13214"],
+      科学コミュニケーションII: ["EB13124", "EB13224"],
+    },
     compulsorySumUnit: revised ? 40 : 44,
     select: [
       [biologySpecializedCodes, 40, 62, false, "生物学専門科目", 0,

@@ -1,8 +1,9 @@
 import type { Choice, Link, Missing } from "./annualLinks";
+import { selectMinimumOverflowSubset } from "./checkCompulsory";
 import { groupEquivalentCourses } from "./courseIdentity";
 import { categoryByGroup } from "./requirementGroups";
 import type {
-  AllocationTrace, CompulsoryResult, Course, GradRequirement, GraduationStudentContext, SelectResult,
+  AllocationTrace, CompulsoryResult, Course, GradRequirement, GraduationStudentContext, GroupTuple, SelectResult,
 } from "./types";
 import { isFailed, isPassed, sumUnits } from "./utils";
 
@@ -13,26 +14,48 @@ const compare = (a: Course, b: Course) => rank(a) - rank(b) || b.unit - a.unit |
 
 // Only explicitly interchangeable, disjoint credit buckets in the same group
 // are emitted as choices. Retain one witness for every reachable capped vector.
-export function distribute(candidates: Candidate[], results: SelectResult[]) {
+export function distribute(candidates: Candidate[], results: SelectResult[], groups?: GroupTuple[]) {
   const assigned = new Map<Course, Choice>();
   const variable = candidates.filter(c => c.choices.length > 1);
   const keys = [...new Set(variable.flatMap(c => c.choices.map(x => x.index)))]
     .sort((a, b) => results[a].message.localeCompare(results[b].message));
+  const keySet = new Set(keys);
   const base = keys.map(() => 0);
+  const fixedEarnedByRule = new Map<number, number>();
+  const fixedProspectiveByRule = new Map<number, number>();
   const add = (units: number[], choice: Choice, course: Course) => {
     const pos = keys.indexOf(choice.index);
     if (pos >= 0 && !isFailed(course.grade)) {
       units[pos] = Math.min(results[choice.index].maximum, units[pos] + course.unit);
     }
   };
+  const addFixed = (target: Map<number, number>, index: number, course: Course) => {
+    if (!keySet.has(index) && !isFailed(course.grade)) {
+      target.set(index, Math.min(results[index].maximum, (target.get(index) ?? 0) + course.unit));
+    }
+  };
   for (const { course, choices } of candidates) {
     if (choices.length !== 1) continue;
     assigned.set(course, choices[0]);
-    if (isPassed(course.grade)) add(base, choices[0], course);
+    if (isPassed(course.grade)) {
+      add(base, choices[0], course);
+      addFixed(fixedEarnedByRule, choices[0].index, course);
+    }
+    addFixed(fixedProspectiveByRule, choices[0].index, course);
   }
   if (!variable.length) return assigned;
   const pending = [...base];
   for (const [c, choice] of assigned) if (!isPassed(c.grade)) add(pending, choice, c);
+  const fixedGroupSum = (byRule: Map<number, number>) => {
+    const byGroup = new Map<number, number>();
+    for (const [idx, u] of byRule) {
+      const g = results[idx].group;
+      byGroup.set(g, (byGroup.get(g) ?? 0) + u);
+    }
+    return byGroup;
+  };
+  const fixedEarnedByGroup = fixedGroupSum(fixedEarnedByRule);
+  const fixedProspectiveByGroup = fixedGroupSum(fixedProspectiveByRule);
   type State = { earned: number[]; prospective: number[]; path: Choice[] };
   let states: State[] = [{ earned: base, prospective: pending, path: [] }];
   for (const { course, choices } of variable) {
@@ -48,8 +71,31 @@ export function distribute(candidates: Candidate[], results: SelectResult[]) {
     states = [...next.values()];
   }
   const deficit = (units: number[]) => units.reduce((s, u, i) => s + Math.max(0, results[keys[i]].minimum - u), 0);
-  const best = states.sort((a, b) => deficit(a.earned) - deficit(b.earned) ||
-    deficit(a.prospective) - deficit(b.prospective))[0];
+  const groupMetrics = (units: number[], fixedByGroup: Map<number, number>) => {
+    if (!groups?.length) return { groupDeficit: 0, totalUnits: units.reduce((s, u) => s + u, 0) };
+    let groupDeficit = 0;
+    let totalUnits = 0;
+    for (const [groupNo, groupMin, groupMax] of groups) {
+      const variableSum = keys.reduce((s, k, i) => results[k].group === groupNo ? s + units[i] : s, 0);
+      const capped = Math.min(groupMax, (fixedByGroup.get(groupNo) ?? 0) + variableSum);
+      groupDeficit += Math.max(0, groupMin - capped);
+      totalUnits += capped;
+    }
+    return { groupDeficit, totalUnits };
+  };
+  const best = states.sort((a, b) => {
+    const da = deficit(a.earned), db = deficit(b.earned);
+    if (da !== db) return da - db;
+    const ga = groupMetrics(a.earned, fixedEarnedByGroup), gb = groupMetrics(b.earned, fixedEarnedByGroup);
+    if (ga.groupDeficit !== gb.groupDeficit) return ga.groupDeficit - gb.groupDeficit;
+    if (ga.totalUnits !== gb.totalUnits) return gb.totalUnits - ga.totalUnits;
+    const pda = deficit(a.prospective), pdb = deficit(b.prospective);
+    if (pda !== pdb) return pda - pdb;
+    const pga = groupMetrics(a.prospective, fixedProspectiveByGroup);
+    const pgb = groupMetrics(b.prospective, fixedProspectiveByGroup);
+    if (pga.groupDeficit !== pgb.groupDeficit) return pga.groupDeficit - pgb.groupDeficit;
+    return pgb.totalUnits - pga.totalUnits;
+  })[0];
   variable.forEach(({ course }, i) => assigned.set(course, best.path[i]));
   return assigned;
 }
@@ -100,12 +146,26 @@ export function allocateLinks(matches: Map<Course, Link | Missing>, requirement:
       for (const duplicate of ordered.slice(1)) trace.delete(duplicate);
     }
   }
+  const altMembersBySlot = def.compulsory.map((entry, i) => {
+    const alt = entry.split("//")[1];
+    if (!alt || compulsoryResults[i].isCourseGroup) return null;
+    return JSON.parse(alt.replaceAll("'", '"')) as string[];
+  });
+  const satisfiesNonGroup = (slot: number, eligible: Course[]) => {
+    const members = altMembersBySlot[slot];
+    if (!members) return eligible.length > 0;
+    const labels = new Set(eligible.map(c => links.get(c)!.label));
+    return labels.has(compulsoryResults[slot].name) || members.every(name => labels.has(name));
+  };
   const replacements: Course[] = [];
+  const overflowBuckets = new Map<number, Course[]>();
   const seen = new Set<string>();
   for (const course of kept.sort(compare)) {
     const { slot, choices, label, replace, member } = links.get(course)!;
     if (member !== undefined && !isFailed(course.grade)) {
-      const key = "member/" + member;
+      const key = slot !== undefined
+        ? "slot-member/" + slot + "/" + member
+        : "select-member/" + choices.map(c => c.index).join(",") + "/" + member;
       if (seen.has(key)) { trace.delete(course); continue; }
       seen.add(key);
     }
@@ -118,11 +178,17 @@ export function allocateLinks(matches: Map<Course, Link | Missing>, requirement:
       const key = JSON.stringify([slot, result.isCourseGroup ? course.id.trim() : label]);
       if (!isFailed(course.grade) && seen.has(key)) { trace.delete(course); continue; }
       if (!isFailed(course.grade)) seen.add(key);
+      if (choices.length > 0 && result.isCourseGroup && result.minimumUnit !== undefined) {
+        const list = overflowBuckets.get(slot) ?? [];
+        list.push(course);
+        overflowBuckets.set(slot, list);
+        continue;
+      }
       if (!choices.length || !result.passed) {
         result.courses.push(course);
         result.passed = result.isCourseGroup
           ? sumUnits(result.courses, true) >= result.minimumUnit!
-          : result.courses.some(c => !isFailed(c.grade));
+          : satisfiesNonGroup(slot, result.courses.filter(c => !isFailed(c.grade)));
         trace.get(course)!.assigned = { kind: "compulsory", label: result.name };
         continue;
       }
@@ -134,17 +200,25 @@ export function allocateLinks(matches: Map<Course, Link | Missing>, requirement:
     }
     candidates.push({ course, choices });
   }
+  for (const [slot, bucket] of overflowBuckets) {
+    const result = compulsoryResults[slot];
+    const chosen = new Set(selectMinimumOverflowSubset(bucket, result.minimumUnit!));
+    for (const course of bucket) {
+      if (chosen.has(course)) {
+        result.courses.push(course);
+        trace.get(course)!.assigned = { kind: "compulsory", label: result.name };
+      } else {
+        candidates.push({ course, choices: links.get(course)!.choices });
+      }
+    }
+    result.passed = sumUnits(result.courses, true) >= result.minimumUnit!;
+  }
+  candidates.sort((a, b) => compare(a.course, b.course));
   // The generated label identifies the member of a required set, independently of CSV titles.
   compulsoryResults.forEach((result, i) => {
-    const alt = def.compulsory[i].split("//")[1];
-    if (!alt || result.isCourseGroup) return;
-    const members = JSON.parse(alt.replaceAll("'", '"')) as string[];
-    const satisfies = (eligible: Course[]) => {
-      const labels = new Set(eligible.map(c => links.get(c)!.label));
-      return labels.has(result.name) || members.every(name => labels.has(name));
-    };
-    result.earnedAlternative = satisfies(result.courses.filter(c => isPassed(c.grade)));
-    result.passed = satisfies(result.courses.filter(c => !isFailed(c.grade)));
+    if (!altMembersBySlot[i]) return;
+    result.earnedAlternative = satisfiesNonGroup(i, result.courses.filter(c => isPassed(c.grade)));
+    result.passed = satisfiesNonGroup(i, result.courses.filter(c => !isFailed(c.grade)));
   });
   // 2026年度の体育専門学群。旧科目の履修歴は読み替え前に固定する。
   const original = compulsoryResults.map(r => r.courses.length);
@@ -162,7 +236,7 @@ export function allocateLinks(matches: Map<Course, Link | Missing>, requirement:
     result.passed = true;
     item.assigned = { kind: "compulsory", label: result.name };
   }
-  const assigned = distribute(candidates, selectResults);
+  const assigned = distribute(candidates, selectResults, def.groups);
   const used = new Map<string, number>();
   for (const { course } of candidates) {
     const choice = assigned.get(course)!;
