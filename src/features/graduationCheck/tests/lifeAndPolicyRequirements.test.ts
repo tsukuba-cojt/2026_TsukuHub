@@ -9,8 +9,8 @@ type RequirementCase = [RequirementId, number[]];
 
 describe("生命環境学群の卒業要件", () => {
   test.each([
-    ["biology-22", [44, 40, 0, 1, 17]],
-    ["biology-24", [40, 40, 0, 1, 21]],
+    ["biology-22", [44, 40, 0, 3, 15]],
+    ["biology-24", [40, 40, 0, 3, 19]],
     ["bioresources-22", [30, 53, 17, 1, 10]],
     ["bioresources-24", [29, 53, 18, 1, 10]],
     ["bioresources-25", [29, 53, 18, 1, 10]],

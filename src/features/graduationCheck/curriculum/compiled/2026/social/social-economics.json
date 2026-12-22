@@ -26,8 +26,8 @@
       "label": "経済学主専攻"
     },
     "requirementId": "social-economics-24",
-    "ruleSemanticSha256": "28a60dc7497db8b9427fd20942b03baafef9ed70fb75ee5b2d52fad381b52359",
-    "snapshotSha256": "1403d7e9a7903010ba3d854528e597d0af4303c155a63749305090b09fae0400",
+    "ruleSemanticSha256": "16b966b704022b0d8fc62f28a8e11216b64cbe3f859e5c27a6bea01ce7fded07",
+    "snapshotSha256": "ee2ed64d16d21c66ed247723c1dd4b0e2af9a072d352357aa19e79dbfeb61c47",
     "review": {
       "status": "unsupported",
       "humanReviewIds": [
@@ -218,23 +218,49 @@
               "*学士基盤科目"
             ],
             1,
-            15,
+            3,
             false,
             "学士基盤科目",
             2
           ],
           [
             [
-              "*体育",
-              "*外国語",
-              "*情報",
-              "*国語",
+              "*体育"
+            ],
+            0,
+            2,
+            false,
+            "選択体育",
+            2
+          ],
+          [
+            [
+              "*外国語"
+            ],
+            0,
+            6,
+            false,
+            "選択外国語",
+            2
+          ],
+          [
+            [
+              "*国語"
+            ],
+            0,
+            2,
+            false,
+            "選択国語",
+            2
+          ],
+          [
+            [
               "*芸術"
             ],
             0,
-            15,
+            2,
             false,
-            "その他の共通科目",
+            "選択芸術",
             2
           ],
           [

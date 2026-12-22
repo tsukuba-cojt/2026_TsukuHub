@@ -23,7 +23,7 @@ function selection(major: string, admission: number, offering = admission) {
   };
 }
 
-test("残る14学類104通りで衝突がなく、空欄は意図的な保留32欄のみであること", () => {
+test("残る14学類104通りで衝突がなく、空欄は意図的な保留16欄のみであること", () => {
   const report = JSON.parse(readFileSync("src/features/graduationCheck/curriculum/links-report.json", "utf8"));
   const done = new Set([
     "humanities", "comparative-culture", "japanese-culture",
@@ -64,22 +64,6 @@ test("残る14学類104通りで衝突がなく、空欄は意図的な保留32�
     "art/japanese-art/2024:13",
     "art/japanese-art/2025:13",
     "art/japanese-art/2026:13",
-    "medical-science/international-medical-science/2023:3",
-    "medical-science/international-medical-science/2024:3",
-    "medical-science/international-medical-science/2025:3",
-    "medical-science/international-medical-science/2026:3",
-    "medical-science/medical-science/2023:3",
-    "medical-science/medical-science/2024:3",
-    "medical-science/medical-science/2025:3",
-    "medical-science/medical-science/2026:3",
-    "nursing/nursing/2023:2",
-    "nursing/nursing/2024:2",
-    "nursing/nursing/2025:2",
-    "nursing/nursing/2026:2",
-    "nursing/public-health-nursing/2023:2",
-    "nursing/public-health-nursing/2024:2",
-    "nursing/public-health-nursing/2025:2",
-    "nursing/public-health-nursing/2026:2",
     "social/social-economics/2024:4",
     "social/social-economics/2025:4",
     "social/social-economics/2026:4",
@@ -98,7 +82,7 @@ test("残る14学類104通りで衝突がなく、空欄は意図的な保留32�
 test("生命環境学群（生物・生物資源・地球）の優先配分と除外", () => {
   const bio = selection("biology", 2024);
   expect(bio("EB00001")).toBeUndefined();
-  expect(bio("AB60A11")?.index).toBe(3);
+  expect(bio("AB60A11")?.index).toBe(4);
   expect(bio("1401011")?.index).toBe(1);
 
   const res = selection("bioresources", 2024);
@@ -119,12 +103,12 @@ test("生命環境学群（生物・生物資源・地球）の優先配分と�
   expect(selection("earth-environment", 2023)("AB60A11")?.index).toBe(5);
   const earthInter = selection("earth-interdisciplinary", 2024);
   expect(earthInter("1401011")?.index).toBe(3);
-  expect(earthInter("2161403")?.index).toBe(4);
+  expect(earthInter("2161403")).toBeUndefined();
 });
 
 test("社会・国際学群の年度差・優先配分・討論科目・member付与", () => {
   expect(selection("social-sociology", 2023)("VB10001")).toBeUndefined();
-  expect(selection("social-sociology", 2024)("VB10001")?.index).toBe(8);
+  expect(selection("social-sociology", 2024)("VB10001")?.index).toBe(11);
   expect(selection("social-economics", 2023)("FH25051")?.index).toBe(0);
   expect(selection("social-economics", 2024)("FH25051")).toBeUndefined();
   expect(selection("social-law", 2024)("AB60A11")?.index).toBe(2);
@@ -159,15 +143,15 @@ test("医学群（看護・医療科学）の共通保留・優先配分・除�
   expect(selection("public-health-nursing", 2025)("1401011")?.index).toBe(1);
   expect(selection("nursing", 2023)("HE22121")?.index).toBe(0);
   expect(selection("nursing", 2023)("BB00101")?.index).toBe(0);
-  expect(selection("nursing", 2023)("EC12131")?.index).toBe(3);
-  expect(selection("nursing", 2025)("AA11111")?.index).toBe(3);
+  expect(selection("nursing", 2023)("EC12131")?.index).toBe(2);
+  expect(selection("nursing", 2025)("AA11111")?.index).toBe(2);
   expect(selection("nursing", 2025)("AB60A11")).toBeUndefined();
 
   const medSci = selection("medical-science", 2024);
   expect(medSci("HE34101")?.index).toBe(0);
   expect(medSci("HE20142")?.index).toBe(1);
-  expect(medSci("AB60A11")?.index).toBe(4);
-  expect(medSci("EB00001")?.index).toBe(5);
+  expect(medSci("AB60A11")?.index).toBe(3);
+  expect(medSci("EB00001")?.index).toBe(4);
   expect(medSci("FE11171")).toBeUndefined();
 });
 
@@ -183,7 +167,7 @@ test("情報学群（創成・知識）および体育・芸術専門学群の�
 
   const pe = selection("physical-education", 2024);
   expect(pe("1401011")?.index).toBe(2);
-  expect(pe("AB60A11")?.index).toBe(4);
+  expect(pe("AB60A11")?.index).toBe(5);
 
   expect(selection("art-studies", 2023)("YBA0231")?.index).toBe(0);
   expect(selection("art-studies", 2023)("AB90A11")?.index).toBe(1);
@@ -194,7 +178,7 @@ test("情報学群（創成・知識）および体育・芸術専門学群の�
   expect(art24("9901003")?.index).toBe(10);
   expect(art24("EB00001")?.index).toBe(11);
   expect(art24("AA11111")?.index).toBe(12);
-  expect(selection("japanese-art", 2024)("3920132")?.index).toBe(6);
+  expect(lookup("japanese-art", 2024)("3920132")).toMatchObject({ label: "日本語" });
 });
 
 test("全学類共通の対象外フィルタと医療科学類の異学類同名別科目", () => {
@@ -247,11 +231,11 @@ test("全学類共通の対象外フィルタと医療科学類の異学類同�
   expect(selection("comparative-culture", 2026)("AC67002")?.index).toBe(0);
   // 日本芸術主専攻はコース指定なし・日本芸術コース限定のJapan-Expert科目を対象に含める。
   const japaneseArt23 = selection("japanese-art", 2023);
-  expect(japaneseArt23("3920112")).toBeDefined();
+  expect(lookup("japanese-art", 2023)("3920112")).toMatchObject({ label: "日本語" });
   expect(japaneseArt23("YBW9037")).toBeDefined();
-  expect(selection("japanese-art", 2025)("3920832")?.index).toBe(6);
-  expect(selection("medical-science", 2026)("EB62104")?.index).toBe(5);
+  expect(lookup("japanese-art", 2025)("3920832")).toMatchObject({ label: "日本芸術専門日本語" });
+  expect(selection("medical-science", 2026)("EB62104")?.index).toBe(4);
   expect(selection("medical-science", 2026)("EC22101")).toBeUndefined();
-  expect(selection("international-medical-science", 2026)("EB62104")?.index).toBe(5);
-  expect(selection("international-medical-science", 2026)("EC22101")?.index).toBe(5);
+  expect(selection("international-medical-science", 2026)("EB62104")?.index).toBe(4);
+  expect(selection("international-medical-science", 2026)("EC22101")?.index).toBe(4);
 });

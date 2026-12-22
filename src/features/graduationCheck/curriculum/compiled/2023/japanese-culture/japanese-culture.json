@@ -26,8 +26,8 @@
       "label": "日本語・日本文化主専攻"
     },
     "requirementId": "japanese-culture-23",
-    "ruleSemanticSha256": "b7cd6d4cae5ead11ecb711ded15475ac1042993fda6b47168be4f0b4c54015a8",
-    "snapshotSha256": "513fcb594ddd1b79184fd38e325158a364d43f2a82554418827cd528fdac9da6",
+    "ruleSemanticSha256": "a2d674654542f68e8d874db087db68fb36b0e0755e8f8dc67bd3c6bf0c8236c3",
+    "snapshotSha256": "c754fa7b9aa0b21980a9e08a565fb040bdb78823eb854b8417a72a6fc2651415",
     "review": {
       "status": "needs_review",
       "humanReviewIds": [
@@ -53,7 +53,7 @@
           "日本語・日本文化研究法",
           "ファーストイヤーセミナー",
           "学問への誘い",
-          "体育::2",
+          "体育::3",
           "外国語::8",
           "情報::4",
           "国語::2"
@@ -248,23 +248,23 @@
               "*学士基盤科目"
             ],
             1,
-            11,
+            1,
             false,
             "学士基盤科目",
             2
           ],
           [
             [
+              "*学士基盤科目",
               "*体育",
               "*外国語",
-              "*情報",
               "*国語",
               "*芸術"
             ],
             0,
-            11,
+            10,
             false,
-            "その他の共通科目",
+            "総合・体育・外国語・国語・芸術",
             2
           ],
           [

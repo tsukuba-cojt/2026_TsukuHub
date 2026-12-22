@@ -26,8 +26,8 @@
       "label": "政治学主専攻"
     },
     "requirementId": "social-politics-23",
-    "ruleSemanticSha256": "fbb0b31bd4caa8cbe3bd206e25bb29d0385eb922e4c16e29114196e1ef3426b8",
-    "snapshotSha256": "1cc99da685eb41f2405299914dae7fd0fdee9f3910c4bbf4f374eeffa55f59f1",
+    "ruleSemanticSha256": "15163de172c3eca1ed4017eb9265c824b631714819a00982e27fc1e121ca6e3a",
+    "snapshotSha256": "b5ce11a45836997bbc3e95828754b43060c60138000198bf9b170bd296aa70c4",
     "review": {
       "status": "needs_review",
       "humanReviewIds": [
@@ -179,23 +179,49 @@
               "*学士基盤科目"
             ],
             1,
-            15,
+            3,
             false,
             "学士基盤科目",
             2
           ],
           [
             [
-              "*体育",
-              "*外国語",
-              "*情報",
-              "*国語",
+              "*体育"
+            ],
+            0,
+            2,
+            false,
+            "選択体育",
+            2
+          ],
+          [
+            [
+              "*外国語"
+            ],
+            0,
+            6,
+            false,
+            "選択外国語",
+            2
+          ],
+          [
+            [
+              "*国語"
+            ],
+            0,
+            2,
+            false,
+            "選択国語",
+            2
+          ],
+          [
+            [
               "*芸術"
             ],
             0,
-            15,
+            2,
             false,
-            "その他の共通科目",
+            "選択芸術",
             2
           ],
           [

@@ -26,8 +26,8 @@
       "label": "法学主専攻"
     },
     "requirementId": "social-law-24",
-    "ruleSemanticSha256": "849de4f350bf8f87c41ea8485fe8a9abb2be6f531c7805715a3b4343b5255426",
-    "snapshotSha256": "25a71fcfd37f56cc16801a81bb3d4e8fb3206c48d3f3ac729fd4da55b9db6d78",
+    "ruleSemanticSha256": "583d22e3e79a5bf662032d2f65764bd3d25a104256838e8ed62295c863d078b1",
+    "snapshotSha256": "a7f6f23dbeea5619778e41701e8c2c8c8bf18fbb5bfe58b0e41bc8485bd6add8",
     "review": {
       "status": "needs_review",
       "humanReviewIds": [
@@ -212,23 +212,49 @@
               "*学士基盤科目"
             ],
             1,
-            15,
+            3,
             false,
             "学士基盤科目",
             2
           ],
           [
             [
-              "*体育",
-              "*外国語",
-              "*情報",
-              "*国語",
+              "*体育"
+            ],
+            0,
+            2,
+            false,
+            "選択体育",
+            2
+          ],
+          [
+            [
+              "*外国語"
+            ],
+            0,
+            6,
+            false,
+            "選択外国語",
+            2
+          ],
+          [
+            [
+              "*国語"
+            ],
+            0,
+            2,
+            false,
+            "選択国語",
+            2
+          ],
+          [
+            [
               "*芸術"
             ],
             0,
-            15,
+            2,
             false,
-            "その他の共通科目",
+            "選択芸術",
             2
           ],
           [

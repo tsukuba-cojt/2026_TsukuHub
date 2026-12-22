@@ -26,8 +26,8 @@
       "label": "看護師課程"
     },
     "requirementId": "nursing-22",
-    "ruleSemanticSha256": "d764a1dc3532ed6a99c024bba2898876f74da832c2992d0863c2a33272307910",
-    "snapshotSha256": "a8e9e4d05f55fbb3f72b041763088b3736c7425a4b45851db4d5eeb914f7d6a6",
+    "ruleSemanticSha256": "51061332c37c7360e059d006d3c78cd532f45c9d8ea93d7c7a70a5115b7e0f27",
+    "snapshotSha256": "03e59100ce02c56c0331f709d402a597e16d031fea5398efa4b557559d362e6c",
     "review": {
       "status": "needs_review",
       "humanReviewIds": [
@@ -149,20 +149,6 @@
             1,
             false,
             "学士基盤科目",
-            2
-          ],
-          [
-            [
-              "*体育",
-              "*外国語",
-              "*情報",
-              "*国語",
-              "*芸術"
-            ],
-            0,
-            1,
-            false,
-            "その他の共通科目",
             2
           ],
           [

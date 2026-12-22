@@ -26,8 +26,8 @@
       "label": "体育学主専攻"
     },
     "requirementId": "physical-education-26",
-    "ruleSemanticSha256": "b7e0453fb203aa240138717e1b57b73158c8546c659cdf6c029de29351663fa4",
-    "snapshotSha256": "b735a708969ed2d0221d70226ac6194aefffff4a17e57530cbb4974f906c5849",
+    "ruleSemanticSha256": "cbd5b588deba015b54e1f4561e543c9774b9f6132ff3da3e07ec96fc9fff6a49",
+    "snapshotSha256": "12a145289a082ce7dc2f3c6fb1e9ca6be0000eb106c304bfce62ccdcc9045bca",
     "review": {
       "status": "needs_review",
       "humanReviewIds": [
@@ -194,23 +194,34 @@
               "*学士基盤科目"
             ],
             1,
-            10,
+            3,
             false,
             "学士基盤科目",
             2
           ],
           [
             [
-              "*体育",
-              "*外国語",
-              "*情報",
-              "*国語",
               "*芸術"
             ],
             0,
-            10,
+            3,
             false,
-            "その他の共通科目",
+            "選択芸術",
+            2
+          ],
+          [
+            [
+              "32",
+              "33",
+              "34",
+              "35",
+              "36",
+              "37"
+            ],
+            0,
+            4,
+            false,
+            "第2外国語",
             2
           ],
           [

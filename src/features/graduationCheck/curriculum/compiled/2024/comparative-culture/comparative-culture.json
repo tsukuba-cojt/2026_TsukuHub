@@ -26,8 +26,8 @@
       "label": "比較文化主専攻"
     },
     "requirementId": "comparative-culture-23",
-    "ruleSemanticSha256": "121fca385f8bf3eed354edc9438ff94b13dac66f494bb9d3b773b28a8755a6e5",
-    "snapshotSha256": "b89d62ca545c05d388f87899e1e1f2de8d3447ab92c3f7600c71947522d646b4",
+    "ruleSemanticSha256": "b3021743163ffc1570c94a91f0f1fe973af518c218f48f6ea4efdadd57fa54e1",
+    "snapshotSha256": "278d3618f56cbf02575cae9003287475b55feb60590cd6c5cbd0df4664a6dcc3",
     "review": {
       "status": "unsupported",
       "humanReviewIds": [
@@ -164,23 +164,39 @@
               "*学士基盤科目"
             ],
             1,
-            19,
+            3,
             false,
             "学士基盤科目",
             2
           ],
           [
             [
-              "*体育",
-              "*外国語",
-              "*情報",
-              "*国語",
+              "*体育"
+            ],
+            0,
+            2,
+            false,
+            "選択体育",
+            2
+          ],
+          [
+            [
+              "*外国語"
+            ],
+            0,
+            8,
+            false,
+            "選択外国語",
+            2
+          ],
+          [
+            [
               "*芸術"
             ],
             0,
-            19,
+            6,
             false,
-            "その他の共通科目",
+            "選択芸術",
             2
           ],
           [

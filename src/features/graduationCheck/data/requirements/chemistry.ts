@@ -287,7 +287,9 @@ const buildAuditedChemistry = (year: 2023 | 2024 | 2025 | 2026): GradRequirement
           includeCourseNames: mathematics,
           minimumIncludedUnits: [{ courseNames: mathematics, minimum: modern ? 8 : 12, label: "数学・物理基礎" }],
         }],
-        [["*学士基盤科目"], 1, modern ? 1 : 2, false, "学士基盤科目", 2],
+        [["*学士基盤科目"], 1, modern ? 1 : 2, false, "学士基盤科目", 2, modern
+          ? { excludeCodes: ["1414014"] }
+          : { minimumIncludedUnits: [{ codes: ["14"], minimum: 1, label: "高年次向け学士基盤科目" }] }],
         [["A", "B"], 2, 2, false, "A・Bで始まる科目", 3],
         [["A", "B", "FA", "FB", "FC", "FE12", "FE13", "FE14", ...foundation, "*総合科目", "8", "9"], 7, 9, true, "その他の関連科目", 3, {
           includeCourseNames: [...mathematics, ...analysisAndInorganic, ...physicalChemistry, ...organicChemistry],

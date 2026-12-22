@@ -26,8 +26,8 @@
       "label": "化学"
     },
     "requirementId": "chem-25",
-    "ruleSemanticSha256": "02f60cd0cb825a249244791cd32b22841c44ff4a590fe946746fcdd6e2d63adb",
-    "snapshotSha256": "ba2920d7a5ff0803f1f4e2faa166e0fb3adb82f4c95993a0032e1e45c42e7b49",
+    "ruleSemanticSha256": "80f43bfbc07bc40a9e94f24de6d7742097682af230da0b611dd8a94a90411022",
+    "snapshotSha256": "30782552190198cf5dfd60ac24d56809ba0fb0e40bcd930cf77378b0ca305651",
     "review": {
       "status": "unsupported",
       "humanReviewIds": [
@@ -222,7 +222,12 @@
             1,
             false,
             "学士基盤科目",
-            2
+            2,
+            {
+              "excludeCodes": [
+                "1414014"
+              ]
+            }
           ],
           [
             [

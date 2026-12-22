@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import assert from "node:assert/strict";
 import { createServer } from "vite";
+import { commonCourseLinks } from "./common-course-links.mjs";
 import { informationRequired } from "./information-required.mjs";
 
 const root = "src/features/graduationCheck";
@@ -87,7 +88,10 @@ for (const year of read(root + "/curriculum/compiled/manifest.json").years.map(x
   for (const { id, remarks } of rows) {
     const sections = remarks.normalize("NFKC").split(/[。.;；\n]/)
       .map(sentence => sentence.trim())
-      .filter(sentence => /[0-9A-Z]\s*(?:班|クラス)/.test(sentence));
+      .filter(sentence => /[0-9A-Z]\s*(?:班|クラス)/.test(sentence) ||
+        (/^[1-6]/.test(id) && /[0-9]組|学籍番号末尾|編入|秋学期?入学|再履修生|履修許可者|(?:学類|学群|専攻|学生|総学|人文|比文|日日)対象|再履修者|帰国生徒|移行する学生/.test(sentence)) ||
+        (/^6[145][0-3]/.test(id) && sentence.includes("対象")) ||
+        (/^AB8[36]K/.test(id) && sentence.includes("卒業予定者")));
     if (sections.length) sectionsByCode[id] = [...new Set(sections)].join("。");
   }
   const dictionary = { schema: 2, year, version, ids, revisions, credits: rows.map(c => c.units), sectionsByCode };
@@ -113,30 +117,6 @@ const general = {
   体育: "体育", 必修英語: "英語", 英語: "英語", 国語: "国語", 情報: "情報", 学士基盤科目: "学士基盤科目",
   外国語: "外国語", 芸術: "芸術", 初修外国語: "初修外国語"
 };
-const english = /^English(Reading|Presentation)SkillsI{1,2}$/;
-// 2023年度 共通科目の履修方法 p.9。初修外国語は同じ言語で基礎3科目と応用A。
-function comparativeLanguage(c) {
-  if (c.units !== 1) return;
-  if (hasTag(c.id, "必修英語") && english.test(c.title)) {
-    return { member: ["EnglishReadingSkillsI", "EnglishPresentationSkillsI",
-      "EnglishReadingSkillsII", "EnglishPresentationSkillsII"].indexOf(c.title) };
-  }
-  if (!/^3[2-7]/.test(c.id)) return;
-  const basic = /^基礎(.+語)(AI|BI|AII)$/.exec(c.title);
-  const applied = /^(.+語)圏の言語と文化A$/.exec(c.title);
-  if (basic || applied) return {
-    language: basic?.[1] ?? applied[1],
-    member: basic ? 4 + ["AI", "BI", "AII"].indexOf(basic[2]) : 7,
-  };
-}
-function commonRequired(tag, c, text, units) {
-  if (!text.includes(general[tag])) return false;
-  if (tag === "英語" || tag === "必修英語") return english.test(c.title);
-  if (tag === "体育") return /^(基礎|応用)体育/.test(c.title);
-  if (tag === "国語") return c.title === "国語I" || (units === 2 && c.title === "国語II");
-  return tag === "情報" && /^(情報リテラシー|データサイエンス)/.test(c.title);
-}
-
 const collegeByAudit = {
   humanities: "人文・文化学群",
   "comparative-culture": "人文・文化学群",
@@ -400,6 +380,9 @@ function remainingSelection(route, rules, offering) {
     if (audit === "education" && directCodeRules.educationExcludedCodes.includes(id)) return [];
     if (isIneligibleForSelection(c, route, offering)) return [];
     if (/^[1-6]/.test(id)) {
+      if (audit === "biology" && year >= "2024" && id.startsWith("3")) {
+        return related.filter(r => !r.rule[3] && matchesSelectRequirement(c, r.rule));
+      }
       if (isCommonCompulsory(id, title)) return [];
       if (audit === "nursing" || audit === "medical-science") {
         return hasTag(id, "学士基盤科目")
@@ -520,9 +503,10 @@ function classifier(snapshot, route, year) {
     const section = categories.indexOf(cat);
     return { rule, index, cat, section };
   });
-  const compulsoryCommon = column(2, "必") || text;
-  const languageSlot = reg.audit === "comparative-culture" && reg.year === "2023"
-    ? def.compulsory.indexOf("外国語::8") : -1;
+  const commonLink = commonCourseLinks(reg, year, grouped, (c, tag) =>
+    isIneligibleForSelection(c, route, year) ? [] :
+      rules.filter(({ section, rule }) => section === 2 && rule[0].includes(tag) && matchesSelectRequirement(c, rule))
+      .map(r => detail(def, r.index, c)));
   const culture = cultureSelection(route, rules, year);
   const science = scienceSelection(route, rules, year);
   const remaining = remainingSelection(route, rules, year);
@@ -578,6 +562,14 @@ function classifier(snapshot, route, year) {
   return c => {
     const { id, title } = c;
     if (c.closed || !Number.isFinite(c.units) || c.units <= 0) return "excluded";
+    if (/^[1-6]/.test(id)) {
+      // 許可者向け英語体育は通常の選択体育にも自動振替しない。
+      if (/^(2161403|22613[4-9]3)$/.test(id)) return "ambiguous";
+      const link = commonLink(c);
+      if (link) return link;
+    }
+    if (reg.audit === "comparative-culture" && id.startsWith("AC52") &&
+        isIneligibleForSelection(c, route, year)) return "excluded";
     if (medicine && ["医療概論I-B", "医学の基礎B", "医科分子生物学", "医科生化学"].includes(title)) return "ambiguous";
     if (replacements?.year === year && [...replacements.ids, ...replacements.onlyIfNoneTaken].includes(id)) {
       if (!replacements.names.every(name => normalize(c.remarks).includes(normalize(name)))) return "ambiguous";
@@ -590,14 +582,6 @@ function classifier(snapshot, route, year) {
     if (facts.length && !verified.length) return "ambiguous";
     const expected = new Set(verified.map(r => r.obligation === "必修" ? "compulsory" : categories[sections.indexOf(r.officialSection)]));
     if (expected.size > 1) return "conflict";
-    if (languageSlot >= 0 && id.startsWith("3")) {
-      const language = comparativeLanguage(c);
-      if (language) {
-        const choices = rules.filter(({ section, rule }) => section === 2 && rule[0].includes("*外国語"))
-          .map(r => detail(def, r.index, c));
-        return { slot: languageSlot, label: "外国語", ...language, choices };
-      }
-    }
     const inMap = departmentMap?.numbers[id] || generalMap.numbers[id];
     const required = new Map();
     const confirmed = information.get(id);
@@ -606,6 +590,13 @@ function classifier(snapshot, route, year) {
     if (row) required.set(Number(row.slot.split("-")[1]), row.label);
     for (const { i, label, verified: annual } of exact.get(id) ?? []) {
       if (normalize(label) !== title) continue;
+      // コースの一致は所属情報が得られる実行時に確認。手引の指定表と年別番号の両方を使う。
+      if (annual && reg.audit === "humanities" && def.studentCourseOptions) {
+        const track = def.studentCourseOptions.find(option => starts(id, option.codes));
+        if (track) return { slot: i, label, courseKey: track.key, choices: [] };
+      }
+      if (annual && ["psychology", "disability", "education"].includes(reg.audit) &&
+          /^(CA100[56]1|CB110[89]1)$/.test(id) && c.units === 2) required.set(i, label);
       if (expected.has("compulsory") || (annual && (compText.includes(title) || text.includes(title))) ||
         (inMap && compText.includes(title))) required.set(i, label);
     }
@@ -620,14 +611,15 @@ function classifier(snapshot, route, year) {
       if (medical || classSection) required.set(slot, def.compulsory[slot].split("//")[0]);
     }
     if (medicine && id === "HB34117" && c.units !== 1 && text.includes("医療概論IV1")) return "ambiguous";
-    for (const { i, name, units } of allowedTags) {
+    for (const { i, name } of allowedTags) {
       if (!hasTag(id, name)) continue;
       // 比較文化の専門基礎必修はAC52。注4の所属班は成績から確定できない。
       if (name === "比較文化第一専門外国語") {
         if (compText.includes("AC52")) required.set(i, name);
         continue;
       }
-      if (commonRequired(name, c, compulsoryCommon, units) ||
+      if ((name === "体育" && ((id.startsWith("21") && title.startsWith("基礎体育")) ||
+        (id.startsWith("22") && title.startsWith("応用体育")))) ||
         (inMap && compText.includes(title) && !general[name])) required.set(i, name);
     }
     if (required.size > 1 || required.size && expected.size && !expected.has("compulsory")) return "conflict";
@@ -636,7 +628,8 @@ function classifier(snapshot, route, year) {
       const overflow = def.overflowTags?.includes(label) ? rules.filter(({ rule }) =>
         !rule[3] && rule[0].includes("*" + label) && matchesSelectRequirement(c, rule)) : [];
       const distinct = compulsoryMeta[slot]?.distinctMembers ?? [];
-      const member = distinct.length > 1 ? distinct.indexOf(title) : -1;
+      const alternative = ["教育科目", "障害科学"].includes(compulsoryMeta[slot]?.parent);
+      const member = alternative ? 0 : distinct.length > 1 ? distinct.indexOf(title) : -1;
       return {
         ...(member >= 0 ? { member } : {}),
         slot, label, choices: overflow.map(r => detail(def, r.index, c)),
@@ -678,6 +671,8 @@ function classifier(snapshot, route, year) {
       if (section === 2) ok = rule[0].some(code => code.startsWith("*") && common.includes(general[code.slice(1)]) && hasTag(id, code.slice(1)));
       if (reg.audit === "biology" && section === 2 && text.includes("総合科目") &&
         (hasTag(id, "学士基盤科目") || hasTag(id, "体育"))) ok = true;
+      // 情報特別演習I・II、情報科学特別演習は別表の明示番号。GB1の除外と対にする。
+      if (coins && section === 0 && rule[0].includes(id) && /^GB133[123]2$/.test(id) && c.units === 2) ok = true;
       if (coins && section === 1 && /^(GB1|GA1)/.test(id) && column(1, "選").includes(id.slice(0, 3))) ok = true;
       if (coins && section === 3 && column(3, "選").includes("GC") && column(3, "選").includes("GE")) ok = true;
       if (medicine) {
@@ -691,6 +686,12 @@ function classifier(snapshot, route, year) {
         }
       }
       if (ok) choices.push(index);
+    }
+    // 日日の総合科目は固定1単位を優先し、残りは0〜10単位の合同枠へ。
+    if (reg.audit === "japanese-culture" && choices.length === 2 &&
+        choices.every(i => rules[i].section === 2 && rules[i].rule[0].includes("*学士基盤科目"))) {
+      if (isIneligibleForSelection(c, route, year)) return "ambiguous";
+      return { choices: choices.map(i => detail(def, i, c)) };
     }
     // 「上記以外」および同一群で下限0・上限同一の広い枠は指定枠を優先できる。
     if (specialist && choices.length > 1 && choices.every(i => rules[i].section === 0)) {
@@ -815,7 +816,9 @@ for (const dep of supportedDepartments) for (const major of dep.majors) for (con
     ];
     // A numbered candidate does not settle a disputed designation or an unpublished list.
     def.compulsory.forEach((entry, i) => {
-      if (entry.startsWith("比較文化第一専門外国語::") || entry.includes("指定候補") ||
+      if ((reg.audit === "humanities" && entry === "外国語::8") ||
+          (reg.major === "日本芸術主専攻" && entry === "日本語::14") ||
+          entry.startsWith("比較文化第一専門外国語::") || entry.includes("指定候補") ||
           (reg.audit === "international" && /^国際学(?:I{1,3}|IV)$/.test(entry)))
         data.reviewRequirementIds.push("compulsory-" + i);
     });

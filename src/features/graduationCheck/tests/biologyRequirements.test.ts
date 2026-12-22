@@ -102,7 +102,8 @@ describe("生物学類の科目数条件", () => {
       };
       return course(codes[name] ?? `REQ${index}`, name, units);
     });
-    const selected = [...four(), lab("EB20001", "other"), course("1200011", "学士基盤", 1), course("XX00001", "関連", 43)];
+    const selected = [...four(), lab("EB20001", "other"), course("1200011", "学士基盤", 1), course("2604283", "体育", 2),
+      course("31HA012", "英語", 4), course("XX00001", "関連", 37)];
     selected[4].unit = 36;
     const baseline = checkGraduation([...required, ...selected], "biology-24");
     expect(baseline.summary).toMatchObject({ earnedUnits: 124, isSatisfied: true });

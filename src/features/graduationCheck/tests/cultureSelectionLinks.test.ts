@@ -59,9 +59,9 @@ test("比較文化は指定読替・除外と注9の対象範囲を区別する"
   expect(find("AB62K12")).toBeUndefined();
   expect(find("AC53122")?.index).toBe(5);
   expect(find("AB98F42")?.index).toBe(6);
-  expect(find("9901003")?.index).toBe(11);
+  expect(find("9901003")?.index).toBe(13);
   expect(find("AE56A11")?.index).toBe(2);
-  expect(selection("comparative-culture", 2023)("AE56A11")?.index).toBe(9);
+  expect(selection("comparative-culture", 2023)("AE56A11")?.index).toBe(11);
 });
 
 test("日本語・日本文化の個別枠とAE14の内数、旧入学年度限定科目", () => {

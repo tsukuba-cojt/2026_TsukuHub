@@ -42,14 +42,14 @@
       "fileName": "art/japanese-art.json",
       "requirementId": "japanese-art-22",
       "publishable": false,
-      "sha256": "53d406ecce8fb00bfaa142fe6969780aba59c331e57c5bf5f87db774e2e436f2"
+      "sha256": "7d033a4dbc053a502218f8b461320ce2af8fc6a65c2860ca4a3bec0c7c94dd85"
     },
     {
       "snapshotId": "biology/biology/2026",
       "fileName": "biology/biology.json",
       "requirementId": "biology-24",
       "publishable": false,
-      "sha256": "652d77bdc781ef58957184f1fafd8c2fe9f4c9f48b4b01059775c66e21f92c6d"
+      "sha256": "5f0b24d9d0715d1a0ec9b7553bd57fc765dfa6e78996bf0b6bbefa0c9c3ce75c"
     },
     {
       "snapshotId": "bioresources/bioresources-interdisciplinary/2026",
@@ -63,14 +63,14 @@
       "fileName": "bioresources/bioresources.json",
       "requirementId": "bioresources-26",
       "publishable": false,
-      "sha256": "8282d1301c77e727a97f69aae37eb7d837a311821814908cef174f75476f2a0e"
+      "sha256": "ce537045291335ff9e15c178f5374488f38831a16d410c320c3ba76a2cf6c3e7"
     },
     {
       "snapshotId": "chem/chem/2026",
       "fileName": "chem/chem.json",
       "requirementId": "chem-26",
       "publishable": false,
-      "sha256": "93d022fbd754db2a8019788485321956df7d6ae983a62c055c3acd1e99169dbb"
+      "sha256": "b072f513a0135bc357c0858d8006c2b4f9d666a1f47564f3d21cd30c6f7112e6"
     },
     {
       "snapshotId": "coins/coins-im/2026",
@@ -98,14 +98,14 @@
       "fileName": "comparative-culture/comparative-culture.json",
       "requirementId": "comparative-culture-26",
       "publishable": false,
-      "sha256": "0f3ac8396ba182d40cff723b9b55754355f99aa42212a2e34b1e6ab4a61ff8fd"
+      "sha256": "5380c970f1b83e30a065d474798c8296c545464c051af9715534202952df7c74"
     },
     {
       "snapshotId": "disability/disability/2026",
       "fileName": "disability/disability.json",
       "requirementId": "disability-25",
       "publishable": false,
-      "sha256": "e395d3317f7029f8f4678cf6409d8a0ceffb642740b1258e4b9bc0c53a81cc59"
+      "sha256": "22cc66298c8f6cda67c7581c1abeba6e847353e4d5cf75832066fae19beeac22"
     },
     {
       "snapshotId": "earth/earth-environment/2026",
@@ -133,7 +133,7 @@
       "fileName": "education/education.json",
       "requirementId": "education-23",
       "publishable": false,
-      "sha256": "9473053081f77ad605925008bf1f180b6de2774804409df85ac74543fe2a06c5"
+      "sha256": "d0cfd970256c7eb1161eda5d1582c913f1b6b94b9e859b715dcd140e3dd508b1"
     },
     {
       "snapshotId": "esys/esys-eme/2026",
@@ -154,7 +154,7 @@
       "fileName": "humanities/humanities-archaeology.json",
       "requirementId": "humanities-archaeology-25",
       "publishable": false,
-      "sha256": "83c57650204b6e1ae7ad71e7ec2a6889b4862c90bcb33629c5916e839e080b07"
+      "sha256": "2d00a69ad6800ada066fe0435f7d9f832c318f6751651fc9c462cb8bd42a3665"
     },
     {
       "snapshotId": "humanities/humanities-history/2026",
@@ -182,21 +182,21 @@
       "fileName": "international/international-development.json",
       "requirementId": "international-development-23",
       "publishable": false,
-      "sha256": "e14de6aec62cb94f26e29ff6a7fdd3f1879d7716efec6e9403cb8ae0daeb4cf6"
+      "sha256": "53de4b26257fc038ef5c98848ccc9754995d8d6d233ec76879bd68ed042ba324"
     },
     {
       "snapshotId": "international/international-relations/2026",
       "fileName": "international/international-relations.json",
       "requirementId": "international-relations-23",
       "publishable": false,
-      "sha256": "632bafa888e5f73fd14b0213d476a2879e23916579bdbcc3bea5e68798823ccf"
+      "sha256": "3cbded16ed45fc5bbcc83018824c28728ee22ece788a92fd35d2cb5932e4bae3"
     },
     {
       "snapshotId": "japanese-culture/japanese-culture/2026",
       "fileName": "japanese-culture/japanese-culture.json",
       "requirementId": "japanese-culture-26",
       "publishable": false,
-      "sha256": "f333ec7c41f9e9bb86dc3023920b067a30dc1f6d2b50db6439fd20fd3c9428ec"
+      "sha256": "927d22c42c02c31ac2bd175c7a581c74ecbd4f3591f8f78ef6e2b89cb6706c52"
     },
     {
       "snapshotId": "klis/klis-irm/2026",
@@ -238,14 +238,14 @@
       "fileName": "medical-science/international-medical-science.json",
       "requirementId": "international-medical-science-26",
       "publishable": false,
-      "sha256": "096612c30b8836608003abfbf4023f5130a8b40a202f11c9f3da0f2ebbe27809"
+      "sha256": "c76627612c92ebbd460209fc2443f22e420750a9069e1c78090fb28e76e58a08"
     },
     {
       "snapshotId": "medical-science/medical-science/2026",
       "fileName": "medical-science/medical-science.json",
       "requirementId": "medical-science-26",
       "publishable": false,
-      "sha256": "fac35e21f249aeb0b18dabc2c73a4a69a9477198426572977b6b40a6c67142b8"
+      "sha256": "81826d010d343a1bd6092d2f42dfadb6be096a302284dff2716cb47350e0f7ce"
     },
     {
       "snapshotId": "medicine/medicine/2026",
@@ -266,21 +266,21 @@
       "fileName": "nursing/nursing.json",
       "requirementId": "nursing-26",
       "publishable": false,
-      "sha256": "61ba2e8368a7f7fa809cc9cb505785246b0c07e6f187d73c66a8eb7fe5b81be1"
+      "sha256": "eba963fa585b3ccd248513fc2efd58866ca1ecd8be79fe4816cf4be4dea98669"
     },
     {
       "snapshotId": "nursing/public-health-nursing/2026",
       "fileName": "nursing/public-health-nursing.json",
       "requirementId": "public-health-nursing-26",
       "publishable": false,
-      "sha256": "104642294464a617f07f7dedb845e822522a82dc266251f59c3ee42a2e30b26f"
+      "sha256": "543afefeafa5db2d19f28a3098dc2caabccfccb6cf065b8fda6131a1fdb2e520"
     },
     {
       "snapshotId": "physical-education/physical-education/2026",
       "fileName": "physical-education/physical-education.json",
       "requirementId": "physical-education-26",
       "publishable": false,
-      "sha256": "b18cbac889f1d2913cb9fcf0b5d544f2a31ef5d6de89c200f6c698799bbb6615"
+      "sha256": "8a4ca8f8d1fbc87d01ed8e533dc2e72a6625dd49048d090af8aea5436c66703d"
     },
     {
       "snapshotId": "physics/physics/2026",
@@ -315,35 +315,35 @@
       "fileName": "psychology/psychology.json",
       "requirementId": "psychology-23",
       "publishable": false,
-      "sha256": "bb666e07d20405699ec317d02fb456092548b21a9570a4706dd021bbe5cef841"
+      "sha256": "4fb8eb50bfa9027080d12f21b7c57b78207f3d6cb8d4cc8d71a472fb5c63fd66"
     },
     {
       "snapshotId": "social/social-economics/2026",
       "fileName": "social/social-economics.json",
       "requirementId": "social-economics-24",
       "publishable": false,
-      "sha256": "13cfacbe9c51667da415b7fc461a262f496419307b07c66f5a54478a7c5d24b5"
+      "sha256": "16a078df88423b5ebe4b771e853d07f5a57ccb5cbe6c798367e6fe9d84745609"
     },
     {
       "snapshotId": "social/social-law/2026",
       "fileName": "social/social-law.json",
       "requirementId": "social-law-24",
       "publishable": false,
-      "sha256": "31bcedca7e672182fa18d21f2344bb40b2839eacdc28b5c8e2683a3afdbb52b7"
+      "sha256": "46f10db121f9f63e8716ad8cf1cdc4cbff7773ea424360c0ffa8f7f325ef6949"
     },
     {
       "snapshotId": "social/social-politics/2026",
       "fileName": "social/social-politics.json",
       "requirementId": "social-politics-24",
       "publishable": false,
-      "sha256": "43812ab1499706c8297d667abdeb8c98a88aa3d92498bc01f8ac1f651508a6d3"
+      "sha256": "d978d69191efb5c90bb284beda799a76505604cec940c002fed3a70c90512922"
     },
     {
       "snapshotId": "social/social-sociology/2026",
       "fileName": "social/social-sociology.json",
       "requirementId": "social-sociology-24",
       "publishable": false,
-      "sha256": "91b590bbcf9709c91327967a0fffadab811cd999df8b4ed1c0638cb8c853f6ef"
+      "sha256": "00d20d0c8a031139306a1059bd18afdb8c6c5419d03bade8154789b0567eeabf"
     }
   ]
 }

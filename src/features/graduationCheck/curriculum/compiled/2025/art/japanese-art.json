@@ -26,8 +26,8 @@
       "label": "日本芸術主専攻"
     },
     "requirementId": "japanese-art-22",
-    "ruleSemanticSha256": "d6fdc5f4e30c70038522387a0d6ace2aa599ecd9a1f31690d67068c914ab72d7",
-    "snapshotSha256": "c790fb9ded7258dcf425cc6157701e6e6e43173866c30f6083e04357121fe40b",
+    "ruleSemanticSha256": "bb97fe8804f6d95885869601718fe4192e9cd0db87437261f12b90f1e208a486",
+    "snapshotSha256": "bf127cc08a77242ca0f56161aa338128698a05c37166deb361a6241e30021ddb",
     "review": {
       "status": "unsupported",
       "humanReviewIds": [
@@ -66,8 +66,9 @@
           "ファーストイヤーセミナー",
           "学問への誘い",
           "体育::2",
-          "日本語::15",
-          "情報::4"
+          "日本語::14",
+          "情報::4",
+          "日本芸術専門日本語::1"
         ],
         "compulsorySumUnit": 41,
         "select": [

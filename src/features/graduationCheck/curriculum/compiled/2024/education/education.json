@@ -26,8 +26,8 @@
       "label": "教育学主専攻"
     },
     "requirementId": "education-23",
-    "ruleSemanticSha256": "0334ca85e63b748ee4715bab3637d84c599473aaf16f138a759fa60e7dfad4c5",
-    "snapshotSha256": "f6a2839df6045782f0bc65d4da7231902b5188bf3dc21fd6727d6add4e50cd2a",
+    "ruleSemanticSha256": "6bffdc10a2cd56a3b4ab4f865780e3ef29bc7876506da77f4db69d1c8ba5c776",
+    "snapshotSha256": "460bd941bf40975c66e0b805c5a839324c9fe2fdf0046f3805e7af83a9144164",
     "review": {
       "status": "needs_review",
       "humanReviewIds": [
@@ -126,12 +126,11 @@
             [
               "*体育",
               "*外国語",
-              "*情報",
               "*国語",
               "*芸術"
             ],
             0,
-            38,
+            37,
             false,
             "その他の共通科目",
             2
@@ -238,6 +237,9 @@
           ],
           "教育学研究法B": [
             "CB11147"
+          ],
+          "障害科学I": [
+            "CA10051"
           ],
           "障害科学II": [
             "CA10061"

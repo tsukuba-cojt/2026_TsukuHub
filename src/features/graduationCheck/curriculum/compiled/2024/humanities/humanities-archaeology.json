@@ -26,8 +26,8 @@
       "label": "考古学・民俗学主専攻"
     },
     "requirementId": "humanities-archaeology-24",
-    "ruleSemanticSha256": "eb07004db4ba546f579de0ea6805e53146807be2b8f9a84e4fdf349794c0d3c0",
-    "snapshotSha256": "ec4a4276aee90c26cda98c085dd45c2ef34e07dc32653b893592ced3dac07022",
+    "ruleSemanticSha256": "a71400c31ca35ff9cd5ff41e423fbcaeb914d004fcddb41b5203edbb074d7793",
+    "snapshotSha256": "e5d71858c503cfa54cc0dcf31da19ed9003164a75f198dc2c338269d77a81146",
     "review": {
       "status": "unsupported",
       "humanReviewIds": [
@@ -48,6 +48,22 @@
         "enrollYear": 2024
       },
       "courses": {
+        "studentCourseOptions": [
+          {
+            "key": "archaeology",
+            "label": "先史学・考古学コース",
+            "codes": [
+              "AB83K"
+            ]
+          },
+          {
+            "key": "folklore",
+            "label": "民俗学・文化人類学コース",
+            "codes": [
+              "AB86K"
+            ]
+          }
+        ],
         "compulsory": [
           "卒業論文（指定候補）::6//[\"卒業論文(先史学・考古学)\",\"卒業論文（先史学・考古学）\",\"卒業論文(民俗学・文化人類学)\",\"卒業論文（民俗学・文化人類学）\"]",
           "研究-a（指定候補）::2//[\"先史学・考古学研究-a\",\"民俗学・文化人類学研究-a\"]",

@@ -26,8 +26,8 @@
       "label": "国際医療科学主専攻"
     },
     "requirementId": "international-medical-science-24",
-    "ruleSemanticSha256": "5df18db283b49d3fe246cbc13676d0ab09bca8b7e0ecdde3d1e87b93be3c11a3",
-    "snapshotSha256": "25c8bd47ef9b419f79e49bd1185efb93136b7e8ddc63c8c174e96b925e2a3509",
+    "ruleSemanticSha256": "3643419f1be2cd184023edb009f376fb5dc840e9e8f6a64697100ca5b7466fbe",
+    "snapshotSha256": "a3798b4ed5e3f8d82b0124bb9d0635a32fa51b193d632b833ab37fdd31af93a8",
     "review": {
       "status": "needs_review",
       "humanReviewIds": [
@@ -195,20 +195,6 @@
             1,
             false,
             "学士基盤科目",
-            2
-          ],
-          [
-            [
-              "*体育",
-              "*外国語",
-              "*情報",
-              "*国語",
-              "*芸術"
-            ],
-            0,
-            1,
-            false,
-            "その他の共通科目",
             2
           ],
           [

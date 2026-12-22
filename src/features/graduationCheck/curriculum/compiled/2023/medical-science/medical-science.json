@@ -26,8 +26,8 @@
       "label": "医療科学主専攻"
     },
     "requirementId": "medical-science-22",
-    "ruleSemanticSha256": "060867c7a5bc844cf5a600874dc68a42fdfc2cb21ea10499a5d7a470975392c1",
-    "snapshotSha256": "99c6c350e95ed837db3fb80a5a870cecb660f7bab17bca30a5b358e010a8dc24",
+    "ruleSemanticSha256": "6cab633f4ec568ee90d71422c30b01bc2279840436d5bfdf7b5b4b2e0ab9c1a2",
+    "snapshotSha256": "9014380a319d36943bead0de6606259d13275fdd043d05291642babd150af16f",
     "review": {
       "status": "needs_review",
       "humanReviewIds": [
@@ -174,20 +174,6 @@
             1,
             false,
             "学士基盤科目",
-            2
-          ],
-          [
-            [
-              "*体育",
-              "*外国語",
-              "*情報",
-              "*国語",
-              "*芸術"
-            ],
-            0,
-            1,
-            false,
-            "その他の共通科目",
             2
           ],
           [

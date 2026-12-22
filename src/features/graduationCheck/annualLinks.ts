@@ -11,7 +11,16 @@ export type Choice = {
   counts: number[];
   tracks: string[];
 };
-export type Link = { member?: number; language?: string; slot?: number; label?: string; replace?: number[]; onlyIfNone?: boolean; choices: Choice[] };
+export type Link = {
+  courseKey?: string;
+  member?: number;
+  language?: string;
+  slot?: number;
+  label?: string;
+  replace?: number[];
+  onlyIfNone?: boolean;
+  choices: Choice[];
+};
 export type Missing = "invalid" | "missing-year" | "missing-code" | "excluded" | "ambiguous" | "conflict" | "unrelated";
 type Block = [Link | Missing, number[]];
 type Route = {
@@ -87,6 +96,7 @@ export async function loadAnnualLinks(
     const links: (Link | Missing)[] = [];
     for (const [link, runs] of data.blocks) {
       if (typeof link !== "string") {
+        if (link.courseKey) validate(def.studentCourseOptions?.some(option => option.key === link.courseKey));
         if (link.replace) validate(link.replace.length && link.replace.every(slot => def.compulsory[slot]));
         else validate(link.slot !== undefined ? def.compulsory[link.slot] : link.choices.length);
         for (const choice of link.choices) validate(def.select[choice.index]);
@@ -118,7 +128,7 @@ export async function loadAnnualLinks(
       if (dep.key === "international" && typeof link !== "string") {
         if (link.label === "卒業論文" && link.slot !== undefined) theses.add(link.slot);
         // member 2 は生成時に確定した独立論文。CSVの名称や接頭辞を使わない。
-        if (link.member === 2) for (const choice of link.choices) independentPapers.add(choice.index);
+        if (link.slot === undefined && link.member === 2) for (const choice of link.choices) independentPapers.add(choice.index);
       }
       matches.set(c, link);
     }

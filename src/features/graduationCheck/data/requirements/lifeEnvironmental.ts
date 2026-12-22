@@ -31,16 +31,10 @@ const commonIntro = [
   "学問への誘い",
 ];
 
-const commonElectives: GradRequirement["courses"]["select"] = [
-  [["*学士基盤科目"], 1, 5, false, "学士基盤科目", 2],
-  [
-    ["*体育", "*外国語", "*情報", "*国語", "*芸術"],
-    0,
-    28,
-    false,
-    "その他の共通科目",
-    2,
-  ],
+// 別表第1の基礎選択合計は旧18〜40、新22〜44。共通は総合1＋体育2〜4。
+const biologyLanguages: GradRequirement["courses"]["select"] = [
+  [["31", "32", "33", "34", "35", "36", "37", "39"], 4, 26, false,
+    "関連科目C・外国語（原則英語、同一言語4単位・要確認）", 3],
 ];
 
 const biologySpecializedCodes = [
@@ -100,7 +94,9 @@ const biologyRequirement = (revised: boolean): GradRequirement => ({
     select: [
       [biologySpecializedCodes, 40, 62, false, "生物学専門科目", 0,
         { maximumIncludedCourses: [{ codes: ["EB169"], maximum: 1 }] }],
-      ...commonElectives,
+      [["*学士基盤科目"], 1, 1, false, "総合科目（必修を除く）", 2],
+      [["*体育"], 2, 4, false, "体育", 2],
+      ...(revised ? biologyLanguages : []),
       [
         [
           "EB",
@@ -125,8 +121,8 @@ const biologyRequirement = (revised: boolean): GradRequirement => ({
           "*教職に関する科目",
           "*博物館に関する科目",
         ],
-        revised ? 21 : 17,
-        43,
+        15,
+        37,
         true,
         "関連科目",
         3,
@@ -143,8 +139,8 @@ const biologyRequirement = (revised: boolean): GradRequirement => ({
     groups: [
       [0, 40, 62, "専門科目選択"],
       [1, 0, 0, "専門基礎科目選択"],
-      [2, 1, 29, "共通科目選択"],
-      [3, revised ? 21 : 17, 43, "関連科目選択"],
+      [2, 3, 5, "共通科目選択"],
+      [3, revised ? 19 : 15, revised ? 41 : 37, "関連科目選択"],
     ],
   },
 });

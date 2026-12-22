@@ -26,8 +26,8 @@
       "label": "障害科学主専攻"
     },
     "requirementId": "disability-25",
-    "ruleSemanticSha256": "e878199d31211eddde1ef09927302546900a846ddef5e721b93b986c0ece04f9",
-    "snapshotSha256": "fabb230d986f540c178c415b5b73eb76555435176d40baaa54204edb97b0d9db",
+    "ruleSemanticSha256": "d15876d695e3633ec923fbdcb4af8fc3256550f383af7a624344fb940ce9d5a8",
+    "snapshotSha256": "8b5a001a780f91b7b31e503348cb4f3bb6f93f35173b0e01e53aa6fc7d16b40d",
     "review": {
       "status": "unsupported",
       "humanReviewIds": [
@@ -232,8 +232,14 @@
             "1227231",
             "1227241"
           ],
+          "学校の経営・制度・社会": [
+            "CB11091"
+          ],
           "心理学統計法I": [
             "CC11231"
+          ],
+          "教育基礎論": [
+            "CB11081"
           ],
           "障害原理論I": [
             "CE11021"

@@ -38,6 +38,11 @@ const build = (key: keyof typeof majorSpecs, version: 2022 | 2023 | 2024 | 2025)
   return {
     header: { department: "人文学類", major: `${spec.label}主専攻`, enrollYear },
     courses: {
+      // 人文履修の手引（紙面30・32頁）。主専攻だけでは所属コースを決められない。
+      ...(key === "archaeology" && { studentCourseOptions: [
+        { key: "archaeology", label: "先史学・考古学コース", codes: ["AB83K"] },
+        { key: "folklore", label: "民俗学・文化人類学コース", codes: ["AB86K"] },
+      ] }),
       compulsory: [
         names("卒業論文（指定候補）", 6, thesisFields.flatMap((field) => [`卒業論文(${field})`, `卒業論文（${field}）`])),
         names("研究-a（指定候補）", 2, spec.fields.map((field) => `${field}研究-a`)),

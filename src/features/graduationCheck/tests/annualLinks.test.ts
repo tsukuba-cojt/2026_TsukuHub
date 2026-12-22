@@ -86,7 +86,7 @@ describe("年度別の対応表からの判定", () => {
     expect(result.reviewReasons?.join()).toContain("GB26403");
     const economics = await run("social-economics", 2026, []);
     expect(economics.auditStatus).toBe("unsupported");
-    expect(economics.reviewRequirementIds).toEqual(expect.arrayContaining(["select-0", "select-7", "select-8"]));
+    expect(economics.reviewRequirementIds).toEqual(expect.arrayContaining(["select-0", "select-10", "select-11"]));
   });
 
   test.each(["coins-ss-2026", "2026"])("番号一覧や年度が変わらなくても改変した%sを拒否", async name => {

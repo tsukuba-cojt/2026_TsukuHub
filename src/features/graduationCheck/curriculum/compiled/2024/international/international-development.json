@@ -26,8 +26,8 @@
       "label": "国際開発学主専攻"
     },
     "requirementId": "international-development-23",
-    "ruleSemanticSha256": "a874ad01cc19c6a4b4be192f9d2c928f9689f7e1260e6bcba996e602fc395faa",
-    "snapshotSha256": "519ce48630d4db84c870200de334b89f0b3d33d62e3792424e9f016e9532160c",
+    "ruleSemanticSha256": "40724f47b2084adccd18ff4c6e3e64181c9383b7a952029bf69d5d7f3018512a",
+    "snapshotSha256": "1ddd69bfb0ae1bd67ceec44991c5c7f78ab5a0573c692017e5151d618a021912",
     "review": {
       "status": "needs_review",
       "humanReviewIds": [
@@ -148,23 +148,49 @@
               "*学士基盤科目"
             ],
             1,
-            15,
+            3,
             false,
             "学士基盤科目",
             2
           ],
           [
             [
-              "*体育",
-              "*外国語",
-              "*情報",
-              "*国語",
+              "*体育"
+            ],
+            0,
+            2,
+            false,
+            "選択体育",
+            2
+          ],
+          [
+            [
+              "*外国語"
+            ],
+            0,
+            6,
+            false,
+            "選択外国語",
+            2
+          ],
+          [
+            [
+              "*国語"
+            ],
+            0,
+            2,
+            false,
+            "選択国語",
+            2
+          ],
+          [
+            [
               "*芸術"
             ],
             0,
-            15,
+            2,
             false,
-            "その他の共通科目",
+            "選択芸術",
             2
           ],
           [

@@ -66,7 +66,7 @@ def main():
     by_title = defaultdict(set)
     humanities = defaultdict(set)
     closed = set()
-    for year in range(2023, 2027):
+    for year in range(2022, 2027):
         data = read(Path(f"public/data/courses/tsukuba-{year}.json"))
         for entry in data["courses"]:
             assert entry["academic_year"] == year
@@ -77,7 +77,7 @@ def main():
             if f"{year}年度開講せず" in entry["remarks"]:
                 closed.add((year, code))
             # Only the existing designated field candidates in audits/humanities.md.
-            if code[:4] in ("AB62", "AB63", "AB71", "AB74", "AB75", "AB83",
+            if year >= 2023 and code[:4] in ("AB62", "AB63", "AB71", "AB74", "AB75", "AB83",
                             "AB86", "AB91", "AB92", "AB93", "AB95"):
                 suffixes = (("K38", "K48") if title.startswith("卒業論文(") else
                             ("K12", "K42") if title.endswith("研究-a") else
@@ -155,6 +155,10 @@ def main():
             key = rule, name
             allowed = candidates[key]
             fixed = REVIEWED.get(major, {}).get(name)
+            # 人間学群の別表第1。択一と両方必須の違いは要件の枠で区別する。
+            if dep in ("教育学類", "心理学類", "障害科学類"):
+                fixed = {"障害科学I": "CA10051", "障害科学II": "CA10061",
+                         "教育基礎論": "CB11081", "学校の経営・制度・社会": "CB11091"}.get(name, fixed)
             if dep == "人文学類" and normalize(name) in humanities:
                 fixed = " ".join(sorted(humanities[normalize(name)]))
             if dep == "生物資源学類" and normalize(name) in ("卒業研究I", "卒業研究II"):
@@ -183,6 +187,12 @@ def main():
             if any(len(code) != 7 for code in allowed):
                 raise ValueError(key)
             years = {}
+            if dep == "医学類" and 2022 in [row[2] for row in cohorts] and name in ("ファーストイヤーセミナー", "学問への誘い"):
+                # 2022.pdf pp.91–92、医学1〜6クラスと2年次編入者向けの学問への誘い。
+                codes = ("1121102 1121202 1121302 1121402 1121502 1121602" if name == "ファーストイヤーセミナー"
+                         else "1227671 1227681 1227691 1227701 1227711 1227721 1228211")
+                years[2022] = codes.split()
+                assert all(catalogs[2022, code] == name for code in years[2022])
             if name == "TOEFL演習":
                 years[2022] = ["HB33312"]
             for year in range(2023, 2027):

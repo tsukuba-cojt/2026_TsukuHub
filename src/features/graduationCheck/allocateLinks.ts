@@ -125,8 +125,8 @@ export function allocateLinks(matches: Map<Course, Link | Missing>, requirement:
   for (const [course, link] of matches) {
     const item: AllocationTrace = { course, assigned: { kind: "uncounted" }, selectCandidates: [] };
     trace.set(course, item);
-    if (typeof link === "string") {
-      item.reason = link;
+    if (typeof link === "string" || (link.courseKey && link.courseKey !== context?.courseKey)) {
+      item.reason = typeof link === "string" ? link : "ambiguous";
       uncountedCourses.push(course);
     } else {
       links.set(course, link);

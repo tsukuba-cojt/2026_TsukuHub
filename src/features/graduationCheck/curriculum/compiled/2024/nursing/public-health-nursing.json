@@ -26,8 +26,8 @@
       "label": "保健師課程"
     },
     "requirementId": "public-health-nursing-22",
-    "ruleSemanticSha256": "eb831589755d0a578c7a50c425b44191ddc3864addab376e526f52872c4c9f39",
-    "snapshotSha256": "e1a94279b791880641cc56a5ad9f695a6ba5030d9ec0addc41e53b511922f6f6",
+    "ruleSemanticSha256": "c90d840a59b0871b59c61cd733244d02498b328cb121c06bbd36fd0bdca6218e",
+    "snapshotSha256": "6f04ce7c3326b709704f2ac579968fbe2024db103e77fecdeb0f1d8e24e89053",
     "review": {
       "status": "needs_review",
       "humanReviewIds": [
@@ -153,20 +153,6 @@
             1,
             false,
             "学士基盤科目",
-            2
-          ],
-          [
-            [
-              "*体育",
-              "*外国語",
-              "*情報",
-              "*国語",
-              "*芸術"
-            ],
-            0,
-            1,
-            false,
-            "その他の共通科目",
             2
           ],
           [

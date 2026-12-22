@@ -52,19 +52,22 @@ const humanitiesCommon = [
 ];
 const socialCommon = [...freshman, "体育::2", "外国語::8", "情報::4"];
 
-const buildCommonRules = (
-  commonMaximum: number,
-): GradRequirement["courses"]["select"] => [
-  [["*学士基盤科目"], 1, commonMaximum, false, "学士基盤科目", 2],
-  [
-    ["*体育", "*外国語", "*情報", "*国語", "*芸術"],
-    0,
-    commonMaximum,
-    false,
-    "その他の共通科目",
-    2,
-  ],
-];
+// 2023〜26年度 別表第1。各行の上限と共通科目全体の上限は独立。
+const buildCommonRules = (department: string): GradRequirement["courses"]["select"] => {
+  if (department === "日本語・日本文化学類") return [
+    [["*学士基盤科目"], 1, 1, false, "学士基盤科目", 2],
+    [["*学士基盤科目", "*体育", "*外国語", "*国語", "*芸術"], 0, 10, false, "総合・体育・外国語・国語・芸術", 2],
+  ];
+  const comparative = department === "比較文化学類";
+  const rules: GradRequirement["courses"]["select"] = [
+    [["*学士基盤科目"], 1, 3, false, "学士基盤科目", 2],
+    [["*体育"], 0, 2, false, "選択体育", 2],
+    [["*外国語"], 0, comparative ? 8 : 6, false, "選択外国語", 2],
+  ];
+  if (!comparative) rules.push([["*国語"], 0, 2, false, "選択国語", 2]);
+  rules.push([["*芸術"], 0, comparative ? 6 : 2, false, "選択芸術", 2]);
+  return rules;
+};
 
 const buildRequirement = (spec: RequirementSpec): GradRequirement => {
   const [specialized, foundation, common, related] = spec.minimums;
@@ -103,7 +106,7 @@ const buildRequirement = (spec: RequirementSpec): GradRequirement => {
             1,
           ],
         ]),
-        ...buildCommonRules(commonMax),
+        ...buildCommonRules(spec.department),
         ...(spec.relatedRules ?? [
           [
             [
@@ -337,7 +340,8 @@ const japaneseCultureRequirement = (
     department: "日本語・日本文化学類",
     major: "日本語・日本文化主専攻",
     enrollYear,
-    compulsory: ["卒業論文", "日本語・日本文化研究法", ...humanitiesCommon],
+    compulsory: ["卒業論文", "日本語・日本文化研究法",
+      ...humanitiesCommon.map(name => name === "体育::2" ? "体育::3" : name)],
     compulsorySumUnit: 26,
     selectMinimumUnit: 98,
     minimums: [ae13Ae14Minimum + 13, ae56Units + 12, 1, 6],

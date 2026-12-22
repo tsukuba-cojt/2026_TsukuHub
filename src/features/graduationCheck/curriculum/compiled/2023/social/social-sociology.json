@@ -26,8 +26,8 @@
       "label": "社会学主専攻"
     },
     "requirementId": "social-sociology-23",
-    "ruleSemanticSha256": "36b191a04688524caf529d83f0cdf3a733114a83b1622f99d6087d35c9d6f848",
-    "snapshotSha256": "7112bb83ed0d82c88edae5672e4bd709babc068fcbec24e527130611bbf90d94",
+    "ruleSemanticSha256": "090aa6d95a30c323c2a08c83ad81f9316470e326d611267bab7b9819059e2a45",
+    "snapshotSha256": "e8476afe2f43d135e3af9cb63825e5ce2c618a6e70857969adcbe9a2502825a5",
     "review": {
       "status": "needs_review",
       "humanReviewIds": [
@@ -214,23 +214,49 @@
               "*学士基盤科目"
             ],
             1,
-            15,
+            3,
             false,
             "学士基盤科目",
             2
           ],
           [
             [
-              "*体育",
-              "*外国語",
-              "*情報",
-              "*国語",
+              "*体育"
+            ],
+            0,
+            2,
+            false,
+            "選択体育",
+            2
+          ],
+          [
+            [
+              "*外国語"
+            ],
+            0,
+            6,
+            false,
+            "選択外国語",
+            2
+          ],
+          [
+            [
+              "*国語"
+            ],
+            0,
+            2,
+            false,
+            "選択国語",
+            2
+          ],
+          [
+            [
               "*芸術"
             ],
             0,
-            15,
+            2,
             false,
-            "その他の共通科目",
+            "選択芸術",
             2
           ],
           [

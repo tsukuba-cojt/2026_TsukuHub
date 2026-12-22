@@ -26,8 +26,8 @@
       "label": "心理学主専攻"
     },
     "requirementId": "psychology-23",
-    "ruleSemanticSha256": "6d48e8adeea2ec22da0f2c3ed4c27225d0592f20a8c6cff03b19f9ef50ca7a79",
-    "snapshotSha256": "5634f9dc75e914ffbb634d2c5b24d96652c2cc6fe237337ee86754e9fa88762a",
+    "ruleSemanticSha256": "fc05696e6e18853f22defa633b7509f2a8a8114a23de4fc5386ac48c4812d1aa",
+    "snapshotSha256": "96ad08f501aa035d13a73a7785724d8d535783cda0243f1ffe746c159c76ccca",
     "review": {
       "status": "unsupported",
       "humanReviewIds": [
@@ -241,6 +241,9 @@
             "1227211",
             "1227221"
           ],
+          "学校の経営・制度・社会": [
+            "CB11091"
+          ],
           "学習・言語心理学": [
             "CC21221"
           ],
@@ -268,6 +271,9 @@
           "感情・人格心理学": [
             "CC21311"
           ],
+          "教育基礎論": [
+            "CB11081"
+          ],
           "発達心理学": [
             "CC21241"
           ],
@@ -282,6 +288,9 @@
           ],
           "臨床心理学概論": [
             "CC21211"
+          ],
+          "障害科学I": [
+            "CA10051"
           ],
           "障害科学II": [
             "CA10061"

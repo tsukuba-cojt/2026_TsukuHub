@@ -26,8 +26,8 @@
       "label": "化学"
     },
     "requirementId": "chem-23",
-    "ruleSemanticSha256": "57aa03b72e0739bd385b32a42203ebb283da5f84171a07180750f7bce1aeff85",
-    "snapshotSha256": "7fe0851ea9f536bf38d7d698f9115a7befe961bc32f39efaaaee6c0a1ed96064",
+    "ruleSemanticSha256": "02741bf2707a21e04a9a0467547b80d88a05e76742eb4cbdd05621b08bfc374f",
+    "snapshotSha256": "27883268dfe44ed5483bb4fd74ead680f4318f50f2104036abff4818c44a2840",
     "review": {
       "status": "unsupported",
       "humanReviewIds": [
@@ -257,7 +257,18 @@
             2,
             false,
             "学士基盤科目",
-            2
+            2,
+            {
+              "minimumIncludedUnits": [
+                {
+                  "codes": [
+                    "14"
+                  ],
+                  "minimum": 1,
+                  "label": "高年次向け学士基盤科目"
+                }
+              ]
+            }
           ],
           [
             [

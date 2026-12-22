@@ -26,8 +26,8 @@
       "label": "生物資源科学主専攻"
     },
     "requirementId": "bioresources-24",
-    "ruleSemanticSha256": "7847bbbeb54a74d95e7609ed71cdcbd74a5f0e12317b8fed610b85914717f881",
-    "snapshotSha256": "bd43aab96347c5c293b0e75b7459525bd6f949160fbfd483d9999bc7769705ea",
+    "ruleSemanticSha256": "0c4e4a995f39ec19f6f8efd443c4b2b30696e96c0f8d65272db71ac52a918c79",
+    "snapshotSha256": "942d38b8ad8cc93e6c2e4c73b14d1f19d93a8b8ee625410df4dff0ce42967fa8",
     "review": {
       "status": "unsupported",
       "humanReviewIds": [
@@ -59,7 +59,7 @@
           "体育::3",
           "英語::4",
           "情報::4",
-          "国語I::1//['国語I', '国語Ⅰ']"
+          "国語::1"
         ],
         "compulsorySumUnit": 29,
         "selectMinimumUnit": 95,

@@ -47,19 +47,15 @@ type RequirementSpec = {
   selectRules?: GradRequirement["courses"]["select"];
 };
 
-const buildCommonRules = (
-  commonMaximum: number,
-): GradRequirement["courses"]["select"] => [
-  [["*学士基盤科目"], 1, commonMaximum, false, "学士基盤科目", 2],
-  [
-    ["*体育", "*外国語", "*情報", "*国語", "*芸術"],
-    0,
-    commonMaximum,
-    false,
-    "その他の共通科目",
-    2,
-  ],
-];
+const buildCommonRules = (maximum: number): GradRequirement["courses"]["select"] => {
+  const rules: GradRequirement["courses"]["select"] = [
+    [["*学士基盤科目"], 1, maximum, false, "学士基盤科目", 2],
+  ];
+  if (maximum > 1) rules.push([
+    ["*体育", "*外国語", "*国語", "*芸術"], 0, maximum - 1, false, "その他の共通科目", 2,
+  ]);
+  return rules;
+};
 
 const buildRequirement = (spec: RequirementSpec): GradRequirement => {
   const [specialized, foundation, common, related] = spec.minimums;
@@ -141,7 +137,9 @@ const physicalEducationSelectRules = (): GradRequirement["courses"]["select"] =>
       ],
     },
   ],
-  ...buildCommonRules(10),
+  [["*学士基盤科目"], 1, 3, false, "学士基盤科目", 2],
+  [["*芸術"], 0, 3, false, "選択芸術", 2],
+  [["32", "33", "34", "35", "36", "37"], 0, 4, false, "第2外国語", 2],
   [
     [
       "W1",
@@ -269,7 +267,8 @@ const artRequirement = (japanese: boolean): GradRequirement => buildRequirement(
     ]),
     ...(japanese ? ["Japan-Expertファーストイヤーセミナー"] : []),
     "ファーストイヤーセミナー",
-    "学問への誘い", "体育::2", japanese ? "日本語::15" : "英語::4", "情報::4",
+    "学問への誘い", "体育::2", japanese ? "日本語::14" : "英語::4", "情報::4",
+    ...(japanese ? ["日本芸術専門日本語::1"] : []),
   ],
   compulsorySumUnit: japanese ? 41 : 28,
   selectMinimumUnit: japanese ? 95 : 96,

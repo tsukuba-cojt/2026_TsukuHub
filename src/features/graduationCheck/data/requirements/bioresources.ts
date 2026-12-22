@@ -82,7 +82,7 @@ const build = (version: 2022 | 2023 | 2025 | 2026, interdisciplinary: boolean): 
         "生物資源卒業研究I::5//['卒業研究I', '卒業研究Ⅰ']", "生物資源卒業研究II::5//['卒業研究II', '卒業研究Ⅱ']", "生物資源科学演習",
         ...(legacy ? ["生物資源科学実習"] : []), ...commonIntro,
         interdisciplinary ? "体育::2" : "体育::3", interdisciplinary ? "日本語::4" : "英語::4", "情報::4",
-        ...(interdisciplinary ? ["芸術::1"] : ["国語I::1//['国語I', '国語Ⅰ']"]),
+        ...(interdisciplinary ? ["芸術::1"] : ["国語::1"]),
       ],
       compulsorySumUnit, selectMinimumUnit: 124 - compulsorySumUnit,
       select: [
