@@ -26,8 +26,8 @@
       "label": "物質・分子工学主専攻"
     },
     "requirementId": "applied-molecule-24",
-    "ruleSemanticSha256": "c8c7e63adcaccc0bb2c1e37b409862a57b060c1b425c93028737af0eb4003af1",
-    "snapshotSha256": "a2c6bf74b1e9811dde4398c087eb4a71bfde7b743a0796a306bcaca8107f2022",
+    "ruleSemanticSha256": "23e35467ef431256e9893e70e97a5b69d7de1f248a76f35e34dcffb60eb4e85c",
+    "snapshotSha256": "5db4d135a4c039633d43a1add4520df6158f66a816bb18132f74a4417f4f3575",
     "review": {
       "status": "unsupported",
       "humanReviewIds": [
@@ -113,7 +113,11 @@
               "FF13103",
               "FF13203",
               "FF14003",
-              "FF14103"
+              "FF14103",
+              "FF22001",
+              "FF32201",
+              "FF42001",
+              "FF52101"
             ],
             0,
             4,

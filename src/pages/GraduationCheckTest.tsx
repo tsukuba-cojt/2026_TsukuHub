@@ -399,7 +399,7 @@ function GraduationCheckTest() {
 
       {/* C：CSV取得・アップロード方法の説明ポップアップ */}
       {isGuideOpen && (
-        <GraduationCheckCsvGuideModal onClose={() => setIsGuideOpen(false)} />
+        <GraduationCheckCsvGuideModal testMode onClose={() => setIsGuideOpen(false)} />
       )}
     </div>
   );

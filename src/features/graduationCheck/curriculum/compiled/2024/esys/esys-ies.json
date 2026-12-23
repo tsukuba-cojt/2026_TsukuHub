@@ -26,8 +26,8 @@
       "label": "知的・機能工学システム主専攻"
     },
     "requirementId": "esys-ies-24",
-    "ruleSemanticSha256": "c6241925b5feeea701dd08d7bf7e3df1dff092ee321e50953dda58f8391cf938",
-    "snapshotSha256": "c7605ad1c0cf342ab0c96a2aed104dd7a3d8c57e4e96eba4988c30ab83eda775",
+    "ruleSemanticSha256": "bc417857b94fa52968ce689afa19f79796defc6b9c6b04cb450668f506c8d183",
+    "snapshotSha256": "7acfb428583a5f6a0784ac4f2fcedd080ad1c0de052bee0779f183c22abe593a",
     "review": {
       "status": "unsupported",
       "humanReviewIds": [
@@ -150,7 +150,24 @@
               "GB2",
               "GB3",
               "GB4",
-              "FA00"
+              "FA00",
+              "FJ11001",
+              "FJ11101",
+              "FJ11111",
+              "FJ12001",
+              "FJ15001",
+              "FJ12101",
+              "FJ12111",
+              "FJ12121",
+              "FJ12231",
+              "FJ12241",
+              "FJ12251",
+              "FJ12301",
+              "FJ12311",
+              "FJ12321",
+              "FJ12401",
+              "FJ12411",
+              "FJ12421"
             ],
             0,
             49,

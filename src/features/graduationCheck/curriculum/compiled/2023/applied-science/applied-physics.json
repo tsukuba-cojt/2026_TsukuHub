@@ -26,8 +26,8 @@
       "label": "応用物理主専攻"
     },
     "requirementId": "applied-physics-23",
-    "ruleSemanticSha256": "a0cf0d8abbb0db4d8ac66dd1a96cc1b83e9e34e9bad6d77a0a73456383e27a76",
-    "snapshotSha256": "fda5a40d366ae069b85e9ba3dfc3b3da64b19d3064e75759a01d318b3bd4b28b",
+    "ruleSemanticSha256": "e97d237f53d4717121978e0710d6b0251b2bc452735cba4e30109a796637faa9",
+    "snapshotSha256": "3c1fa4dd302cf81373152dbbf1f7be4487b3be3f395218dcc8630e68464614b9",
     "review": {
       "status": "unsupported",
       "humanReviewIds": [
@@ -130,7 +130,11 @@
               "FF13103",
               "FF13203",
               "FF14003",
-              "FF14103"
+              "FF14103",
+              "FF22001",
+              "FF32201",
+              "FF42001",
+              "FF52101"
             ],
             0,
             4,

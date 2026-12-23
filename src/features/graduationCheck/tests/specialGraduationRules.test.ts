@@ -140,8 +140,8 @@ describe("特殊卒業要件・同名別科目除外・配分順序非依存の�
     expect(lookupLink("physics", 2023, "FCC2464")).toMatchObject({ slot: 4 });
 
     // YBW2933（インターンシップ(日本芸術)）は2022年度KdB備考空欄でも医学類一般選択枠から除外する
-    expect(lookupLink("medicine", 2022, "YBW2933", 2022)).toBe("ambiguous");
-    expect(lookupLink("new-medicine", 2022, "YBW2933", 2022)).toBe("ambiguous");
+    expect(lookupLink("medicine", 2022, "YBW2933", 2022)).toBe("excluded");
+    expect(lookupLink("new-medicine", 2022, "YBW2933", 2022)).toBe("excluded");
   });
 
   test("第6段階前半で修正した過剰分類8パターンを除外し、対象所属・重複防止注記は維持する", () => {

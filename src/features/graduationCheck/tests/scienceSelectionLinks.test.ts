@@ -140,10 +140,10 @@ test("工学システム学類の2025年度学士基盤・建築士番号・概�
   expect(eme24("FF20113")).toBeUndefined();
   expect(ies24("FG06041")).toBeUndefined();
   expect(eme24("FG06041")).toBeUndefined();
-  expect(selection("esys-ies", 2026)("GB26403")).toBeUndefined();
-  expect(selection("esys-ies", 2026)("GB46403")).toBeUndefined();
-  expect(selection("esys-eme", 2026)("GB26403")).toBeUndefined();
-  expect(selection("esys-eme", 2026)("GB46403")).toBeUndefined();
+  expect(selection("esys-ies", 2026)("GB26403")?.index).toBe(4);
+  expect(selection("esys-ies", 2026)("GB46403")?.index).toBe(4);
+  expect(selection("esys-eme", 2026)("GB26403")?.index).toBe(4);
+  expect(selection("esys-eme", 2026)("GB46403")?.index).toBe(4);
 });
 
 test("社会工学類の関連主枠内数・FA45除外・資格枠分離", () => {

@@ -26,8 +26,8 @@
       "label": "電子・量子工学主専攻"
     },
     "requirementId": "applied-electron-24",
-    "ruleSemanticSha256": "689243dd14380f1cdefd46a1bd43081dbcd95502070f5d56cfd600dfe0f3765d",
-    "snapshotSha256": "4be124c1ac5af66fd5609b2252c63c6994e8f8c00293f9fe0fba5974a2a8e8ab",
+    "ruleSemanticSha256": "097e7f31aebc52fdc9493148c05f260131a180e5f0c1200ca3055749ee2c6160",
+    "snapshotSha256": "10e0dbda4534fa5183cc4d6706b0bfbe9a9098fc45471b6e7640e911f5bee452",
     "review": {
       "status": "unsupported",
       "humanReviewIds": [
@@ -113,7 +113,11 @@
               "FF13103",
               "FF13203",
               "FF14003",
-              "FF14103"
+              "FF14103",
+              "FF22001",
+              "FF32201",
+              "FF42001",
+              "FF52101"
             ],
             0,
             4,

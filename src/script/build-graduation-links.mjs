@@ -245,6 +245,12 @@ function isIneligibleForSelection(c, route, offering) {
   if (migrated && admitYear >= Number(migrated[1])) return true;
   const minimumYear = remarks.match(/([2-6])年次以上(?:の学生|の者)?(?:に限る|対象)/);
   if (minimumYear && offering - admitYear + 1 < Number(minimumYear[1])) return true;
+  // SOC-02/03の指定番号だけ、他学類向けの登録条件に左右されず取得単位を算入する。
+  if (audit === "esys" && (
+    (id === "YBQ3831" && major === "エネルギー・メカニクス主専攻" && title === "建築設備計画演習" && c.units === 2) ||
+    (offering >= 2025 && c.units === 3 && ((id === "GB26403" && title === "ソフトウェアサイエンス実験A") ||
+      (id === "GB46403" && title === "知能情報メディア実験A")))
+  )) return false;
   for (const sentence of remarks.split(/[。.\n]/)) {
     if (!remarks.includes("短期留学生の場合") && !sentence.includes("短期留学生") && /留学生に限る/.test(sentence)) return true;
     const majorLimit = sentence.match(/([一-龥ぁ-んァ-ヶ・／]+主専攻)(?:[^。.]*?)?(?:学生|生)に限る/);
@@ -290,7 +296,9 @@ function cultureSelection(route, rules, offering) {
     if (matches.length) {
       if (audit === "humanities") {
         // 学類長指定。各主専攻の手引き掲載行、番号、開講単位をすべて要求。
-        if (!route.designated[title + "/" + units] || /卒業論文|研究-[ab]$/.test(title)) return [];
+        const alias = id === "AB50E11" && title === "言語分析入門" && units === 1 && Number(year) >= 2025
+          && offering >= 2025 && route.designated["言語分析学入門/1"];
+        if (!(route.designated[title + "/" + units] || alias) || /卒業論文|研究-[ab]$/.test(title)) return [];
       }
       if (audit === "japanese-culture") {
         // AE56・53・54をAE5の一般枠と重ねない。必修・特別プログラムも除外。
@@ -337,6 +345,8 @@ function scienceSelection(route, rules, offering) {
       if ((audit === "physics" || audit === "chemistry") &&
           starts(id, directCodeRules.linearAlgebraAExcludedPrefixes)) return [];
       if (audit === "esys") {
+        if (["GB26403", "GB46403"].includes(id))
+          return matches.filter(r => r.rule[4] === "その他の専門科目");
         if (matches.length > 1) {
           const narrow = matches.filter(r => r.rule[1] > 0);
           if (narrow.length === 1 && matches.every(r => r.rule[2] === narrow[0].rule[2])) matches = narrow;
@@ -577,6 +587,25 @@ function classifier(snapshot, route, year) {
       assert(replace.every(i => i >= 0));
       return { replace, onlyIfNone: replacements.onlyIfNoneTaken.includes(id), choices: [] };
     }
+    if (medicine && id === "YBW2933") return "excluded";
+    const confirmedRequired = (name, extra = {}) => {
+      const slot = compulsoryMeta.findIndex(r => r.parent === name);
+      assert(slot >= 0, name);
+      return { slot, label: name, choices: [], ...extra };
+    };
+    if (medicine && id === "HB35153" && c.units === 22 &&
+        /^M5クリニカル・クラークシップ\(PhaseIB[,、]PhaseIIA\)$/.test(title)) {
+      return confirmedRequired(def.compulsory.find(name => name.startsWith("M5クリニカル・クラークシップ")));
+    }
+    if (medicine && id === (year === 2022 ? "HB34113" : "HB34117") && title === "医療概論IV" && c.units === 2) {
+      const splitWith = text.includes("医療概論IV1アドヴァンストコース1")
+        ? def.compulsory.indexOf("アドヴァンストコース") : -1;
+      return confirmedRequired(title, splitWith >= 0 ? {
+        splitWith, notice: "医療概論IV 1単位とアドヴァンストコース1単位に換算しました。",
+      } : {});
+    }
+    if (reg.audit === "chemistry" && id === "FE14808" && title === "卒業研究" && c.units === 14)
+      return confirmedRequired("化学卒業研究");
     const facts = evidence.get(id) ?? [];
     const verified = facts.filter(r => normalize(r.name) === title && Number(r.units) === c.units);
     if (facts.length && !verified.length) return "ambiguous";
@@ -610,7 +639,6 @@ function classifier(snapshot, route, year) {
         || /^GB119[56]6$/.test(id) && /[13]・[24]クラス/.test(c.remarks));
       if (medical || classSection) required.set(slot, def.compulsory[slot].split("//")[0]);
     }
-    if (medicine && id === "HB34117" && c.units !== 1 && text.includes("医療概論IV1")) return "ambiguous";
     for (const { i, name } of allowedTags) {
       if (!hasTag(id, name)) continue;
       // 比較文化の専門基礎必修はAC52。注4の所属班は成績から確定できない。
@@ -637,6 +665,24 @@ function classifier(snapshot, route, year) {
       };
     }
     if (expected.has("compulsory") || reserved.has(title) || exact.has(id)) return "ambiguous";
+    if (reg.audit === "mast" && !isIneligibleForSelection(c, route, year) && c.units === 2) {
+      const basis = reg.year + ".pdf p." + reg.page;
+      // 情報メディア創成の各年カリキュラムマップ p.2。改行・句読点の違いを固定番号で照合する。
+      if (id === "GC27701" && title === "ACPC連携講座:ライブ・コンテンツ論" && departmentMap?.numbers[id]) {
+        const rule = rules.find(r => r.section === 1 && r.rule[0].includes("GC2"));
+        if (rule) return { choices: [detail(def, rule.index, c)], evidence: basis + " / カリキュラムマップ p.2" };
+      }
+      // p.4の専門選択GC54091とKdBで相互に同一授業とされたGB22621。
+      // 履修番号のGB関連枠も候補として保持する。実行時の同一授業の重複除外を通す。
+      if (id === "GB22621" && title === "情報可視化" && departmentMap?.numbers.GC54091 &&
+          c.equivalentCourseIds?.includes("GC54091") &&
+          rows.some(r => r.id === "GC54091" && !r.closed && r.units === c.units && r.title === title)) {
+        const options = rules.filter(r => (r.section === 0 && r.rule[0].includes("GC5")) ||
+          (r.section === 3 && !r.rule[3] && r.rule[0].includes("GB")));
+        if (options.length === 2) return { choices: options.map(r => detail(def, r.index, c)),
+          evidence: basis + " / カリキュラムマップ p.4 / KdB " + year + "（GC54091と同一）" };
+      }
+    }
     if (factsByCode.get(id)?.courseSource === "番号のみ一致") return "ambiguous";
     const selection = selections.find(([, inUniverse]) => inUniverse(id));
     if (selection) {
@@ -783,6 +829,11 @@ for (const dep of supportedDepartments) for (const major of dep.majors) for (con
           } else if (result.slot !== undefined) {
             assert(def.compulsory[result.slot]);
             stats.required[result.slot]++;
+            if (result.splitWith !== undefined) {
+              assert(def.compulsory[result.splitWith]);
+              stats.required[result.splitWith]++;
+              counts.links++;
+            }
             for (const slot of result.alternativeSlots ?? []) {
               assert(def.compulsory[slot]);
               stats.required[slot]++;

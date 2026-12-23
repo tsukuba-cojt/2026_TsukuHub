@@ -42,8 +42,10 @@ function CourseRow({
   course,
   isReviewed,
   onRequestLeave,
+  notice,
 }: {
   course: Course;
+  notice?: string;
   /** ログイン中ユーザーが口コミ投稿済みか */
   isReviewed: boolean;
   onRequestLeave: (path: string) => void;
@@ -53,7 +55,10 @@ function CourseRow({
   return (
     <tr className="gradDetailRow">
       <td className="gradDetailCode">{course.id}</td>
-      <td className="gradDetailName">{course.name}</td>
+      <td className="gradDetailName">
+        {course.name}
+        {notice && <div><small>{notice}</small></div>}
+      </td>
       <td className="gradDetailUnit gradResultNumFont">
         {course.unit.toFixed(1)}
       </td>
@@ -103,11 +108,13 @@ function CourseTable({
   reviewedCodes,
   onRequestLeave,
   emptyMessage,
+  notices,
 }: {
   courses: Course[];
   reviewedCodes: ReadonlySet<string>;
   onRequestLeave: (path: string) => void;
   emptyMessage: string;
+  notices?: ReadonlyMap<Course, string>;
 }) {
   return (
     <div className="gradDetailTableWrap">
@@ -134,6 +141,7 @@ function CourseTable({
             courses.map((course, index) => (
               <CourseRow
                 course={course}
+                notice={notices?.get(course)}
                 isReviewed={course.id !== "" && reviewedCodes.has(course.id)}
                 onRequestLeave={onRequestLeave}
                 key={`${course.id}-${course.name}-${course.year}-${index}`}
@@ -161,7 +169,7 @@ function GraduationCheckDetailView({ report, onBack, disableDatabase = false }: 
     [report]
   );
   // 投稿済み講義は科目番号の集合としてマウント時に一括取得する（行ごとには引かない）
-  const reviewedCodes = useReviewedCourseCodes();
+  const reviewedCodes = useReviewedCourseCodes(!disableDatabase);
   // 確認ダイアログで保留中の遷移先（null なら未表示）
   const [pendingPath, setPendingPath] = useState<string | null>(null);
   const [isReporting, setIsReporting] = useState(false);
@@ -302,6 +310,8 @@ function GraduationCheckDetailView({ report, onBack, disableDatabase = false }: 
         const excluded = new Set(report.details.allocationTraces.filter(t => t.status === "excluded").map(t => t.course));
         const courses = report.details.uncountedCourses.filter(c => excluded.has(c) === (label === "算入対象外"));
         if (!courses.length && label === "算入対象外") return null;
+        const notices = new Map(report.details.allocationTraces.flatMap(t =>
+          t.assigned.kind === "uncounted" && t.notice ? [[t.course, t.notice] as const] : []));
         return <section key={label} className="gradDetailSection gradDetailUnclassifiedSection">
           <div className="gradDetailSectionHeader isUnclassified">
             <span className="gradDetailUnclassifiedBadge" aria-hidden="true">？</span>
@@ -311,7 +321,7 @@ function GraduationCheckDetailView({ report, onBack, disableDatabase = false }: 
             </p>
           </div>
           <CourseTable courses={courses} reviewedCodes={reviewedCodes} onRequestLeave={setPendingPath}
-            emptyMessage="未分類の科目はありません" />
+            emptyMessage="未分類の科目はありません" notices={notices} />
         </section>;
       })}
 

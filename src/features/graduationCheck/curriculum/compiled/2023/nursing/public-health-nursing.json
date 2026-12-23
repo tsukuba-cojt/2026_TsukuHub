@@ -26,8 +26,8 @@
       "label": "保健師課程"
     },
     "requirementId": "public-health-nursing-22",
-    "ruleSemanticSha256": "c90d840a59b0871b59c61cd733244d02498b328cb121c06bbd36fd0bdca6218e",
-    "snapshotSha256": "5cf0f10dad3186f662d93ebe0661dfb795193e3451f0c579ea55fca9f1ac3fb0",
+    "ruleSemanticSha256": "306e94d6ec732048c5fd7f00676f97173224b133f364e85d04cd9e2b777f4915",
+    "snapshotSha256": "75daccaf3d5b72d03faea3f3071ce1a9178ca964ac5e5f35da557877de8a86bf",
     "review": {
       "status": "needs_review",
       "humanReviewIds": [
@@ -159,11 +159,7 @@
             [
               "CC",
               "CE",
-              "W",
-              "AB61",
-              "AB62",
-              "AB63",
-              "AC65"
+              "W"
             ],
             4,
             4,

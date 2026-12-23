@@ -67,18 +67,27 @@ export function commonCourseLinks(reg, offering, grouped, electives) {
     }
     if (japaneseArt) {
       if (id === "3920832") return required(slots.get("日本芸術専門日本語"));
-      if (/^39208[124]2$/.test(id)) return "excluded";
+      if (/^39208[124]2$|^39(?:01|02|11)/.test(id)) return "excluded";
       if (japanExpert(id, offering)) {
         const advanced = id.startsWith("391") || id[5] === (offering === 2023 ? "2" : "4");
         return required(slots.get("日本語"), {
           plan: (offering === 2023 ? "旧" : "新") + (advanced ? "上級" : "中上級"),
           member: Number(id[4]) + (id.startsWith("391") ? 10 : 0),
+          choices: electives(c, "*日本語"),
         });
       }
     }
     if (!language || interdisciplinary) return;
-    // 人間学群の同一言語の追加履修は細則で「選択した以外」の解釈が未確定。
-    if (language.units === 7 && /^3[2-7]/.test(id) && /(?:語BII|圏の言語と文化[AB])$/.test(title)) {
+    const humanIntroductory = language.units === 7 && ["education", "psychology", "disability"].includes(reg.audit) &&
+      /^3[2-7]/.test(id);
+    if (humanIntroductory) {
+      // SOC-05。必修構成以外の対象初修外国語は、必修と同じ言語でも選択へ。
+      // 2023の一部は英語備考と日本語備考で受講対象が一致しない。
+      if (/For (?:G30|English Programs?) students/i.test(remarks)) return "ambiguous";
+      const choices = electives(c, "*外国語");
+      const match = introductory(c, language.units);
+      if (match) return required(language, { ...match, choices, languageCount: 1 });
+      if (choices.length) return { choices };
       return "ambiguous";
     }
     const code = id.slice(0, 3);

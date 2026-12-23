@@ -241,14 +241,10 @@ const buildPolicyRequirement = (major: PolicyMajor): GradRequirement => ({
   },
 });
 
-const exercises = {
-  economics: ["FH24012", "FH26012", "FH27012"],
-  engineering: ["FH32012", "FH33012", "FH34012"],
-  urban: ["FH46002", "FH46012", "FH47012", "FH48002", "FH48012"],
-};
+type PolicyMajorKey = "economics" | "engineering" | "urban";
 
 /** 全行・年度差と番号対応: curriculum/audits/policy-planning.md。22版は比較履歴。 */
-const auditedPolicy = (key: keyof typeof exercises, revised = false): GradRequirement => {
+const auditedPolicy = (key: PolicyMajorKey, revised = false): GradRequirement => {
   const major = majors[key];
   const requirement = buildPolicyRequirement(major);
   requirement.header.enrollYear = revised ? 2026 : key === "economics" ? "2023~2026" : "2023~2025";
@@ -261,7 +257,7 @@ const auditedPolicy = (key: keyof typeof exercises, revised = false): GradRequir
   });
   const own = major.specializedRules[0];
   const specialized: GradRequirement["courses"]["select"] = [[own.codes, 16, major.specializedMaximum, false, own.label, 0, {
-    minimumIncludedUnits: [{ codes: exercises[key], minimum: key === "urban" && !revised ? 7 : 2, label: "主専攻科目内の演習" }],
+    minimumIncludedUnits: [{ courseIdSuffixes: ["2"], minimum: key === "urban" ? 7 : 2, label: "主専攻科目内の演習" }],
   }]];
   if (key === "engineering" && revised) {
     specialized.push([economicsCodes, 1, 3, false, "社会経済システム科目", 0], [urbanCodes, 8, major.specializedMaximum, false, "都市計画科目", 0]);

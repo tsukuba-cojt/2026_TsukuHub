@@ -5,6 +5,7 @@ import { listRequirementGroups } from "./requirementGroups";
 import type {
   CategoryKey,
   CompulsoryResult,
+  Course,
   GraduationCheckReport,
   SelectResult,
 } from "./types";
@@ -16,7 +17,7 @@ const MANUAL_CLASSIFICATION_LABEL = "利用者による分類";
  * 未分類科目1件をページ内だけで指定区分へ移し、既存と同じ集計規則で再計算する。
  * DB保存は行わず、元のレポートも変更しない。
  */
-export const classifyUncountedCourse = (
+const applyManualClassification = (
   report: GraduationCheckReport,
   uncountedIndex: number,
   classification: CategoryKey,
@@ -102,25 +103,49 @@ export const classifyUncountedCourse = (
   };
 };
 
-// 手動分を自動配分から外して再探索し、既存の手動操作を順に復元する。
+export function classifyUncountedCourse(
+  report: GraduationCheckReport, uncountedIndex: number, classification: CategoryKey,
+): GraduationCheckReport {
+  const course = report.details.uncountedCourses[uncountedIndex];
+  if (!course) throw new Error("分類対象の科目が見つかりません。");
+  if (!report.allocationSource || !report.details.allocationTraces.some(t => t.status === "provisional"))
+    return applyManualClassification(report, uncountedIndex, classification);
+  return reallocateWithManualClassification(report, course, classification);
+}
+
 export function reclassifyProvisional(report: GraduationCheckReport,
-  course: import("./types").Course, classification: CategoryKey): GraduationCheckReport {
+  course: Course, classification: CategoryKey): GraduationCheckReport {
+  if (!report.details.allocationTraces.some(t => t.course === course && t.status === "provisional")) return report;
+  return reallocateWithManualClassification(report, course, classification);
+}
+
+function reallocateWithManualClassification(report: GraduationCheckReport,
+  course: Course, classification: CategoryKey): GraduationCheckReport {
   const source = report.allocationSource;
-  const traces = report.details.allocationTraces;
-  if (!source || !traces.some(t => t.course === course && t.status === "provisional")) return report;
+  if (!source) return report;
   const matches = new Map(source.matches);
-  const edits = new Map<typeof course, CategoryKey>();
-  for (const t of traces) if (t.manual && t.assigned.kind !== "uncounted") {
+  const edits = new Map<Course, CategoryKey>();
+  for (const t of report.details.allocationTraces) if (t.manual && t.assigned.kind !== "uncounted") {
     const category = t.assigned.kind === "compulsory" ? "compulsory" : t.assigned.category;
     if (category) edits.set(t.course, category);
   }
   edits.set(course, classification);
+  const blockedDuplicates = new Map(report.details.allocationTraces.flatMap(t =>
+    t.duplicateOf && edits.has(t.duplicateOf) && !edits.has(t.course) ? [[t.course, t] as const] : []));
+  for (const row of blockedDuplicates.keys()) matches.set(row, "excluded");
   for (const row of edits.keys()) matches.set(row, "ambiguous");
   let next: GraduationCheckReport = {
     ...report, ...evaluateAllocation({ ...source, matches }, report.requirement.id,
-      Number(report.requirement.enrollYear), report.studentContext),
+      Number(report.requirement.enrollYear), report.studentContext, edits),
   };
+  for (const t of next.details.allocationTraces) {
+    const duplicate = blockedDuplicates.get(t.course);
+    if (duplicate) {
+      t.duplicateOf = duplicate.duplicateOf;
+      t.notice = duplicate.notice;
+    }
+  }
   for (const [row, category] of edits)
-    next = classifyUncountedCourse(next, next.details.uncountedCourses.indexOf(row), category);
+    next = applyManualClassification(next, next.details.uncountedCourses.indexOf(row), category);
   return next;
 }

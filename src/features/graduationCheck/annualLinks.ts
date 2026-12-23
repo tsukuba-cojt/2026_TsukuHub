@@ -22,6 +22,7 @@ export type Link = {
   nativeAlternative?: boolean;
   activity?: "annual" | "intensive" | "full";
   languageCount?: number;
+  splitWith?: number;
   creditLanguage?: string;
   designatedTrack?: string;
   condition?: "transition" | "transfer" | "autumn" | "englishPe";
@@ -112,6 +113,8 @@ export async function loadAnnualLinks(
     const links: (Link | Missing)[] = [];
     for (const [link, runs] of data.blocks) {
       if (typeof link !== "string") {
+        if (link.splitWith !== undefined)
+          validate(link.slot !== undefined && link.splitWith !== link.slot && def.compulsory[link.splitWith]);
         if (link.alternativeSlots) validate(link.slot !== undefined && link.alternativeSlots.every(i => def.compulsory[i]));
         if (link.courseKey) validate(def.studentCourseOptions?.some(option => option.key === link.courseKey));
         if (link.replace) validate(link.replace.length && link.replace.every(slot => def.compulsory[slot]));

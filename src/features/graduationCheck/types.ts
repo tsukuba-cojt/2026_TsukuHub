@@ -325,6 +325,7 @@ export type GradRequirementTable = Record<RequirementId, GradRequirement>;
 
 /** 必修科目1件（または科目群1件）の判定結果 */
 export type CompulsoryResult = {
+  creditSplit?: boolean;
   earnedAlternative?: boolean;
   conditional?: boolean;
   name: string;
@@ -381,6 +382,8 @@ export type SelectAllocationCandidate = {
 };
 
 export type AllocationTrace = {
+  /** 年度別の同一科目照合で自動集計に採用した行。 */
+  duplicateOf?: Course;
   status?: "confirmed" | "personal" | "provisional" | "unclassified" | "excluded";
   requiredCandidates?: { slot: number; label: string }[];
   evidence?: string;

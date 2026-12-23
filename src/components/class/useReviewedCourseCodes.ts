@@ -15,7 +15,7 @@ const fetchReviewedCourseCodes = async (userId: string): Promise<string[]> => {
   return fetchReviewedCourseCodesFromDb(userId);
 };
 
-export const useReviewedCourseCodes = (): ReadonlySet<string> => {
+export const useReviewedCourseCodes = (enabled = true): ReadonlySet<string> => {
   const { user, loading: authLoading } = useAuth();
   // 取得元のユーザーとセットで持ち、ログアウト・ユーザー切替時に持ち越さない
   const [fetched, setFetched] = useState<{
@@ -25,7 +25,7 @@ export const useReviewedCourseCodes = (): ReadonlySet<string> => {
 
   useEffect(() => {
     // 未ログイン（＝認証確認中を含む）なら投稿済み判定を行わない
-    if (authLoading || user === null) return;
+    if (!enabled || authLoading || user === null) return;
 
     let cancelled = false;
     fetchReviewedCourseCodes(user.id)
@@ -42,9 +42,9 @@ export const useReviewedCourseCodes = (): ReadonlySet<string> => {
     return () => {
       cancelled = true;
     };
-  }, [authLoading, user]);
+  }, [authLoading, enabled, user]);
 
-  return user !== null && fetched !== null && fetched.userId === user.id
+  return enabled && user !== null && fetched !== null && fetched.userId === user.id
     ? fetched.codes
     : EMPTY_CODES;
 };

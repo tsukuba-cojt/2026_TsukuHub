@@ -99,7 +99,7 @@ test("人間学群の同一言語3単位と比較文化の4単位、AC52旧入�
   expect(mixed.categories[0].earnedUnits).toBe(6);
   const complete = await run("education", 2023, [...english, ...introductory, "3251112"]);
   expect(complete.categories[0].earnedUnits).toBe(7);
-  expect(complete.details.uncountedCourses.map(c => c.id)).toContain("3251112");
+  expect(complete.categories[3].earnedUnits).toBe(1);
   const culture = await run("comparative-culture", 2025, [...english, ...introductory, "3251112", "32L1012",
     "3254112", "AC52062", "AC52092", "AC52102"]);
   expect(culture.categories[0].earnedUnits).toBe(10);

@@ -279,7 +279,7 @@ const buildAuditedAppliedScience = (key: keyof typeof majors, modern: boolean): 
     ...commonCompulsory.map((name) => name === "必修英語::4" ? "英語::4" : name)];
   // 主専攻開設範囲を特定できないFF全体は使わず、確認できる他主専攻選択群と明記科目に限定。
   const otherMajors = Object.values(majors).filter((candidate) => candidate !== major).flatMap((candidate) => [candidate.primaryPrefix, candidate.secondaryPrefix]);
-  requirement.courses.select[2] = [[...otherMajors, "FA00", "FF13103", "FF13203", "FF14003", "FF14103"], 0, 4, false, "実習・輪講・他主専攻科目", 0, { includeCourseNames: [major.seminar] }];
+  requirement.courses.select[2] = [[...otherMajors, "FA00", "FF13103", "FF13203", "FF14003", "FF14103", "FF22001", "FF32201", "FF42001", "FF52101"], 0, 4, false, "実習・輪講・他主専攻科目", 0, { includeCourseNames: [major.seminar] }];
   if (modern) requirement.courses.select[4] = [basics, 15, 17, false, "数学・物理・化学の基礎科目", 1];
   const relatedIndex = modern ? 8 : 7;
   requirement.courses.select[relatedIndex] = [["FF", "FA00", "FA45", ...basics, "*総合科目", "8", "9"], 12, 16, true, "他学群・他学類の科目", 3];

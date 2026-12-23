@@ -16,14 +16,14 @@ test("全12運用先の124単位と2026主専攻別の分岐を保持する", ()
   }
 });
 
-test("都市計画の主専攻16・演習7→2と他主専攻の演習2を内数にし、必修演習を再利用しない",()=>{
+test("都市計画の主専攻16・演習7と他主専攻の演習2を内数にし、必修演習を再利用しない",()=>{
   const urban=[course("FH48012","地域科学演習",2),course("FH48002","都市・地域科学演習",5),course("FH46011","都市講義",9),
     course("FH24011","他専攻",8),course("FH20001","その他",21),course("FH45122","都市計画演習",4),course("FH45222","都市計画情報演習",3)];
   for(const year of [2025,2026]){
     const id=resolveRequirementId("policy","policy-urban",year)!;
     expect(checkGraduation(urban,id).categories[1].isSatisfied).toBe(true);
     const short=urban.filter((c)=>c.id!=="FH48002").map((c)=>c.id==="FH46011"?{...c,unit:14}:c);
-    expect(checkGraduation(short,id).categories[1].isSatisfied).toBe(year===2026);
+    expect(checkGraduation(short,id).categories[1].isSatisfied).toBe(false);
     expect(checkGraduation(short,id,undefined,"five-category").categories[1].isSatisfied).toBe(true);
     expect(checkGraduation([course("FH48011","主専攻",3),urban[3],course("FH20001","その他",34)],id).categories[1].isSatisfied).toBe(false);
   }

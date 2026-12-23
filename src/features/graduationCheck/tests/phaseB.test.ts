@@ -1,3 +1,8 @@
+import { parseGradesCsv } from "../parseCsv";
+import { MemoryRouter } from "react-router-dom";
+import GraduationCheckDetailView from "../../../components/class/GraduationCheckDetailView";
+import UnclassifiedCourseFeedback from "../../../components/class/UnclassifiedCourseFeedback";
+import { evaluateAllocation } from "../checkGraduation";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { ProvisionalCourses } from "../../../components/class/ProvisionalCourses";
@@ -26,6 +31,10 @@ const run = (major: string, admission: number, codes: string[], year = 2026, con
   return checkGraduationWithCatalog(rows, id, "tsukuba", admission, context);
 };
 
+vi.mock("../../../components/class/useReviewedCourseCodes", () => ({
+  useReviewedCourseCodes: () => new Set<string>(),
+}));
+vi.mock("../../../components/auth/authContextValue", () => ({ useAuth: () => ({ user: null }) }));
 beforeEach(() => {
   vi.stubGlobal("fetch", async (url: string) => new Response(readFileSync("public" + url, "utf8")));
 });
@@ -40,6 +49,11 @@ test("比文2023・別班と別構成、春秋、旧入学者、AC53をすべて
   for (const year of [2023, 2024, 2025, 2026]) {
     const same = await run("comparative-culture", 2023, ["AC52072", "AC52092", "AC67002", "AC67022"], year);
     expect(units(same)).toEqual([1, 1, 0, 0, 0]);
+    const excluded = same.details.uncountedCourses;
+    expect(excluded.map(c => c.id)).toEqual(["AC52092", "AC67022"]);
+    for (const c of excluded) expect(same.details.allocationTraces.find(t => t.course === c)).toMatchObject({
+      status: "excluded", notice: expect.stringContaining("重複"),
+    });
     const full = await run("comparative-culture", 2023, ["AC52092", "AC52102", "AC67002", "AC67012", "AC53122", "AC52062"], year);
     expect(units(full)).toEqual([2, 2, 1, 0, 0]);
     expect(full.details.allocationTraces.find(t => t.course.id === "AC52092")?.status).toBe("personal");
@@ -210,4 +224,284 @@ test("必修と選択の競合では固定分を動かさず、仮配分と見�
   const changed = allocate([[a, flexible], [fixed, { slot: 0, choices: [] }]]);
   expect(changed.selectResults[0].courses).toEqual([a]);
   expect(changed.compulsoryResults[0].courses).toEqual([fixed]);
+});
+
+test("別班の固定必修を優先し、同一構成の可変科目は有効な別枠に配分する", () => {
+  const def = structuredClone(requirement);
+  def.courses.compulsory = ["必修A::2", "必修B::2"];
+  const fixed = row("Z");
+  const flexible = row("A");
+  const both = row("B");
+  const input: [Course, Link][] = [
+    [flexible, { slot: 0, member: 0, choices: [choice(0)] }],
+    [both, { slot: 0, member: 0, alternativeSlots: [1], choices: [] }],
+    [fixed, { slot: 0, member: 0, choices: [] }],
+  ];
+  for (const rows of [input, [...input].reverse()]) {
+    const r = allocate(rows, def);
+    expect(r.compulsoryResults.map(x => x.courses)).toEqual([[fixed], [both]]);
+    expect(r.compulsoryResults.every(x => !x.passed)).toBe(true);
+    expect(r.selectResults[0].courses).toEqual([flexible]);
+  }
+});
+
+test("比文2023のAC52092とAC52102は全開講年で必修2単位、通知は所属2班の確認", async () => {
+  const id = resolveRequirementId("comparative-culture", "comparative-culture", 2023)!;
+  for (const year of [2023, 2024, 2025, 2026]) {
+    const report = await checkGraduationWithCatalog([
+      course("AC52092", "専門英語I-A", 1, "A", year),
+      course("AC52102", "専門英語I-B", 1, "A", year),
+    ], id, "tsukuba", 2023);
+    expect(units(report)).toEqual([2, 0, 0, 0, 0]);
+    expect(report.details.uncountedCourses).toEqual([]);
+    expect(report.details.allocationTraces.map(t => t.status)).toEqual(["personal", "personal"]);
+    expect(report.sectionNotices).toHaveLength(2);
+    for (const code of ["AC52092", "AC52102"])
+      expect(report.sectionNotices?.some(s => s.includes(code) && s.includes("必修に1単位を計上済み") && s.includes("2班"))).toBe(true);
+  }
+});
+
+test("人間学群12経路で同一・異言語の文化Aを共通選択へ配分する", async () => {
+  for (const major of ["education", "psychology", "disability"]) {
+    for (const admission of [2023, 2024, 2025, 2026]) {
+      for (let offering = admission; offering <= 2026; offering++) {
+        const report = await run(major, admission, [...de, fr[3]], offering);
+        expect(units(report)).toEqual([3, 0, 0, 2, 0]);
+        expect(report.details.uncountedCourses).toEqual([]);
+        expect(report.details.allocationTraces.find(t => t.course.id === fr[3])?.assigned)
+          .toMatchObject({ kind: "select", category: "common" });
+      }
+    }
+  }
+  const unknown = await run("psychology", 2026, [...de.slice(0, 2), fr[3]]);
+  expect(unknown.details.uncountedCourses).toEqual([]);
+  expect(units(unknown)[3]).toBe(1);
+});
+
+test("比較文化の取得済み別班を詳細に表示し、手動分類で集計へ加えられる", async () => {
+  const report = await run("comparative-culture", 2023, ["AC52072", "AC52092", "AC67002", "AC67022"], 2023);
+  const html = renderToStaticMarkup(createElement(MemoryRouter, {}, createElement(GraduationCheckDetailView, {
+    report, onBack: () => {}, disableDatabase: true,
+  })));
+  expect(html).toContain("算入対象外科目");
+  expect(html).toContain("AC52092");
+  expect(html).toContain("AC67022");
+  expect(html).toContain("同じ構成科目の別班・同時期の重複");
+  const form = renderToStaticMarkup(createElement(UnclassifiedCourseFeedback, {
+    report, onClassify: () => {}, disableDatabase: true, guest: true,
+  }));
+  expect(form).toContain("AC52092");
+  expect(form).toContain("AC67022");
+  const classified = classifyUncountedCourse(classifyUncountedCourse(report, 0, "compulsory"), 0, "specialized");
+  expect(units(classified)).toEqual([2, 2, 0, 0, 0]);
+  expect(classified.details.uncountedCourses).toEqual([]);
+  expect(classified.details.compulsoryResults.find(r => r.name === "比較文化第一専門外国語")?.passed).toBe(false);
+  expect(classified.details.selectResults[0].courses.map(c => c.id)).toEqual(["AC67002"]);
+});
+
+test("暫定再配分では先に確定した手動分と新しい手動分を区分の不足に反映する", async () => {
+  const empty = await run("japanese-culture", 2026, []);
+  const manual = course("MANUAL", "手動", 1, "A", 2026);
+  const ambiguous = course("FLEX", "共通・関連候補", 1, "A", 2026);
+  const other = course("OTHER", "専門候補", 1, "A", 2026);
+  const matches = new Map<Course, Link | Missing>([
+    [manual, "ambiguous"], [ambiguous, { choices: [choice(11), choice(15)] }],
+    [other, { choices: [choice(1), choice(6)] }],
+  ]);
+  const source = { ...empty.allocationSource!, matches };
+  const report = { ...empty, allocationSource: source, ...evaluateAllocation(source, empty.requirement.id, 2026) };
+  const assigned = (r: typeof empty, c: Course) => r.details.allocationTraces.find(t => t.course === c)?.assigned;
+  expect(assigned(report, ambiguous)).toMatchObject({ category: "common" });
+  const corrected = classifyUncountedCourse(report, 0, "common");
+  expect(assigned(corrected, ambiguous)).toMatchObject({ category: "related" });
+  expect(corrected.details.requirementItems.find(r => r.id === "select-11")?.isSatisfied).toBe(false);
+  const reclassified = reclassifyProvisional(corrected, other, "specialized");
+  expect(assigned(reclassified, ambiguous)).toMatchObject({ category: "related" });
+  expect(assigned(reclassified, manual)).toMatchObject({ category: "common", ruleIndex: -1 });
+  expect(assigned(reclassified, other)).toMatchObject({ category: "specialized", ruleIndex: -1 });
+  expect(units(reclassified)).toEqual([0, 1, 0, 1, 1]);
+
+  const taking = { ...manual, grade: "履修中" as const };
+  const options = new Map<Course, Link | Missing>([
+    [ambiguous, { choices: [choice(11), choice(15)] }], [taking, "ambiguous"],
+  ]);
+  const takingSource = { ...source, matches: options };
+  const takingReport = { ...empty, allocationSource: takingSource, ...evaluateAllocation(takingSource, empty.requirement.id, 2026) };
+  expect(assigned(classifyUncountedCourse(takingReport, 0, "common"), ambiguous)).toMatchObject({ category: "common" });
+});
+
+test("暫定を手動分類しても同一科目の別年度の履修を自動集計に復活させない", async () => {
+  const requirementId = resolveRequirementId("japanese-culture", "japanese-culture", 2025)!;
+  const report = await checkGraduationWithCatalog([
+    course("1207011", "先の修得", 1, "A", 2025),
+    course("1207011", "同じ科目の別年度履修", 1, "A", 2026),
+    course("1401011", "別の暫定科目", 1, "A", 2026),
+  ], requirementId, "tsukuba", 2025);
+  const provisional = report.details.allocationTraces.find(t => t.course.year === 2025)!;
+  const changed = reclassifyProvisional(report, provisional.course, "specialized");
+  const another = changed.details.allocationTraces.find(t => t.course.id === "1401011")!;
+  const changedAgain = reclassifyProvisional(changed, another.course, "related");
+  for (const r of [changed, changedAgain]) {
+    expect(r.details.uncountedCourses.map(c => c.year)).toEqual([2026]);
+    expect(r.details.allocationTraces.find(t => t.course.year === 2026 && t.course.id === "1207011"))
+      .toMatchObject({ status: "excluded", notice: expect.stringContaining("再履修") });
+    expect(r.summary.earnedUnits).toBe(2);
+  }
+});
+
+test("人間学群の応用・実践は必修と同じ言語でも算入し、必修3構成とは区別する", async () => {
+  const report = await run("psychology", 2026, [...de.slice(0, 3), "3260012", "3270002", "3360012", "3672002"]);
+  expect(units(report)).toEqual([3, 0, 0, 4, 0]);
+  expect(report.details.uncountedCourses).toEqual([]);
+  const unknown = await run("psychology", 2026, [...de.slice(0, 2), fr[0], fr[3]]);
+  expect(units(unknown)[3]).toBe(2);
+});
+
+test("人間学群で英語と日本語の対象表示が異なる初修科目を推測で算入しない", async () => {
+  const questioned = ["3251622", "32H7022", "32J7022", "32K7022"];
+  const report = await run("psychology", 2023, [...de.slice(0, 3), ...questioned], 2023);
+  expect(units(report)).toEqual([3, 0, 0, 0, 0]);
+  expect(report.details.uncountedCourses.map(c => c.id)).toEqual(questioned);
+});
+
+test("明示対象外と本人条件不一致には除外理由を付ける", async () => {
+  const report = await run("medicine", 2026, ["6128011", "5108091"], 2026, { transition: false });
+  expect(report.details.allocationTraces).toHaveLength(2);
+  for (const t of report.details.allocationTraces)
+    expect(t).toMatchObject({ status: "excluded", notice: expect.any(String) });
+});
+
+test("第四段階の合成CSVで比文2023の必修・専門基礎・共通・関連と履修状態を照合", async () => {
+  const id = resolveRequirementId("comparative-culture", "comparative-culture", 2023)!;
+  const csv = [
+    "科目番号,科目名,単位数,総合評価,科目区分,開講年度",
+    "AC52092,専門英語I-A,1,P,,2024",
+    "AC52102,専門英語I-B,1,P,,2024",
+    "AC53122,専門英語II-1,1,B,,2024",
+    "AC67002,卒業論文基礎演習I,1,A,,2024",
+    "AC67012,卒業論文基礎演習II,1,履修中,,2024",
+    "1207011,総合科目,1,P,,2024",
+    "EE11151,地球環境学1,1,B,,2024",
+    "AC53132,専門英語II-2,1,F,,2024",
+    "AC53132,単位欄のエラー,不明,A,,2024",
+  ].join("\r\n");
+  const { courses, errors } = parseGradesCsv(csv);
+  expect(courses).toHaveLength(8);
+  expect(errors.map(e => e.rowNumber)).toEqual([10]);
+  const report = await checkGraduationWithCatalog(courses, id, "tsukuba", 2023, undefined, errors.length);
+  expect(report.details.uncountedCourses).toEqual([]);
+  expect(units(report)).toEqual([2, 1, 1, 1, 1]);
+  expect(report.categories.map(c => c.prospectiveUnits)).toEqual([2, 2, 1, 1, 1]);
+  expect(report.details.allocationTraces.filter(t => t.course.id.startsWith("AC52"))
+    .every(t => t.assigned.kind === "compulsory" && t.status === "personal")).toBe(true);
+  expect(report.reviewReasons?.join()).toContain("CSVの1行");
+});
+
+test("MASTのGC27701は専門基礎、GB22621の同一開講は専門・関連の候補として配分", async () => {
+  const id = resolveRequirementId("mast", "mast", 2024)!;
+  const base = [
+    course("GC27701", "ACPC連携講座: ライブ・コンテンツ論", 2, "A", 2025),
+    course("GB22621", "情報可視化", 2, "履修中", 2026),
+  ];
+  const report = await checkGraduationWithCatalog(base, id, "tsukuba", 2024);
+  expect(units(report)).toEqual([0, 0, 2, 0, 0]);
+  expect(report.categories[1].prospectiveUnits + report.categories[4].prospectiveUnits).toBe(2);
+  expect(report.details.uncountedCourses).toEqual([]);
+  const viz = report.details.allocationTraces.find(t => t.course.id === "GB22621")!;
+  expect(viz.status).toBe("provisional");
+  expect(viz.selectCandidates.map(t => t.category)).toEqual(["specialized", "related"]);
+
+  const crossList = course("GC54091", "情報可視化", 2, "A", 2026);
+  const duplicate = await checkGraduationWithCatalog([...base, crossList], id, "tsukuba", 2024);
+  expect(units(duplicate)).toEqual([0, 2, 2, 0, 0]);
+  expect(duplicate.summary.prospectiveUnits).toBe(4);
+  expect(duplicate.details.uncountedCourses.map(c => c.id)).toEqual(["GB22621"]);
+
+  const math = await run("mast", 2024, ["GA15321", "GA15121", "GA15241"], 2024);
+  expect(math.details.uncountedCourses.map(c => c.id)).toEqual(["GA15321", "GA15121", "GA15241"]);
+});
+
+test("工シス指定17件、建築士とGB2・GB4の指定番号を全対象年度で確認", async () => {
+  const fj = ["FJ11001", "FJ11101", "FJ11111", "FJ12001", "FJ15001", "FJ12101", "FJ12111", "FJ12121",
+    "FJ12231", "FJ12241", "FJ12251", "FJ12301", "FJ12311", "FJ12321", "FJ12401", "FJ12411", "FJ12421"];
+  for (const major of ["esys-eme", "esys-ies"]) for (let admission = 2023; admission <= 2026; admission++) {
+    for (let year = admission; year <= 2026; year++) {
+      const report = await run(major, admission, [...fj, "FJ10001", "YBQ3831", "GB26403", "GB46403"], year);
+      for (const t of report.details.allocationTraces) {
+        if (fj.includes(t.course.id) || ["GB26403", "GB46403"].includes(t.course.id) ||
+          t.course.id === "YBQ3831" && major === "esys-eme")
+          expect(t.assigned, t.course.id + "/" + year).toMatchObject({ kind: "select", ruleIndex: 4, category: "specialized" });
+        else expect(t.assigned, t.course.id).not.toMatchObject({ category: "specialized" });
+      }
+    }
+  }
+});
+
+test("応用理工の指定特論4件と対象外の特別研究を区別", async () => {
+  const report = await run("applied-physics", 2026, ["FF22001", "FF32201", "FF42001", "FF52101", "FF00208"]);
+  expect(units(report)).toEqual([0, 4, 0, 0, 0]);
+  expect(report.details.uncountedCourses.map(c => c.id)).toContain("FF00208");
+});
+
+test("医学のM5とIV換算、化学卒研の同名14単位版と10単位版を区別", async () => {
+  for (const major of ["medicine", "new-medicine"]) {
+    const early = await run(major, 2022, ["HB34113", "HB35153", "YBW2933"], 2022);
+    expect(units(early)[0]).toBe(24);
+    expect(early.details.allocationTraces.find(t => t.course.id === "YBW2933")?.status).toBe("excluded");
+    const modern = await run(major, 2024, ["HB34117", "HB35153"], 2026);
+    expect(units(modern)[0]).toBe(24);
+    expect(modern.sectionNotices?.join()).toContain("1単位とアドヴァンストコース1単位");
+    for (const name of ["医療概論IV", "アドヴァンストコース"])
+      expect(modern.details.requirementItems.find(r => r.label === name)?.earnedUnits).toBe(1);
+  }
+  const chem = await run("chem", 2023, ["FE14808", "FE14908"], 2024);
+  expect(units(chem)[0]).toBe(14);
+  expect(chem.details.allocationTraces.find(t => t.course.id === "FE14908")?.assigned.kind).not.toBe("compulsory");
+});
+
+test("人文のAB50E11は2025からの手引表記違いでも同じ枠", async () => {
+  for (const major of ["humanities-philosophy", "humanities-history", "humanities-archaeology", "humanities-linguistics"]) {
+    const earlier = await run(major, 2024, ["AB50E11"], 2024);
+    const updated = await run(major, 2026, ["AB50E11"], 2026);
+    expect(updated.details.allocationTraces[0].assigned.kind).toBe("select");
+    expect(units(updated)).toEqual(units(earlier));
+  }
+});
+
+test("JE日本語の必修15単位を充足後、余剰を共通4単位まで算入", async () => {
+  const level = ["3920132", "3920232", "3920332", "3920432", "3920532", "3920632", "3920732"];
+  const additional = ["3910322", "3910422", "3910522", "3910622", "3920242"];
+  const complete = await run("japanese-art", 2026, [...level, ...additional, "3920832", "3920812"]);
+  expect(units(complete)).toEqual([15, 0, 0, 4, 0]);
+  expect(complete.details.allocationTraces.find(t => t.course.id === "3920812")?.status).toBe("excluded");
+  expect(units(await run("japanese-art", 2026, [...level, ...additional]))[3]).toBe(0);
+});
+
+test("都市計画の演習内数は末尾2で7単位。旧FH46012は算入しない", async () => {
+  for (const admission of [2023, 2026]) {
+    const six = await run("policy-urban", admission, ["FH46002", "FH46012"]);
+    const enough = await run("policy-urban", admission, ["FH46002", "FH48012"]);
+    const included = (r: typeof six) => r.details.requirementItems.find(i => i.label === "主専攻科目内の演習");
+    expect(included(six)).toMatchObject({ minimumUnits: 7, earnedUnits: 6, isSatisfied: false });
+    expect(included(enough)).toMatchObject({ minimumUnits: 7, earnedUnits: 8, isSatisfied: true });
+  }
+});
+
+test("看護関連科目の旧指定と2025年度以降の他学類科目を区別する", async () => {
+  for (const major of ["nursing", "public-health-nursing"]) {
+    const early = await run(major, 2024, ["AB61A31", "3251112"]);
+    expect(early.details.allocationTraces.find(t => t.course.id === "AB61A31")?.status).toBe("unclassified");
+    expect(units(early)[3]).toBe(0);
+    const revised = await run(major, 2025, ["AB61A31"]);
+    expect(revised.details.allocationTraces[0].assigned).toMatchObject({ category: "related" });
+  }
+});
+
+test("数学と物理の指定教科指導法を区別し、両方の関連枠を維持する", async () => {
+  const ids = ["9450101", "9450201", "9453001", "9454111"];
+  const math = await run("math", 2026, ids);
+  expect(math.details.uncountedCourses.map(c => c.id)).toEqual(["9454111"]);
+  const physics = await run("physics", 2026, ids);
+  expect(physics.details.allocationTraces.every(t =>
+    t.assigned.kind === "select" && t.assigned.category === "related")).toBe(true);
 });

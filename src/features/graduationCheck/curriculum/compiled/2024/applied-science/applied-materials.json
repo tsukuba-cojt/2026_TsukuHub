@@ -26,8 +26,8 @@
       "label": "物性工学主専攻"
     },
     "requirementId": "applied-materials-24",
-    "ruleSemanticSha256": "caa94136181ffbf90aed70396013542008a95b04845414946530827ca29fddc2",
-    "snapshotSha256": "698fed7f317cfde36863ae88e65f07565221aa0594bc77c04ed8934445ad2c03",
+    "ruleSemanticSha256": "64cf12fbc7a92f6bd8d0fff3f47f1d85e410c2a1f0c2658c877d4576da1b63b7",
+    "snapshotSha256": "5a898c63b9df0d19cfbc45614332ecd2d268a0077a3f2e282b6de42080757b5a",
     "review": {
       "status": "unsupported",
       "humanReviewIds": [
@@ -113,7 +113,11 @@
               "FF13103",
               "FF13203",
               "FF14003",
-              "FF14103"
+              "FF14103",
+              "FF22001",
+              "FF32201",
+              "FF42001",
+              "FF52101"
             ],
             0,
             4,

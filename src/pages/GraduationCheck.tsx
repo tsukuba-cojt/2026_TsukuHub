@@ -156,7 +156,7 @@ function GraduationCheck() {
   //
   // 行単位のパースエラーがあっても中断せず、読めた科目だけで判定して結果を出す。
   // エラーは結果ページへ渡し、警告として表示させる（1件も読めなかった場合のみ中断）。
-  const handleStart = async (sharePublic: boolean) => {
+  const handleStart = async () => {
     if (!file || requirementId === null || processingRef.current) return;
     trackGraduationStep("graduation_check_started", analyticsFlowId);
     processingRef.current = true;
@@ -186,7 +186,7 @@ function GraduationCheck() {
         department: departmentLabel,
         major: majorLabel,
         admissionYear: Number(admissionYear),
-        sharePublic,
+        sharePublic: true,
         ownerId: user?.id,
         universityId: university?.id ?? "",
       });
@@ -415,7 +415,6 @@ function GraduationCheck() {
       {/* B：データ取り扱い確認ポップアップ */}
       {isConsentOpen && (
         <GraduationCheckConsentModal
-          guest={!user}
           fileName={file?.name ?? "成績データ.csv"}
           isProcessing={isProcessing}
           onClose={() => setIsConsentOpen(false)}

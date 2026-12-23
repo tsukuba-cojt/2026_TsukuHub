@@ -26,8 +26,8 @@
       "label": "都市計画主専攻"
     },
     "requirementId": "policy-urban-23",
-    "ruleSemanticSha256": "7fb4ff7e8888e9c81345f9795960c5877117ad1104f61154297a3e5c5fcac6a6",
-    "snapshotSha256": "3702b57a86d256f3eb26ccc7ae84633fb2ef7306921b5badc4f17b0a82d14637",
+    "ruleSemanticSha256": "f59c46eef4faeeec9b1aa40e130baf4b703c6c9e9018f193f34921ffb025eedd",
+    "snapshotSha256": "5c1de8f24cc681fdfdeaf375c6c547155ab76868a673d01d956a9b831346b9e3",
     "review": {
       "status": "unsupported",
       "humanReviewIds": [
@@ -79,12 +79,8 @@
             {
               "minimumIncludedUnits": [
                 {
-                  "codes": [
-                    "FH46002",
-                    "FH46012",
-                    "FH47012",
-                    "FH48002",
-                    "FH48012"
+                  "courseIdSuffixes": [
+                    "2"
                   ],
                   "minimum": 7,
                   "label": "主専攻科目内の演習"

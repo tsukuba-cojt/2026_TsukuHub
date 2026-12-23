@@ -389,6 +389,12 @@ function GraduationCheckResult() {
               disableDatabase={graduationCheckTestEnabled || result?.testMode === true}
               onBack={backToSummary}
             />
+            <UnclassifiedCourseFeedback
+              guest={!user}
+              report={report}
+              onClassify={classifyAndSave}
+              disableDatabase={graduationCheckTestEnabled || result?.testMode === true}
+            />
           </div>
         ) : report && view === "timetable" && selectedTimetable ? (
           <div className="gradCheckCard timetableDetailPanel">

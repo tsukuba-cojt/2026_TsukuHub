@@ -4,9 +4,14 @@
     "2021.pdf": "b2be4ed06b4dfdad6a930de6af217c2a3b3664eb307bb97bb7e8d062a06dfd13",
     "2022.pdf": "7a61e73099e0f1baa13a1a46ca3e0758c4398fe629526543694013cb573af478",
     "2023.pdf": "e3ba733af90a4e273fce25959f00bf6a07ab32c762153c5e69ce4213ef2ca647",
+    "2023_建築.pdf": "3203d223fe4d5934da842a20137b7365f9abd572575d900211b7554336a30f43",
+    "2023_教育.pdf": "e97490c79d80e6d8cea5f07696b3dff63ca9b3fcd7210cbc565d2af4ec7f35f5",
     "2024.pdf": "506f814c8dfc630f414cff49f440ac59cf1fda64306d1581cbd605152ef94c54",
+    "2024_建築.pdf": "ddfa2581579c5856258df4653f8a22887181825beca41fbd238b94a8b3c175bb",
     "2025.pdf": "54030f8fe0e8d9e096a20e408300381d8f03ccaec08efab0412833c95e890174",
+    "2025_建築.pdf": "2f351c8dd6abc7ad61135aa660de11f3f88fb11c8da73ffd64a69f3a51bc0901",
     "2026.pdf": "1c9cafb142a1d9f0928e67fec2deee95ae3aad90f11d56393486fad54d32bb65",
+    "2026_建築.pdf": "2d61139b67d25efcca4bb24eb64af499466a2ca205fed3b9d8d5cb5d391b5949",
     "JapanExpert_共通科目表_取得20261028.pdf": "4e641c943dded7f7ba9c5dd699b805f9c926f97be2aff9a95d6714bc41204c00",
     "人文_履修の手引2023.pdf": "82056393a931c99491ddf3d699008ae27fa2b86afa94f374a2084d07cfadca94",
     "人文_履修の手引2024.pdf": "eb1be25a13eea9bbedf774e87f0658fbdc59d003350235fa0f8dfa420b9acf44",
@@ -295,7 +300,7 @@
       "categories": {
         "compulsory": 1809,
         "specialized": 129,
-        "specializedFoundation": 52,
+        "specializedFoundation": 54,
         "common": 588,
         "related": 6456
       },
@@ -312,7 +317,7 @@
       ],
       "select": [
         22,
-        30,
+        32,
         129,
         123,
         1358,
@@ -325,18 +330,18 @@
       "years": {
         "2025": {
           "examined": 13888,
-          "confirmed": 4552,
-          "links": 4999,
-          "ambiguous": 1698,
+          "confirmed": 4553,
+          "links": 5000,
+          "ambiguous": 1697,
           "conflict": 0,
           "excluded": 770,
           "unrelated": 6868
         },
         "2026": {
           "examined": 13496,
-          "confirmed": 4482,
-          "links": 4928,
-          "ambiguous": 1660,
+          "confirmed": 4483,
+          "links": 4929,
+          "ambiguous": 1659,
           "conflict": 0,
           "excluded": 818,
           "unrelated": 6536
@@ -357,7 +362,7 @@
         "select-1",
         "select-2"
       ],
-      "bytes": 52262
+      "bytes": 52222
     },
     "humanities/humanities-philosophy/2026": {
       "requirementId": "humanities-philosophy-25",
@@ -378,7 +383,7 @@
       "categories": {
         "compulsory": 905,
         "specialized": 57,
-        "specializedFoundation": 26,
+        "specializedFoundation": 27,
         "common": 293,
         "related": 3194
       },
@@ -395,7 +400,7 @@
       ],
       "select": [
         11,
-        15,
+        16,
         57,
         65,
         672,
@@ -408,9 +413,9 @@
       "years": {
         "2026": {
           "examined": 13496,
-          "confirmed": 4475,
-          "links": 4919,
-          "ambiguous": 1667,
+          "confirmed": 4476,
+          "links": 4920,
+          "ambiguous": 1666,
           "conflict": 0,
           "excluded": 818,
           "unrelated": 6536
@@ -431,7 +436,7 @@
         "select-1",
         "select-2"
       ],
-      "bytes": 26520
+      "bytes": 26500
     },
     "humanities/humanities-history/2023": {
       "requirementId": "humanities-history-22",
@@ -641,7 +646,7 @@
       "categories": {
         "compulsory": 1809,
         "specialized": 186,
-        "specializedFoundation": 54,
+        "specializedFoundation": 56,
         "common": 588,
         "related": 6456
       },
@@ -658,7 +663,7 @@
       ],
       "select": [
         22,
-        32,
+        34,
         186,
         123,
         1358,
@@ -671,17 +676,91 @@
       "years": {
         "2025": {
           "examined": 13888,
-          "confirmed": 4578,
-          "links": 5025,
-          "ambiguous": 1672,
+          "confirmed": 4579,
+          "links": 5026,
+          "ambiguous": 1671,
           "conflict": 0,
           "excluded": 770,
           "unrelated": 6868
         },
         "2026": {
           "examined": 13496,
+          "confirmed": 4516,
+          "links": 4962,
+          "ambiguous": 1626,
+          "conflict": 0,
+          "excluded": 818,
+          "unrelated": 6536
+        }
+      },
+      "conflicts": {},
+      "missingRequired": [
+        "卒業論文（指定候補）::6//[\"卒業論文(日本史学)\",\"卒業論文（日本史学）\",\"卒業論文(ユーラシア史学)\",\"卒業論文（ユーラシア史学）\",\"卒業論文(歴史地理学)\",\"卒業論文（歴史地理学）\"]",
+        "研究-a（指定候補）::2//[\"日本史研究-a\",\"ユーラシア史研究-a\",\"歴史地理学研究-a\"]",
+        "研究-b（指定候補）::2//[\"日本史研究-b\",\"ユーラシア史研究-b\",\"歴史地理学研究-b\"]"
+      ],
+      "emptySelect": [],
+      "reviewRequirementIds": [
+        "compulsory-0",
+        "compulsory-1",
+        "compulsory-2",
+        "select-0",
+        "select-1",
+        "select-2"
+      ],
+      "bytes": 52844
+    },
+    "humanities/humanities-history/2026": {
+      "requirementId": "humanities-history-25",
+      "sha256": "9cdbc7074d2b2fa7aab981fedf73137543ff7a8f255816b9518e124a35aadd61",
+      "page": "6",
+      "map": "2026/人文学類_humanities-c.pdf",
+      "commonMap": "2026/学群教養教育_liberal-arts-education-c.pdf",
+      "review": "unsupported",
+      "issues": [
+        "学類長指定一覧、必修の同一領域組合せ、第一・第二外国語、専門基礎と余剰の配分、旧CSV表記と独立レビューが未完了"
+      ],
+      "conditions": "44-78/11-20/1-17/6-34",
+      "totals": [
+        "28",
+        "96",
+        "124"
+      ],
+      "categories": {
+        "compulsory": 905,
+        "specialized": 95,
+        "specializedFoundation": 28,
+        "common": 293,
+        "related": 3194
+      },
+      "required": [
+        0,
+        0,
+        0,
+        27,
+        25,
+        237,
+        444,
+        129,
+        43
+      ],
+      "select": [
+        11,
+        17,
+        95,
+        65,
+        672,
+        775,
+        2165,
+        51,
+        193,
+        10
+      ],
+      "years": {
+        "2026": {
+          "examined": 13496,
           "confirmed": 4515,
-          "links": 4961,
+          "links": 4959,
           "ambiguous": 1627,
           "conflict": 0,
           "excluded": 818,
@@ -703,81 +782,7 @@
         "select-1",
         "select-2"
       ],
-      "bytes": 52884
-    },
-    "humanities/humanities-history/2026": {
-      "requirementId": "humanities-history-25",
-      "sha256": "9cdbc7074d2b2fa7aab981fedf73137543ff7a8f255816b9518e124a35aadd61",
-      "page": "6",
-      "map": "2026/人文学類_humanities-c.pdf",
-      "commonMap": "2026/学群教養教育_liberal-arts-education-c.pdf",
-      "review": "unsupported",
-      "issues": [
-        "学類長指定一覧、必修の同一領域組合せ、第一・第二外国語、専門基礎と余剰の配分、旧CSV表記と独立レビューが未完了"
-      ],
-      "conditions": "44-78/11-20/1-17/6-34",
-      "totals": [
-        "28",
-        "96",
-        "124"
-      ],
-      "categories": {
-        "compulsory": 905,
-        "specialized": 95,
-        "specializedFoundation": 27,
-        "common": 293,
-        "related": 3194
-      },
-      "required": [
-        0,
-        0,
-        0,
-        27,
-        25,
-        237,
-        444,
-        129,
-        43
-      ],
-      "select": [
-        11,
-        16,
-        95,
-        65,
-        672,
-        775,
-        2165,
-        51,
-        193,
-        10
-      ],
-      "years": {
-        "2026": {
-          "examined": 13496,
-          "confirmed": 4514,
-          "links": 4958,
-          "ambiguous": 1628,
-          "conflict": 0,
-          "excluded": 818,
-          "unrelated": 6536
-        }
-      },
-      "conflicts": {},
-      "missingRequired": [
-        "卒業論文（指定候補）::6//[\"卒業論文(日本史学)\",\"卒業論文（日本史学）\",\"卒業論文(ユーラシア史学)\",\"卒業論文（ユーラシア史学）\",\"卒業論文(歴史地理学)\",\"卒業論文（歴史地理学）\"]",
-        "研究-a（指定候補）::2//[\"日本史研究-a\",\"ユーラシア史研究-a\",\"歴史地理学研究-a\"]",
-        "研究-b（指定候補）::2//[\"日本史研究-b\",\"ユーラシア史研究-b\",\"歴史地理学研究-b\"]"
-      ],
-      "emptySelect": [],
-      "reviewRequirementIds": [
-        "compulsory-0",
-        "compulsory-1",
-        "compulsory-2",
-        "select-0",
-        "select-1",
-        "select-2"
-      ],
-      "bytes": 26796
+      "bytes": 26776
     },
     "humanities/humanities-archaeology/2023": {
       "requirementId": "humanities-archaeology-22",
@@ -983,7 +988,7 @@
       "categories": {
         "compulsory": 1825,
         "specialized": 123,
-        "specializedFoundation": 46,
+        "specializedFoundation": 48,
         "common": 588,
         "related": 6456
       },
@@ -1000,7 +1005,7 @@
       ],
       "select": [
         38,
-        8,
+        10,
         123,
         123,
         1358,
@@ -1013,18 +1018,18 @@
       "years": {
         "2025": {
           "examined": 13888,
-          "confirmed": 4549,
-          "links": 4996,
-          "ambiguous": 1701,
+          "confirmed": 4550,
+          "links": 4997,
+          "ambiguous": 1700,
           "conflict": 0,
           "excluded": 770,
           "unrelated": 6868
         },
         "2026": {
           "examined": 13496,
-          "confirmed": 4489,
-          "links": 4935,
-          "ambiguous": 1653,
+          "confirmed": 4490,
+          "links": 4936,
+          "ambiguous": 1652,
           "conflict": 0,
           "excluded": 818,
           "unrelated": 6536
@@ -1041,7 +1046,7 @@
         "select-1",
         "select-2"
       ],
-      "bytes": 54518
+      "bytes": 54478
     },
     "humanities/humanities-archaeology/2026": {
       "requirementId": "humanities-archaeology-25",
@@ -1062,7 +1067,7 @@
       "categories": {
         "compulsory": 913,
         "specialized": 59,
-        "specializedFoundation": 23,
+        "specializedFoundation": 24,
         "common": 293,
         "related": 3194
       },
@@ -1079,7 +1084,7 @@
       ],
       "select": [
         19,
-        4,
+        5,
         59,
         65,
         672,
@@ -1092,9 +1097,9 @@
       "years": {
         "2026": {
           "examined": 13496,
-          "confirmed": 4482,
-          "links": 4926,
-          "ambiguous": 1660,
+          "confirmed": 4483,
+          "links": 4927,
+          "ambiguous": 1659,
           "conflict": 0,
           "excluded": 818,
           "unrelated": 6536
@@ -1111,7 +1116,7 @@
         "select-1",
         "select-2"
       ],
-      "bytes": 27699
+      "bytes": 27679
     },
     "humanities/humanities-linguistics/2023": {
       "requirementId": "humanities-linguistics-22",
@@ -1321,7 +1326,7 @@
       "categories": {
         "compulsory": 1809,
         "specialized": 186,
-        "specializedFoundation": 54,
+        "specializedFoundation": 56,
         "common": 588,
         "related": 6456
       },
@@ -1338,7 +1343,7 @@
       ],
       "select": [
         22,
-        32,
+        34,
         186,
         123,
         1358,
@@ -1351,18 +1356,18 @@
       "years": {
         "2025": {
           "examined": 13888,
-          "confirmed": 4577,
-          "links": 5024,
-          "ambiguous": 1673,
+          "confirmed": 4578,
+          "links": 5025,
+          "ambiguous": 1672,
           "conflict": 0,
           "excluded": 770,
           "unrelated": 6868
         },
         "2026": {
           "examined": 13496,
-          "confirmed": 4516,
-          "links": 4962,
-          "ambiguous": 1626,
+          "confirmed": 4517,
+          "links": 4963,
+          "ambiguous": 1625,
           "conflict": 0,
           "excluded": 818,
           "unrelated": 6536
@@ -1383,7 +1388,7 @@
         "select-1",
         "select-2"
       ],
-      "bytes": 52754
+      "bytes": 52714
     },
     "humanities/humanities-linguistics/2026": {
       "requirementId": "humanities-linguistics-25",
@@ -1404,7 +1409,7 @@
       "categories": {
         "compulsory": 905,
         "specialized": 97,
-        "specializedFoundation": 27,
+        "specializedFoundation": 28,
         "common": 293,
         "related": 3194
       },
@@ -1421,7 +1426,7 @@
       ],
       "select": [
         11,
-        16,
+        17,
         97,
         65,
         672,
@@ -1434,9 +1439,9 @@
       "years": {
         "2026": {
           "examined": 13496,
-          "confirmed": 4516,
-          "links": 4960,
-          "ambiguous": 1626,
+          "confirmed": 4517,
+          "links": 4961,
+          "ambiguous": 1625,
           "conflict": 0,
           "excluded": 818,
           "unrelated": 6536
@@ -1457,7 +1462,7 @@
         "select-1",
         "select-2"
       ],
-      "bytes": 26782
+      "bytes": 26762
     },
     "comparative-culture/comparative-culture/2023": {
       "requirementId": "comparative-culture-23",
@@ -4223,7 +4228,7 @@
         "compulsory": 3412,
         "specialized": 830,
         "specializedFoundation": 32,
-        "common": 1118,
+        "common": 1456,
         "related": 14720
       },
       "required": [
@@ -4250,43 +4255,43 @@
         474,
         32,
         238,
-        1473,
+        1811,
         13744,
         976
       ],
       "years": {
         "2023": {
           "examined": 15943,
-          "confirmed": 5179,
-          "links": 5331,
-          "ambiguous": 1355,
+          "confirmed": 5261,
+          "links": 5413,
+          "ambiguous": 1273,
           "conflict": 0,
           "excluded": 1217,
           "unrelated": 8192
         },
         "2024": {
           "examined": 14822,
-          "confirmed": 4999,
-          "links": 5151,
-          "ambiguous": 1336,
+          "confirmed": 5087,
+          "links": 5239,
+          "ambiguous": 1248,
           "conflict": 0,
           "excluded": 1018,
           "unrelated": 7469
         },
         "2025": {
           "examined": 13888,
-          "confirmed": 5000,
-          "links": 5145,
-          "ambiguous": 1280,
+          "confirmed": 5086,
+          "links": 5231,
+          "ambiguous": 1194,
           "conflict": 0,
           "excluded": 770,
           "unrelated": 6838
         },
         "2026": {
           "examined": 13496,
-          "confirmed": 4934,
-          "links": 5078,
-          "ambiguous": 1244,
+          "confirmed": 5016,
+          "links": 5160,
+          "ambiguous": 1162,
           "conflict": 0,
           "excluded": 818,
           "unrelated": 6500
@@ -4296,7 +4301,7 @@
       "missingRequired": [],
       "emptySelect": [],
       "reviewRequirementIds": [],
-      "bytes": 113538
+      "bytes": 113449
     },
     "education/education/2024": {
       "requirementId": "education-23",
@@ -4318,7 +4323,7 @@
         "compulsory": 2529,
         "specialized": 605,
         "specializedFoundation": 24,
-        "common": 833,
+        "common": 1089,
         "related": 10934
       },
       "required": [
@@ -4345,34 +4350,34 @@
         343,
         24,
         181,
-        1093,
+        1349,
         10198,
         736
       ],
       "years": {
         "2024": {
           "examined": 14822,
-          "confirmed": 4995,
-          "links": 5147,
-          "ambiguous": 1340,
+          "confirmed": 5083,
+          "links": 5235,
+          "ambiguous": 1252,
           "conflict": 0,
           "excluded": 1018,
           "unrelated": 7469
         },
         "2025": {
           "examined": 13888,
-          "confirmed": 4998,
-          "links": 5143,
-          "ambiguous": 1282,
+          "confirmed": 5084,
+          "links": 5229,
+          "ambiguous": 1196,
           "conflict": 0,
           "excluded": 770,
           "unrelated": 6838
         },
         "2026": {
           "examined": 13496,
-          "confirmed": 4932,
-          "links": 5076,
-          "ambiguous": 1246,
+          "confirmed": 5014,
+          "links": 5158,
+          "ambiguous": 1164,
           "conflict": 0,
           "excluded": 818,
           "unrelated": 6500
@@ -4382,7 +4387,7 @@
       "missingRequired": [],
       "emptySelect": [],
       "reviewRequirementIds": [],
-      "bytes": 83159
+      "bytes": 83099
     },
     "education/education/2025": {
       "requirementId": "education-23",
@@ -4404,7 +4409,7 @@
         "compulsory": 1683,
         "specialized": 396,
         "specializedFoundation": 16,
-        "common": 558,
+        "common": 726,
         "related": 7271
       },
       "required": [
@@ -4431,25 +4436,25 @@
         223,
         16,
         123,
-        724,
+        892,
         6778,
         493
       ],
       "years": {
         "2025": {
           "examined": 13888,
-          "confirmed": 4994,
-          "links": 5139,
-          "ambiguous": 1286,
+          "confirmed": 5080,
+          "links": 5225,
+          "ambiguous": 1200,
           "conflict": 0,
           "excluded": 770,
           "unrelated": 6838
         },
         "2026": {
           "examined": 13496,
-          "confirmed": 4930,
-          "links": 5074,
-          "ambiguous": 1248,
+          "confirmed": 5012,
+          "links": 5156,
+          "ambiguous": 1166,
           "conflict": 0,
           "excluded": 818,
           "unrelated": 6500
@@ -4459,7 +4464,7 @@
       "missingRequired": [],
       "emptySelect": [],
       "reviewRequirementIds": [],
-      "bytes": 54131
+      "bytes": 54091
     },
     "education/education/2026": {
       "requirementId": "education-23",
@@ -4481,7 +4486,7 @@
         "compulsory": 844,
         "specialized": 192,
         "specializedFoundation": 8,
-        "common": 282,
+        "common": 360,
         "related": 3601
       },
       "required": [
@@ -4508,16 +4513,16 @@
         106,
         8,
         65,
-        361,
+        439,
         3350,
         251
       ],
       "years": {
         "2026": {
           "examined": 13496,
-          "confirmed": 4927,
-          "links": 5071,
-          "ambiguous": 1251,
+          "confirmed": 5005,
+          "links": 5149,
+          "ambiguous": 1173,
           "conflict": 0,
           "excluded": 818,
           "unrelated": 6500
@@ -4527,7 +4532,7 @@
       "missingRequired": [],
       "emptySelect": [],
       "reviewRequirementIds": [],
-      "bytes": 27452
+      "bytes": 27442
     },
     "psychology/psychology/2023": {
       "requirementId": "psychology-23",
@@ -4549,7 +4554,7 @@
         "compulsory": 3459,
         "specialized": 833,
         "specializedFoundation": 28,
-        "common": 1118,
+        "common": 1456,
         "related": 14684
       },
       "required": [
@@ -4586,43 +4591,43 @@
         128,
         705,
         238,
-        1473,
+        1811,
         13744,
         940
       ],
       "years": {
         "2023": {
           "examined": 15943,
-          "confirmed": 5181,
-          "links": 5333,
-          "ambiguous": 1353,
+          "confirmed": 5263,
+          "links": 5415,
+          "ambiguous": 1271,
           "conflict": 0,
           "excluded": 1217,
           "unrelated": 8192
         },
         "2024": {
           "examined": 14822,
-          "confirmed": 5002,
-          "links": 5154,
-          "ambiguous": 1333,
+          "confirmed": 5090,
+          "links": 5242,
+          "ambiguous": 1245,
           "conflict": 0,
           "excluded": 1018,
           "unrelated": 7469
         },
         "2025": {
           "examined": 13888,
-          "confirmed": 5002,
-          "links": 5147,
-          "ambiguous": 1278,
+          "confirmed": 5088,
+          "links": 5233,
+          "ambiguous": 1192,
           "conflict": 0,
           "excluded": 770,
           "unrelated": 6838
         },
         "2026": {
           "examined": 13496,
-          "confirmed": 4937,
-          "links": 5081,
-          "ambiguous": 1241,
+          "confirmed": 5019,
+          "links": 5163,
+          "ambiguous": 1159,
           "conflict": 0,
           "excluded": 818,
           "unrelated": 6500
@@ -4632,7 +4637,7 @@
       "missingRequired": [],
       "emptySelect": [],
       "reviewRequirementIds": [],
-      "bytes": 117641
+      "bytes": 117552
     },
     "psychology/psychology/2024": {
       "requirementId": "psychology-23",
@@ -4654,7 +4659,7 @@
         "compulsory": 2564,
         "specialized": 612,
         "specializedFoundation": 21,
-        "common": 833,
+        "common": 1089,
         "related": 10907
       },
       "required": [
@@ -4691,34 +4696,34 @@
         92,
         520,
         181,
-        1093,
+        1349,
         10198,
         709
       ],
       "years": {
         "2024": {
           "examined": 14822,
-          "confirmed": 4999,
-          "links": 5151,
-          "ambiguous": 1336,
+          "confirmed": 5087,
+          "links": 5239,
+          "ambiguous": 1248,
           "conflict": 0,
           "excluded": 1018,
           "unrelated": 7469
         },
         "2025": {
           "examined": 13888,
-          "confirmed": 5001,
-          "links": 5146,
-          "ambiguous": 1279,
+          "confirmed": 5087,
+          "links": 5232,
+          "ambiguous": 1193,
           "conflict": 0,
           "excluded": 770,
           "unrelated": 6838
         },
         "2026": {
           "examined": 13496,
-          "confirmed": 4937,
-          "links": 5081,
-          "ambiguous": 1241,
+          "confirmed": 5019,
+          "links": 5163,
+          "ambiguous": 1159,
           "conflict": 0,
           "excluded": 818,
           "unrelated": 6500
@@ -4728,7 +4733,7 @@
       "missingRequired": [],
       "emptySelect": [],
       "reviewRequirementIds": [],
-      "bytes": 86267
+      "bytes": 86207
     },
     "psychology/psychology/2025": {
       "requirementId": "psychology-23",
@@ -4750,7 +4755,7 @@
         "compulsory": 1706,
         "specialized": 401,
         "specializedFoundation": 14,
-        "common": 558,
+        "common": 726,
         "related": 7253
       },
       "required": [
@@ -4787,25 +4792,25 @@
         61,
         340,
         123,
-        724,
+        892,
         6778,
         475
       ],
       "years": {
         "2025": {
           "examined": 13888,
-          "confirmed": 4997,
-          "links": 5142,
-          "ambiguous": 1283,
+          "confirmed": 5083,
+          "links": 5228,
+          "ambiguous": 1197,
           "conflict": 0,
           "excluded": 770,
           "unrelated": 6838
         },
         "2026": {
           "examined": 13496,
-          "confirmed": 4935,
-          "links": 5079,
-          "ambiguous": 1243,
+          "confirmed": 5017,
+          "links": 5161,
+          "ambiguous": 1161,
           "conflict": 0,
           "excluded": 818,
           "unrelated": 6500
@@ -4815,7 +4820,7 @@
       "missingRequired": [],
       "emptySelect": [],
       "reviewRequirementIds": [],
-      "bytes": 56216
+      "bytes": 56176
     },
     "psychology/psychology/2026": {
       "requirementId": "psychology-23",
@@ -4837,7 +4842,7 @@
         "compulsory": 856,
         "specialized": 195,
         "specializedFoundation": 7,
-        "common": 282,
+        "common": 360,
         "related": 3592
       },
       "required": [
@@ -4874,16 +4879,16 @@
         31,
         164,
         65,
-        361,
+        439,
         3350,
         242
       ],
       "years": {
         "2026": {
           "examined": 13496,
-          "confirmed": 4932,
-          "links": 5076,
-          "ambiguous": 1246,
+          "confirmed": 5010,
+          "links": 5154,
+          "ambiguous": 1168,
           "conflict": 0,
           "excluded": 818,
           "unrelated": 6500
@@ -4893,7 +4898,7 @@
       "missingRequired": [],
       "emptySelect": [],
       "reviewRequirementIds": [],
-      "bytes": 28574
+      "bytes": 28564
     },
     "disability/disability/2023": {
       "requirementId": "disability-23",
@@ -4915,7 +4920,7 @@
         "compulsory": 3446,
         "specialized": 818,
         "specializedFoundation": 20,
-        "common": 1118,
+        "common": 1456,
         "related": 14724
       },
       "required": [
@@ -4949,43 +4954,43 @@
         321,
         497,
         238,
-        1473,
+        1811,
         13744,
         980
       ],
       "years": {
         "2023": {
           "examined": 15943,
-          "confirmed": 5182,
-          "links": 5334,
-          "ambiguous": 1352,
+          "confirmed": 5264,
+          "links": 5416,
+          "ambiguous": 1270,
           "conflict": 0,
           "excluded": 1217,
           "unrelated": 8192
         },
         "2024": {
           "examined": 14822,
-          "confirmed": 5003,
-          "links": 5155,
-          "ambiguous": 1332,
+          "confirmed": 5091,
+          "links": 5243,
+          "ambiguous": 1244,
           "conflict": 0,
           "excluded": 1018,
           "unrelated": 7469
         },
         "2025": {
           "examined": 13888,
-          "confirmed": 5004,
-          "links": 5149,
-          "ambiguous": 1276,
+          "confirmed": 5090,
+          "links": 5235,
+          "ambiguous": 1190,
           "conflict": 0,
           "excluded": 770,
           "unrelated": 6838
         },
         "2026": {
           "examined": 13496,
-          "confirmed": 4937,
-          "links": 5081,
-          "ambiguous": 1241,
+          "confirmed": 5019,
+          "links": 5163,
+          "ambiguous": 1159,
           "conflict": 0,
           "excluded": 818,
           "unrelated": 6500
@@ -4997,7 +5002,7 @@
       "reviewRequirementIds": [
         "select-1"
       ],
-      "bytes": 115880
+      "bytes": 115791
     },
     "disability/disability/2024": {
       "requirementId": "disability-23",
@@ -5019,7 +5024,7 @@
         "compulsory": 2554,
         "specialized": 601,
         "specializedFoundation": 15,
-        "common": 833,
+        "common": 1089,
         "related": 10937
       },
       "required": [
@@ -5053,34 +5058,34 @@
         235,
         366,
         181,
-        1093,
+        1349,
         10198,
         739
       ],
       "years": {
         "2024": {
           "examined": 14822,
-          "confirmed": 5000,
-          "links": 5152,
-          "ambiguous": 1335,
+          "confirmed": 5088,
+          "links": 5240,
+          "ambiguous": 1247,
           "conflict": 0,
           "excluded": 1018,
           "unrelated": 7469
         },
         "2025": {
           "examined": 13888,
-          "confirmed": 5003,
-          "links": 5148,
-          "ambiguous": 1277,
+          "confirmed": 5089,
+          "links": 5234,
+          "ambiguous": 1191,
           "conflict": 0,
           "excluded": 770,
           "unrelated": 6838
         },
         "2026": {
           "examined": 13496,
-          "confirmed": 4937,
-          "links": 5081,
-          "ambiguous": 1241,
+          "confirmed": 5019,
+          "links": 5163,
+          "ambiguous": 1159,
           "conflict": 0,
           "excluded": 818,
           "unrelated": 6500
@@ -5092,7 +5097,7 @@
       "reviewRequirementIds": [
         "select-1"
       ],
-      "bytes": 84878
+      "bytes": 84818
     },
     "disability/disability/2025": {
       "requirementId": "disability-25",
@@ -5114,7 +5119,7 @@
         "compulsory": 1699,
         "specialized": 394,
         "specializedFoundation": 10,
-        "common": 558,
+        "common": 726,
         "related": 7273
       },
       "required": [
@@ -5148,25 +5153,25 @@
         151,
         243,
         123,
-        724,
+        892,
         6778,
         495
       ],
       "years": {
         "2025": {
           "examined": 13888,
-          "confirmed": 4999,
-          "links": 5144,
-          "ambiguous": 1281,
+          "confirmed": 5085,
+          "links": 5230,
+          "ambiguous": 1195,
           "conflict": 0,
           "excluded": 770,
           "unrelated": 6838
         },
         "2026": {
           "examined": 13496,
-          "confirmed": 4935,
-          "links": 5079,
-          "ambiguous": 1243,
+          "confirmed": 5017,
+          "links": 5161,
+          "ambiguous": 1161,
           "conflict": 0,
           "excluded": 818,
           "unrelated": 6500
@@ -5178,7 +5183,7 @@
       "reviewRequirementIds": [
         "select-1"
       ],
-      "bytes": 55293
+      "bytes": 55253
     },
     "disability/disability/2026": {
       "requirementId": "disability-25",
@@ -5200,7 +5205,7 @@
         "compulsory": 852,
         "specialized": 191,
         "specializedFoundation": 5,
-        "common": 282,
+        "common": 360,
         "related": 3602
       },
       "required": [
@@ -5234,16 +5239,16 @@
         70,
         121,
         65,
-        361,
+        439,
         3350,
         252
       ],
       "years": {
         "2026": {
           "examined": 13496,
-          "confirmed": 4932,
-          "links": 5076,
-          "ambiguous": 1246,
+          "confirmed": 5010,
+          "links": 5154,
+          "ambiguous": 1168,
           "conflict": 0,
           "excluded": 818,
           "unrelated": 6500
@@ -5255,7 +5260,7 @@
       "reviewRequirementIds": [
         "select-1"
       ],
-      "bytes": 28084
+      "bytes": 28074
     },
     "medicine/medicine/2022": {
       "requirementId": "medicine-22",
@@ -5275,7 +5280,7 @@
         "199"
       ],
       "categories": {
-        "compulsory": 3783,
+        "compulsory": 3788,
         "specialized": 0,
         "specializedFoundation": 45,
         "common": 284,
@@ -5300,7 +5305,7 @@
         5,
         5,
         0,
-        0,
+        5,
         5,
         5,
         5,
@@ -5326,47 +5331,47 @@
       "years": {
         "2022": {
           "examined": 18672,
-          "confirmed": 4636,
-          "links": 6813,
-          "ambiguous": 1173,
+          "confirmed": 4637,
+          "links": 6814,
+          "ambiguous": 1171,
           "conflict": 0,
-          "excluded": 1842,
+          "excluded": 1843,
           "unrelated": 11021
         },
         "2023": {
           "examined": 15943,
-          "confirmed": 4587,
-          "links": 6715,
-          "ambiguous": 1152,
+          "confirmed": 4588,
+          "links": 6716,
+          "ambiguous": 1150,
           "conflict": 0,
-          "excluded": 1215,
+          "excluded": 1216,
           "unrelated": 8989
         },
         "2024": {
           "examined": 14822,
-          "confirmed": 4412,
-          "links": 6448,
-          "ambiguous": 1150,
+          "confirmed": 4413,
+          "links": 6449,
+          "ambiguous": 1148,
           "conflict": 0,
-          "excluded": 1016,
+          "excluded": 1017,
           "unrelated": 8244
         },
         "2025": {
           "examined": 13888,
-          "confirmed": 4421,
-          "links": 6467,
-          "ambiguous": 1100,
+          "confirmed": 4422,
+          "links": 6468,
+          "ambiguous": 1098,
           "conflict": 0,
-          "excluded": 768,
+          "excluded": 769,
           "unrelated": 7599
         },
         "2026": {
           "examined": 13496,
-          "confirmed": 4341,
-          "links": 6334,
-          "ambiguous": 1073,
+          "confirmed": 4342,
+          "links": 6335,
+          "ambiguous": 1071,
           "conflict": 0,
-          "excluded": 816,
+          "excluded": 817,
           "unrelated": 7266
         }
       },
@@ -5380,18 +5385,16 @@
         "医療概論I-B",
         "医学の基礎B",
         "医科分子生物学",
-        "アドヴァンストコース",
-        "M5クリニカル・クラークシップ (Phase IB、Phase IIA)"
+        "アドヴァンストコース"
       ],
       "emptySelect": [],
       "reviewRequirementIds": [
         "compulsory-3",
         "compulsory-5",
         "compulsory-6",
-        "compulsory-17",
-        "compulsory-18"
+        "compulsory-17"
       ],
-      "bytes": 126094
+      "bytes": 126872
     },
     "medicine/medicine/2023": {
       "requirementId": "medicine-22",
@@ -5464,36 +5467,36 @@
           "examined": 15943,
           "confirmed": 4582,
           "links": 6709,
-          "ambiguous": 1157,
+          "ambiguous": 1156,
           "conflict": 0,
-          "excluded": 1215,
+          "excluded": 1216,
           "unrelated": 8989
         },
         "2024": {
           "examined": 14822,
           "confirmed": 4409,
           "links": 6444,
-          "ambiguous": 1153,
+          "ambiguous": 1152,
           "conflict": 0,
-          "excluded": 1016,
+          "excluded": 1017,
           "unrelated": 8244
         },
         "2025": {
           "examined": 13888,
           "confirmed": 4419,
           "links": 6464,
-          "ambiguous": 1102,
+          "ambiguous": 1101,
           "conflict": 0,
-          "excluded": 768,
+          "excluded": 769,
           "unrelated": 7599
         },
         "2026": {
           "examined": 13496,
           "confirmed": 4339,
           "links": 6331,
-          "ambiguous": 1075,
+          "ambiguous": 1074,
           "conflict": 0,
-          "excluded": 816,
+          "excluded": 817,
           "unrelated": 7266
         }
       },
@@ -5516,7 +5519,7 @@
         "compulsory-6",
         "compulsory-17"
       ],
-      "bytes": 99531
+      "bytes": 99591
     },
     "medicine/medicine/2024": {
       "requirementId": "medicine-22",
@@ -5536,7 +5539,7 @@
         "199"
       ],
       "categories": {
-        "compulsory": 2236,
+        "compulsory": 2239,
         "specialized": 0,
         "specializedFoundation": 27,
         "common": 181,
@@ -5559,8 +5562,8 @@
         3,
         3,
         3,
-        0,
-        0,
+        3,
+        3,
         3,
         3,
         3,
@@ -5587,29 +5590,29 @@
       "years": {
         "2024": {
           "examined": 14822,
-          "confirmed": 4405,
-          "links": 6440,
-          "ambiguous": 1157,
+          "confirmed": 4406,
+          "links": 6442,
+          "ambiguous": 1155,
           "conflict": 0,
-          "excluded": 1016,
+          "excluded": 1017,
           "unrelated": 8244
         },
         "2025": {
           "examined": 13888,
-          "confirmed": 4417,
-          "links": 6462,
-          "ambiguous": 1104,
+          "confirmed": 4418,
+          "links": 6464,
+          "ambiguous": 1102,
           "conflict": 0,
-          "excluded": 768,
+          "excluded": 769,
           "unrelated": 7599
         },
         "2026": {
           "examined": 13496,
-          "confirmed": 4338,
-          "links": 6330,
-          "ambiguous": 1076,
+          "confirmed": 4339,
+          "links": 6332,
+          "ambiguous": 1074,
           "conflict": 0,
-          "excluded": 816,
+          "excluded": 817,
           "unrelated": 7266
         }
       },
@@ -5622,19 +5625,15 @@
       "missingRequired": [
         "医療概論I-B",
         "医学の基礎B",
-        "医科分子生物学",
-        "医療概論IV",
-        "アドヴァンストコース"
+        "医科分子生物学"
       ],
       "emptySelect": [],
       "reviewRequirementIds": [
         "compulsory-3",
         "compulsory-5",
-        "compulsory-6",
-        "compulsory-16",
-        "compulsory-17"
+        "compulsory-6"
       ],
-      "bytes": 72416
+      "bytes": 73071
     },
     "medicine/medicine/2025": {
       "requirementId": "medicine-22",
@@ -5654,7 +5653,7 @@
         "199"
       ],
       "categories": {
-        "compulsory": 1492,
+        "compulsory": 1494,
         "specialized": 0,
         "specializedFoundation": 18,
         "common": 123,
@@ -5677,8 +5676,8 @@
         2,
         2,
         2,
-        0,
-        0,
+        2,
+        2,
         2,
         2,
         2,
@@ -5705,20 +5704,20 @@
       "years": {
         "2025": {
           "examined": 13888,
-          "confirmed": 4413,
-          "links": 6457,
-          "ambiguous": 1108,
+          "confirmed": 4414,
+          "links": 6459,
+          "ambiguous": 1106,
           "conflict": 0,
-          "excluded": 768,
+          "excluded": 769,
           "unrelated": 7599
         },
         "2026": {
           "examined": 13496,
-          "confirmed": 4336,
-          "links": 6327,
-          "ambiguous": 1078,
+          "confirmed": 4337,
+          "links": 6329,
+          "ambiguous": 1076,
           "conflict": 0,
-          "excluded": 816,
+          "excluded": 817,
           "unrelated": 7266
         }
       },
@@ -5731,19 +5730,15 @@
       "missingRequired": [
         "医療概論I-B",
         "医学の基礎B",
-        "医科分子生物学",
-        "医療概論IV",
-        "アドヴァンストコース"
+        "医科分子生物学"
       ],
       "emptySelect": [],
       "reviewRequirementIds": [
         "compulsory-3",
         "compulsory-5",
-        "compulsory-6",
-        "compulsory-16",
-        "compulsory-17"
+        "compulsory-6"
       ],
-      "bytes": 46977
+      "bytes": 47403
     },
     "medicine/medicine/2026": {
       "requirementId": "medicine-26",
@@ -5763,7 +5758,7 @@
         "199"
       ],
       "categories": {
-        "compulsory": 749,
+        "compulsory": 750,
         "specialized": 0,
         "specializedFoundation": 9,
         "common": 65,
@@ -5786,8 +5781,8 @@
         1,
         1,
         1,
-        0,
-        0,
+        1,
+        1,
         1,
         1,
         1,
@@ -5814,11 +5809,11 @@
       "years": {
         "2026": {
           "examined": 13496,
-          "confirmed": 4334,
-          "links": 6325,
-          "ambiguous": 1080,
+          "confirmed": 4335,
+          "links": 6327,
+          "ambiguous": 1078,
           "conflict": 0,
-          "excluded": 816,
+          "excluded": 817,
           "unrelated": 7266
         }
       },
@@ -5831,19 +5826,15 @@
       "missingRequired": [
         "医療概論I-B",
         "医学の基礎B",
-        "医科分子生物学",
-        "医療概論IV",
-        "アドヴァンストコース"
+        "医科分子生物学"
       ],
       "emptySelect": [],
       "reviewRequirementIds": [
         "compulsory-3",
         "compulsory-5",
-        "compulsory-6",
-        "compulsory-16",
-        "compulsory-17"
+        "compulsory-6"
       ],
-      "bytes": 24087
+      "bytes": 24284
     },
     "medicine/new-medicine/2022": {
       "requirementId": "new-medicine-22",
@@ -5863,7 +5854,7 @@
         "199"
       ],
       "categories": {
-        "compulsory": 3778,
+        "compulsory": 3783,
         "specialized": 0,
         "specializedFoundation": 45,
         "common": 284,
@@ -5888,7 +5879,7 @@
         5,
         5,
         0,
-        0,
+        5,
         5,
         5,
         5,
@@ -5913,47 +5904,47 @@
       "years": {
         "2022": {
           "examined": 18672,
-          "confirmed": 4635,
-          "links": 6812,
-          "ambiguous": 1174,
+          "confirmed": 4636,
+          "links": 6813,
+          "ambiguous": 1172,
           "conflict": 0,
-          "excluded": 1842,
+          "excluded": 1843,
           "unrelated": 11021
         },
         "2023": {
           "examined": 15943,
-          "confirmed": 4586,
-          "links": 6714,
-          "ambiguous": 1153,
+          "confirmed": 4587,
+          "links": 6715,
+          "ambiguous": 1151,
           "conflict": 0,
-          "excluded": 1215,
+          "excluded": 1216,
           "unrelated": 8989
         },
         "2024": {
           "examined": 14822,
-          "confirmed": 4411,
-          "links": 6447,
-          "ambiguous": 1151,
+          "confirmed": 4412,
+          "links": 6448,
+          "ambiguous": 1149,
           "conflict": 0,
-          "excluded": 1016,
+          "excluded": 1017,
           "unrelated": 8244
         },
         "2025": {
           "examined": 13888,
-          "confirmed": 4420,
-          "links": 6466,
-          "ambiguous": 1101,
+          "confirmed": 4421,
+          "links": 6467,
+          "ambiguous": 1099,
           "conflict": 0,
-          "excluded": 768,
+          "excluded": 769,
           "unrelated": 7599
         },
         "2026": {
           "examined": 13496,
-          "confirmed": 4340,
-          "links": 6333,
-          "ambiguous": 1074,
+          "confirmed": 4341,
+          "links": 6334,
+          "ambiguous": 1072,
           "conflict": 0,
-          "excluded": 816,
+          "excluded": 817,
           "unrelated": 7266
         }
       },
@@ -5967,18 +5958,16 @@
         "医療概論I-B",
         "医学の基礎B",
         "医科分子生物学",
-        "アドヴァンストコース",
-        "M5クリニカル・クラークシップ (Phase IB、Phase IIA)"
+        "アドヴァンストコース"
       ],
       "emptySelect": [],
       "reviewRequirementIds": [
         "compulsory-3",
         "compulsory-5",
         "compulsory-6",
-        "compulsory-17",
-        "compulsory-18"
+        "compulsory-17"
       ],
-      "bytes": 125275
+      "bytes": 126053
     },
     "medicine/new-medicine/2023": {
       "requirementId": "new-medicine-22",
@@ -6050,36 +6039,36 @@
           "examined": 15943,
           "confirmed": 4581,
           "links": 6708,
-          "ambiguous": 1158,
+          "ambiguous": 1157,
           "conflict": 0,
-          "excluded": 1215,
+          "excluded": 1216,
           "unrelated": 8989
         },
         "2024": {
           "examined": 14822,
           "confirmed": 4408,
           "links": 6443,
-          "ambiguous": 1154,
+          "ambiguous": 1153,
           "conflict": 0,
-          "excluded": 1016,
+          "excluded": 1017,
           "unrelated": 8244
         },
         "2025": {
           "examined": 13888,
           "confirmed": 4418,
           "links": 6463,
-          "ambiguous": 1103,
+          "ambiguous": 1102,
           "conflict": 0,
-          "excluded": 768,
+          "excluded": 769,
           "unrelated": 7599
         },
         "2026": {
           "examined": 13496,
           "confirmed": 4338,
           "links": 6330,
-          "ambiguous": 1076,
+          "ambiguous": 1075,
           "conflict": 0,
-          "excluded": 816,
+          "excluded": 817,
           "unrelated": 7266
         }
       },
@@ -6102,7 +6091,7 @@
         "compulsory-6",
         "compulsory-17"
       ],
-      "bytes": 98875
+      "bytes": 98935
     },
     "medicine/new-medicine/2024": {
       "requirementId": "new-medicine-22",
@@ -6122,7 +6111,7 @@
         "199"
       ],
       "categories": {
-        "compulsory": 2233,
+        "compulsory": 2236,
         "specialized": 0,
         "specializedFoundation": 27,
         "common": 181,
@@ -6145,8 +6134,8 @@
         3,
         3,
         3,
-        0,
-        0,
+        3,
+        3,
         3,
         3,
         3,
@@ -6172,29 +6161,29 @@
       "years": {
         "2024": {
           "examined": 14822,
-          "confirmed": 4404,
-          "links": 6439,
-          "ambiguous": 1158,
+          "confirmed": 4405,
+          "links": 6441,
+          "ambiguous": 1156,
           "conflict": 0,
-          "excluded": 1016,
+          "excluded": 1017,
           "unrelated": 8244
         },
         "2025": {
           "examined": 13888,
-          "confirmed": 4416,
-          "links": 6461,
-          "ambiguous": 1105,
+          "confirmed": 4417,
+          "links": 6463,
+          "ambiguous": 1103,
           "conflict": 0,
-          "excluded": 768,
+          "excluded": 769,
           "unrelated": 7599
         },
         "2026": {
           "examined": 13496,
-          "confirmed": 4337,
-          "links": 6329,
-          "ambiguous": 1077,
+          "confirmed": 4338,
+          "links": 6331,
+          "ambiguous": 1075,
           "conflict": 0,
-          "excluded": 816,
+          "excluded": 817,
           "unrelated": 7266
         }
       },
@@ -6207,19 +6196,15 @@
       "missingRequired": [
         "医療概論I-B",
         "医学の基礎B",
-        "医科分子生物学",
-        "医療概論IV",
-        "アドヴァンストコース"
+        "医科分子生物学"
       ],
       "emptySelect": [],
       "reviewRequirementIds": [
         "compulsory-3",
         "compulsory-5",
-        "compulsory-6",
-        "compulsory-16",
-        "compulsory-17"
+        "compulsory-6"
       ],
-      "bytes": 71935
+      "bytes": 72590
     },
     "medicine/new-medicine/2025": {
       "requirementId": "new-medicine-22",
@@ -6239,7 +6224,7 @@
         "199"
       ],
       "categories": {
-        "compulsory": 1490,
+        "compulsory": 1492,
         "specialized": 0,
         "specializedFoundation": 18,
         "common": 123,
@@ -6262,8 +6247,8 @@
         2,
         2,
         2,
-        0,
-        0,
+        2,
+        2,
         2,
         2,
         2,
@@ -6289,20 +6274,20 @@
       "years": {
         "2025": {
           "examined": 13888,
-          "confirmed": 4412,
-          "links": 6456,
-          "ambiguous": 1109,
+          "confirmed": 4413,
+          "links": 6458,
+          "ambiguous": 1107,
           "conflict": 0,
-          "excluded": 768,
+          "excluded": 769,
           "unrelated": 7599
         },
         "2026": {
           "examined": 13496,
-          "confirmed": 4335,
-          "links": 6326,
-          "ambiguous": 1079,
+          "confirmed": 4336,
+          "links": 6328,
+          "ambiguous": 1077,
           "conflict": 0,
-          "excluded": 816,
+          "excluded": 817,
           "unrelated": 7266
         }
       },
@@ -6315,19 +6300,15 @@
       "missingRequired": [
         "医療概論I-B",
         "医学の基礎B",
-        "医科分子生物学",
-        "医療概論IV",
-        "アドヴァンストコース"
+        "医科分子生物学"
       ],
       "emptySelect": [],
       "reviewRequirementIds": [
         "compulsory-3",
         "compulsory-5",
-        "compulsory-6",
-        "compulsory-16",
-        "compulsory-17"
+        "compulsory-6"
       ],
-      "bytes": 46659
+      "bytes": 47085
     },
     "medicine/new-medicine/2026": {
       "requirementId": "new-medicine-26",
@@ -6347,7 +6328,7 @@
         "199"
       ],
       "categories": {
-        "compulsory": 748,
+        "compulsory": 749,
         "specialized": 0,
         "specializedFoundation": 9,
         "common": 65,
@@ -6370,8 +6351,8 @@
         1,
         1,
         1,
-        0,
-        0,
+        1,
+        1,
         1,
         1,
         1,
@@ -6397,11 +6378,11 @@
       "years": {
         "2026": {
           "examined": 13496,
-          "confirmed": 4333,
-          "links": 6324,
-          "ambiguous": 1081,
+          "confirmed": 4334,
+          "links": 6326,
+          "ambiguous": 1079,
           "conflict": 0,
-          "excluded": 816,
+          "excluded": 817,
           "unrelated": 7266
         }
       },
@@ -6414,23 +6395,19 @@
       "missingRequired": [
         "医療概論I-B",
         "医学の基礎B",
-        "医科分子生物学",
-        "医療概論IV",
-        "アドヴァンストコース"
+        "医科分子生物学"
       ],
       "emptySelect": [],
       "reviewRequirementIds": [
         "compulsory-3",
         "compulsory-5",
-        "compulsory-6",
-        "compulsory-16",
-        "compulsory-17"
+        "compulsory-6"
       ],
-      "bytes": 23932
+      "bytes": 24129
     },
     "nursing/nursing/2023": {
       "requirementId": "nursing-22",
-      "sha256": "03e59100ce02c56c0331f709d402a597e16d031fea5398efa4b557559d362e6c",
+      "sha256": "0af122e1344f6cbe045e399f51aacb322451cb3b8cf20636f93d17599c4769d7",
       "page": "97",
       "map": "2023/看護学類_ug-curriculum-25.pdf",
       "commonMap": "2023/学群教養教育_ug-curriculum-1.pdf",
@@ -6450,7 +6427,7 @@
         "specialized": 0,
         "specializedFoundation": 36,
         "common": 238,
-        "related": 1957
+        "related": 1587
       },
       "required": [
         4,
@@ -6531,41 +6508,41 @@
       "select": [
         36,
         238,
-        1957
+        1587
       ],
       "years": {
         "2023": {
           "examined": 15943,
-          "confirmed": 1383,
-          "links": 1383,
-          "ambiguous": 5157,
+          "confirmed": 1283,
+          "links": 1283,
+          "ambiguous": 5257,
           "conflict": 0,
           "excluded": 1215,
           "unrelated": 8188
         },
         "2024": {
           "examined": 14822,
-          "confirmed": 1349,
-          "links": 1349,
-          "ambiguous": 4991,
+          "confirmed": 1250,
+          "links": 1250,
+          "ambiguous": 5090,
           "conflict": 0,
           "excluded": 1016,
           "unrelated": 7466
         },
         "2025": {
           "examined": 13888,
-          "confirmed": 1343,
-          "links": 1343,
-          "ambiguous": 4942,
+          "confirmed": 1249,
+          "links": 1249,
+          "ambiguous": 5036,
           "conflict": 0,
           "excluded": 768,
           "unrelated": 6835
         },
         "2026": {
           "examined": 13496,
-          "confirmed": 1318,
-          "links": 1318,
-          "ambiguous": 4865,
+          "confirmed": 1241,
+          "links": 1241,
+          "ambiguous": 4942,
           "conflict": 0,
           "excluded": 816,
           "unrelated": 6497
@@ -6575,11 +6552,11 @@
       "missingRequired": [],
       "emptySelect": [],
       "reviewRequirementIds": [],
-      "bytes": 89342
+      "bytes": 88158
     },
     "nursing/nursing/2024": {
       "requirementId": "nursing-22",
-      "sha256": "9f93aefd77cee5922b14b37b77851236bdbb760a131c384b59869366756124e7",
+      "sha256": "1e83fd8ab561faef00838156dccacccc662ab7acaef54f0e742754981b6021c9",
       "page": "98",
       "map": "2024/看護学類_nursing-c.pdf",
       "commonMap": "2024/学群教養教育_liberal-arts-education-c.pdf",
@@ -6598,7 +6575,7 @@
         "specialized": 0,
         "specializedFoundation": 27,
         "common": 181,
-        "related": 1448
+        "related": 1178
       },
       "required": [
         3,
@@ -6679,32 +6656,32 @@
       "select": [
         27,
         181,
-        1448
+        1178
       ],
       "years": {
         "2024": {
           "examined": 14822,
-          "confirmed": 1349,
-          "links": 1349,
-          "ambiguous": 4991,
+          "confirmed": 1250,
+          "links": 1250,
+          "ambiguous": 5090,
           "conflict": 0,
           "excluded": 1016,
           "unrelated": 7466
         },
         "2025": {
           "examined": 13888,
-          "confirmed": 1342,
-          "links": 1342,
-          "ambiguous": 4943,
+          "confirmed": 1248,
+          "links": 1248,
+          "ambiguous": 5037,
           "conflict": 0,
           "excluded": 768,
           "unrelated": 6835
         },
         "2026": {
           "examined": 13496,
-          "confirmed": 1318,
-          "links": 1318,
-          "ambiguous": 4865,
+          "confirmed": 1241,
+          "links": 1241,
+          "ambiguous": 4942,
           "conflict": 0,
           "excluded": 816,
           "unrelated": 6497
@@ -6714,7 +6691,7 @@
       "missingRequired": [],
       "emptySelect": [],
       "reviewRequirementIds": [],
-      "bytes": 66677
+      "bytes": 65877
     },
     "nursing/nursing/2025": {
       "requirementId": "nursing-25",
@@ -6969,7 +6946,7 @@
     },
     "nursing/public-health-nursing/2023": {
       "requirementId": "public-health-nursing-22",
-      "sha256": "5cf0f10dad3186f662d93ebe0661dfb795193e3451f0c579ea55fca9f1ac3fb0",
+      "sha256": "75daccaf3d5b72d03faea3f3071ce1a9178ca964ac5e5f35da557877de8a86bf",
       "page": "98",
       "map": "2023/看護学類_ug-curriculum-25.pdf",
       "commonMap": "2023/学群教養教育_ug-curriculum-1.pdf",
@@ -6988,7 +6965,7 @@
         "specialized": 0,
         "specializedFoundation": 12,
         "common": 238,
-        "related": 1957
+        "related": 1587
       },
       "required": [
         4,
@@ -7074,41 +7051,41 @@
       "select": [
         12,
         238,
-        1957
+        1587
       ],
       "years": {
         "2023": {
           "examined": 15943,
-          "confirmed": 1383,
-          "links": 1383,
-          "ambiguous": 5157,
+          "confirmed": 1283,
+          "links": 1283,
+          "ambiguous": 5257,
           "conflict": 0,
           "excluded": 1215,
           "unrelated": 8188
         },
         "2024": {
           "examined": 14822,
-          "confirmed": 1349,
-          "links": 1349,
-          "ambiguous": 4991,
+          "confirmed": 1250,
+          "links": 1250,
+          "ambiguous": 5090,
           "conflict": 0,
           "excluded": 1016,
           "unrelated": 7466
         },
         "2025": {
           "examined": 13888,
-          "confirmed": 1343,
-          "links": 1343,
-          "ambiguous": 4942,
+          "confirmed": 1249,
+          "links": 1249,
+          "ambiguous": 5036,
           "conflict": 0,
           "excluded": 768,
           "unrelated": 6835
         },
         "2026": {
           "examined": 13496,
-          "confirmed": 1318,
-          "links": 1318,
-          "ambiguous": 4865,
+          "confirmed": 1241,
+          "links": 1241,
+          "ambiguous": 4942,
           "conflict": 0,
           "excluded": 816,
           "unrelated": 6497
@@ -7118,11 +7095,11 @@
       "missingRequired": [],
       "emptySelect": [],
       "reviewRequirementIds": [],
-      "bytes": 91803
+      "bytes": 90619
     },
     "nursing/public-health-nursing/2024": {
       "requirementId": "public-health-nursing-22",
-      "sha256": "6f04ce7c3326b709704f2ac579968fbe2024db103e77fecdeb0f1d8e24e89053",
+      "sha256": "3d23fd166bc58d39db86d3d89246a5779d6bfd5bb8a010b89893b6d4e61e1c62",
       "page": "99",
       "map": "2024/看護学類_nursing-c.pdf",
       "commonMap": "2024/学群教養教育_liberal-arts-education-c.pdf",
@@ -7141,7 +7118,7 @@
         "specialized": 0,
         "specializedFoundation": 9,
         "common": 181,
-        "related": 1448
+        "related": 1178
       },
       "required": [
         3,
@@ -7227,32 +7204,32 @@
       "select": [
         9,
         181,
-        1448
+        1178
       ],
       "years": {
         "2024": {
           "examined": 14822,
-          "confirmed": 1349,
-          "links": 1349,
-          "ambiguous": 4991,
+          "confirmed": 1250,
+          "links": 1250,
+          "ambiguous": 5090,
           "conflict": 0,
           "excluded": 1016,
           "unrelated": 7466
         },
         "2025": {
           "examined": 13888,
-          "confirmed": 1342,
-          "links": 1342,
-          "ambiguous": 4943,
+          "confirmed": 1248,
+          "links": 1248,
+          "ambiguous": 5037,
           "conflict": 0,
           "excluded": 768,
           "unrelated": 6835
         },
         "2026": {
           "examined": 13496,
-          "confirmed": 1318,
-          "links": 1318,
-          "ambiguous": 4865,
+          "confirmed": 1241,
+          "links": 1241,
+          "ambiguous": 4942,
           "conflict": 0,
           "excluded": 816,
           "unrelated": 6497
@@ -7262,7 +7239,7 @@
       "missingRequired": [],
       "emptySelect": [],
       "reviewRequirementIds": [],
-      "bytes": 68574
+      "bytes": 67774
     },
     "nursing/public-health-nursing/2025": {
       "requirementId": "public-health-nursing-25",
@@ -9108,7 +9085,7 @@
         182,
         238,
         275,
-        53,
+        115,
         1082,
         172,
         39,
@@ -9121,37 +9098,37 @@
         "2023": {
           "examined": 15943,
           "confirmed": 4966,
-          "links": 4966,
-          "ambiguous": 1565,
+          "links": 4980,
+          "ambiguous": 1499,
           "conflict": 0,
-          "excluded": 1220,
+          "excluded": 1286,
           "unrelated": 8192
         },
         "2024": {
           "examined": 14822,
           "confirmed": 4811,
-          "links": 4811,
-          "ambiguous": 1521,
+          "links": 4827,
+          "ambiguous": 1455,
           "conflict": 0,
-          "excluded": 1021,
+          "excluded": 1087,
           "unrelated": 7469
         },
         "2025": {
           "examined": 13888,
           "confirmed": 4779,
-          "links": 4779,
-          "ambiguous": 1498,
+          "links": 4795,
+          "ambiguous": 1433,
           "conflict": 0,
-          "excluded": 773,
+          "excluded": 838,
           "unrelated": 6838
         },
         "2026": {
           "examined": 13496,
           "confirmed": 4731,
-          "links": 4731,
-          "ambiguous": 1444,
+          "links": 4747,
+          "ambiguous": 1379,
           "conflict": 0,
-          "excluded": 821,
+          "excluded": 886,
           "unrelated": 6500
         }
       },
@@ -9164,7 +9141,7 @@
         "select-13",
         "select-12"
       ],
-      "bytes": 111034
+      "bytes": 116016
     },
     "art/japanese-art/2024": {
       "requirementId": "japanese-art-22",
@@ -9218,7 +9195,7 @@
         138,
         181,
         204,
-        36,
+        84,
         806,
         129,
         29,
@@ -9231,28 +9208,28 @@
         "2024": {
           "examined": 14822,
           "confirmed": 4805,
-          "links": 4805,
-          "ambiguous": 1527,
+          "links": 4821,
+          "ambiguous": 1461,
           "conflict": 0,
-          "excluded": 1021,
+          "excluded": 1087,
           "unrelated": 7469
         },
         "2025": {
           "examined": 13888,
           "confirmed": 4777,
-          "links": 4777,
-          "ambiguous": 1500,
+          "links": 4793,
+          "ambiguous": 1435,
           "conflict": 0,
-          "excluded": 773,
+          "excluded": 838,
           "unrelated": 6838
         },
         "2026": {
           "examined": 13496,
           "confirmed": 4728,
-          "links": 4728,
-          "ambiguous": 1447,
+          "links": 4744,
+          "ambiguous": 1382,
           "conflict": 0,
-          "excluded": 821,
+          "excluded": 886,
           "unrelated": 6500
         }
       },
@@ -9265,7 +9242,7 @@
         "select-13",
         "select-12"
       ],
-      "bytes": 81717
+      "bytes": 85565
     },
     "art/japanese-art/2025": {
       "requirementId": "japanese-art-22",
@@ -9319,7 +9296,7 @@
         92,
         123,
         135,
-        24,
+        56,
         535,
         86,
         19,
@@ -9332,19 +9309,19 @@
         "2025": {
           "examined": 13888,
           "confirmed": 4774,
-          "links": 4774,
-          "ambiguous": 1503,
+          "links": 4790,
+          "ambiguous": 1438,
           "conflict": 0,
-          "excluded": 773,
+          "excluded": 838,
           "unrelated": 6838
         },
         "2026": {
           "examined": 13496,
           "confirmed": 4729,
-          "links": 4729,
-          "ambiguous": 1446,
+          "links": 4745,
+          "ambiguous": 1381,
           "conflict": 0,
-          "excluded": 821,
+          "excluded": 886,
           "unrelated": 6500
         }
       },
@@ -9357,7 +9334,7 @@
         "select-13",
         "select-12"
       ],
-      "bytes": 53218
+      "bytes": 55770
     },
     "art/japanese-art/2026": {
       "requirementId": "japanese-art-22",
@@ -9411,7 +9388,7 @@
         46,
         65,
         67,
-        12,
+        28,
         268,
         43,
         9,
@@ -9424,10 +9401,10 @@
         "2026": {
           "examined": 13496,
           "confirmed": 4718,
-          "links": 4718,
-          "ambiguous": 1457,
+          "links": 4734,
+          "ambiguous": 1392,
           "conflict": 0,
-          "excluded": 821,
+          "excluded": 886,
           "unrelated": 6500
         }
       },
@@ -9440,7 +9417,7 @@
         "select-13",
         "select-12"
       ],
-      "bytes": 27045
+      "bytes": 28321
     },
     "mast/mast/2023": {
       "requirementId": "mast-23",
@@ -9461,7 +9438,7 @@
       ],
       "categories": {
         "compulsory": 2855,
-        "specialized": 154,
+        "specialized": 158,
         "specializedFoundation": 133,
         "common": 2053,
         "related": 13996
@@ -9493,50 +9470,50 @@
         1106
       ],
       "select": [
-        154,
+        158,
         133,
         238,
         1214,
         1329,
         172,
         39,
-        600,
+        604,
         195,
         13201
       ],
       "years": {
         "2023": {
           "examined": 15943,
-          "confirmed": 4953,
-          "links": 5203,
-          "ambiguous": 1581,
+          "confirmed": 4954,
+          "links": 5205,
+          "ambiguous": 1580,
           "conflict": 0,
           "excluded": 1217,
           "unrelated": 8192
         },
         "2024": {
           "examined": 14822,
-          "confirmed": 4766,
-          "links": 4996,
-          "ambiguous": 1569,
+          "confirmed": 4767,
+          "links": 4998,
+          "ambiguous": 1568,
           "conflict": 0,
           "excluded": 1018,
           "unrelated": 7469
         },
         "2025": {
           "examined": 13888,
-          "confirmed": 4769,
-          "links": 4999,
-          "ambiguous": 1511,
+          "confirmed": 4770,
+          "links": 5001,
+          "ambiguous": 1510,
           "conflict": 0,
           "excluded": 770,
           "unrelated": 6838
         },
         "2026": {
           "examined": 13496,
-          "confirmed": 4703,
-          "links": 4932,
-          "ambiguous": 1475,
+          "confirmed": 4704,
+          "links": 4934,
+          "ambiguous": 1474,
           "conflict": 0,
           "excluded": 818,
           "unrelated": 6500
@@ -9548,7 +9525,7 @@
       "reviewRequirementIds": [
         "select-9"
       ],
-      "bytes": 103182
+      "bytes": 103974
     },
     "mast/mast/2024": {
       "requirementId": "mast-23",
@@ -9569,8 +9546,8 @@
       ],
       "categories": {
         "compulsory": 2115,
-        "specialized": 114,
-        "specializedFoundation": 95,
+        "specialized": 117,
+        "specializedFoundation": 98,
         "common": 1530,
         "related": 10377
       },
@@ -9601,41 +9578,41 @@
         820
       ],
       "select": [
-        114,
-        95,
+        117,
+        98,
         181,
         893,
         987,
         129,
         29,
-        440,
+        443,
         151,
         9786
       ],
       "years": {
         "2024": {
           "examined": 14822,
-          "confirmed": 4762,
-          "links": 4992,
-          "ambiguous": 1573,
+          "confirmed": 4764,
+          "links": 4995,
+          "ambiguous": 1571,
           "conflict": 0,
           "excluded": 1018,
           "unrelated": 7469
         },
         "2025": {
           "examined": 13888,
-          "confirmed": 4767,
-          "links": 4997,
-          "ambiguous": 1513,
+          "confirmed": 4769,
+          "links": 5000,
+          "ambiguous": 1511,
           "conflict": 0,
           "excluded": 770,
           "unrelated": 6838
         },
         "2026": {
           "examined": 13496,
-          "confirmed": 4702,
-          "links": 4931,
-          "ambiguous": 1476,
+          "confirmed": 4704,
+          "links": 4934,
+          "ambiguous": 1474,
           "conflict": 0,
           "excluded": 818,
           "unrelated": 6500
@@ -9647,7 +9624,7 @@
       "reviewRequirementIds": [
         "select-9"
       ],
-      "bytes": 75533
+      "bytes": 76073
     },
     "mast/mast/2025": {
       "requirementId": "mast-25",
@@ -9668,8 +9645,8 @@
       ],
       "categories": {
         "compulsory": 1413,
-        "specialized": 72,
-        "specializedFoundation": 65,
+        "specialized": 74,
+        "specializedFoundation": 67,
         "common": 1015,
         "related": 6898
       },
@@ -9701,32 +9678,32 @@
         552
       ],
       "select": [
-        72,
-        65,
+        74,
+        67,
         123,
         594,
         652,
         86,
         19,
-        288,
+        290,
         106,
         6504
       ],
       "years": {
         "2025": {
           "examined": 13888,
-          "confirmed": 4763,
-          "links": 4993,
-          "ambiguous": 1517,
+          "confirmed": 4765,
+          "links": 4996,
+          "ambiguous": 1515,
           "conflict": 0,
           "excluded": 770,
           "unrelated": 6838
         },
         "2026": {
           "examined": 13496,
-          "confirmed": 4700,
-          "links": 4929,
-          "ambiguous": 1478,
+          "confirmed": 4702,
+          "links": 4932,
+          "ambiguous": 1476,
           "conflict": 0,
           "excluded": 818,
           "unrelated": 6500
@@ -9738,7 +9715,7 @@
       "reviewRequirementIds": [
         "select-9"
       ],
-      "bytes": 49161
+      "bytes": 49521
     },
     "mast/mast/2026": {
       "requirementId": "mast-25",
@@ -9759,8 +9736,8 @@
       ],
       "categories": {
         "compulsory": 710,
-        "specialized": 36,
-        "specializedFoundation": 33,
+        "specialized": 37,
+        "specializedFoundation": 34,
         "common": 504,
         "related": 3411
       },
@@ -9792,23 +9769,23 @@
         276
       ],
       "select": [
-        36,
-        33,
+        37,
+        34,
         65,
         296,
         320,
         43,
         9,
-        146,
+        147,
         59,
         3206
       ],
       "years": {
         "2026": {
           "examined": 13496,
-          "confirmed": 4694,
-          "links": 4923,
-          "ambiguous": 1484,
+          "confirmed": 4696,
+          "links": 4926,
+          "ambiguous": 1482,
           "conflict": 0,
           "excluded": 818,
           "unrelated": 6500
@@ -9820,7 +9797,7 @@
       "reviewRequirementIds": [
         "select-9"
       ],
-      "bytes": 25127
+      "bytes": 25307
     },
     "coins/coins-ss/2023": {
       "requirementId": "coins-ss-23",
@@ -10910,7 +10887,7 @@
     },
     "esys/esys-ies/2023": {
       "requirementId": "esys-ies-23",
-      "sha256": "9e32b2d8421bed12d6567d4917d9ffb0829e2719fb40282ab4fe0f4324177982",
+      "sha256": "29b3721b5bc4489ed0a0628fb35d464b64907f679dc5abda6441b535c4715933",
       "page": "69",
       "map": "2023/工学システム学類_ug-curriculum-18.pdf",
       "commonMap": "2023/学群教養教育_ug-curriculum-1.pdf",
@@ -10927,7 +10904,7 @@
       ],
       "categories": {
         "compulsory": 3130,
-        "specialized": 1403,
+        "specialized": 1475,
         "specializedFoundation": 0,
         "common": 1785,
         "related": 13059
@@ -10982,7 +10959,7 @@
         13,
         16,
         103,
-        1250,
+        1322,
         238,
         153,
         1183,
@@ -10995,36 +10972,36 @@
       "years": {
         "2023": {
           "examined": 15943,
-          "confirmed": 4999,
-          "links": 4999,
-          "ambiguous": 1493,
+          "confirmed": 5016,
+          "links": 5016,
+          "ambiguous": 1476,
           "conflict": 0,
           "excluded": 1177,
           "unrelated": 8274
         },
         "2024": {
           "examined": 14822,
-          "confirmed": 4814,
-          "links": 4814,
-          "ambiguous": 1470,
+          "confirmed": 4831,
+          "links": 4831,
+          "ambiguous": 1453,
           "conflict": 0,
           "excluded": 1000,
           "unrelated": 7538
         },
         "2025": {
           "examined": 13888,
-          "confirmed": 4812,
-          "links": 4812,
-          "ambiguous": 1419,
+          "confirmed": 4831,
+          "links": 4831,
+          "ambiguous": 1400,
           "conflict": 0,
           "excluded": 752,
           "unrelated": 6905
         },
         "2026": {
           "examined": 13496,
-          "confirmed": 4752,
-          "links": 4752,
-          "ambiguous": 1384,
+          "confirmed": 4771,
+          "links": 4771,
+          "ambiguous": 1365,
           "conflict": 0,
           "excluded": 800,
           "unrelated": 6560
@@ -11036,11 +11013,11 @@
       "reviewRequirementIds": [
         "select-12"
       ],
-      "bytes": 113161
+      "bytes": 113257
     },
     "esys/esys-ies/2024": {
       "requirementId": "esys-ies-24",
-      "sha256": "c7605ad1c0cf342ab0c96a2aed104dd7a3d8c57e4e96eba4988c30ab83eda775",
+      "sha256": "7acfb428583a5f6a0784ac4f2fcedd080ad1c0de052bee0779f183c22abe593a",
       "page": "70",
       "map": "2024/工学システム学類_engineering-systems-c.pdf",
       "commonMap": "2024/学群教養教育_liberal-arts-education-c.pdf",
@@ -11057,7 +11034,7 @@
       ],
       "categories": {
         "compulsory": 2292,
-        "specialized": 1021,
+        "specialized": 1076,
         "specializedFoundation": 0,
         "common": 1343,
         "related": 9688
@@ -11112,7 +11089,7 @@
         9,
         12,
         70,
-        915,
+        970,
         181,
         114,
         890,
@@ -11125,27 +11102,27 @@
       "years": {
         "2024": {
           "examined": 14822,
-          "confirmed": 4801,
-          "links": 4801,
-          "ambiguous": 1477,
+          "confirmed": 4818,
+          "links": 4818,
+          "ambiguous": 1460,
           "conflict": 0,
           "excluded": 1006,
           "unrelated": 7538
         },
         "2025": {
           "examined": 13888,
-          "confirmed": 4801,
-          "links": 4801,
-          "ambiguous": 1424,
+          "confirmed": 4820,
+          "links": 4820,
+          "ambiguous": 1405,
           "conflict": 0,
           "excluded": 758,
           "unrelated": 6905
         },
         "2026": {
           "examined": 13496,
-          "confirmed": 4742,
-          "links": 4742,
-          "ambiguous": 1388,
+          "confirmed": 4761,
+          "links": 4761,
+          "ambiguous": 1369,
           "conflict": 0,
           "excluded": 806,
           "unrelated": 6560
@@ -11160,11 +11137,11 @@
         "compulsory-37",
         "select-12"
       ],
-      "bytes": 82064
+      "bytes": 82136
     },
     "esys/esys-ies/2025": {
       "requirementId": "esys-ies-24",
-      "sha256": "1b03b542110bbfc909e3a37ac7b87c206082e8e24279a8c78e57a3fa7f554037",
+      "sha256": "58a2b79368e128db902ad49618ecd263a352a03a2c0d186c66dafc8ceebaf175",
       "page": "71",
       "map": "2025/工学システム学類_engineering-systems-c.pdf",
       "commonMap": "2025/学群教養教育_liberal-arts-education-c.pdf",
@@ -11181,7 +11158,7 @@
       ],
       "categories": {
         "compulsory": 1529,
-        "specialized": 683,
+        "specialized": 721,
         "specializedFoundation": 0,
         "common": 895,
         "related": 6434
@@ -11236,7 +11213,7 @@
         6,
         8,
         51,
-        608,
+        646,
         123,
         76,
         591,
@@ -11249,18 +11226,18 @@
       "years": {
         "2025": {
           "examined": 13888,
-          "confirmed": 4799,
-          "links": 4799,
-          "ambiguous": 1426,
+          "confirmed": 4818,
+          "links": 4818,
+          "ambiguous": 1407,
           "conflict": 0,
           "excluded": 758,
           "unrelated": 6905
         },
         "2026": {
           "examined": 13496,
-          "confirmed": 4742,
-          "links": 4742,
-          "ambiguous": 1388,
+          "confirmed": 4761,
+          "links": 4761,
+          "ambiguous": 1369,
           "conflict": 0,
           "excluded": 806,
           "unrelated": 6560
@@ -11275,11 +11252,11 @@
         "compulsory-37",
         "select-12"
       ],
-      "bytes": 53327
+      "bytes": 53375
     },
     "esys/esys-ies/2026": {
       "requirementId": "esys-ies-24",
-      "sha256": "967ef890b18b0f14c9c710b0215a7205f6cd8e873be6bc70b0bba0b4b1740b9e",
+      "sha256": "60d3225856497af502558920c792456bfaa55117dff852af5cdd32b3c5f1e43e",
       "page": "70",
       "map": "2026/工学システム学類_engineering-systems-c.pdf",
       "commonMap": "2026/学群教養教育_liberal-arts-education-c.pdf",
@@ -11296,7 +11273,7 @@
       ],
       "categories": {
         "compulsory": 767,
-        "specialized": 344,
+        "specialized": 363,
         "specializedFoundation": 0,
         "common": 451,
         "related": 3171
@@ -11351,7 +11328,7 @@
         3,
         4,
         24,
-        308,
+        327,
         65,
         38,
         296,
@@ -11364,9 +11341,9 @@
       "years": {
         "2026": {
           "examined": 13496,
-          "confirmed": 4733,
-          "links": 4733,
-          "ambiguous": 1397,
+          "confirmed": 4752,
+          "links": 4752,
+          "ambiguous": 1378,
           "conflict": 0,
           "excluded": 806,
           "unrelated": 6560
@@ -11381,11 +11358,11 @@
         "compulsory-37",
         "select-12"
       ],
-      "bytes": 27143
+      "bytes": 27167
     },
     "esys/esys-eme/2023": {
       "requirementId": "esys-eme-23",
-      "sha256": "1c2f86f90a6f517de1a6eb17801ddcc921498318a6eee3e84a8a50c762c77490",
+      "sha256": "3ac673be1a05cc074df7521e1f5f1576d1b9ad36a6891c2a1b9fc51a00a33975",
       "page": "70",
       "map": "2023/工学システム学類_ug-curriculum-18.pdf",
       "commonMap": "2023/学群教養教育_ug-curriculum-1.pdf",
@@ -11402,7 +11379,7 @@
       ],
       "categories": {
         "compulsory": 3132,
-        "specialized": 1535,
+        "specialized": 1611,
         "specializedFoundation": 0,
         "common": 1785,
         "related": 11135
@@ -11457,7 +11434,7 @@
         26,
         17,
         140,
-        1331,
+        1407,
         238,
         153,
         1183,
@@ -11470,36 +11447,36 @@
       "years": {
         "2023": {
           "examined": 15943,
-          "confirmed": 4544,
-          "links": 4544,
-          "ambiguous": 1948,
+          "confirmed": 4562,
+          "links": 4562,
+          "ambiguous": 1930,
           "conflict": 0,
           "excluded": 1177,
           "unrelated": 8274
         },
         "2024": {
           "examined": 14822,
-          "confirmed": 4374,
-          "links": 4374,
-          "ambiguous": 1910,
+          "confirmed": 4392,
+          "links": 4392,
+          "ambiguous": 1892,
           "conflict": 0,
           "excluded": 1000,
           "unrelated": 7538
         },
         "2025": {
           "examined": 13888,
-          "confirmed": 4362,
-          "links": 4362,
-          "ambiguous": 1869,
+          "confirmed": 4382,
+          "links": 4382,
+          "ambiguous": 1849,
           "conflict": 0,
           "excluded": 752,
           "unrelated": 6905
         },
         "2026": {
           "examined": 13496,
-          "confirmed": 4307,
-          "links": 4307,
-          "ambiguous": 1829,
+          "confirmed": 4327,
+          "links": 4327,
+          "ambiguous": 1809,
           "conflict": 0,
           "excluded": 800,
           "unrelated": 6560
@@ -11515,7 +11492,7 @@
     },
     "esys/esys-eme/2024": {
       "requirementId": "esys-eme-24",
-      "sha256": "8ee0ee59747b2debe7318f967333f389385b2948804cd01c7f99afdc52bf5b0a",
+      "sha256": "eb2739bf59f2e190c923bc3eef79ca49b9faf641dbc98cda1293bee60c24308d",
       "page": "71",
       "map": "2024/工学システム学類_engineering-systems-c.pdf",
       "commonMap": "2024/学群教養教育_liberal-arts-education-c.pdf",
@@ -11532,7 +11509,7 @@
       ],
       "categories": {
         "compulsory": 2292,
-        "specialized": 1124,
+        "specialized": 1182,
         "specializedFoundation": 0,
         "common": 1343,
         "related": 8257
@@ -11587,7 +11564,7 @@
         18,
         12,
         97,
-        982,
+        1040,
         181,
         114,
         890,
@@ -11600,27 +11577,27 @@
       "years": {
         "2024": {
           "examined": 14822,
-          "confirmed": 4366,
-          "links": 4366,
-          "ambiguous": 1912,
+          "confirmed": 4384,
+          "links": 4384,
+          "ambiguous": 1894,
           "conflict": 0,
           "excluded": 1006,
           "unrelated": 7538
         },
         "2025": {
           "examined": 13888,
-          "confirmed": 4352,
-          "links": 4352,
-          "ambiguous": 1873,
+          "confirmed": 4372,
+          "links": 4372,
+          "ambiguous": 1853,
           "conflict": 0,
           "excluded": 758,
           "unrelated": 6905
         },
         "2026": {
           "examined": 13496,
-          "confirmed": 4298,
-          "links": 4298,
-          "ambiguous": 1832,
+          "confirmed": 4318,
+          "links": 4318,
+          "ambiguous": 1812,
           "conflict": 0,
           "excluded": 806,
           "unrelated": 6560
@@ -11639,7 +11616,7 @@
     },
     "esys/esys-eme/2025": {
       "requirementId": "esys-eme-24",
-      "sha256": "0f01dcf5232d253acbcd13f542b89bfaaf85e6a41bd8dc2ef2ddc1889de8f1db",
+      "sha256": "5a9a075b68177dd71c3dba56214d40f5fd0713f1e9f105d2d3506cf5f7656613",
       "page": "72",
       "map": "2025/工学システム学類_engineering-systems-c.pdf",
       "commonMap": "2025/学群教養教育_liberal-arts-education-c.pdf",
@@ -11656,7 +11633,7 @@
       ],
       "categories": {
         "compulsory": 1529,
-        "specialized": 749,
+        "specialized": 789,
         "specializedFoundation": 0,
         "common": 895,
         "related": 5476
@@ -11711,7 +11688,7 @@
         12,
         8,
         66,
-        653,
+        693,
         123,
         76,
         591,
@@ -11724,18 +11701,18 @@
       "years": {
         "2025": {
           "examined": 13888,
-          "confirmed": 4352,
-          "links": 4352,
-          "ambiguous": 1873,
+          "confirmed": 4372,
+          "links": 4372,
+          "ambiguous": 1853,
           "conflict": 0,
           "excluded": 758,
           "unrelated": 6905
         },
         "2026": {
           "examined": 13496,
-          "confirmed": 4297,
-          "links": 4297,
-          "ambiguous": 1833,
+          "confirmed": 4317,
+          "links": 4317,
+          "ambiguous": 1813,
           "conflict": 0,
           "excluded": 806,
           "unrelated": 6560
@@ -11754,7 +11731,7 @@
     },
     "esys/esys-eme/2026": {
       "requirementId": "esys-eme-24",
-      "sha256": "2a90b9f041a6480bf358778b639141ed09d0c39bcebfa302886068c6b284544d",
+      "sha256": "c1914c4e381d7e13ef94e12ff2edec122d5107ebaa7b20b23e9cd551fcbb245e",
       "page": "71",
       "map": "2026/工学システム学類_engineering-systems-c.pdf",
       "commonMap": "2026/学群教養教育_liberal-arts-education-c.pdf",
@@ -11771,7 +11748,7 @@
       ],
       "categories": {
         "compulsory": 767,
-        "specialized": 379,
+        "specialized": 399,
         "specializedFoundation": 0,
         "common": 451,
         "related": 2696
@@ -11826,7 +11803,7 @@
         6,
         4,
         33,
-        331,
+        351,
         65,
         38,
         296,
@@ -11839,9 +11816,9 @@
       "years": {
         "2026": {
           "examined": 13496,
-          "confirmed": 4293,
-          "links": 4293,
-          "ambiguous": 1837,
+          "confirmed": 4313,
+          "links": 4313,
+          "ambiguous": 1817,
           "conflict": 0,
           "excluded": 806,
           "unrelated": 6560
@@ -14513,7 +14490,7 @@
         "124"
       ],
       "categories": {
-        "compulsory": 2789,
+        "compulsory": 2793,
         "specialized": 170,
         "specializedFoundation": 1569,
         "common": 238,
@@ -14523,7 +14500,7 @@
         2,
         2,
         2,
-        0,
+        4,
         4,
         4,
         4,
@@ -14543,51 +14520,48 @@
       "years": {
         "2023": {
           "examined": 15943,
-          "confirmed": 4497,
-          "links": 4497,
-          "ambiguous": 1452,
+          "confirmed": 4498,
+          "links": 4498,
+          "ambiguous": 1451,
           "conflict": 0,
           "excluded": 1217,
           "unrelated": 8777
         },
         "2024": {
           "examined": 14822,
-          "confirmed": 4326,
-          "links": 4326,
-          "ambiguous": 1448,
+          "confirmed": 4327,
+          "links": 4327,
+          "ambiguous": 1447,
           "conflict": 0,
           "excluded": 1018,
           "unrelated": 8030
         },
         "2025": {
           "examined": 13888,
-          "confirmed": 4336,
-          "links": 4336,
-          "ambiguous": 1396,
+          "confirmed": 4337,
+          "links": 4337,
+          "ambiguous": 1395,
           "conflict": 0,
           "excluded": 770,
           "unrelated": 7386
         },
         "2026": {
           "examined": 13496,
-          "confirmed": 4261,
-          "links": 4261,
-          "ambiguous": 1365,
+          "confirmed": 4262,
+          "links": 4262,
+          "ambiguous": 1364,
           "conflict": 0,
           "excluded": 818,
           "unrelated": 7052
         }
       },
       "conflicts": {},
-      "missingRequired": [
-        "化学卒業研究::14"
-      ],
+      "missingRequired": [],
       "emptySelect": [],
       "reviewRequirementIds": [
-        "compulsory-3",
         "select-4"
       ],
-      "bytes": 94323
+      "bytes": 94736
     },
     "chem/chem/2024": {
       "requirementId": "chem-24",
@@ -14607,7 +14581,7 @@
         "124"
       ],
       "categories": {
-        "compulsory": 2067,
+        "compulsory": 2070,
         "specialized": 123,
         "specializedFoundation": 1187,
         "common": 181,
@@ -14617,7 +14591,7 @@
         2,
         2,
         2,
-        0,
+        3,
         3,
         3,
         3,
@@ -14637,42 +14611,39 @@
       "years": {
         "2024": {
           "examined": 14822,
-          "confirmed": 4323,
-          "links": 4323,
-          "ambiguous": 1451,
+          "confirmed": 4324,
+          "links": 4324,
+          "ambiguous": 1450,
           "conflict": 0,
           "excluded": 1018,
           "unrelated": 8030
         },
         "2025": {
           "examined": 13888,
-          "confirmed": 4335,
-          "links": 4335,
-          "ambiguous": 1397,
+          "confirmed": 4336,
+          "links": 4336,
+          "ambiguous": 1396,
           "conflict": 0,
           "excluded": 770,
           "unrelated": 7386
         },
         "2026": {
           "examined": 13496,
-          "confirmed": 4261,
-          "links": 4261,
-          "ambiguous": 1365,
+          "confirmed": 4262,
+          "links": 4262,
+          "ambiguous": 1364,
           "conflict": 0,
           "excluded": 818,
           "unrelated": 7052
         }
       },
       "conflicts": {},
-      "missingRequired": [
-        "化学卒業研究::14"
-      ],
+      "missingRequired": [],
       "emptySelect": [],
       "reviewRequirementIds": [
-        "compulsory-3",
         "select-4"
       ],
-      "bytes": 68849
+      "bytes": 69155
     },
     "chem/chem/2025": {
       "requirementId": "chem-25",
@@ -14692,7 +14663,7 @@
         "124"
       ],
       "categories": {
-        "compulsory": 1384,
+        "compulsory": 1386,
         "specialized": 76,
         "specializedFoundation": 785,
         "common": 121,
@@ -14702,7 +14673,7 @@
         2,
         2,
         2,
-        0,
+        2,
         2,
         2,
         2,
@@ -14723,33 +14694,30 @@
       "years": {
         "2025": {
           "examined": 13888,
-          "confirmed": 4331,
-          "links": 4331,
-          "ambiguous": 1401,
+          "confirmed": 4332,
+          "links": 4332,
+          "ambiguous": 1400,
           "conflict": 0,
           "excluded": 770,
           "unrelated": 7386
         },
         "2026": {
           "examined": 13496,
-          "confirmed": 4259,
-          "links": 4259,
-          "ambiguous": 1367,
+          "confirmed": 4260,
+          "links": 4260,
+          "ambiguous": 1366,
           "conflict": 0,
           "excluded": 818,
           "unrelated": 7052
         }
       },
       "conflicts": {},
-      "missingRequired": [
-        "化学卒業研究::14"
-      ],
+      "missingRequired": [],
       "emptySelect": [],
       "reviewRequirementIds": [
-        "compulsory-3",
         "select-4"
       ],
-      "bytes": 44739
+      "bytes": 44938
     },
     "chem/chem/2026": {
       "requirementId": "chem-26",
@@ -14769,7 +14737,7 @@
         "124"
       ],
       "categories": {
-        "compulsory": 695,
+        "compulsory": 696,
         "specialized": 34,
         "specializedFoundation": 392,
         "common": 64,
@@ -14779,7 +14747,7 @@
         1,
         1,
         1,
-        0,
+        1,
         1,
         1,
         1,
@@ -14800,28 +14768,25 @@
       "years": {
         "2026": {
           "examined": 13496,
-          "confirmed": 4256,
-          "links": 4256,
-          "ambiguous": 1370,
+          "confirmed": 4257,
+          "links": 4257,
+          "ambiguous": 1369,
           "conflict": 0,
           "excluded": 818,
           "unrelated": 7052
         }
       },
       "conflicts": {},
-      "missingRequired": [
-        "化学卒業研究::14"
-      ],
+      "missingRequired": [],
       "emptySelect": [],
       "reviewRequirementIds": [
-        "compulsory-3",
         "select-4"
       ],
-      "bytes": 22874
+      "bytes": 22966
     },
     "applied-science/applied-physics/2023": {
       "requirementId": "applied-physics-23",
-      "sha256": "fda5a40d366ae069b85e9ba3dfc3b3da64b19d3064e75759a01d318b3bd4b28b",
+      "sha256": "3c1fa4dd302cf81373152dbbf1f7be4487b3be3f395218dcc8630e68464614b9",
       "page": "65",
       "map": "2023/応用理工学類_ug-curriculum-17.pdf",
       "commonMap": "2023/学群教養教育_ug-curriculum-1.pdf",
@@ -14838,7 +14803,7 @@
       ],
       "categories": {
         "compulsory": 3156,
-        "specialized": 574,
+        "specialized": 590,
         "specializedFoundation": 44,
         "common": 1931,
         "related": 14181
@@ -14893,7 +14858,7 @@
       "select": [
         44,
         102,
-        428,
+        444,
         44,
         238,
         1540,
@@ -14904,36 +14869,36 @@
       "years": {
         "2023": {
           "examined": 15943,
-          "confirmed": 5160,
-          "links": 5160,
-          "ambiguous": 1333,
+          "confirmed": 5164,
+          "links": 5164,
+          "ambiguous": 1329,
           "conflict": 0,
           "excluded": 1226,
           "unrelated": 8224
         },
         "2024": {
           "examined": 14822,
-          "confirmed": 4933,
-          "links": 4933,
-          "ambiguous": 1361,
+          "confirmed": 4937,
+          "links": 4937,
+          "ambiguous": 1357,
           "conflict": 0,
           "excluded": 1027,
           "unrelated": 7501
         },
         "2025": {
           "examined": 13888,
-          "confirmed": 4934,
-          "links": 4934,
-          "ambiguous": 1307,
+          "confirmed": 4938,
+          "links": 4938,
+          "ambiguous": 1303,
           "conflict": 0,
           "excluded": 779,
           "unrelated": 6868
         },
         "2026": {
           "examined": 13496,
-          "confirmed": 4859,
-          "links": 4859,
-          "ambiguous": 1274,
+          "confirmed": 4863,
+          "links": 4863,
+          "ambiguous": 1270,
           "conflict": 0,
           "excluded": 827,
           "unrelated": 6536
@@ -14952,7 +14917,7 @@
     },
     "applied-science/applied-physics/2024": {
       "requirementId": "applied-physics-24",
-      "sha256": "0080fe5777295c14f266aa1f2a27815db9d5db0a48b1fece1d521e5649f20d19",
+      "sha256": "eac7c21b30fbd7bbb44decb38c49a99cab5a233bec0ccfe4d376e2ba586d8ff4",
       "page": "66",
       "map": "2024/応用理工学類_engineering-sciences-c.pdf",
       "commonMap": "2024/学群教養教育_liberal-arts-education-c.pdf",
@@ -14969,7 +14934,7 @@
       ],
       "categories": {
         "compulsory": 2265,
-        "specialized": 433,
+        "specialized": 445,
         "specializedFoundation": 405,
         "common": 1440,
         "related": 10478
@@ -15007,7 +14972,7 @@
       "select": [
         33,
         77,
-        323,
+        335,
         33,
         372,
         181,
@@ -15019,27 +14984,27 @@
       "years": {
         "2024": {
           "examined": 14822,
-          "confirmed": 5031,
-          "links": 5031,
-          "ambiguous": 1263,
+          "confirmed": 5035,
+          "links": 5035,
+          "ambiguous": 1259,
           "conflict": 0,
           "excluded": 1027,
           "unrelated": 7501
         },
         "2025": {
           "examined": 13888,
-          "confirmed": 5032,
-          "links": 5032,
-          "ambiguous": 1209,
+          "confirmed": 5036,
+          "links": 5036,
+          "ambiguous": 1205,
           "conflict": 0,
           "excluded": 779,
           "unrelated": 6868
         },
         "2026": {
           "examined": 13496,
-          "confirmed": 4958,
-          "links": 4958,
-          "ambiguous": 1175,
+          "confirmed": 4962,
+          "links": 4962,
+          "ambiguous": 1171,
           "conflict": 0,
           "excluded": 827,
           "unrelated": 6536
@@ -15058,7 +15023,7 @@
     },
     "applied-science/applied-physics/2025": {
       "requirementId": "applied-physics-24",
-      "sha256": "09ba12f240753dcd7da66ba26d7610e94716d917dfade8aac6d88e3f658a28ca",
+      "sha256": "603c5c52c8a333721c4c5aca3dfbd4692640768704127b4aa8104d6abbeb9719",
       "page": "67",
       "map": "2025/応用理工学類_engineering-sciences-c.pdf",
       "commonMap": "2025/学群教養教育_liberal-arts-education-c.pdf",
@@ -15075,7 +15040,7 @@
       ],
       "categories": {
         "compulsory": 1511,
-        "specialized": 292,
+        "specialized": 300,
         "specializedFoundation": 268,
         "common": 956,
         "related": 6957
@@ -15113,7 +15078,7 @@
       "select": [
         22,
         52,
-        218,
+        226,
         22,
         246,
         123,
@@ -15125,18 +15090,18 @@
       "years": {
         "2025": {
           "examined": 13888,
-          "confirmed": 5028,
-          "links": 5028,
-          "ambiguous": 1213,
+          "confirmed": 5032,
+          "links": 5032,
+          "ambiguous": 1209,
           "conflict": 0,
           "excluded": 779,
           "unrelated": 6868
         },
         "2026": {
           "examined": 13496,
-          "confirmed": 4956,
-          "links": 4956,
-          "ambiguous": 1177,
+          "confirmed": 4960,
+          "links": 4960,
+          "ambiguous": 1173,
           "conflict": 0,
           "excluded": 827,
           "unrelated": 6536
@@ -15155,7 +15120,7 @@
     },
     "applied-science/applied-physics/2026": {
       "requirementId": "applied-physics-24",
-      "sha256": "92ea8f8453b072f89258f39fd2f703135aa1d6d3e6993a7b16f14fcddf9feee6",
+      "sha256": "b1ca6ea4339794f1f34a44ab2585e03bb61cc2952319721b1e3d2a34f2bbb2db",
       "page": "66",
       "map": "2026/応用理工学類_engineering-sciences-c.pdf",
       "commonMap": "2026/学群教養教育_liberal-arts-education-c.pdf",
@@ -15172,7 +15137,7 @@
       ],
       "categories": {
         "compulsory": 758,
-        "specialized": 151,
+        "specialized": 155,
         "specializedFoundation": 134,
         "common": 475,
         "related": 3431
@@ -15210,7 +15175,7 @@
       "select": [
         11,
         27,
-        113,
+        117,
         11,
         123,
         65,
@@ -15222,9 +15187,9 @@
       "years": {
         "2026": {
           "examined": 13496,
-          "confirmed": 4949,
-          "links": 4949,
-          "ambiguous": 1184,
+          "confirmed": 4953,
+          "links": 4953,
+          "ambiguous": 1180,
           "conflict": 0,
           "excluded": 827,
           "unrelated": 6536
@@ -15243,7 +15208,7 @@
     },
     "applied-science/applied-electron/2023": {
       "requirementId": "applied-electron-23",
-      "sha256": "ab2f8f7db3802a2ba229b61bdbf4df56ea957d7ad2bf1527ba529c9961f5ead2",
+      "sha256": "92f8a2ab5ea5a5116b47d18cb245c1fa8b59fad1ca18d682271523a2130f9428",
       "page": "66",
       "map": "2023/応用理工学類_ug-curriculum-17.pdf",
       "commonMap": "2023/学群教養教育_ug-curriculum-1.pdf",
@@ -15260,7 +15225,7 @@
       ],
       "categories": {
         "compulsory": 3156,
-        "specialized": 574,
+        "specialized": 590,
         "specializedFoundation": 44,
         "common": 1931,
         "related": 14181
@@ -15315,7 +15280,7 @@
       "select": [
         44,
         122,
-        408,
+        424,
         44,
         238,
         1540,
@@ -15326,36 +15291,36 @@
       "years": {
         "2023": {
           "examined": 15943,
-          "confirmed": 5160,
-          "links": 5160,
-          "ambiguous": 1333,
+          "confirmed": 5164,
+          "links": 5164,
+          "ambiguous": 1329,
           "conflict": 0,
           "excluded": 1226,
           "unrelated": 8224
         },
         "2024": {
           "examined": 14822,
-          "confirmed": 4933,
-          "links": 4933,
-          "ambiguous": 1361,
+          "confirmed": 4937,
+          "links": 4937,
+          "ambiguous": 1357,
           "conflict": 0,
           "excluded": 1027,
           "unrelated": 7501
         },
         "2025": {
           "examined": 13888,
-          "confirmed": 4934,
-          "links": 4934,
-          "ambiguous": 1307,
+          "confirmed": 4938,
+          "links": 4938,
+          "ambiguous": 1303,
           "conflict": 0,
           "excluded": 779,
           "unrelated": 6868
         },
         "2026": {
           "examined": 13496,
-          "confirmed": 4859,
-          "links": 4859,
-          "ambiguous": 1274,
+          "confirmed": 4863,
+          "links": 4863,
+          "ambiguous": 1270,
           "conflict": 0,
           "excluded": 827,
           "unrelated": 6536
@@ -15374,7 +15339,7 @@
     },
     "applied-science/applied-electron/2024": {
       "requirementId": "applied-electron-24",
-      "sha256": "06308a130292c86420fe19fc3e499a4c3fce5c48746d67982588d73fbca6ebbb",
+      "sha256": "921a895116856119aa6afce46b65766f4e5b9f24acd85bd6e2c0f8e6ee910871",
       "page": "67",
       "map": "2024/応用理工学類_engineering-sciences-c.pdf",
       "commonMap": "2024/学群教養教育_liberal-arts-education-c.pdf",
@@ -15391,7 +15356,7 @@
       ],
       "categories": {
         "compulsory": 2265,
-        "specialized": 433,
+        "specialized": 445,
         "specializedFoundation": 405,
         "common": 1440,
         "related": 10478
@@ -15429,7 +15394,7 @@
       "select": [
         33,
         92,
-        308,
+        320,
         33,
         372,
         181,
@@ -15441,27 +15406,27 @@
       "years": {
         "2024": {
           "examined": 14822,
-          "confirmed": 5031,
-          "links": 5031,
-          "ambiguous": 1263,
+          "confirmed": 5035,
+          "links": 5035,
+          "ambiguous": 1259,
           "conflict": 0,
           "excluded": 1027,
           "unrelated": 7501
         },
         "2025": {
           "examined": 13888,
-          "confirmed": 5032,
-          "links": 5032,
-          "ambiguous": 1209,
+          "confirmed": 5036,
+          "links": 5036,
+          "ambiguous": 1205,
           "conflict": 0,
           "excluded": 779,
           "unrelated": 6868
         },
         "2026": {
           "examined": 13496,
-          "confirmed": 4958,
-          "links": 4958,
-          "ambiguous": 1175,
+          "confirmed": 4962,
+          "links": 4962,
+          "ambiguous": 1171,
           "conflict": 0,
           "excluded": 827,
           "unrelated": 6536
@@ -15480,7 +15445,7 @@
     },
     "applied-science/applied-electron/2025": {
       "requirementId": "applied-electron-24",
-      "sha256": "d2b8fe593de986efd7e6a9212cb0aba24384d141c1fe4f1e7a357c628ffa8f09",
+      "sha256": "776952932e72e5fe3924af1b10295871b920781c6cb2f533a13d3b0a9fd5c173",
       "page": "68",
       "map": "2025/応用理工学類_engineering-sciences-c.pdf",
       "commonMap": "2025/学群教養教育_liberal-arts-education-c.pdf",
@@ -15497,7 +15462,7 @@
       ],
       "categories": {
         "compulsory": 1511,
-        "specialized": 292,
+        "specialized": 300,
         "specializedFoundation": 268,
         "common": 956,
         "related": 6957
@@ -15535,7 +15500,7 @@
       "select": [
         22,
         62,
-        208,
+        216,
         22,
         246,
         123,
@@ -15547,18 +15512,18 @@
       "years": {
         "2025": {
           "examined": 13888,
-          "confirmed": 5028,
-          "links": 5028,
-          "ambiguous": 1213,
+          "confirmed": 5032,
+          "links": 5032,
+          "ambiguous": 1209,
           "conflict": 0,
           "excluded": 779,
           "unrelated": 6868
         },
         "2026": {
           "examined": 13496,
-          "confirmed": 4956,
-          "links": 4956,
-          "ambiguous": 1177,
+          "confirmed": 4960,
+          "links": 4960,
+          "ambiguous": 1173,
           "conflict": 0,
           "excluded": 827,
           "unrelated": 6536
@@ -15577,7 +15542,7 @@
     },
     "applied-science/applied-electron/2026": {
       "requirementId": "applied-electron-24",
-      "sha256": "4be124c1ac5af66fd5609b2252c63c6994e8f8c00293f9fe0fba5974a2a8e8ab",
+      "sha256": "10e0dbda4534fa5183cc4d6706b0bfbe9a9098fc45471b6e7640e911f5bee452",
       "page": "67",
       "map": "2026/応用理工学類_engineering-sciences-c.pdf",
       "commonMap": "2026/学群教養教育_liberal-arts-education-c.pdf",
@@ -15594,7 +15559,7 @@
       ],
       "categories": {
         "compulsory": 758,
-        "specialized": 151,
+        "specialized": 155,
         "specializedFoundation": 134,
         "common": 475,
         "related": 3431
@@ -15632,7 +15597,7 @@
       "select": [
         11,
         32,
-        108,
+        112,
         11,
         123,
         65,
@@ -15644,9 +15609,9 @@
       "years": {
         "2026": {
           "examined": 13496,
-          "confirmed": 4949,
-          "links": 4949,
-          "ambiguous": 1184,
+          "confirmed": 4953,
+          "links": 4953,
+          "ambiguous": 1180,
           "conflict": 0,
           "excluded": 827,
           "unrelated": 6536
@@ -15665,7 +15630,7 @@
     },
     "applied-science/applied-materials/2023": {
       "requirementId": "applied-materials-23",
-      "sha256": "e101fa50b1ccd14b8eb00d4f38486aba9a2f4a978ed96e6482eeab657a7494c7",
+      "sha256": "9fa3f413bc9f53979cb704938d470b56950a0039874ba8ce603010b46e9ed362",
       "page": "67",
       "map": "2023/応用理工学類_ug-curriculum-17.pdf",
       "commonMap": "2023/学群教養教育_ug-curriculum-1.pdf",
@@ -15682,7 +15647,7 @@
       ],
       "categories": {
         "compulsory": 3156,
-        "specialized": 574,
+        "specialized": 590,
         "specializedFoundation": 44,
         "common": 1931,
         "related": 14181
@@ -15737,7 +15702,7 @@
       "select": [
         44,
         99,
-        431,
+        447,
         44,
         238,
         1540,
@@ -15748,36 +15713,36 @@
       "years": {
         "2023": {
           "examined": 15943,
-          "confirmed": 5160,
-          "links": 5160,
-          "ambiguous": 1333,
+          "confirmed": 5164,
+          "links": 5164,
+          "ambiguous": 1329,
           "conflict": 0,
           "excluded": 1226,
           "unrelated": 8224
         },
         "2024": {
           "examined": 14822,
-          "confirmed": 4933,
-          "links": 4933,
-          "ambiguous": 1361,
+          "confirmed": 4937,
+          "links": 4937,
+          "ambiguous": 1357,
           "conflict": 0,
           "excluded": 1027,
           "unrelated": 7501
         },
         "2025": {
           "examined": 13888,
-          "confirmed": 4934,
-          "links": 4934,
-          "ambiguous": 1307,
+          "confirmed": 4938,
+          "links": 4938,
+          "ambiguous": 1303,
           "conflict": 0,
           "excluded": 779,
           "unrelated": 6868
         },
         "2026": {
           "examined": 13496,
-          "confirmed": 4859,
-          "links": 4859,
-          "ambiguous": 1274,
+          "confirmed": 4863,
+          "links": 4863,
+          "ambiguous": 1270,
           "conflict": 0,
           "excluded": 827,
           "unrelated": 6536
@@ -15796,7 +15761,7 @@
     },
     "applied-science/applied-materials/2024": {
       "requirementId": "applied-materials-24",
-      "sha256": "698fed7f317cfde36863ae88e65f07565221aa0594bc77c04ed8934445ad2c03",
+      "sha256": "5a898c63b9df0d19cfbc45614332ecd2d268a0077a3f2e282b6de42080757b5a",
       "page": "68",
       "map": "2024/応用理工学類_engineering-sciences-c.pdf",
       "commonMap": "2024/学群教養教育_liberal-arts-education-c.pdf",
@@ -15813,7 +15778,7 @@
       ],
       "categories": {
         "compulsory": 2265,
-        "specialized": 433,
+        "specialized": 445,
         "specializedFoundation": 405,
         "common": 1440,
         "related": 10478
@@ -15851,7 +15816,7 @@
       "select": [
         33,
         75,
-        325,
+        337,
         33,
         372,
         181,
@@ -15863,27 +15828,27 @@
       "years": {
         "2024": {
           "examined": 14822,
-          "confirmed": 5031,
-          "links": 5031,
-          "ambiguous": 1263,
+          "confirmed": 5035,
+          "links": 5035,
+          "ambiguous": 1259,
           "conflict": 0,
           "excluded": 1027,
           "unrelated": 7501
         },
         "2025": {
           "examined": 13888,
-          "confirmed": 5032,
-          "links": 5032,
-          "ambiguous": 1209,
+          "confirmed": 5036,
+          "links": 5036,
+          "ambiguous": 1205,
           "conflict": 0,
           "excluded": 779,
           "unrelated": 6868
         },
         "2026": {
           "examined": 13496,
-          "confirmed": 4958,
-          "links": 4958,
-          "ambiguous": 1175,
+          "confirmed": 4962,
+          "links": 4962,
+          "ambiguous": 1171,
           "conflict": 0,
           "excluded": 827,
           "unrelated": 6536
@@ -15902,7 +15867,7 @@
     },
     "applied-science/applied-materials/2025": {
       "requirementId": "applied-materials-24",
-      "sha256": "0b6971afa32e441945574569b011618080619328c88e577df0bf164b4a076011",
+      "sha256": "546dbb6daf042288e6271d5eb875eb16f1cbf318aa2d8054f1bbe57e3fb8de7e",
       "page": "69",
       "map": "2025/応用理工学類_engineering-sciences-c.pdf",
       "commonMap": "2025/学群教養教育_liberal-arts-education-c.pdf",
@@ -15919,7 +15884,7 @@
       ],
       "categories": {
         "compulsory": 1511,
-        "specialized": 292,
+        "specialized": 300,
         "specializedFoundation": 268,
         "common": 956,
         "related": 6957
@@ -15957,7 +15922,7 @@
       "select": [
         22,
         51,
-        219,
+        227,
         22,
         246,
         123,
@@ -15969,18 +15934,18 @@
       "years": {
         "2025": {
           "examined": 13888,
-          "confirmed": 5028,
-          "links": 5028,
-          "ambiguous": 1213,
+          "confirmed": 5032,
+          "links": 5032,
+          "ambiguous": 1209,
           "conflict": 0,
           "excluded": 779,
           "unrelated": 6868
         },
         "2026": {
           "examined": 13496,
-          "confirmed": 4956,
-          "links": 4956,
-          "ambiguous": 1177,
+          "confirmed": 4960,
+          "links": 4960,
+          "ambiguous": 1173,
           "conflict": 0,
           "excluded": 827,
           "unrelated": 6536
@@ -15999,7 +15964,7 @@
     },
     "applied-science/applied-materials/2026": {
       "requirementId": "applied-materials-24",
-      "sha256": "b034bb0de28288e54648df9fb7e07946245e9460975d329e7a9aa1117bff6f99",
+      "sha256": "4fc2cfeb8ee4399e71801ec5dd75aea6391c9d6d19736b10bf18825cdf5a2ba5",
       "page": "68",
       "map": "2026/応用理工学類_engineering-sciences-c.pdf",
       "commonMap": "2026/学群教養教育_liberal-arts-education-c.pdf",
@@ -16016,7 +15981,7 @@
       ],
       "categories": {
         "compulsory": 758,
-        "specialized": 151,
+        "specialized": 155,
         "specializedFoundation": 134,
         "common": 475,
         "related": 3431
@@ -16054,7 +16019,7 @@
       "select": [
         11,
         27,
-        113,
+        117,
         11,
         123,
         65,
@@ -16066,9 +16031,9 @@
       "years": {
         "2026": {
           "examined": 13496,
-          "confirmed": 4949,
-          "links": 4949,
-          "ambiguous": 1184,
+          "confirmed": 4953,
+          "links": 4953,
+          "ambiguous": 1180,
           "conflict": 0,
           "excluded": 827,
           "unrelated": 6536
@@ -16087,7 +16052,7 @@
     },
     "applied-science/applied-molecule/2023": {
       "requirementId": "applied-molecule-23",
-      "sha256": "26ad0a9d1065d49dd1dae320c1f939eefe7b4a5fe6aa4c7c0f79e4876d3814dc",
+      "sha256": "3808b8f1c62d36481437c879df38335856e564e924929b58539df6fa3e624c47",
       "page": "68",
       "map": "2023/応用理工学類_ug-curriculum-17.pdf",
       "commonMap": "2023/学群教養教育_ug-curriculum-1.pdf",
@@ -16104,7 +16069,7 @@
       ],
       "categories": {
         "compulsory": 3156,
-        "specialized": 574,
+        "specialized": 590,
         "specializedFoundation": 44,
         "common": 1931,
         "related": 14181
@@ -16159,7 +16124,7 @@
       "select": [
         44,
         135,
-        395,
+        411,
         44,
         238,
         1540,
@@ -16170,36 +16135,36 @@
       "years": {
         "2023": {
           "examined": 15943,
-          "confirmed": 5160,
-          "links": 5160,
-          "ambiguous": 1333,
+          "confirmed": 5164,
+          "links": 5164,
+          "ambiguous": 1329,
           "conflict": 0,
           "excluded": 1226,
           "unrelated": 8224
         },
         "2024": {
           "examined": 14822,
-          "confirmed": 4933,
-          "links": 4933,
-          "ambiguous": 1361,
+          "confirmed": 4937,
+          "links": 4937,
+          "ambiguous": 1357,
           "conflict": 0,
           "excluded": 1027,
           "unrelated": 7501
         },
         "2025": {
           "examined": 13888,
-          "confirmed": 4934,
-          "links": 4934,
-          "ambiguous": 1307,
+          "confirmed": 4938,
+          "links": 4938,
+          "ambiguous": 1303,
           "conflict": 0,
           "excluded": 779,
           "unrelated": 6868
         },
         "2026": {
           "examined": 13496,
-          "confirmed": 4859,
-          "links": 4859,
-          "ambiguous": 1274,
+          "confirmed": 4863,
+          "links": 4863,
+          "ambiguous": 1270,
           "conflict": 0,
           "excluded": 827,
           "unrelated": 6536
@@ -16218,7 +16183,7 @@
     },
     "applied-science/applied-molecule/2024": {
       "requirementId": "applied-molecule-24",
-      "sha256": "2d2a625b101489efd035f9e6c5c146a0d2fdf38e49df89101e1c7cb230528ea4",
+      "sha256": "a1969d56c612b56881e773acdc44a135bd40e35e37fdb259016c64902ca6af46",
       "page": "69",
       "map": "2024/応用理工学類_engineering-sciences-c.pdf",
       "commonMap": "2024/学群教養教育_liberal-arts-education-c.pdf",
@@ -16235,7 +16200,7 @@
       ],
       "categories": {
         "compulsory": 2265,
-        "specialized": 433,
+        "specialized": 445,
         "specializedFoundation": 405,
         "common": 1440,
         "related": 10478
@@ -16273,7 +16238,7 @@
       "select": [
         33,
         102,
-        298,
+        310,
         33,
         372,
         181,
@@ -16285,27 +16250,27 @@
       "years": {
         "2024": {
           "examined": 14822,
-          "confirmed": 5031,
-          "links": 5031,
-          "ambiguous": 1263,
+          "confirmed": 5035,
+          "links": 5035,
+          "ambiguous": 1259,
           "conflict": 0,
           "excluded": 1027,
           "unrelated": 7501
         },
         "2025": {
           "examined": 13888,
-          "confirmed": 5032,
-          "links": 5032,
-          "ambiguous": 1209,
+          "confirmed": 5036,
+          "links": 5036,
+          "ambiguous": 1205,
           "conflict": 0,
           "excluded": 779,
           "unrelated": 6868
         },
         "2026": {
           "examined": 13496,
-          "confirmed": 4958,
-          "links": 4958,
-          "ambiguous": 1175,
+          "confirmed": 4962,
+          "links": 4962,
+          "ambiguous": 1171,
           "conflict": 0,
           "excluded": 827,
           "unrelated": 6536
@@ -16324,7 +16289,7 @@
     },
     "applied-science/applied-molecule/2025": {
       "requirementId": "applied-molecule-24",
-      "sha256": "0cdde2ecf7bd2e13f444dc11760c9299d7a1f7dba02fdd9e06cbaef9582bf3a4",
+      "sha256": "4fc59c8125cdc7cfba93cf551fe641152cc8299224439ff02f15b1ac55f9f029",
       "page": "70",
       "map": "2025/応用理工学類_engineering-sciences-c.pdf",
       "commonMap": "2025/学群教養教育_liberal-arts-education-c.pdf",
@@ -16341,7 +16306,7 @@
       ],
       "categories": {
         "compulsory": 1511,
-        "specialized": 292,
+        "specialized": 300,
         "specializedFoundation": 268,
         "common": 956,
         "related": 6957
@@ -16379,7 +16344,7 @@
       "select": [
         22,
         69,
-        201,
+        209,
         22,
         246,
         123,
@@ -16391,18 +16356,18 @@
       "years": {
         "2025": {
           "examined": 13888,
-          "confirmed": 5028,
-          "links": 5028,
-          "ambiguous": 1213,
+          "confirmed": 5032,
+          "links": 5032,
+          "ambiguous": 1209,
           "conflict": 0,
           "excluded": 779,
           "unrelated": 6868
         },
         "2026": {
           "examined": 13496,
-          "confirmed": 4956,
-          "links": 4956,
-          "ambiguous": 1177,
+          "confirmed": 4960,
+          "links": 4960,
+          "ambiguous": 1173,
           "conflict": 0,
           "excluded": 827,
           "unrelated": 6536
@@ -16421,7 +16386,7 @@
     },
     "applied-science/applied-molecule/2026": {
       "requirementId": "applied-molecule-24",
-      "sha256": "a2c6bf74b1e9811dde4398c087eb4a71bfde7b743a0796a306bcaca8107f2022",
+      "sha256": "5db4d135a4c039633d43a1add4520df6158f66a816bb18132f74a4417f4f3575",
       "page": "69",
       "map": "2026/応用理工学類_engineering-sciences-c.pdf",
       "commonMap": "2026/学群教養教育_liberal-arts-education-c.pdf",
@@ -16438,7 +16403,7 @@
       ],
       "categories": {
         "compulsory": 758,
-        "specialized": 151,
+        "specialized": 155,
         "specializedFoundation": 134,
         "common": 475,
         "related": 3431
@@ -16476,7 +16441,7 @@
       "select": [
         11,
         36,
-        104,
+        108,
         11,
         123,
         65,
@@ -16488,9 +16453,9 @@
       "years": {
         "2026": {
           "examined": 13496,
-          "confirmed": 4949,
-          "links": 4949,
-          "ambiguous": 1184,
+          "confirmed": 4953,
+          "links": 4953,
+          "ambiguous": 1180,
           "conflict": 0,
           "excluded": 827,
           "unrelated": 6536
@@ -16509,7 +16474,7 @@
     },
     "policy/policy-economics/2023": {
       "requirementId": "policy-economics-23",
-      "sha256": "b5390b12cd27a0f05a99ea13b2cc4ed0f883b385759c8e063ea4d01720a5bbec",
+      "sha256": "f15828164f8d4e731be8d8dab2edb65f96a240eba404a37f8e251049dc3ff666",
       "page": "71",
       "map": "2023/社会工学類_ug-curriculum-19.pdf",
       "commonMap": "2023/学群教養教育_ug-curriculum-1.pdf",
@@ -16602,7 +16567,7 @@
     },
     "policy/policy-economics/2024": {
       "requirementId": "policy-economics-23",
-      "sha256": "35526b575dfd6075e75843c1de7cad4141e32a8c4c4b9bc1d96d6f37e9d1d5e5",
+      "sha256": "1123adb0b2f0345a8f27ab3eedda3c1dd4ee38bb0cc7c190818f774490368a89",
       "page": "72",
       "map": "2024/社会工学類_policy-planning-sciences-c.pdf",
       "commonMap": "2024/学群教養教育_liberal-arts-education-c.pdf",
@@ -16686,7 +16651,7 @@
     },
     "policy/policy-economics/2025": {
       "requirementId": "policy-economics-23",
-      "sha256": "5bef76688386e53d0731b3b99a25943f26580fbfcf48b314edfc8d86e21ee18b",
+      "sha256": "b2fc8db2031863ddf8cf98f038f5305783123e0240b1e7383f9e84b3321f4c11",
       "page": "73",
       "map": "2025/社会工学類_policy-planning-sciences-c.pdf",
       "commonMap": "2025/学群教養教育_liberal-arts-education-c.pdf",
@@ -16761,7 +16726,7 @@
     },
     "policy/policy-economics/2026": {
       "requirementId": "policy-economics-23",
-      "sha256": "106d87bef7529b91acd36da309819118de47adddb1759c939fa0209a4f5d00ab",
+      "sha256": "1499d1cf3adc0b9ec76a4c0acd540b02b63a9fe4e50bf5fbbc91557ac8292b56",
       "page": "72",
       "map": "2026/社会工学類_policy-planning-sciences-c.pdf",
       "commonMap": "2026/学群教養教育_liberal-arts-education-c.pdf",
@@ -16827,7 +16792,7 @@
     },
     "policy/policy-engineering/2023": {
       "requirementId": "policy-engineering-23",
-      "sha256": "8b9a9628d22966c73d504316497971d42116c83c1cc608382f7cbdf444f6712e",
+      "sha256": "e84ec0a16ddb0d9ee5358b69958bf7c283b5c058533ab6e9f0b139166dff76b1",
       "page": "72",
       "map": "2023/社会工学類_ug-curriculum-19.pdf",
       "commonMap": "2023/学群教養教育_ug-curriculum-1.pdf",
@@ -16921,7 +16886,7 @@
     },
     "policy/policy-engineering/2024": {
       "requirementId": "policy-engineering-23",
-      "sha256": "90aa3fad2a0b92a40f46faf7366e2cd8888a8004090ea843f4ae8bea7df36032",
+      "sha256": "d37ff4193f6da740d6731a80e9b9c4aa196a5de9b585a1925afd5868483869c1",
       "page": "73",
       "map": "2024/社会工学類_policy-planning-sciences-c.pdf",
       "commonMap": "2024/学群教養教育_liberal-arts-education-c.pdf",
@@ -17006,7 +16971,7 @@
     },
     "policy/policy-engineering/2025": {
       "requirementId": "policy-engineering-23",
-      "sha256": "6a0f97403f7d9339b4149e6f4c14a41df1c086e9cb12980183213ccd3aa62a04",
+      "sha256": "521fbfb9112b37daede59fed6ecde7192bb9c1fe59020d3916045cf01a4583dc",
       "page": "74",
       "map": "2025/社会工学類_policy-planning-sciences-c.pdf",
       "commonMap": "2025/学群教養教育_liberal-arts-education-c.pdf",
@@ -17082,7 +17047,7 @@
     },
     "policy/policy-engineering/2026": {
       "requirementId": "policy-engineering-26",
-      "sha256": "334e54eda69b595f609dd960e60f49e28ba2fe05fe99ef4fd2f5e4af8807d116",
+      "sha256": "1ac130f889f23f6779e48b57beb97b371072f910e17c9003da1368a4ccd157bd",
       "page": "73",
       "map": "2026/社会工学類_policy-planning-sciences-c.pdf",
       "commonMap": "2026/学群教養教育_liberal-arts-education-c.pdf",
@@ -17150,7 +17115,7 @@
     },
     "policy/policy-urban/2023": {
       "requirementId": "policy-urban-23",
-      "sha256": "aed2e8cbc2a1335a141447bd961185fde5357b8305ff7008e1d46324c3616b34",
+      "sha256": "f3bff9ba12c46b1c3d90c5ba7d83638a5f6b87e398a1d8bf5032a5f7bd6b21a5",
       "page": "73",
       "map": "2023/社会工学類_ug-curriculum-19.pdf",
       "commonMap": "2023/学群教養教育_ug-curriculum-1.pdf",
@@ -17245,7 +17210,7 @@
     },
     "policy/policy-urban/2024": {
       "requirementId": "policy-urban-23",
-      "sha256": "3702b57a86d256f3eb26ccc7ae84633fb2ef7306921b5badc4f17b0a82d14637",
+      "sha256": "5c1de8f24cc681fdfdeaf375c6c547155ab76868a673d01d956a9b831346b9e3",
       "page": "74",
       "map": "2024/社会工学類_policy-planning-sciences-c.pdf",
       "commonMap": "2024/学群教養教育_liberal-arts-education-c.pdf",
@@ -17331,7 +17296,7 @@
     },
     "policy/policy-urban/2025": {
       "requirementId": "policy-urban-23",
-      "sha256": "c829ac814827e1843759582e102af33b3019d3d882929e51b96b23b72cd53e55",
+      "sha256": "52ba3baec71e0ced43fe5447f961a0fc3849a35a30d1f94f86a7e6a33953b6b6",
       "page": "75",
       "map": "2025/社会工学類_policy-planning-sciences-c.pdf",
       "commonMap": "2025/学群教養教育_liberal-arts-education-c.pdf",
@@ -17408,7 +17373,7 @@
     },
     "policy/policy-urban/2026": {
       "requirementId": "policy-urban-26",
-      "sha256": "da49b59944f8b58dc8cd29ed50c4f47a3d08367b4f242298f0fbb9bb83ebb196",
+      "sha256": "9a07e49df3c748ba1432de196f08523ffcbb3e293e3a5431f67a96c813aa7ecd",
       "page": "74",
       "map": "2026/社会工学類_policy-planning-sciences-c.pdf",
       "commonMap": "2026/学群教養教育_liberal-arts-education-c.pdf",
@@ -18576,13 +18541,13 @@
       "bytes": 23818
     }
   },
-  "bytes": 14240662,
+  "bytes": 14255869,
   "totals": {
     "departments": 25,
     "majors": 49,
     "routes": 198,
     "required": {
-      "identified": 4187,
+      "identified": 4205,
       "total": 4303
     },
     "select": {
@@ -18590,11 +18555,11 @@
       "total": 1774
     },
     "examined": 7074157,
-    "confirmed": 2322060,
-    "links": 2423101,
-    "ambiguous": 772239,
+    "confirmed": 2323898,
+    "links": 2425119,
+    "ambiguous": 769718,
     "conflict": 0,
-    "excluded": 444176,
+    "excluded": 444859,
     "unrelated": 3535682
   }
 }

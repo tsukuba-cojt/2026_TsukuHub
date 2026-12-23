@@ -500,7 +500,7 @@ const nursingRequirement = (
   const relatedRule: GradRequirement["courses"]["select"][number] =
     relatedVersion === "limited"
       ? [
-          ["CC", "CE", "W", "AB61", "AB62", "AB63", "AC65"],
+          ["CC", "CE", "W"],
           4,
           4,
           false,

@@ -26,8 +26,8 @@
       "label": "社会経済システム主専攻"
     },
     "requirementId": "policy-economics-23",
-    "ruleSemanticSha256": "b2a5adf4b87a7f0f5867417e815f8171847ba59664120a1d5e44c867dd606c14",
-    "snapshotSha256": "b5390b12cd27a0f05a99ea13b2cc4ed0f883b385759c8e063ea4d01720a5bbec",
+    "ruleSemanticSha256": "bbae1857bef26e869782028f633dba735f9b24c8134c193dade15b6a5b9692ee",
+    "snapshotSha256": "f15828164f8d4e731be8d8dab2edb65f96a240eba404a37f8e251049dc3ff666",
     "review": {
       "status": "unsupported",
       "humanReviewIds": [
@@ -77,10 +77,8 @@
             {
               "minimumIncludedUnits": [
                 {
-                  "codes": [
-                    "FH24012",
-                    "FH26012",
-                    "FH27012"
+                  "courseIdSuffixes": [
+                    "2"
                   ],
                   "minimum": 2,
                   "label": "主専攻科目内の演習"

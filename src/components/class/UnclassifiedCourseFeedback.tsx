@@ -23,6 +23,8 @@ function UnclassifiedCourseFeedback({ report, onClassify, disableDatabase = fals
   const [isLoadingSuggestions, setIsLoadingSuggestions] = useState(false);
   const [suggestionMessage, setSuggestionMessage] = useState<string | null>(null);
   const courses = report.details.uncountedCourses;
+  const excluded = new Set(report.details.allocationTraces.filter(t => t.status === "excluded").map(t => t.course));
+  const suggestionTargets = courses.filter(course => !excluded.has(course));
   const selectedCourses = courses.flatMap((course) => {
     const classification = answers.get(course);
     return classification ? [{ course, classification }] : [];
@@ -37,10 +39,10 @@ function UnclassifiedCourseFeedback({ report, onClassify, disableDatabase = fals
     setSuggestionMessage(null);
     try {
       const suggestions = await getClassCategorizeSuggestions(
-        courses.map((course) => course.name),
+        suggestionTargets.map((course) => course.name),
         report.requirement.department,
       );
-      const suggestedCourses = courses.flatMap((course) => {
+      const suggestedCourses = suggestionTargets.flatMap((course) => {
         const suggestion = suggestions.get(course.name.trim());
         return suggestion ? [{ course, suggestion }] : [];
       });
@@ -82,7 +84,7 @@ function UnclassifiedCourseFeedback({ report, onClassify, disableDatabase = fals
           <button
             type="button"
             className="gradClassificationAutoBtn"
-            disabled={isLoadingSuggestions}
+            disabled={isLoadingSuggestions || suggestionTargets.length === 0}
             onClick={() => void fillFromHistory()}
           >
             {isLoadingSuggestions ? "分類履歴を取得中…" : "自動入力"}

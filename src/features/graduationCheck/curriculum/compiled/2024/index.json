@@ -7,28 +7,28 @@
       "fileName": "applied-science/applied-electron.json",
       "requirementId": "applied-electron-24",
       "publishable": false,
-      "sha256": "e28297ddaf8875b4eb14c4c2cc76a585afe73c307a9cf6209b51ea5a9ad357c7"
+      "sha256": "6f3e9f12b37ce82c3f7ff3345a44950c03414e228dcc8aed2fa4862c18fbc297"
     },
     {
       "snapshotId": "applied-science/applied-materials/2024",
       "fileName": "applied-science/applied-materials.json",
       "requirementId": "applied-materials-24",
       "publishable": false,
-      "sha256": "647102fdf098a74d39410cdac371f669fc8cfdbcef14dbe2cc0700af795f95f1"
+      "sha256": "134f963136767128bb50ed7baeac1af8f019d3301df57a3e0e086fa3b3026a90"
     },
     {
       "snapshotId": "applied-science/applied-molecule/2024",
       "fileName": "applied-science/applied-molecule.json",
       "requirementId": "applied-molecule-24",
       "publishable": false,
-      "sha256": "ca1285544b4a408a84ce056ebe04222f789e8c2dbf23f07dc01616836e1bd00d"
+      "sha256": "8617a7116b7eb8bd6c3ec457585a144d0dda2d242b562cb054fa42cdf9a54e50"
     },
     {
       "snapshotId": "applied-science/applied-physics/2024",
       "fileName": "applied-science/applied-physics.json",
       "requirementId": "applied-physics-24",
       "publishable": false,
-      "sha256": "0922e62b3aa557a512623dbf386cabc0682d5be0a1b6f20ec122e9d97fa321f5"
+      "sha256": "3638fe3d8b0c23c44fdcc40917b7b7391da78562e2bcf472908ec8708087b269"
     },
     {
       "snapshotId": "art/art-studies/2024",
@@ -140,14 +140,14 @@
       "fileName": "esys/esys-eme.json",
       "requirementId": "esys-eme-24",
       "publishable": false,
-      "sha256": "8f187b613eab8d41599d29b213b892c063377f9dfdf417861bd3575280d6e790"
+      "sha256": "303b80e462e334713fcb23ac042da1b08ee08f25c8c139248802fbfd30cac18c"
     },
     {
       "snapshotId": "esys/esys-ies/2024",
       "fileName": "esys/esys-ies.json",
       "requirementId": "esys-ies-24",
       "publishable": false,
-      "sha256": "76fa9fa93205fc6f3bbbac0aeb8c0bd83ae0f4d0786cf460bff87e9fa97c8f1d"
+      "sha256": "ab6f745f1dbbb4e630d108ecd74af906ccd6b730e85730770f28991c2599063c"
     },
     {
       "snapshotId": "humanities/humanities-archaeology/2024",
@@ -266,14 +266,14 @@
       "fileName": "nursing/nursing.json",
       "requirementId": "nursing-22",
       "publishable": false,
-      "sha256": "79cf581c19e5b4ae80276ccf15d9e51631ee0646aebcce92ca3edb2a731d7f4d"
+      "sha256": "184fd6db623ed1efb5501cedcac19c7d86fab36744462d33e4635c1ee40c9e7c"
     },
     {
       "snapshotId": "nursing/public-health-nursing/2024",
       "fileName": "nursing/public-health-nursing.json",
       "requirementId": "public-health-nursing-22",
       "publishable": false,
-      "sha256": "4e695c1738f5bffb3fb497795dbe068f5b6b74707c546a52a8ceaa619fbb9733"
+      "sha256": "5466df300b846a6920b87be76c3c72daf899de634e25293f08814cd16616cfc0"
     },
     {
       "snapshotId": "physical-education/physical-education/2024",
@@ -294,21 +294,21 @@
       "fileName": "policy/policy-economics.json",
       "requirementId": "policy-economics-23",
       "publishable": false,
-      "sha256": "b4def96832032e056d6d270ccce9e01387f721304ed1a8bdfc9bf38f24041681"
+      "sha256": "51159a45b9a2c12acf518b59b5388b40d698e63da99c8eb523da111b46571db7"
     },
     {
       "snapshotId": "policy/policy-engineering/2024",
       "fileName": "policy/policy-engineering.json",
       "requirementId": "policy-engineering-23",
       "publishable": false,
-      "sha256": "f182516293fbe4de4ef4c285e8a3780839bfe5710a6f2259b298ff8499d940ea"
+      "sha256": "62b5ae31286020e8561a2414e5baaf342f2a5087cb9d3fd386daab1fe65d457f"
     },
     {
       "snapshotId": "policy/policy-urban/2024",
       "fileName": "policy/policy-urban.json",
       "requirementId": "policy-urban-23",
       "publishable": false,
-      "sha256": "df8a89b02bc942a07d4f363d438a17d40d8b4ba8117454460344417df05c466b"
+      "sha256": "f8198656380218161035738102cc880b1748331ee4a9b8ba98bbc75ca4fd24f4"
     },
     {
       "snapshotId": "psychology/psychology/2024",

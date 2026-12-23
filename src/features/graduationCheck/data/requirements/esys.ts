@@ -233,7 +233,12 @@ const buildAuditedEsys = (legacyId: LegacyEsysId, revised: boolean): GradRequire
   requirement.courses.select = requirement.courses.select.map((rule) => {
     const copy = [...rule] as typeof rule;
     copy[0] = rule[0].filter((prefix) => !pending.includes(prefix));
-    if (energy && rule[4] === "その他の専門科目") copy[0].push(...esysArchitectCourseCodes);
+    if (rule[4] === "その他の専門科目") {
+      // 第三エリア支援室の指定一覧（SOC-01、2026-12-24）。
+      copy[0].push("FJ11001", "FJ11101", "FJ11111", "FJ12001", "FJ15001", "FJ12101", "FJ12111", "FJ12121",
+        "FJ12231", "FJ12241", "FJ12251", "FJ12301", "FJ12311", "FJ12321", "FJ12401", "FJ12411", "FJ12421");
+      if (energy) copy[0].push(...esysArchitectCourseCodes);
+    }
     if (rule[4] === "資格・特設自由科目") copy[0] = ["*博物館に関する科目", "*教職に関する科目", "8"];
     if (rule[4] === "他学群又は他学類の授業科目") {
       // 指定一覧が欠ける候補は、専門から関連へ推測振替しない。学校確認後又は手動5分類で処理する。

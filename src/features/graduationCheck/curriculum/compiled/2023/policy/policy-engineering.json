@@ -26,8 +26,8 @@
       "label": "経営工学主専攻"
     },
     "requirementId": "policy-engineering-23",
-    "ruleSemanticSha256": "d3f594d7c617c17a1bd189c205851ce8d420a8ca0486ee8428ec420ceff70926",
-    "snapshotSha256": "8b9a9628d22966c73d504316497971d42116c83c1cc608382f7cbdf444f6712e",
+    "ruleSemanticSha256": "528c8b690e3099540551934cc88e2f7e2ec0c70e9e8ce9a6baf5047d4422d465",
+    "snapshotSha256": "e84ec0a16ddb0d9ee5358b69958bf7c283b5c058533ab6e9f0b139166dff76b1",
     "review": {
       "status": "unsupported",
       "humanReviewIds": [
@@ -78,10 +78,8 @@
             {
               "minimumIncludedUnits": [
                 {
-                  "codes": [
-                    "FH32012",
-                    "FH33012",
-                    "FH34012"
+                  "courseIdSuffixes": [
+                    "2"
                   ],
                   "minimum": 2,
                   "label": "主専攻科目内の演習"

@@ -16,7 +16,7 @@ import { calcARatePercent, calcGpa, GPA_MAX } from "./gpa";
 import { calculateGraduationProgress } from "./progress";
 import { requirementItemStatus } from "./requirementStatus";
 import { isFailed } from "./utils";
-import type { Course, GraduationCheckReport, GraduationStudentContext, RequirementId } from "./types";
+import type { CategoryKey, Course, GraduationCheckReport, GraduationStudentContext, RequirementId } from "./types";
 
 export const listStudentCourseOptions = (requirementId: RequirementId | null) =>
   requirementId === null ? [] : gradRequirementData[requirementId].courses.studentCourseOptions ?? [];
@@ -77,10 +77,11 @@ export async function checkGraduationWithCatalog(
 }
 
 export function evaluateAllocation(source: NonNullable<GraduationCheckReport["allocationSource"]>,
-  requirementId: RequirementId, admissionYear: number, studentContext?: GraduationStudentContext) {
+  requirementId: RequirementId, admissionYear: number, studentContext?: GraduationStudentContext,
+  manual?: ReadonlyMap<Course, CategoryKey>) {
   const { matches, sections, revisions, minimumCourses, conditionalRequired } = source;
   const requirement = gradRequirementData[requirementId];
-  const allocation = allocateLinks(matches, requirement, studentContext, minimumCourses, revisions, admissionYear);
+  const allocation = allocateLinks(matches, requirement, studentContext, minimumCourses, revisions, admissionYear, manual);
   const pending = new Set(source.reviewRequirementIds);
   const sectionNotices = allocation.allocationTraces.flatMap(item => {
     const { course, assigned } = item;
@@ -97,7 +98,12 @@ export function evaluateAllocation(source: NonNullable<GraduationCheckReport["al
     }
     if (!item.notice) return [];
     if (item.status === "confirmed") item.status = "personal";
-    return [course.year + "年度 " + course.id + " " + course.name + " → " + assigned.label + "。\n" + item.notice];
+    const status = item.status === "provisional" ? "暫定分類" : "分類済み";
+    const credit = assigned.label === "比較文化第一専門外国語"
+      ? "必修に" + course.unit + "単位を" + (course.grade === "履修中" ? "見込み計上" : "計上済み")
+      : status;
+    return [course.year + "年度 " + course.id + " " + course.name + " → " + assigned.label +
+      "（" + credit + "）。\n" + item.notice];
   });
   for (const i of conditionalRequired ?? []) allocation.compulsoryResults[i].conditional = true;
   const reviewRequirementIds = [...pending];

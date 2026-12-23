@@ -26,8 +26,8 @@
       "label": "看護師課程"
     },
     "requirementId": "nursing-22",
-    "ruleSemanticSha256": "51061332c37c7360e059d006d3c78cd532f45c9d8ea93d7c7a70a5115b7e0f27",
-    "snapshotSha256": "03e59100ce02c56c0331f709d402a597e16d031fea5398efa4b557559d362e6c",
+    "ruleSemanticSha256": "2f6ab5bc50a97a86e55f47496b8f8bde3efa29a7c2514dc803bb69ef7ff382c9",
+    "snapshotSha256": "0af122e1344f6cbe045e399f51aacb322451cb3b8cf20636f93d17599c4769d7",
     "review": {
       "status": "needs_review",
       "humanReviewIds": [
@@ -155,11 +155,7 @@
             [
               "CC",
               "CE",
-              "W",
-              "AB61",
-              "AB62",
-              "AB63",
-              "AC65"
+              "W"
             ],
             4,
             4,

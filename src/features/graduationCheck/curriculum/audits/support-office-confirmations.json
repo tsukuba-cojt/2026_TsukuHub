@@ -1,0 +1,1179 @@
+{
+  "schemaVersion": "1.0",
+  "updatedAt": "2026-12-24",
+  "branch": "feat/modify_check_rules",
+  "publicationSafety": {
+    "githubPublishable": true,
+    "policy": "本ファイルは、大学公式公開資料（履修要覧・年度別KdB）で確認可能な科目番号・単位数と、プロジェクト内で確定した判定仕様の対応のみを記録する。大学支援室からのメール・回答原本PDF・私信等の非公開一次資料はGitHubへ追加しない。",
+    "excludedFromRepo": [
+      "大学支援室からのメール原文",
+      "非公開の回答原本PDF・配布物",
+      "担当者氏名・連絡先等の私信情報",
+      "旧成績CSVおよび学生個人の成績データ"
+    ],
+    "includedInRepo": [
+      "一般公開されている履修要覧・年度別KdBの科目番号と単位数",
+      "5分類・要件ID・実装修正仕様・テストケース",
+      "保留事項の境界定義（ハードコード禁止対象）"
+    ]
+  },
+  "globalPolicies": [
+    {
+      "policyId": "POL-01",
+      "title": "シラバス側で確認できる除外・特認規定は実装しない",
+      "description": "履修細則にある「他学群・他学類との内容重複による算入不可」「短期留学生対象科目の除外」「学類長特認・除外科目」等は、シラバス（授業概要・備考欄）側で確認する前提とし、個別リストによる除外・特認ルールは実装しない。"
+    },
+    {
+      "policyId": "POL-02",
+      "title": "対象年度の割り切り",
+      "description": "医学類は2022〜2026年度入学生、その他の学類・専門学群は2023〜2026年度入学生を対象とする。化学類の2022年度以前カリキュラム（旧専門化学実験I・II等）は非対応とする。"
+    },
+    {
+      "policyId": "POL-03",
+      "title": "細則に科目番号がない項目・例外的区分の扱い",
+      "description": "既存アーキテクチャ（実行時は開講年度と科目番号の完全一致検索、旧自動分類へのフォールバック追加禁止）を維持しつつ、個別に決定した科目は事前生成時に年度別KdBの科目名一致で具体番号へ展開する。番号が特定できない場合は未分類・警告表示で扱う。"
+    }
+  ],
+  "summary": {
+    "totalConfirmedSpecs": 14,
+    "fiveCategoryImpactCount": 10,
+    "detailedOnlyImpactCount": 4,
+    "pendingDepartmentCount": 11,
+    "resolvedPhaseBReviewItems": [
+      "A-1",
+      "A-3",
+      "C-1"
+    ],
+    "stillOpenPhaseBReviewItems": [
+      "A-2",
+      "A-4",
+      "A-5",
+      "A-6"
+    ]
+  },
+  "confirmedCourseSpecs": [
+    {
+      "specId": "SOC-01",
+      "title": "工学システム学類 学類長指定 FJ 17科目（両主専攻共通）",
+      "impactScope": "five_category",
+      "implementationState": "requires_code_change",
+      "department": "工学システム学類",
+      "majors": [
+        "知的・機能工学システム主専攻",
+        "エネルギー・メカニクス主専攻"
+      ],
+      "applicableAdmissionYears": [
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "offeringYears": [
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "courseNumbers": [
+        "FJ11001",
+        "FJ11101",
+        "FJ11111",
+        "FJ12001",
+        "FJ15001",
+        "FJ12101",
+        "FJ12111",
+        "FJ12121",
+        "FJ12231",
+        "FJ12241",
+        "FJ12251",
+        "FJ12301",
+        "FJ12311",
+        "FJ12321",
+        "FJ12401",
+        "FJ12411",
+        "FJ12421"
+      ],
+      "fiveCategory": "specialized",
+      "relatedRequirementIds": [
+        "esys-ies-23",
+        "esys-ies-24",
+        "esys-eme-23",
+        "esys-eme-24"
+      ],
+      "relatedSlotOrSelect": "select-4（その他の専門科目）",
+      "applicationConditions": "全17科目が2023〜2026全4年度KdBに実在。知的・機能、エネルギー・メカニクス両主専攻共通で専門科目選択枠（select-4）へ算入する。FJ全体へは広げず上記17番号に限定する。",
+      "currentImplementationGap": "現行は17科目すべてが select-4 未登録、select-12 で FJ 除外のため全年度 ambiguous になっている。",
+      "plannedChanges": [
+        "src/features/graduationCheck/data/requirements/（esys-ies-23/24, esys-eme-23/24）の select-4 codes に上記 FJ 17番号を追加（または専用定数モジュールへ切り出し）。",
+        "select-12（他学群又は他学類の授業科目）との重複・排他を確認し、FJ 17番号を専門選択側へ確定させる。",
+        "スナップショットおよび対応表を再生成する。"
+      ],
+      "source": "第三エリア支援室確認・仕様確定事項まとめ（2026-12-24）、年度別KdB 2023〜2026",
+      "resolvedUnresolvedRefs": [
+        "missing-documents.md: 工学システム学類 FJ科目一覧",
+        "REMAINING_WORK.md: Q03（FJ指定）"
+      ],
+      "testCases": [
+        "esys-ies-23/24・esys-eme-23/24（2023〜2026入学×全対象開講年）で FJ 17科目すべてが specialized（select-4）に計上されること。",
+        "上記17番号以外の未指定 FJ 科目は自動算入されず ambiguous を維持すること。"
+      ]
+    },
+    {
+      "specId": "SOC-02",
+      "title": "工学システム学類 エネメカ 建築士指定31科目（33番号・YBQ3831制限解除）",
+      "impactScope": "five_category",
+      "implementationState": "requires_code_change",
+      "department": "工学システム学類",
+      "majors": [
+        "エネルギー・メカニクス主専攻"
+      ],
+      "applicableAdmissionYears": [
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "offeringYears": [
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "courseNumbers": [
+        "FH45051",
+        "FH45061",
+        "FH45071",
+        "FH45092",
+        "FH45201",
+        "FH45211",
+        "FH46021",
+        "FH46031",
+        "FH46041",
+        "FH46051",
+        "FH47021",
+        "FH47041",
+        "FH63071",
+        "FH63081",
+        "YAP1011",
+        "YAQ1011",
+        "YAX1601",
+        "YAZ1411",
+        "YAZ1421",
+        "YBP2831",
+        "YBP3301",
+        "YBP3401",
+        "YBQ0411",
+        "YBQ0821",
+        "YBQ3601",
+        "YBQ3811",
+        "YBQ3831",
+        "YBQ4041",
+        "YBQ4051",
+        "YBQ4061",
+        "YBQ4201",
+        "YBQ4202",
+        "YBQ5021"
+      ],
+      "fiveCategory": "specialized",
+      "relatedRequirementIds": [
+        "esys-eme-23",
+        "esys-eme-24"
+      ],
+      "relatedSlotOrSelect": "select-4（その他の専門科目）",
+      "applicationConditions": "FH 12科目14番号（FH63071/FH63081は2018年度以前入学者用旧番号）＋YA/YB 19科目19番号＝既存 esysArchitectCourseCodes 33番号と一致。エネルギー・メカニクス主専攻のみ適用。YBQ5021は西暦奇数年度開講、YBQ0821は西暦偶数年度開講。「社会のなかの建築デザイン」は総合科目のため専門選択には含めず共通科目枠として扱う。",
+      "currentImplementationGap": "33番号は esysArchitectCourseCodes として select-4 に登録済みだが、YBQ3831（建築設備計画演習 2.0単位）のみ KdB備考「芸術専門学群の学生に限る」により isIneligibleForSelection に弾かれて全年度 ambiguous になっている。",
+      "plannedChanges": [
+        "src/script/build-graduation-links.mjs の isIneligibleForSelection に、エネメカ建築士指定科目 YBQ3831 の例外許可を追加する（または対象制限は履修時点制御前提として当該指定番号を通過させる）。",
+        "他主専攻（esys-ies）へは建築士枠を広げないことを維持する。",
+        "「社会のなかの建築デザイン」は引き続き専門選択枠へ追加しない。"
+      ],
+      "source": "第三エリア支援室確認・仕様確定事項まとめ（2026-12-24）、履修要覧資格取得章表2（2023〜2026）、src/features/graduationCheck/data/esysArchitectCourses.ts",
+      "resolvedUnresolvedRefs": [
+        "missing-documents.md: 建築士指定科目（「社会のなかの建築デザイン」含む）"
+      ],
+      "testCases": [
+        "esys-eme-23/24（全対象開講年）で YBQ3831（2.0単位）が specialized（select-4）に計上されること。",
+        "YBQ5021 が奇数開講年、YBQ0821 が偶数開講年で specialized（select-4）に計上されること。",
+        "esys-ies-23/24 では YBQ3831 を含む建築士33番号が専門選択に追加されないこと。"
+      ]
+    },
+    {
+      "specId": "SOC-03",
+      "title": "工学システム学類 GB26403・GB46403 の対象制限解除",
+      "impactScope": "five_category",
+      "implementationState": "requires_code_change",
+      "department": "工学システム学類",
+      "majors": [
+        "知的・機能工学システム主専攻",
+        "エネルギー・メカニクス主専攻"
+      ],
+      "applicableAdmissionYears": [
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "offeringYears": [
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "courseNumbers": [
+        "GB26403",
+        "GB46403"
+      ],
+      "fiveCategory": "specialized",
+      "relatedRequirementIds": [
+        "esys-ies-23",
+        "esys-ies-24",
+        "esys-eme-23",
+        "esys-eme-24"
+      ],
+      "relatedSlotOrSelect": "select-4（その他の専門科目：GB2〜GB4枠）",
+      "applicationConditions": "履修時点で制限されている想定のため、卒業要件判定側では対象制限をかけず GB2〜GB4 枠（select-4）としてそのまま処理する。",
+      "currentImplementationGap": "2023〜2024開講は select-4 済みだが、2025〜2026開講はKdB備考に「情報科学類生に限る」「情報科学類生と国際総合学類生に限る」が付与されたため isIneligibleForSelection に弾かれ ambiguous になっている。",
+      "plannedChanges": [
+        "src/script/build-graduation-links.mjs の isIneligibleForSelection / scienceSelection で、esys における GB26403・GB46403 を対象制限除外の例外として扱い select-4 へ通す。",
+        "対応表を再生成する。"
+      ],
+      "source": "第三エリア支援室確認・仕様確定事項まとめ（2026-12-24）、年度別KdB 2023〜2026",
+      "resolvedUnresolvedRefs": [
+        "missing-documents.md: 工学システム学類 GB26403/GB46403 の対象制限有無"
+      ],
+      "testCases": [
+        "esys-ies-23/24・esys-eme-23/24 で 2023〜2026全開講年の GB26403・GB46403（各3.0単位）が specialized（select-4）に計上されること。"
+      ]
+    },
+    {
+      "specId": "SOC-04",
+      "title": "応用理工学類 専門科目選択の FF 自由/特論科目算入",
+      "impactScope": "five_category",
+      "implementationState": "requires_code_change",
+      "department": "応用理工学類",
+      "majors": [
+        "応用物理主専攻",
+        "電子・量子工学主専攻",
+        "物性工学主専攻",
+        "物質・分子工学主専攻"
+      ],
+      "applicableAdmissionYears": [
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "offeringYears": [
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "courseNumbers": [
+        "FF22001",
+        "FF32201",
+        "FF42001",
+        "FF52101"
+      ],
+      "fiveCategory": "specialized",
+      "relatedRequirementIds": [
+        "applied-physics-23",
+        "applied-physics-24",
+        "applied-electron-23",
+        "applied-electron-24",
+        "applied-materials-23",
+        "applied-materials-24",
+        "applied-molecule-23",
+        "applied-molecule-24"
+      ],
+      "relatedSlotOrSelect": "select-0〜2（専門科目選択枠）",
+      "applicationConditions": "専門科目は FF から始まる単位をそのままカウントする（学類長指定の関連科目除外一覧は実装しない。輪講科目は2022〜2026細則未記載のため対応不要）。ただし必修科目・FF15専門基礎との重複計上は避け、短期留学生専用特別研究（FF00208/FF00308/FF00408）および他主専攻の必修専攻実験・卒業研究（24件）は境界を確認した上で扱う。",
+      "currentImplementationGap": "applied-physics 2026 では FF の31件が ambiguous。内訳は短期留学生専用3件（FF00208/308/408）、他主専攻必修専攻実験・卒業研究24件、専門科目・自由科目の特論4件（FF22001/FF32201/FF42001/FF52101）。",
+      "plannedChanges": [
+        "src/features/graduationCheck/data/requirements/ および src/script/build-graduation-links.mjs の scienceSelection にて、応用理工各主専攻で専門選択・自由の FF 特論科目（FF22/32/42/52等）を専門選択へ算入する。",
+        "FF00208/308/408（短期留学生専用）・他主専攻必修実験・卒業研究を無条件に自専攻専門選択へ混ぜるか除外維持するかは境界テストで明示固定する。",
+        "学類長指定の関連除外一覧・輪講番号対応の保留フラグを整理する。"
+      ],
+      "source": "第三エリア支援室確認・仕様確定事項まとめ（2026-12-24）、年度別KdB 2023〜2026",
+      "resolvedUnresolvedRefs": [
+        "missing-documents.md: 応用理工学類 他主専攻FF・輪講・関連除外一覧",
+        "REMAINING_WORK.md: Q04"
+      ],
+      "testCases": [
+        "applied-physics-24（2026開講）で FF22001/FF32201/FF42001/FF52101 が specialized に計上されること。",
+        "FF15（専門基礎）および自専攻必修実験・卒業研究が二重計上されないこと。",
+        "FF00208/FF00308/FF00408（短期留学生のみ対象）が誤って通常学生の専門選択へ混入しないこと。"
+      ]
+    },
+    {
+      "specId": "SOC-05",
+      "title": "人間学群3学類 第二外国語（同一言語のBII・言語と文化A/B・応用・実践も共通選択算入可）",
+      "impactScope": "five_category",
+      "implementationState": "requires_code_change",
+      "department": "教育学類・心理学類・障害科学類",
+      "majors": [
+        "教育学類",
+        "心理学類",
+        "障害科学類"
+      ],
+      "applicableAdmissionYears": [
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "offeringYears": [
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "courseNumbers": [
+        "3251112",
+        "3260012",
+        "3270002",
+        "3351112",
+        "3360012",
+        "3672002"
+      ],
+      "fiveCategory": "common",
+      "relatedRequirementIds": [
+        "education-23",
+        "psychology-23",
+        "disability-23",
+        "disability-25"
+      ],
+      "relatedSlotOrSelect": "共通選択 *外国語（education/disability: select-4, psychology: select-5）",
+      "applicationConditions": "必修で選択した言語（基礎AI・BI・AIIの3単位）と同じ言語の BII・言語と文化A/B・応用○○語・実践○○語等を修得した場合も共通科目の選択単位に算入可とする。外国語の読替・振替一覧の個別対応は不要。本決定により phase-b-post-35d643a-review.md の A-1・A-3・C-1 が根本解消する。ただし2023年度開講の英語プログラム向け4科目（3251622, 32H7022, 32J7022, 32K7022：同レビュー A-2）の対象制限は別途維持・修正する。",
+      "currentImplementationGap": "現行 common-course-links.mjs L81-88 と allocateLinks.ts の otherLanguage 処理が同一言語の BII・言語と文化A/B を ambiguous 保留にしており、かつ履修中混在時に 3351112（未分類）と 33H1012（共通選択）で挙動が矛盾している（A-3）。",
+      "plannedChanges": [
+        "src/script/common-course-links.mjs から人間学群の otherLanguage 分岐を削除し、必修構成（基礎AI/BI/AII）以外の 32*〜37* を共通選択（*外国語）へ流す。",
+        "src/features/graduationCheck/allocateLinks.ts の otherLanguage 保留処理と completedLanguages の不整合（A-3）を整理する。",
+        "A-2（3251622/32H7022/32J7022/32K7022 の英文対象制限）の判定を build-graduation-links.mjs へ追加する。",
+        "人間学群12経路の対応表を再生成する。"
+      ],
+      "source": "人間エリア支援室確認・仕様確定事項まとめ（2026-12-24）、年度別KdB 2023〜2026、phase-b-post-35d643a-review.md",
+      "resolvedUnresolvedRefs": [
+        "common-course-supplementary-evidence.md: MISS-HUMAN-LANG2-EXCEED / CU-02 残課題",
+        "phase-b-post-35d643a-review.md: A-1, A-3, C-1"
+      ],
+      "testCases": [
+        "education/psychology/disability 2023〜2026で、同一言語の 32H1012/32J1012/32K1012（必修3）＋ 3251112/32L1012/3260012/3270002 が必修3・共通選択4となること。",
+        "32H1012(A)・32J1012(A)・32K1012(履修中)＋3351112(A)＋33H1012(A) で、異言語の 3351112 と 33H1012 がともに共通選択に一貫計上されること。",
+        "2023開講の英語プログラム向け 3251622/32H7022/32J7022/32K7022 が一般学生の共通選択へ無条件算入されないこと（A-2）。"
+      ]
+    },
+    {
+      "specId": "SOC-06",
+      "title": "看護学類 2023〜2024関連科目（AB61〜63・AC65等）の未分類化と共通選択記載外不算入の維持",
+      "impactScope": "five_category",
+      "implementationState": "requires_code_change",
+      "department": "看護学類",
+      "majors": [
+        "看護学類",
+        "保健師課程"
+      ],
+      "applicableAdmissionYears": [
+        2023,
+        2024
+      ],
+      "offeringYears": [
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "courseNumbers": [],
+      "fiveCategory": "related",
+      "relatedRequirementIds": [
+        "nursing-22",
+        "public-health-nursing-22"
+      ],
+      "relatedSlotOrSelect": "select-2（指定された他学類等の関連科目）",
+      "applicationConditions": "2023〜2024年度入学生の関連科目「哲学、倫理学、宗教学」分野（AB61〜63, AC65 等）は未分類（ambiguous）として対応する。2025〜2026年度入学生（nursing-25/26, public-health-nursing-25/26）は細則が全他学類開放のため変更しない。共通選択欄に記載のない科目（体育・外国語・国語・芸術等）は全年度で卒業単位に加算しない。",
+      "currentImplementationGap": "現行 nursing-22 / public-health-nursing-22 の select-2 に AB61, AB62, AB63, AC65 が入っており、2023開講100科目・2024開講99科目が related に自動算入されている。共通選択の記載外不算入は既に実装済み（2023: 526件ambiguous / 2024: 502件ambiguous）。",
+      "plannedChanges": [
+        "src/features/graduationCheck/data/requirements/（nursing-22, public-health-nursing-22）の select-2 codes から AB61, AB62, AB63, AC65 を除外し（CC, CE, W のみ維持）、AB61〜63/AC65 が ambiguous（未分類）になるよう変更する。",
+        "スナップショットおよび対応表を再生成し、共通選択記載外科目が引き続き加算されないことをテスト固定する。"
+      ],
+      "source": "医学医療エリア支援室確認・仕様確定事項まとめ（2026-12-24）、年度別KdB 2023〜2024",
+      "resolvedUnresolvedRefs": [
+        "missing-documents.md: 看護学類 2023〜2024関連 AB61〜63・AC65・その他の共通科目"
+      ],
+      "testCases": [
+        "nursing-22 / public-health-nursing-22（2023〜2024入学）で AB61〜63・AC65 が related に自動算入されず unclassified（未分類）となること。",
+        "nursing-25/26（2025〜2026入学）では関連科目他学類開放の既存挙動が維持されること。",
+        "看護学類全年度で共通選択欄外の体育・外国語・国語・芸術科目が共通選択に加算されないこと。"
+      ]
+    },
+    {
+      "specId": "SOC-07",
+      "title": "医学類 M5クリニカル・クラークシップ・医療概論IV（HB34117）・移行者※・YBW2933整理",
+      "impactScope": "five_category",
+      "implementationState": "requires_code_change",
+      "department": "医学類",
+      "majors": [
+        "医学主専攻",
+        "新医学主専攻"
+      ],
+      "applicableAdmissionYears": [
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "offeringYears": [
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "courseNumbers": [
+        "HB35153",
+        "HB34113",
+        "HB34117",
+        "HB32122",
+        "YBW2933"
+      ],
+      "fiveCategory": "compulsory",
+      "relatedRequirementIds": [
+        "medicine-22",
+        "medicine-26",
+        "new-medicine-22",
+        "new-medicine-26"
+      ],
+      "relatedSlotOrSelect": "compulsory-16（医療概論IV）, compulsory-18（M5クリニカル・クラークシップ）, YBW2933（対象外）",
+      "applicationConditions": "(1) M5クリニカル・クラークシップ：細則に番号がないため生成時に科目名一致で HB35153（22.0単位）を compulsory-18 へ接続する（5分類：必修+22単位）。(2) 医療概論IV：2022開講は HB34113（2.0単位）、2023〜2026開講は HB34117（2.0単位）。HB34117は2単位として扱う。2022〜2023入学生は2単位必修、2024〜2026入学生は「医療概論IV 1単位＋アドヴァンストコース 1単位」として換算し警告 notice を表示する。(3) 総合学域群移行者向け読替（別表第2未記載の※医療概論I-B等：HB32122等）は引き続き未分類（ambiguous）＋conditionalRequired維持。(4) YBW2933は芸術専門学群の「インターンシップ(日本芸術)」(1単位)のため、医学類では excluded/unrelated とし未分類・チェック対象から外す。",
+      "currentImplementationGap": "HB35153（22.0単位）が2022〜2026全年度で ambiguous（compulsory-18 が必修0件）。HB34117は2022〜2023入学では compulsory-16 接続済みだが、2024〜2026入学では build-graduation-links.mjs L572 により全年度 ambiguous。YBW2933は医学類で ambiguous のまま残っている。",
+      "plannedChanges": [
+        "src/script/build-graduation-links.mjs（または src/script/component-links.mjs）で、医学類の M5クリニカル・クラークシップを科目名正規化一致により HB35153（22.0単位）として compulsory-18 へ接続する。",
+        "build-graduation-links.mjs L572 の HB34117 ambiguous 分岐を変更し、2024〜2026入学でも compulsory-16（2単位計上）へ接続した上で「2024〜2026年度入学生は医療概論IV 1単位＋アドヴァンストコース 1単位として換算してください」の警告 notice を付与する。",
+        "YBW2933 を医学類の対応表上で excluded（除外理由：芸術専門学群「インターンシップ(日本芸術)」のため医学類対象外）に変更する。",
+        "HB32122（医療概論I-B）等の移行者向け※3条件は未分類・conditionalRequired を維持する。"
+      ],
+      "source": "医学医療エリア支援室確認・仕様確定事項まとめ（2026-12-24）、年度別KdB 2022〜2026",
+      "resolvedUnresolvedRefs": [
+        "missing-documents.md: 医学類 M5クリニカル・クラークシップ, 医療概論IV単位差, 移行者※印, YBW2933",
+        "paired-course-audit.md: PC-05（HB34117）"
+      ],
+      "testCases": [
+        "medicine-22/26・new-medicine-22/26（全開講年）で HB35153（22.0単位）が compulsory-18 に計上されること。",
+        "medicine-22/26（2024〜2026入学）で HB34117（2.0単位）が必修2単位に計上され、1単位＋アドヴァンストコース1単位換算の警告 notice が表示されること。",
+        "医学類で YBW2933 が未分類（unclassified）に入らず対象外（excluded）として処理されること。",
+        "HB32122 等※印3科目が引き続き未分類（ambiguous）かつ conditionalRequired を維持すること。"
+      ]
+    },
+    {
+      "specId": "SOC-08",
+      "title": "化学類 卒業研究（FE14808 14単位）必修接続と2022以前実験読替非対応",
+      "impactScope": "five_category",
+      "implementationState": "requires_code_change",
+      "department": "化学類",
+      "majors": [
+        "化学類"
+      ],
+      "applicableAdmissionYears": [
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "offeringYears": [
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "courseNumbers": [
+        "FE14808",
+        "FE14908"
+      ],
+      "fiveCategory": "compulsory",
+      "relatedRequirementIds": [
+        "chem-23",
+        "chem-24",
+        "chem-25",
+        "chem-26"
+      ],
+      "relatedSlotOrSelect": "compulsory-3（化学卒業研究::14）",
+      "applicationConditions": "2023〜2026全4年度KdBに FE14808: 卒業研究（14.0単位）が実在するため、生成時に科目名一致＋単位数14.0で compulsory-3 へ接続する（5分類：必修+14単位）。FE14908（卒業研究 10.0単位、2023〜2024開講）および2022年度以前の旧「専門化学実験I・II」読み替えは非対応（除外・未分類維持）。",
+      "currentImplementationGap": "現行は FE14808（14.0単位）が2023〜2026全年度で ambiguous（compulsory-3 必修0件）になっている。",
+      "plannedChanges": [
+        "src/features/graduationCheck/curriculum/maps/compulsory.tsv（または src/script/build-graduation-links.mjs / component-links.mjs）で、chem-23〜26 の compulsory-3（化学卒業研究::14）に FE14808（14.0単位・科目名「卒業研究」）を接続する。",
+        "FE14908（10.0単位）は2023〜2026入学者の必修14単位には接続しない。"
+      ],
+      "source": "第一エリア支援室確認・仕様確定事項まとめ（2026-12-24）、年度別KdB 2023〜2026",
+      "resolvedUnresolvedRefs": [
+        "missing-documents.md: 化学類 旧専門化学実験読替, 化学卒業研究（14単位 vs 10単位）"
+      ],
+      "testCases": [
+        "chem-23〜26（2023〜2026開講）で FE14808（14.0単位）が compulsory-3（14単位）に計上されること。",
+        "FE14908（10.0単位）が chem-23/24 の必修14単位へ誤算入されないこと。"
+      ]
+    },
+    {
+      "specId": "SOC-09",
+      "title": "人文学類「言語分析学入門」と「言語分析入門」（AB50E11）の同一扱い",
+      "impactScope": "five_category",
+      "implementationState": "requires_code_change",
+      "department": "人文学類",
+      "majors": [
+        "哲学主専攻",
+        "史学主専攻",
+        "考古学・民俗学主専攻",
+        "言語学主専攻"
+      ],
+      "applicableAdmissionYears": [
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "offeringYears": [
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "courseNumbers": [
+        "AB50E11"
+      ],
+      "fiveCategory": "specialized",
+      "relatedRequirementIds": [
+        "humanities-philosophy-23",
+        "humanities-philosophy-24",
+        "humanities-philosophy-25",
+        "humanities-history-22",
+        "humanities-history-24",
+        "humanities-history-25",
+        "humanities-archaeology-22",
+        "humanities-archaeology-24",
+        "humanities-archaeology-25",
+        "humanities-linguistics-22",
+        "humanities-linguistics-24",
+        "humanities-linguistics-25"
+      ],
+      "relatedSlotOrSelect": "select-0（人文学類指定科目枠）",
+      "applicationConditions": "「言語分析学入門」と「言語分析入門」（AB50E11 1.0単位）は名称変更として同一扱いとする。",
+      "currentImplementationGap": "2023〜2024年度は select-0 済みだが、2025〜2026年度は手引き記載名称「言語分析学入門」とKdB名称「言語分析入門」の不一致で ambiguous になっている。",
+      "plannedChanges": [
+        "src/features/graduationCheck/curriculum/maps/annual_evidence.py の humanities_courses（または src/script/build-graduation-links.mjs の cultureSelection）に、「言語分析学入門」⇔「言語分析入門」の別名マップを追加する。",
+        "人文学類全16経路の対応表を再生成する。"
+      ],
+      "source": "人文・社会エリア支援室確認・仕様確定事項まとめ（2026-12-24）、年度別KdB 2023〜2026",
+      "resolvedUnresolvedRefs": [
+        "missing-documents.md: 人文学類「言語分析学入門」と「言語分析入門」の公式改称通知"
+      ],
+      "testCases": [
+        "人文学類全4主専攻の2025〜2026入学・開講で AB50E11（言語分析入門 1.0単位）が select-0（specialized）に計上されること。"
+      ]
+    },
+    {
+      "specId": "SOC-10",
+      "title": "芸術専門学群・日本芸術主専攻 日本語必修15単位超過分の共通選択算入可",
+      "impactScope": "five_category",
+      "implementationState": "requires_code_change",
+      "department": "芸術専門学群",
+      "majors": [
+        "日本芸術主専攻"
+      ],
+      "applicableAdmissionYears": [
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "offeringYears": [
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "courseNumbers": [
+        "3910322",
+        "3910422",
+        "3910522",
+        "3910622",
+        "3920112",
+        "3920212",
+        "3920312",
+        "3920412",
+        "3920512",
+        "3920612",
+        "3920712",
+        "3920122",
+        "3920222",
+        "3920322",
+        "3920422",
+        "3920522",
+        "3920622",
+        "3920722",
+        "3920132",
+        "3920232",
+        "3920332",
+        "3920432",
+        "3920532",
+        "3920632",
+        "3920732",
+        "3920242",
+        "3920442",
+        "3920542",
+        "3920642",
+        "3920742",
+        "3920832"
+      ],
+      "fiveCategory": "common",
+      "relatedRequirementIds": [
+        "japanese-art-22"
+      ],
+      "relatedSlotOrSelect": "compulsory-16（日本語::14）→ overflowOnly で select-6（選択第1外国語 *日本語 0〜4単位）",
+      "applicationConditions": "共通科目必修「第1外国語（日本語）15単位（日本語14＋専門日本語1）」を超えて修得した単位は、共通科目選択の「第1外国語（日本語）0〜4単位」（select-6）に算入可とする。他コース専用（3920812/3920822/3920842）・短期留学生専用（3901/3902）・マレーシア校（3911*）の除外は維持する。",
+      "currentImplementationGap": "現行 common-course-links.mjs L71-78 は slot:16（日本語）に choices: [] を固定しており、必修14単位超過分が select-6 へ溢れない。また slot 外の 39* が65〜67件 ambiguous になっている。",
+      "plannedChanges": [
+        "src/script/common-course-links.mjs の日本芸術日本語処理で、choices: electives(c, \"*日本語\") を接続し、component-links.mjs により overflowOnly: true として必修充足後の超過分を select-6（上限4単位）へ配分する。",
+        "他コース専用 3920812/822/842・短期留学生用 3901/3902・マレーシア校 3911* の除外を維持する。",
+        "日本芸術4経路の対応表を再生成する。"
+      ],
+      "source": "体芸エリア支援室確認・仕様確定事項まとめ（2026-12-24）、2026_3.pdf p.12-13、年度別KdB 2023〜2026",
+      "resolvedUnresolvedRefs": [
+        "common-course-supplementary-evidence.md: MISS-JE-EXTRA-GUIDE（超過算入可否部分）",
+        "REMAINING_WORK.md: Q05（超過算入部分）"
+      ],
+      "testCases": [
+        "japanese-art-22（2023〜2026入学）で必修15単位充足後に追加修得した日本語科目が select-6（common, 上限4単位）に算入されること。",
+        "他コース専用 3920812/3920822/3920842 は引き続き excluded となること。"
+      ]
+    },
+    {
+      "specId": "SOC-11",
+      "title": "社会工学類 末尾2演習判定ルールと都市計画演習最低単位（2→7）修正",
+      "impactScope": "detailed_only",
+      "implementationState": "requires_code_change",
+      "department": "社会工学類",
+      "majors": [
+        "社会経済システム主専攻",
+        "経営工学主専攻",
+        "都市計画主専攻"
+      ],
+      "applicableAdmissionYears": [
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "offeringYears": [
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "courseNumbers": [
+        "FH24012",
+        "FH26012",
+        "FH27012",
+        "FH32012",
+        "FH33012",
+        "FH34012",
+        "FH46002",
+        "FH46012",
+        "FH47012",
+        "FH48002",
+        "FH48012"
+      ],
+      "fiveCategory": "specialized",
+      "relatedRequirementIds": [
+        "policy-economics-23",
+        "policy-engineering-23",
+        "policy-engineering-26",
+        "policy-urban-23",
+        "policy-urban-26"
+      ],
+      "relatedSlotOrSelect": "select-0 minimumIncludedUnits（主専攻科目内の演習）",
+      "applicationConditions": "FH4〜が都市計画に関する授業。演習科目は科目番号の末尾が「2」の科目で判定する（FH24/26/27: 2単位以上、FH32/33/34: 2単位以上、FH46/47/48: 7単位以上）。FH33012は2026年度開講せず、FH46012は「2023年度以降入学者はFH46002を履修すること」。",
+      "currentImplementationGap": "全対象番号とも既に select-0（専門選択）へ入っているため5分類合計への影響はない。しかし、(1) 現行 policy-urban-26（および policy-urban-23 も要確認）の minimumIncludedUnits.minimum が誤って「2」になっている（2023.pdf p.73・2024.pdf p.74・2026.pdf p.74 原本および支援室確定値はいずれも「7単位以上」）。(2) 現行は固定番号列挙で末尾「2」汎用ルールになっていない。",
+      "plannedChanges": [
+        "src/features/graduationCheck/data/requirements/ の policy-urban-23 / policy-urban-26 の minimumIncludedUnits.minimum を 2 から 7 へ修正する。",
+        "3主専攻の select-0 minimumIncludedUnits を courseIdSuffixes: [\"2\"]（＋対象プレフィックス）または年度別末尾2全件展開へ整備する。",
+        "FH46012 の旧入学者注意（2023以降入学はFH46002履修）を必要に応じて維持確認する。",
+        "スナップショットおよび対応表を再生成する。"
+      ],
+      "source": "第三エリア支援室確認・仕様確定事項まとめ（2026-12-24）、2023.pdf p.73・2024.pdf p.74・2026.pdf p.74、年度別KdB 2026",
+      "resolvedUnresolvedRefs": [
+        "missing-documents.md: 社会工学類 演習科目の年度別正式番号一覧"
+      ],
+      "testCases": [
+        "policy-urban-23/26 で FH46/47/48 の末尾2演習が6単位のとき未充足、7単位以上で充足となること。",
+        "policy-economics-23 で FH24/26/27 末尾2が2単位以上で充足、policy-engineering-23/26 で FH32/33/34 末尾2が2単位以上で充足となること。",
+        "5分類の専門選択合計単位には意図しない増減が発生しないこと。"
+      ]
+    },
+    {
+      "specId": "SOC-12",
+      "title": "数学類・物理学類 教科指導法の生成時科目名展開整理と移行者/特認非対応維持",
+      "impactScope": "detailed_only",
+      "implementationState": "already_implemented_cleanup_only",
+      "department": "数学類・物理学類",
+      "majors": [
+        "数学類",
+        "物理学類"
+      ],
+      "applicableAdmissionYears": [
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "offeringYears": [
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "courseNumbers": [
+        "9450101",
+        "9450201",
+        "9453001",
+        "9454111",
+        "9454121",
+        "9454211",
+        "9454221",
+        "9455011",
+        "9455021",
+        "9456011",
+        "9457031"
+      ],
+      "fiveCategory": "related",
+      "relatedRequirementIds": [
+        "math-23",
+        "math-24",
+        "physics-23",
+        "physics-24",
+        "physics-25",
+        "physics-26"
+      ],
+      "relatedSlotOrSelect": "math: select-3 / physics: select-5（excludeCodesによる再包含）",
+      "applicationConditions": "数学類は「数学の教科指導法」、物理学類は「数学・理科の教科指導法」を科目名一致で算入判定する（実行時フォールバックは追加せず、生成時に年度別KdBの 94* から科目名で具体番号展開する方式に統一）。数学類の総合学域群移行者読替・外国語特例は非対応、物理学類の学類長特認・認定科目一覧は非実装とする。",
+      "currentImplementationGap": "上記11番号（数学3番号・物理11番号）は既に excludeCodes 経由で算入済み。現在はハードコード配列のため、将来改番時の追随性を考慮した生成時科目名照合の整理・文書化のみ残る。",
+      "plannedChanges": [
+        "現行の 945* 11番号の動作を維持しつつ、監査保留理由（正式番号一覧待ち）を解消済みとして整理する。",
+        "将来年度更新時は build-graduation-links.mjs の生成時照合で 94* 教職科目名から一致候補を検証可能にする。"
+      ],
+      "source": "第一エリア支援室確認・仕様確定事項まとめ（2026-12-24）、年度別KdB 2023〜2026",
+      "resolvedUnresolvedRefs": [
+        "missing-documents.md: 数学類 教科指導法・移行者特例、物理学類 教科指導法・学類長特認一覧"
+      ],
+      "testCases": [
+        "math-23/24 で 9450101/9450201/9453001 が related（select-3）に計上されること。",
+        "physics-23〜26 で上記3番号＋理科系8番号（計11番号）が related（select-5）に計上されること。"
+      ]
+    },
+    {
+      "specId": "SOC-13",
+      "title": "知識情報・図書館学類 2026年度入学生（必修43・選択81・卒業論文2単位）",
+      "impactScope": "detailed_only",
+      "implementationState": "already_implemented_cleanup_only",
+      "department": "知識情報・図書館学類",
+      "majors": [
+        "知識科学主専攻",
+        "知識情報システム主専攻",
+        "情報資源経営主専攻"
+      ],
+      "applicableAdmissionYears": [
+        2026
+      ],
+      "offeringYears": [
+        2026
+      ],
+      "courseNumbers": [],
+      "fiveCategory": "compulsory",
+      "relatedRequirementIds": [
+        "klis-ksc-26",
+        "klis-kis-26",
+        "klis-irm-26"
+      ],
+      "relatedSlotOrSelect": "compulsory-2（卒業論文（番号確認待ち）::2//[]）",
+      "applicationConditions": "2026年度履修細則（2026/9/10訂正版）に基づき、必修43・選択81・自由0・合計124、専門科目必修に卒業論文（2単位）ありとして扱う。2026年度KdB時点では未開講（2026入学者が4年次の2029年度に初開講予定）。",
+      "currentImplementationGap": "klis-ksc-26 / klis-kis-26 / klis-irm-26 ですでに実装済み（compulsorySumUnit: 43, selectMinimumUnit: 81）。GE番号は未開講のため未確定のまま保持。",
+      "plannedChanges": [
+        "コード変更は不要。2029年度KdB取得時に「卒業論文（2単位）」の正式GE番号を compulsory-2 へ接続する旨を引き継ぎ記録に維持する。"
+      ],
+      "source": "2026年度履修細則（2026/9/10訂正版）、仕様確定事項まとめ（2026-12-24）",
+      "resolvedUnresolvedRefs": [
+        "missing-documents.md: 知識情報・図書館学類（2026年度）"
+      ],
+      "testCases": [
+        "klis-ksc-26 / klis-kis-26 / klis-irm-26 の必要単位が必修43・選択81・合計124であり、卒業論文2単位の必修枠が存在すること。"
+      ]
+    },
+    {
+      "specId": "SOC-14",
+      "title": "シラバス側確認前提の除外・特認非実装（情報科学・応用理工・障害科学）",
+      "impactScope": "detailed_only",
+      "implementationState": "already_implemented_cleanup_only",
+      "department": "情報科学類・応用理工学類・障害科学類",
+      "majors": [
+        "情報科学類（全3主専攻）",
+        "応用理工学類（全4主専攻）",
+        "障害科学類"
+      ],
+      "applicableAdmissionYears": [
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "offeringYears": [
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "courseNumbers": [],
+      "fiveCategory": "related",
+      "relatedRequirementIds": [
+        "coins-ss-23",
+        "coins-ss-26",
+        "coins-is-23",
+        "coins-is-26",
+        "coins-im-23",
+        "coins-im-26",
+        "applied-physics-23",
+        "applied-physics-24",
+        "applied-electron-23",
+        "applied-electron-24",
+        "applied-materials-23",
+        "applied-materials-24",
+        "applied-molecule-23",
+        "applied-molecule-24",
+        "disability-23",
+        "disability-25"
+      ],
+      "relatedSlotOrSelect": "監査保留理由・issues の整理",
+      "applicationConditions": "情報科学類の他学類内容重複算入不可リスト、応用理工学類の学類長指定関連除外一覧・輪講科目、障害科学類の短期留学生対象 CE 除外リストは、いずれも実装しない（シラバス側確認前提・細則未記載）。",
+      "currentImplementationGap": "現行実装もこれらの除外リストは未実装だが、監査文書・不足資料一覧で「要問い合わせ残件」として残っていた。",
+      "plannedChanges": [
+        "コードによる除外リストは追加せず、監査文書上で「方針確定（実装不要）」へ整理する。"
+      ],
+      "source": "仕様確定事項まとめ（2026-12-24）",
+      "resolvedUnresolvedRefs": [
+        "missing-documents.md: 情報科学類内容重複一覧, 応用理工輪講・関連除外, 障害科学類短期留学生CE除外一覧",
+        "REMAINING_WORK.md: Q04（輪講・関連除外部分）, HR-016（CE除外部分）"
+      ],
+      "testCases": [
+        "上記3学類で意図しないハードコード除外リストが追加されていないこと。"
+      ]
+    }
+  ],
+  "pendingItems": [
+    {
+      "pendingId": "PEND-01",
+      "department": "生物学類",
+      "majors": [
+        "生物学類"
+      ],
+      "applicableAdmissionYears": [
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "pendingTopics": [
+        "学類長指定の他学類専門科目一覧",
+        "2022〜2023年度コース別指定・2024年度訂正版（2026/10/29訂正版 p.44・49）以降の指定/除外有無",
+        "EB15〜EB99の実験・実習分類表",
+        "関連科目A・Bの指定/除外一覧"
+      ],
+      "unresolvedRefs": [
+        "missing-documents.md: 生物学類",
+        "REMAINING_WORK.md: HR-002",
+        "phase-b-implementation.md: SPEC-05"
+      ],
+      "prohibitedActions": "実験/実習分類・コース別指定・関連A/B指定を推測でハードコードしないこと。2024年度訂正版の精査完了まで上書きしないこと。"
+    },
+    {
+      "pendingId": "PEND-02",
+      "department": "生物資源学類",
+      "majors": [
+        "生物資源科学主専攻",
+        "生命環境学際主専攻"
+      ],
+      "applicableAdmissionYears": [
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "pendingTopics": [
+        "EC2基幹科目・EC3 4コース別対象科目一覧",
+        "学類長指定科目一覧",
+        "実験・実習・演習分類表",
+        "生命環境学際主専攻の読替表・日本語算入範囲（3910*可否含む）"
+      ],
+      "unresolvedRefs": [
+        "missing-documents.md: 生物資源学類",
+        "REMAINING_WORK.md: HR-003/004",
+        "common-course-supplementary-evidence.md: MISS-EP-COMMON-GUIDE"
+      ],
+      "prohibitedActions": "EC2基幹・EC3コース・生命環境学際3910*の算入可否を推測で確定しないこと。"
+    },
+    {
+      "pendingId": "PEND-03",
+      "department": "地球学類",
+      "majors": [
+        "地球環境学主専攻",
+        "地球進化学主専攻",
+        "生命環境学際主専攻"
+      ],
+      "applicableAdmissionYears": [
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "pendingTopics": [
+        "学類長指定・認定科目の共通一覧",
+        "生命環境学際主専攻の「論文作成（7単位）」2023〜2026年度正式科目番号（2023年未確認分含む）",
+        "英語プログラム専用科目一覧"
+      ],
+      "unresolvedRefs": [
+        "missing-documents.md: 地球学類",
+        "REMAINING_WORK.md: HR-017"
+      ],
+      "prohibitedActions": "学類長指定・2023年度論文作成番号を推測で他年度から流用しないこと。"
+    },
+    {
+      "pendingId": "PEND-04",
+      "department": "社会学類",
+      "majors": [
+        "経済学主専攻"
+      ],
+      "applicableAdmissionYears": [
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "pendingTopics": [
+        "「別途指定」される BC・FH 科目の年度別番号一覧"
+      ],
+      "unresolvedRefs": [
+        "missing-documents.md: 社会学類（経済学主専攻）",
+        "REMAINING_WORK.md: HR-006"
+      ],
+      "prohibitedActions": "BC/FH全体へ無根拠に広げないこと。"
+    },
+    {
+      "pendingId": "PEND-05",
+      "department": "人文学類",
+      "majors": [
+        "哲学主専攻",
+        "史学主専攻",
+        "考古学・民俗学主専攻",
+        "言語学主専攻"
+      ],
+      "applicableAdmissionYears": [
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "pendingTopics": [
+        "学類長追加指定科目一覧",
+        "履修の手引発行後の変更・追加・除外履歴"
+      ],
+      "unresolvedRefs": [
+        "missing-documents.md: 人文学類",
+        "REMAINING_WORK.md: HR-013"
+      ],
+      "prohibitedActions": "手引未掲載科目を推測で追加指定枠へ入れないこと（AB50E11「言語分析学入門/言語分析入門」のみ SOC-09 で確定済み）。"
+    },
+    {
+      "pendingId": "PEND-06",
+      "department": "比較文化学類",
+      "majors": [
+        "比較文化学類"
+      ],
+      "applicableAdmissionYears": [
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "pendingTopics": [
+        "領域・班ごとの対象科目一覧（学類長指定の他学群科目含む）",
+        "演習・実習8単位の対象科目一覧"
+      ],
+      "unresolvedRefs": [
+        "missing-documents.md: 比較文化学類",
+        "REMAINING_WORK.md: HR-001"
+      ],
+      "prohibitedActions": "領域・班所属および演習・実習8単位の対象範囲を推測で確定しないこと。"
+    },
+    {
+      "pendingId": "PEND-07",
+      "department": "国際総合学類",
+      "majors": [
+        "国際関係学主専攻",
+        "国際開発学主専攻"
+      ],
+      "applicableAdmissionYears": [
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "pendingTopics": [
+        "国際学I〜IVにおける BC501系（実開講）と BC500系（カリキュラムマップ）の正式な対応関係"
+      ],
+      "unresolvedRefs": [
+        "missing-documents.md: 国際総合学類",
+        "paired-course-audit.md: PC-07"
+      ],
+      "prohibitedActions": "BC500/BC501 の公式読替・監査承認を推測で確定しないこと（現行 BC50111〜50141 の実開講接続と要確認フラグを維持）。"
+    },
+    {
+      "pendingId": "PEND-08",
+      "department": "芸術専門学群",
+      "majors": [
+        "日本芸術主専攻"
+      ],
+      "applicableAdmissionYears": [
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "pendingTopics": [
+        "Japan-Expert共通科目表（芸術除く）の2023〜2026年度別一覧",
+        "注3「別途通知される他学群科目」の読替一覧"
+      ],
+      "unresolvedRefs": [
+        "missing-documents.md: 芸術専門学群（日本芸術主専攻）",
+        "REMAINING_WORK.md: Q05"
+      ],
+      "prohibitedActions": "JE共通科目1単位（select-13）の未確定番号一覧を推測で固定しないこと（日本語超過算入のみ SOC-10 で確定済み）。"
+    },
+    {
+      "pendingId": "PEND-09",
+      "department": "体育専門学群",
+      "majors": [
+        "体育専門学群"
+      ],
+      "applicableAdmissionYears": [
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "pendingTopics": [
+        "関連科目の指定・除外一覧の有無"
+      ],
+      "unresolvedRefs": [
+        "missing-documents.md: 体育専門学群",
+        "REMAINING_WORK.md: HR-011"
+      ],
+      "prohibitedActions": "関連科目の指定・除外範囲を推測で追加・削減しないこと。"
+    },
+    {
+      "pendingId": "PEND-10",
+      "department": "医療科学類",
+      "majors": [
+        "医療科学主専攻",
+        "国際医療科学主専攻"
+      ],
+      "applicableAdmissionYears": [
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "pendingTopics": [
+        "学類長指定科目一覧",
+        "国際研修の正式科目番号・過年度対応"
+      ],
+      "unresolvedRefs": [
+        "missing-documents.md: 医療科学類",
+        "REMAINING_WORK.md: HR-010"
+      ],
+      "prohibitedActions": "学類長指定・国際研修の番号対応を推測で固定しないこと。"
+    },
+    {
+      "pendingId": "PEND-11",
+      "department": "化学類",
+      "majors": [
+        "化学類"
+      ],
+      "applicableAdmissionYears": [
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "pendingTopics": [
+        "EB, EC, EE から始まる専門導入科目の正式一覧"
+      ],
+      "unresolvedRefs": [
+        "missing-documents.md: 化学類",
+        "REMAINING_WORK.md: HR-026"
+      ],
+      "prohibitedActions": "EB, EC, EE 全体を無根拠に専門導入枠へ広げないこと（卒業研究 FE14808 のみ SOC-08 で確定済み）。"
+    }
+  ],
+  "implementationVerification": {
+    "date": "2026-12-24",
+    "baseline": "35d643a + 作業開始時の第四段階の対応表とスナップショット",
+    "routes": 198,
+    "offeringCombinations": 500,
+    "comparedCoursePositions": 7074157,
+    "changedRoutes": 78,
+    "changedOfferingCombinations": 166,
+    "changedCategoryPositions": 1862,
+    "transitions": {
+      "unclassified_to_specialized": 538,
+      "unclassified_to_compulsory": 32,
+      "unclassified_to_specializedFoundation": 12,
+      "related_to_unclassified": 1280
+    },
+    "implemented": [
+      "SOC-01",
+      "SOC-02",
+      "SOC-03",
+      "SOC-04",
+      "SOC-05",
+      "SOC-06",
+      "SOC-07",
+      "SOC-08",
+      "SOC-09",
+      "SOC-10",
+      "SOC-11"
+    ],
+    "verifiedExisting": [
+      "SOC-12",
+      "SOC-13",
+      "SOC-14"
+    ],
+    "corrections": {
+      "SOC-09": "専門基礎選択。既存の手引指定枠・年度別select添字を使用。"
+    },
+    "auditStatusCounts": {
+      "unsupported": 140,
+      "needs_review": 58,
+      "approved": 0
+    },
+    "pending": [
+      "PEND-01",
+      "PEND-02",
+      "PEND-03",
+      "PEND-04",
+      "PEND-05",
+      "PEND-06",
+      "PEND-07",
+      "PEND-08",
+      "PEND-09",
+      "PEND-10",
+      "PEND-11"
+    ]
+  }
+}

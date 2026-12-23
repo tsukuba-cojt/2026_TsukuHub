@@ -61,8 +61,9 @@ const compulsoryRequirementItems = (
 ): RequirementItemProgress[] =>
   compulsoryResults.map((result, index) => {
     const minimumUnits = result.minimumUnit ?? null;
-    const earnedUnits = sumUnits(result.courses, false);
-    const prospectiveUnits = sumUnits(result.courses, true);
+    const maximumUnits = result.creditSplit ? 1 : Infinity;
+    const earnedUnits = Math.min(sumUnits(result.courses, false), maximumUnits);
+    const prospectiveUnits = Math.min(sumUnits(result.courses, true), maximumUnits);
     const alternativeNames = result.alternative?.split(", ") ?? null;
     const hasPassedAlternatives = (includeTaking: boolean) =>
       alternativeNames?.every((name) =>

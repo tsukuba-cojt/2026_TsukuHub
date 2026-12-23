@@ -143,7 +143,9 @@ test("全開講年度の辞書と全入学年度の参照先、集計を独立�
           }
           if (typeof value === "string") continue;
           confirmed += n;
-          const slots = value.replace ?? (value.slot === undefined ? [] : [value.slot]);
+          const slots = value.replace ?? (value.slot === undefined ? [] : [
+            value.slot, ...value.alternativeSlots ?? [], ...value.splitWith === undefined ? [] : [value.splitWith],
+          ]);
           if (slots.some(i => !def.compulsory[i]) || value.choices.some(x => !def.select[x.index]) ||
             !slots.length && !value.choices.length) throw Error("参照不正 " + route.snapshotId);
           for (const choice of value.choices) {
