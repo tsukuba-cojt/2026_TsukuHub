@@ -12,6 +12,25 @@ const imageExtensions = new Map([
   ["image/jpeg", "jpg"], ["image/png", "png"], ["image/webp", "webp"], ["image/gif", "gif"],
 ]);
 
+// 掲示板の投稿で受け付ける項目だけを取り出す（形の細かい検査は DB 側で行う）
+function boardPostInput(value: unknown) {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return null;
+  const input = value as Record<string, unknown>;
+  const text = (key: string) => (typeof input[key] === "string" ? input[key] : undefined);
+  if (input.schedules !== undefined && !Array.isArray(input.schedules)) return null;
+  if (input.relatedUrls !== undefined && !Array.isArray(input.relatedUrls)) return null;
+  return {
+    category: text("category"),
+    title: text("title"),
+    schedules: input.schedules ?? [],
+    place: text("place"),
+    onlineUrl: text("onlineUrl"),
+    detail: text("detail"),
+    relatedUrls: input.relatedUrls ?? [],
+    applicationDeadline: text("applicationDeadline"),
+  };
+}
+
 export async function handleRequest(request: Request): Promise<Response> {
   if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: corsHeaders });
   if (request.method !== "POST") return json(405, { error: "method_not_allowed" });
@@ -25,7 +44,8 @@ export async function handleRequest(request: Request): Promise<Response> {
   const password = body?.password;
   const token = body?.token;
   const circleId = body?.circleId;
-  if (action !== "login" && action !== "session" && action !== "logout" && action !== "editor" && action !== "save") {
+  if (action !== "login" && action !== "session" && action !== "logout" && action !== "editor" && action !== "save" &&
+    action !== "board_post") {
     return json(400, { error: "invalid_request" });
   }
   if (action !== "logout" && (typeof universitySlug !== "string" || !/^[a-z][a-z0-9-]{0,99}$/.test(universitySlug))) {
@@ -74,6 +94,19 @@ export async function handleRequest(request: Request): Promise<Response> {
       });
       if (error) return json(503, { error: "service_unavailable" });
       return data ? json(200, { circle: data }) : json(404, { error: "circle_not_found" });
+    }
+    case "board_post": {
+      // 団体名と circle_id はクライアントから受け取らない。DB がセッションの担当サークルから決める
+      const post = boardPostInput(body?.post);
+      if (!post) return json(400, { error: "invalid_request" });
+      const { data, error } = await db.rpc("create_circle_board_post", {
+        session_token: token, university_slug: universitySlug, post,
+      });
+      if (!error) return json(200, { id: data });
+      if (error.code === "28000") return json(401, { error: "invalid_session" });
+      if (error.code === "CB429") return json(429, { error: "rate_limited" });
+      if (/^(22|23)/.test(error.code)) return json(400, { error: "invalid_post" });
+      return json(503, { error: "service_unavailable" });
     }
     case "save": {
       const { changes, removeImage } = body;

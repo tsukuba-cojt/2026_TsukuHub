@@ -64,6 +64,16 @@ where p.user_id is not null and a.circle_id is null;
 
 詳細は [サークル設計書](../docs/circle-data-model.md#アカウント名とパスワード)を参照してください。
 
+### サークル掲示板の投稿
+
+掲示板への投稿はサークル管理者の専用セッションでだけ行えます。次の順で適用します。
+
+1. SQL Editor で [掲示板のマイグレーション](migrations/20261223100000_circle_board_posts.sql) を実行します。投稿テーブル `circle_board_posts`、読み取りのRLS、投稿用RPC `create_circle_board_post` を作成します。学生アカウントと anon には insert の権限もポリシーも与えません。
+2. `circle-management-auth` を最新の [index.ts](functions/circle-management-auth/index.ts) で再デプロイします。`board_post` アクションが追加されます。
+3. Webアプリをデプロイします。掲示板の一覧はこのテーブルから読みます。
+
+同じサークルからの投稿は直近24時間で20件までです。超えるとRPCが `CB429` を返し、Edge Function は429を返します。確認用の投稿は `seed.sql` の末尾にあります（開発環境専用）。
+
 ## 既存DBのセットアップ
 
 Supabase Dashboard の SQL Editor で、`migrations` 内のSQLをファイル名順に実行します。

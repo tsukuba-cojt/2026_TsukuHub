@@ -1,6 +1,6 @@
 import { Bookmark, CalendarDays, MapPin } from "lucide-react";
 import { AVATAR_COLORS } from "../../lib/userProfile";
-import { circleBoardCategoryLabel, type CircleBoardPost } from "./mockCircleBoardPosts";
+import { circleBoardCategoryLabel, type CircleBoardPost } from "./circleBoardPosts";
 
 type CircleBoardPostCardProps = {
   post: CircleBoardPost;

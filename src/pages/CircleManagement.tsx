@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import StaffLoginForm from "../components/auth/StaffLoginForm";
 import { useUniversity } from "../components/university/universityContextValue";
 import {
@@ -9,6 +9,7 @@ import {
   signOutCircleManagement,
   storeCircleSession,
 } from "../services/circleManagementService";
+import { CIRCLE_BOARD_POST_PATH, resolveCircleManagementRedirect } from "../lib/circleManagementRedirect";
 import "../styles/circle/CircleManagement.css";
 
 const publicationLabels = { draft: "下書き", published: "公開済み", archived: "アーカイブ" };
@@ -17,6 +18,10 @@ type AssignedCircles = NonNullable<Awaited<ReturnType<typeof listAssignedCircles
 export default function CircleManagement() {
   const { university, loading: universityLoading, path } = useUniversity();
   const { state } = useLocation();
+  const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  // ログイン後の戻り先（許可したアプリ内のパスだけ。それ以外は担当サークルの画面にとどまる）
+  const redirect = resolveCircleManagementRedirect(searchParams.get("redirect"));
   const universitySlug = university?.slug;
   const [token, setToken] = useState(getStoredCircleSession);
   const [busy, setBusy] = useState(false);
@@ -50,6 +55,7 @@ export default function CircleManagement() {
     const newToken = await signInCircleManagement(universitySlug, accountName, password);
     storeCircleSession(newToken);
     setToken(newToken);
+    if (redirect) navigate(path(redirect), { replace: true });
   }
 
   async function logout() {
@@ -84,6 +90,9 @@ export default function CircleManagement() {
 
       {authError && <p className="staffError" role="alert">{authError}</p>}
       {state?.circleSaved === true && <p role="status">サークル情報を保存しました。</p>}
+      {state?.sessionExpired === true && !token && !authError && (
+        <p className="staffError" role="alert">セッションの有効期限が切れました。もう一度ログインしてください。</p>
+      )}
       {checking && <p role="status">担当サークルを確認中です。</p>}
       {loadFailed && <section>
         <p role="alert">担当サークルを取得できませんでした。</p>
@@ -116,5 +125,6 @@ function CircleManagementEntry({ circle, showName }: { circle: AssignedCircles[n
     {showName && <h3>{circle.name}</h3>}
     <p>{publicationLabels[circle.status]} · {circle.role === "owner" ? "管理者" : "編集者"}</p>
     <Link className="circleManagementEdit" to={path(`/circles/${circle.id}/edit`)}>編集画面へ</Link>
+    <Link className="circleManagementEdit" to={path(CIRCLE_BOARD_POST_PATH)}>掲示板に投稿</Link>
   </>;
 }

@@ -44,6 +44,12 @@ owner必須を解除する追補は [20261211100000_circle_owner_optional.sql](.
 
 管理画面の「編集画面へ」から、専用セッションで担当団体の情報を取得・保存できる。DBは取得と保存の両方でセッションと団体・大学の対応を照合する。保存は全体管理者向けRPCと同じトランザクション処理を使い、バージョンが古い場合は更新競合を返す。公開状態や調査キーは全体管理者が管理する。
 
+## サークル掲示板の投稿
+
+[20261223100000_circle_board_posts.sql](../supabase/migrations/20261223100000_circle_board_posts.sql) で `public.circle_board_posts` を作成する。投稿の作成は、サークル管理者の専用セッションを持つ人が Edge Function `circle-management-auth` の `board_post` アクション経由で行う。関数はサービスロールで `create_circle_board_post` を呼ぶ。DB はセッションを既存のRPCと同じ式（`token_hash = digest(token, 'sha256')`、`expires_at > now()`、大学スラッグと有効状態）で照合し、`circle_id`・`university_id`・`organization_name` をセッションの担当サークルから決める。クライアントの団体名や circle_id は使わない。
+
+学生アカウントと anon には insert / update / delete の権限もポリシーも与えない。読み取りは circles と同じく、ゲストは `is_public_circle`、ログイン中は `can_read_circle` で絞る。同じサークルからの投稿は直近24時間で20件まで（超えると `CB429`）。関連リンクとオンラインURLは http(s) だけを受け付ける。詳細と関連リンクは画面でプレーンテキストとして扱い、HTML として描画しない。画像のアップロード、投稿の編集・削除は未実装。
+
 ## 保存と取込
 
 本体・子テーブルの文字数、割合合計100以下、タグ各10個、大学・区分の整合性などは既存制約を維持する。任意テキストは前後空白を除き、空文字ならNULL。口コミは団体編集データに含めない。

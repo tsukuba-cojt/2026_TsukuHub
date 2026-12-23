@@ -84,3 +84,33 @@ export async function saveCircleEditor(
   if (status === 400) throw new Error("入力内容または画像を確認してください。");
   throw new Error("サークル情報を保存できませんでした。時間をおいてもう一度お試しください。");
 }
+
+// サークル掲示板への投稿。団体名と circle_id は送らない（サーバーがセッションの担当サークルから決める）
+export type CircleBoardPostPayload = {
+  category: string;
+  title: string;
+  schedules: { date: string; startTime?: string; endTime?: string }[];
+  place?: string;
+  onlineUrl?: string;
+  detail?: string;
+  relatedUrls: string[];
+  applicationDeadline?: string;
+};
+
+export type CreateCircleBoardPostResult =
+  | { ok: true }
+  | { ok: false; reason: "session_expired" | "rate_limited" | "invalid" | "failed" };
+
+export async function createCircleBoardPost(
+  universitySlug: string, token: string, post: CircleBoardPostPayload,
+): Promise<CreateCircleBoardPostResult> {
+  const { error } = await supabase.functions.invoke("circle-management-auth", {
+    body: { action: "board_post", universitySlug, token, post },
+  });
+  if (!error) return { ok: true };
+  const status = error instanceof FunctionsHttpError ? error.context.status : undefined;
+  if (status === 401) return { ok: false, reason: "session_expired" };
+  if (status === 429) return { ok: false, reason: "rate_limited" };
+  if (status === 400) return { ok: false, reason: "invalid" };
+  return { ok: false, reason: "failed" };
+}

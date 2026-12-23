@@ -1,19 +1,21 @@
 import { DEFAULT_AVATAR_COLOR } from "../../../lib/userProfile";
-import type {
-  CircleBoardCategory,
-  CircleBoardPost,
-  CircleBoardScheduleSlot,
-} from "../mockCircleBoardPosts";
+import {
+  formatScheduleSummary,
+  isCircleBoardCategory,
+  toLocalIsoDate,
+  type CircleBoardCategory,
+  type CircleBoardPost,
+  type CircleBoardScheduleSlot,
+} from "../circleBoardPosts";
+import type { CircleBoardPostPayload } from "../../../services/circleManagementService";
 
 // サークル掲示板のイベント投稿ページ（/circles/board/new）のフォーム状態とバリデーション。
 // 画面から切り離した純粋関数にして、テストで確かめられるようにしている。
+// 団体名は入力させない（サーバーがサークル管理者のセッションの担当サークルから決める）。
 
-// 文字数の上限（掲示板のテーブル設計が決まるまでの仮の値）
+// 文字数・件数の上限。DB の check 制約（20261223100000_circle_board_posts.sql）とそろえる
 export const TITLE_MAX = 40;
 export const DETAIL_MAX = 1000;
-// サムネイル画像の上限（アップロード先が決まるまでの仮の値）
-export const THUMBNAIL_MAX_BYTES = 5 * 1024 * 1024;
-// 関連リンクの上限件数（仮の値）
 export const RELATED_URL_MAX = 5;
 
 export type ScheduleRow = {
@@ -35,19 +37,12 @@ export type BoardPostFormValues = {
   online: boolean;
   place: string;
   onlineUrl: string;
-  organizationName: string;
   detail: string;
   relatedUrls: RelatedUrlRow[];
   applicationDeadline: string;
 };
 
-export type FieldKey =
-  | "genre"
-  | "title"
-  | "schedules"
-  | "place"
-  | "organizationName"
-  | "detail";
+export type FieldKey = "genre" | "title" | "schedules" | "place" | "detail";
 
 export type BoardPostFormErrors = Partial<Record<FieldKey, string>> & {
   // 日時の行ごとのエラー（行 id → メッセージ）
@@ -68,7 +63,7 @@ export function createRelatedUrlRow(): RelatedUrlRow {
   return { id: `related-url-${linkSeq}`, url: "" };
 }
 
-export function createInitialValues(organizationName = ""): BoardPostFormValues {
+export function createInitialValues(): BoardPostFormValues {
   return {
     genre: null,
     title: "",
@@ -76,7 +71,6 @@ export function createInitialValues(organizationName = ""): BoardPostFormValues 
     online: false,
     place: "",
     onlineUrl: "",
-    organizationName,
     detail: "",
     relatedUrls: [createRelatedUrlRow()],
     applicationDeadline: "",
@@ -133,8 +127,6 @@ export function validateBoardPost(values: BoardPostFormValues): BoardPostFormErr
     errors.place = "場所を入力してください";
   }
 
-  if (!values.organizationName.trim()) errors.organizationName = "団体名を入力してください";
-
   if (values.detail.length > DETAIL_MAX) {
     errors.detail = `詳細は${DETAIL_MAX}字以内で入力してください`;
   }
@@ -159,7 +151,7 @@ export const hasErrors = (errors: BoardPostFormErrors) =>
 // 「投稿する」を押せるか：必須項目がそろっているか（形式のチェックは送信時に行う）
 export function isRequiredFilled(values: BoardPostFormValues) {
   const optional = isScheduleAndPlaceOptional(values.genre);
-  if (!values.genre || !values.title.trim() || !values.organizationName.trim()) return false;
+  if (!values.genre || !values.title.trim()) return false;
   if (!optional && values.schedules.length === 0) return false;
   if (values.schedules.some((row) => !row.date)) return false;
   if (!optional && !(values.online ? values.onlineUrl.trim() : values.place.trim())) return false;
@@ -167,10 +159,9 @@ export function isRequiredFilled(values: BoardPostFormValues) {
 }
 
 // 入力済みの項目があるか（キャンセル時の確認ダイアログに使う）
-export function isDirty(values: BoardPostFormValues, initial: BoardPostFormValues, hasThumbnail: boolean) {
-  if (hasThumbnail) return true;
+export function isDirty(values: BoardPostFormValues, initial: BoardPostFormValues) {
   if (values.genre !== initial.genre || values.online !== initial.online) return true;
-  const textKeys = ["title", "place", "onlineUrl", "organizationName", "detail", "applicationDeadline"] as const;
+  const textKeys = ["title", "place", "onlineUrl", "detail", "applicationDeadline"] as const;
   if (textKeys.some((key) => values[key].trim() !== initial[key].trim())) return true;
   if (values.relatedUrls.some((row) => row.url.trim())) return true;
   return values.schedules.some((row) => row.date || row.startTime || row.endTime);
@@ -188,65 +179,97 @@ export function toScheduleSlots(rows: ScheduleRow[]): CircleBoardScheduleSlot[] 
     .sort((a, b) => a.date.localeCompare(b.date) || (a.startTime ?? "").localeCompare(b.startTime ?? ""));
 }
 
-const WEEKDAYS = ["日", "月", "火", "水", "木", "金", "土"];
-
-// "2026-12-19" + 18:00〜20:00 → "12/19（土）18:00〜20:00"（掲示板の既存データと同じ書き方）
-export function formatScheduleSlot(slot: CircleBoardScheduleSlot) {
-  const [year, month, day] = slot.date.split("-").map(Number);
-  const weekday = WEEKDAYS[new Date(year, month - 1, day).getDay()];
-  let text = `${month}/${day}（${weekday}）`;
-  if (slot.startTime || slot.endTime) {
-    text += `${slot.startTime ?? ""}〜${slot.endTime ?? ""}`;
-  }
-  return text;
-}
-
-// 掲示板カードに出す 1 行の日程。複数あるときは最初の日程＋件数にする
-export function formatScheduleSummary(slots: CircleBoardScheduleSlot[]) {
-  if (slots.length === 0) return undefined;
-  const first = formatScheduleSlot(slots[0]);
-  return slots.length > 1 ? `${first} ほか${slots.length - 1}日程` : first;
-}
-
-const toIsoDate = (date: Date) => {
-  const pad = (n: number) => String(n).padStart(2, "0");
-  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
-};
-
-// フォームの値から掲示板の投稿データを作る（プレビューと送信で共通）
-export function buildBoardPost(
-  values: BoardPostFormValues & { genre: CircleBoardCategory },
-  options: { id: string; imageUrl: string | null; now?: Date },
-): CircleBoardPost {
-  const slots = toScheduleSlots(values.schedules);
+// サーバーに送る内容。団体名・circle_id は含めない
+export function toCreatePayload(values: BoardPostFormValues & { genre: CircleBoardCategory }): CircleBoardPostPayload {
   const onlineUrl = values.online ? values.onlineUrl.trim() : "";
-  const place = values.online ? (onlineUrl ? "オンライン" : "") : values.place.trim();
+  const place = values.online ? "" : values.place.trim();
   const detail = values.detail.trim();
-  const relatedUrls = values.relatedUrls.map((row) => row.url.trim()).filter(Boolean);
   const deadline = hasApplicationDeadline(values.genre) ? values.applicationDeadline : "";
-
   return {
-    id: options.id,
     category: values.genre,
     title: values.title.trim(),
-    schedule: formatScheduleSummary(slots),
-    place: place || undefined,
-    organizationName: values.organizationName.trim(),
-    // TODO: 団体の情報（アバター色）が取れるようになったら差し替える。現状はグレー固定
-    organizationColor: DEFAULT_AVATAR_COLOR,
-    imageUrl: options.imageUrl,
-    postedAt: toIsoDate(options.now ?? new Date()),
-    ...(slots.length > 0 ? { schedules: slots } : {}),
+    schedules: toScheduleSlots(values.schedules),
+    ...(place ? { place } : {}),
     ...(onlineUrl ? { onlineUrl } : {}),
     ...(detail ? { detail } : {}),
-    ...(relatedUrls.length > 0 ? { relatedUrls } : {}),
+    relatedUrls: values.relatedUrls.map((row) => row.url.trim()).filter(Boolean),
     ...(deadline ? { applicationDeadline: deadline } : {}),
   };
 }
 
-// TODO: 掲示板のテーブル・API ができたら実際の保存処理に置き換える。
-// 現状はモック（少し待って成功を返すだけで、掲示板の一覧には反映されない）。
-export async function submitCircleBoardPost(post: CircleBoardPost): Promise<CircleBoardPost> {
-  await new Promise((resolve) => setTimeout(resolve, 400));
-  return post;
+// プレビュー用に掲示板カードの形を作る（団体名はセッションの担当サークル名）
+export function buildPreviewPost(
+  values: BoardPostFormValues & { genre: CircleBoardCategory },
+  options: { organizationName: string; now?: Date },
+): CircleBoardPost {
+  const payload = toCreatePayload(values);
+  return {
+    id: "preview",
+    category: values.genre,
+    title: payload.title,
+    schedule: formatScheduleSummary(payload.schedules),
+    place: payload.place ?? (payload.onlineUrl ? "オンライン" : undefined),
+    organizationName: options.organizationName,
+    organizationColor: DEFAULT_AVATAR_COLOR,
+    // TODO: 画像のアップロードは未実装。常にグレーのプレースホルダー
+    imageUrl: null,
+    postedAt: toLocalIsoDate(options.now ?? new Date()),
+  };
+}
+
+// ── 送信時にセッションが切れていたときの入力内容の一時保存（sessionStorage） ──
+const DRAFT_STORAGE_KEY = "tsukuhub-circle-board-post-draft";
+
+export function saveBoardPostDraft(values: BoardPostFormValues) {
+  try {
+    sessionStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(values));
+  } catch {
+    // 保存できなくてもログインへの移動は続ける
+  }
+}
+
+export function clearBoardPostDraft() {
+  try {
+    sessionStorage.removeItem(DRAFT_STORAGE_KEY);
+  } catch {
+    // 何もしない
+  }
+}
+
+const isRecord = (value: unknown): value is Record<string, unknown> =>
+  Boolean(value) && typeof value === "object" && !Array.isArray(value);
+const str = (value: unknown) => (typeof value === "string" ? value : "");
+
+// 保存した入力内容を読み出す。形が壊れていれば null（行の id は振り直す）
+export function loadBoardPostDraft(): BoardPostFormValues | null {
+  let raw: string | null;
+  try {
+    raw = sessionStorage.getItem(DRAFT_STORAGE_KEY);
+  } catch {
+    return null;
+  }
+  if (!raw) return null;
+  try {
+    const data: unknown = JSON.parse(raw);
+    if (!isRecord(data)) return null;
+    const schedules = Array.isArray(data.schedules) ? data.schedules.filter(isRecord) : [];
+    const relatedUrls = Array.isArray(data.relatedUrls) ? data.relatedUrls.filter(isRecord) : [];
+    return {
+      genre: isCircleBoardCategory(data.genre) ? data.genre : null,
+      title: str(data.title),
+      schedules: schedules.map((row) => ({
+        ...createScheduleRow(), date: str(row.date), startTime: str(row.startTime), endTime: str(row.endTime),
+      })),
+      online: data.online === true,
+      place: str(data.place),
+      onlineUrl: str(data.onlineUrl),
+      detail: str(data.detail),
+      relatedUrls: relatedUrls.length > 0
+        ? relatedUrls.map((row) => ({ ...createRelatedUrlRow(), url: str(row.url) }))
+        : [createRelatedUrlRow()],
+      applicationDeadline: str(data.applicationDeadline),
+    };
+  } catch {
+    return null;
+  }
 }

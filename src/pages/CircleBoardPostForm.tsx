@@ -1,21 +1,27 @@
-import { useEffect, useMemo, useRef, useState } from "react";
-import { Link, useLocation, useNavigate } from "react-router-dom";
-import { CalendarClock, Link2, MapPin, Megaphone, Send, UsersRound } from "lucide-react";
-import { useAuth } from "../components/auth/authContextValue";
+import { useEffect, useMemo, useState } from "react";
+import { Link, Navigate, useNavigate } from "react-router-dom";
+import { CalendarClock, ImageOff, Link2, MapPin, Megaphone, Send, UsersRound } from "lucide-react";
 import { useUniversity } from "../components/university/universityContextValue";
 import Globalnav from "../components/utility/Globalnav";
 import Footer from "../components/utility/Footer";
 import CircleBoardPostCard from "../components/circle/CircleBoardPostCard";
-import { circleBoardCategories, type CircleBoardCategory } from "../components/circle/mockCircleBoardPosts";
+import { circleBoardCategories, type CircleBoardCategory } from "../components/circle/circleBoardPosts";
 import ScheduleRowsInput from "../components/circle/boardPostForm/ScheduleRowsInput";
-import ThumbnailInput from "../components/circle/boardPostForm/ThumbnailInput";
 import RelatedUrlsInput from "../components/circle/boardPostForm/RelatedUrlsInput";
 import LeaveConfirmModal from "../components/timetableShare/LeaveConfirmModal";
 import { useLeaveConfirm } from "../components/timetableShare/useLeaveConfirm";
 import {
+  createCircleBoardPost,
+  getStoredCircleSession,
+  listAssignedCircles,
+  storeCircleSession,
+} from "../services/circleManagementService";
+import { CIRCLE_BOARD_POST_PATH, circleManagementLoginPath } from "../lib/circleManagementRedirect";
+import {
   DETAIL_MAX,
   TITLE_MAX,
-  buildBoardPost,
+  buildPreviewPost,
+  clearBoardPostDraft,
   createInitialValues,
   createScheduleRow,
   hasApplicationDeadline,
@@ -23,7 +29,9 @@ import {
   isDirty,
   isRequiredFilled,
   isScheduleAndPlaceOptional,
-  submitCircleBoardPost,
+  loadBoardPostDraft,
+  saveBoardPostDraft,
+  toCreatePayload,
   validateBoardPost,
   type BoardPostFormValues,
   type FieldKey,
@@ -33,35 +41,87 @@ import "../styles/class/ClassReviewForm.css";
 import "../styles/circle/CircleBoard.css";
 import "../styles/circle/CircleBoardPostForm.css";
 
-type Thumbnail = { file: File; url: string };
+type SessionCheck = { key: string; circleName?: string | null; failed?: boolean };
 
 // サークル掲示板のイベント投稿ページ（/circles/board/new）。
-// レイアウトは口コミ投稿ページ（CircleReviewForm / ClassReviewForm）の .reviewForm* をそのまま使う。
+// 投稿できるのはサークル管理者（団体の専用アカウント）のセッションを持つ人だけ。
+// セッションの扱い（保存場所・期限切れの判定）はサークル編集（CircleEdit）と同じ。
 function CircleBoardPostForm() {
-  const { user } = useAuth();
+  const { university, loading: universityLoading, path } = useUniversity();
+  const navigate = useNavigate();
+  const slug = university?.slug;
+  const [token] = useState(getStoredCircleSession);
+  const [retry, setRetry] = useState(0);
+  const [check, setCheck] = useState<SessionCheck>();
+  const key = token && slug ? `${slug}/${token}/${retry}` : undefined;
+  const current = key && check?.key === key ? check : undefined;
+  const loginPath = path(circleManagementLoginPath(CIRCLE_BOARD_POST_PATH));
+
+  // 開いたときにセッションを確かめ、担当サークルの名前を取る
+  useEffect(() => {
+    if (!key || !slug || !token) return;
+    const controller = new AbortController();
+    void listAssignedCircles(slug, token, controller.signal).then(
+      (circles) => {
+        if (controller.signal.aborted) return;
+        if (circles === null) {
+          // 期限切れ・無効：管理画面と同じくトークンを消してログインへ
+          storeCircleSession(null);
+          navigate(loginPath, { replace: true, state: { sessionExpired: true } });
+          return;
+        }
+        setCheck({ key, circleName: circles[0]?.name ?? null });
+      },
+      () => { if (!controller.signal.aborted) setCheck({ key, failed: true }); },
+    );
+    return () => controller.abort();
+  }, [key, slug, token, navigate, loginPath]);
+
+  if (!token) return <Navigate to={loginPath} replace />;
+
+  const status = universityLoading || !current ? "読み込み中..."
+    : current.failed ? "投稿の権限を確認できませんでした。"
+      : current.circleName === null ? "この大学で投稿できるサークルが見つかりません。運営に担当サークルを確認してください。"
+        : null;
+  if (status || !slug || !current?.circleName) {
+    return (
+      <div className="classPage boardPostPage">
+        <Globalnav />
+        <main className="classPageLayout">
+          <p className={`classStatus${current?.failed || current?.circleName === null ? " classStatusError" : ""}`} role="status">
+            {status}
+          </p>
+          {current?.failed && (
+            <button type="button" className="reviewFormCancelBtn" onClick={() => setRetry((value) => value + 1)}>
+              再読み込み
+            </button>
+          )}
+        </main>
+        <Footer />
+      </div>
+    );
+  }
+
+  return <BoardPostFormBody universitySlug={slug} token={token} circleName={current.circleName} loginPath={loginPath} />;
+}
+
+type BodyProps = { universitySlug: string; token: string; circleName: string; loginPath: string };
+
+function BoardPostFormBody({ universitySlug, token, circleName, loginPath }: BodyProps) {
   const { path } = useUniversity();
   const navigate = useNavigate();
-  const location = useLocation();
   const leaveConfirm = useLeaveConfirm();
   const boardPath = path("/circles");
 
-  // TODO: ログイン中のユーザーの所属団体を取得できるようになったら、団体名の初期値に入れる
-  //（現状はユーザー情報に所属団体がないため空欄から始める）
-  const [initialValues] = useState(() => createInitialValues(""));
-  const [values, setValues] = useState<BoardPostFormValues>(initialValues);
-  const [thumbnail, setThumbnail] = useState<Thumbnail | null>(null);
+  const [initialValues] = useState(createInitialValues);
+  // 送信時にセッションが切れてログインへ移動した場合は、一時保存した入力内容を元に戻す
+  const [values, setValues] = useState<BoardPostFormValues>(() => loadBoardPostDraft() ?? initialValues);
   const [touched, setTouched] = useState<Set<FieldKey>>(() => new Set());
   // 日時・関連リンクの行ごとに「離れたか」を記録する（行 id は両者で重ならない）
   const [touchedRows, setTouchedRows] = useState<Set<string>>(() => new Set());
   const [submitAttempted, setSubmitAttempted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
-
-  // ページを離れたらプレビュー用の object URL を解放する
-  const thumbnailUrlRef = useRef<string | null>(null);
-  useEffect(() => () => {
-    if (thumbnailUrlRef.current) URL.revokeObjectURL(thumbnailUrlRef.current);
-  }, []);
 
   const errors = useMemo(() => validateBoardPost(values), [values]);
   const optional = isScheduleAndPlaceOptional(values.genre);
@@ -96,16 +156,9 @@ function CircleBoardPostForm() {
     touch("genre");
   };
 
-  const setThumbnailFile = (file: File | null) => {
-    if (thumbnailUrlRef.current) URL.revokeObjectURL(thumbnailUrlRef.current);
-    const next = file ? { file, url: URL.createObjectURL(file) } : null;
-    thumbnailUrlRef.current = next?.url ?? null;
-    setThumbnail(next);
-  };
-
   // プレビューはジャンルを選んでから出す（カードにはバッジが必須のため）
   const previewPost = values.genre
-    ? buildBoardPost({ ...values, genre: values.genre }, { id: "preview", imageUrl: thumbnail?.url ?? null })
+    ? buildPreviewPost({ ...values, genre: values.genre }, { organizationName: circleName })
     : null;
 
   const handleSubmit = async () => {
@@ -121,22 +174,32 @@ function CircleBoardPostForm() {
     }
     setSubmitError(null);
     setSubmitting(true);
-    try {
-      // TODO: 画像のアップロード先ができたら、ここでアップロードして公開 URL を imageUrl に入れる
-      const post = buildBoardPost(
-        { ...values, genre: values.genre },
-        { id: `board-${Date.now()}`, imageUrl: null },
-      );
-      await submitCircleBoardPost(post);
+    // 団体名・circle_id は送らない（サーバーがセッションから決める）
+    const result = await createCircleBoardPost(universitySlug, token, toCreatePayload({ ...values, genre: values.genre }));
+    if (result.ok) {
+      clearBoardPostDraft();
       navigate(boardPath, { state: { toast: "掲示板に投稿しました！" } });
-    } catch {
-      setSubmitError("投稿できませんでした。時間をおいて再度お試しください。");
-      setSubmitting(false);
+      return;
     }
+    setSubmitting(false);
+    if (result.reason === "session_expired") {
+      // 入力内容を一時保存してからログインへ。戻ってきたら元に戻す
+      saveBoardPostDraft(values);
+      storeCircleSession(null);
+      navigate(loginPath, { state: { sessionExpired: true } });
+      return;
+    }
+    setSubmitError(
+      result.reason === "rate_limited"
+        ? "投稿の上限（24時間に20件）に達しました。時間をおいてから投稿してください。"
+        : result.reason === "invalid"
+          ? "入力内容を確認してください。"
+          : "投稿できませんでした。時間をおいて再度お試しください。",
+    );
   };
 
   const handleCancel = () => {
-    if (isDirty(values, initialValues, Boolean(thumbnail))) leaveConfirm.request(boardPath);
+    if (isDirty(values, initialValues)) leaveConfirm.request(boardPath);
     else navigate(boardPath);
   };
 
@@ -149,7 +212,6 @@ function CircleBoardPostForm() {
 
   const titleError = fieldError("title");
   const placeError = fieldError("place");
-  const orgError = fieldError("organizationName");
   const detailError = fieldError("detail");
 
   return (
@@ -170,6 +232,12 @@ function CircleBoardPostForm() {
             <Megaphone className="boardPostHeadingIcon" aria-hidden="true" />
             <h1>イベントを投稿する</h1>
           </div>
+
+          {/* 投稿団体はセッションの担当サークル（読み取り専用） */}
+          <p className="boardPostOrganization">
+            <UsersRound aria-hidden="true" />
+            投稿団体：<strong>{circleName}</strong>
+          </p>
 
           <div className="reviewFormScroll">
             {/* ジャンル */}
@@ -276,27 +344,6 @@ function CircleBoardPostForm() {
                 {placeError && <p className="reviewFormError">{placeError}</p>}
               </div>
 
-              <div className="reviewFormField">
-                <label className="reviewFormLabel" htmlFor="boardPostOrg">
-                  団体名
-                  {requiredBadge(false)}
-                </label>
-                <div className="reviewFormSelectWrap">
-                  <UsersRound className="reviewFormSelectIcon" aria-hidden="true" />
-                  <input
-                    id="boardPostOrg"
-                    type="text"
-                    className={`boardPostInput hasIcon${orgError ? " isInvalid" : ""}`}
-                    placeholder="例：筑波大学演劇部"
-                    aria-invalid={Boolean(orgError)}
-                    value={values.organizationName}
-                    onChange={(e) => update("organizationName", e.target.value)}
-                    onBlur={() => touch("organizationName")}
-                  />
-                </div>
-                {orgError && <p className="reviewFormError">{orgError}</p>}
-              </div>
-
               {showDeadline && (
                 <div className="reviewFormField">
                   <label className="reviewFormLabel" htmlFor="boardPostDeadline">
@@ -358,11 +405,11 @@ function CircleBoardPostForm() {
                 サムネイル画像
                 {requiredBadge(true)}
               </p>
-              <ThumbnailInput
-                previewUrl={thumbnail?.url ?? null}
-                onSelect={(file) => setThumbnailFile(file)}
-                onRemove={() => setThumbnailFile(null)}
-              />
+              {/* TODO: 画像のアップロードは未実装。選べない「準備中」の表示にしている */}
+              <div className="boardPostThumbComingSoon" aria-disabled="true">
+                <ImageOff aria-hidden="true" />
+                画像の追加は準備中です
+              </div>
             </div>
 
             {/* プレビュー（掲示板の投稿カードをそのまま使う） */}
@@ -387,25 +434,15 @@ function CircleBoardPostForm() {
             <button type="button" className="reviewFormCancelBtn" onClick={handleCancel}>
               キャンセル
             </button>
-            {user ? (
-              <button
-                type="button"
-                className="reviewFormSubmitBtn"
-                disabled={!canSubmit}
-                onClick={() => void handleSubmit()}
-              >
-                <Send aria-hidden="true" />
-                {submitting ? "投稿中..." : "投稿する"}
-              </button>
-            ) : (
-              <Link
-                className="reviewFormSubmitBtn"
-                to={path("/login")}
-                state={{ from: location.pathname + location.search }}
-              >
-                ログインして投稿する
-              </Link>
-            )}
+            <button
+              type="button"
+              className="reviewFormSubmitBtn"
+              disabled={!canSubmit}
+              onClick={() => void handleSubmit()}
+            >
+              <Send aria-hidden="true" />
+              {submitting ? "投稿中..." : "投稿する"}
+            </button>
           </div>
         </section>
       </main>

@@ -163,3 +163,28 @@ select items.id, '00000000-0000-4000-8000-000000000002'::uuid
 from public.news_items items
 where items.title like 'ダミー｜%'
 on conflict do nothing;
+
+-- ── サークル掲示板の確認用データ（開発環境専用。本番には適用しない） ──
+-- 筑波大学の公開済みサークルを先頭から 6 件選び、元の画面モックと同じ内容の投稿を作る。
+-- サークルが未登録なら何も入らない。organization_name は実際のサークル名になる。
+with circles as (
+  select c.id, c.university_id, c.name, row_number() over (order by c.name) as n
+  from public.circles c
+  join public.universities u on u.id = c.university_id
+  where u.slug = 'tsukuba' and c.status = 'published'
+  order by c.name
+  limit 6
+), posts (n, category, title, schedules, place, days_ago) as (
+  values
+    (1, 'live', '冬季限定公演『星降る夜に』開催のお知らせ',
+      '[{"date":"2026-12-19"},{"date":"2026-12-20"}]'::jsonb, '春日講堂', 9),
+    (2, 'event', '軽音祭　出演者募集！', '[{"date":"2026-12-26"}]'::jsonb, '2E棟前広場', 9),
+    (3, 'shinkan', '天文同好会新歓のお知らせ', '[{"date":"2027-04-10","startTime":"18:00"}]'::jsonb, '総合研究棟A', 9),
+    (4, 'notice', 'サークル棟の利用について', '[]'::jsonb, null, 10),
+    (5, 'recruit', '学園祭実行委員　新メンバー募集', '[{"date":"2027-01-08","startTime":"19:00"}]'::jsonb, '1C棟', 7),
+    (6, 'live', 'アカペラ冬ライブ「Winter Harmony」', '[{"date":"2026-12-23","startTime":"18:30"}]'::jsonb, '大学会館ホール', 6)
+)
+insert into public.circle_board_posts
+  (circle_id, university_id, organization_name, category, title, schedules, place, created_at)
+select c.id, c.university_id, c.name, p.category, p.title, p.schedules, p.place, now() - make_interval(days => p.days_ago)
+from posts p join circles c on c.n = p.n;
