@@ -9437,7 +9437,7 @@
         "124"
       ],
       "categories": {
-        "compulsory": 2855,
+        "compulsory": 2867,
         "specialized": 158,
         "specializedFoundation": 133,
         "common": 2053,
@@ -9450,11 +9450,11 @@
         4,
         8,
         8,
+        8,
         4,
+        8,
         4,
-        4,
-        4,
-        4,
+        8,
         4,
         4,
         4,
@@ -9484,36 +9484,36 @@
       "years": {
         "2023": {
           "examined": 15943,
-          "confirmed": 4954,
-          "links": 5205,
-          "ambiguous": 1580,
+          "confirmed": 4957,
+          "links": 5208,
+          "ambiguous": 1577,
           "conflict": 0,
           "excluded": 1217,
           "unrelated": 8192
         },
         "2024": {
           "examined": 14822,
-          "confirmed": 4767,
-          "links": 4998,
-          "ambiguous": 1568,
+          "confirmed": 4770,
+          "links": 5001,
+          "ambiguous": 1565,
           "conflict": 0,
           "excluded": 1018,
           "unrelated": 7469
         },
         "2025": {
           "examined": 13888,
-          "confirmed": 4770,
-          "links": 5001,
-          "ambiguous": 1510,
+          "confirmed": 4773,
+          "links": 5004,
+          "ambiguous": 1507,
           "conflict": 0,
           "excluded": 770,
           "unrelated": 6838
         },
         "2026": {
           "examined": 13496,
-          "confirmed": 4704,
-          "links": 4934,
-          "ambiguous": 1474,
+          "confirmed": 4707,
+          "links": 4937,
+          "ambiguous": 1471,
           "conflict": 0,
           "excluded": 818,
           "unrelated": 6500
@@ -9545,7 +9545,7 @@
         "124"
       ],
       "categories": {
-        "compulsory": 2115,
+        "compulsory": 2124,
         "specialized": 117,
         "specializedFoundation": 98,
         "common": 1530,
@@ -9558,11 +9558,11 @@
         3,
         6,
         6,
+        6,
         3,
+        6,
         3,
-        3,
-        3,
-        3,
+        6,
         3,
         3,
         3,
@@ -9592,27 +9592,27 @@
       "years": {
         "2024": {
           "examined": 14822,
-          "confirmed": 4764,
-          "links": 4995,
-          "ambiguous": 1571,
+          "confirmed": 4767,
+          "links": 4998,
+          "ambiguous": 1568,
           "conflict": 0,
           "excluded": 1018,
           "unrelated": 7469
         },
         "2025": {
           "examined": 13888,
-          "confirmed": 4769,
-          "links": 5000,
-          "ambiguous": 1511,
+          "confirmed": 4772,
+          "links": 5003,
+          "ambiguous": 1508,
           "conflict": 0,
           "excluded": 770,
           "unrelated": 6838
         },
         "2026": {
           "examined": 13496,
-          "confirmed": 4704,
-          "links": 4934,
-          "ambiguous": 1474,
+          "confirmed": 4707,
+          "links": 4937,
+          "ambiguous": 1471,
           "conflict": 0,
           "excluded": 818,
           "unrelated": 6500
@@ -9644,7 +9644,7 @@
         "124"
       ],
       "categories": {
-        "compulsory": 1413,
+        "compulsory": 1419,
         "specialized": 74,
         "specializedFoundation": 67,
         "common": 1015,
@@ -9657,11 +9657,11 @@
         2,
         4,
         4,
+        4,
         2,
+        4,
         2,
-        2,
-        2,
-        2,
+        4,
         2,
         2,
         2,
@@ -9692,18 +9692,18 @@
       "years": {
         "2025": {
           "examined": 13888,
-          "confirmed": 4765,
-          "links": 4996,
-          "ambiguous": 1515,
+          "confirmed": 4768,
+          "links": 4999,
+          "ambiguous": 1512,
           "conflict": 0,
           "excluded": 770,
           "unrelated": 6838
         },
         "2026": {
           "examined": 13496,
-          "confirmed": 4702,
-          "links": 4932,
-          "ambiguous": 1476,
+          "confirmed": 4705,
+          "links": 4935,
+          "ambiguous": 1473,
           "conflict": 0,
           "excluded": 818,
           "unrelated": 6500
@@ -9735,7 +9735,7 @@
         "124"
       ],
       "categories": {
-        "compulsory": 710,
+        "compulsory": 713,
         "specialized": 37,
         "specializedFoundation": 34,
         "common": 504,
@@ -9748,11 +9748,11 @@
         1,
         2,
         2,
+        2,
         1,
+        2,
         1,
-        1,
-        1,
-        1,
+        2,
         1,
         1,
         1,
@@ -9783,9 +9783,9 @@
       "years": {
         "2026": {
           "examined": 13496,
-          "confirmed": 4696,
-          "links": 4926,
-          "ambiguous": 1482,
+          "confirmed": 4699,
+          "links": 4929,
+          "ambiguous": 1479,
           "conflict": 0,
           "excluded": 818,
           "unrelated": 6500
@@ -14786,13 +14786,13 @@
     },
     "applied-science/applied-physics/2023": {
       "requirementId": "applied-physics-23",
-      "sha256": "3c1fa4dd302cf81373152dbbf1f7be4487b3be3f395218dcc8630e68464614b9",
+      "sha256": "c2900684c02fcfe17f7e66a2b8348bc368b41da2a4fccbd64a0ae6d7e9c02967",
       "page": "65",
       "map": "2023/応用理工学類_ug-curriculum-17.pdf",
       "commonMap": "2023/学群教養教育_ug-curriculum-1.pdf",
       "review": "unsupported",
       "issues": [
-        "主専攻開設区分・輪講番号・学類長除外指定一覧、旧番号・同一授業・語学・単位互換・早期卒業・移行前取得の読替・超過振替・厳密な欄間配分・実験／卒研開始時点・独立レビューが未完了",
+        "旧番号・同一授業・語学・単位互換・早期卒業・移行前取得の読替・超過振替・厳密な欄間配分・実験／卒研開始時点・独立レビューが未完了",
         "否定条件の対象範囲未確認"
       ],
       "conditions": "35-39/6-9/1-5/12-16",
@@ -14803,7 +14803,7 @@
       ],
       "categories": {
         "compulsory": 3156,
-        "specialized": 590,
+        "specialized": 638,
         "specializedFoundation": 44,
         "common": 1931,
         "related": 14181
@@ -14858,7 +14858,7 @@
       "select": [
         44,
         102,
-        444,
+        492,
         44,
         238,
         1540,
@@ -14869,36 +14869,36 @@
       "years": {
         "2023": {
           "examined": 15943,
-          "confirmed": 5164,
-          "links": 5164,
-          "ambiguous": 1329,
+          "confirmed": 5176,
+          "links": 5176,
+          "ambiguous": 1317,
           "conflict": 0,
           "excluded": 1226,
           "unrelated": 8224
         },
         "2024": {
           "examined": 14822,
-          "confirmed": 4937,
-          "links": 4937,
-          "ambiguous": 1357,
+          "confirmed": 4949,
+          "links": 4949,
+          "ambiguous": 1345,
           "conflict": 0,
           "excluded": 1027,
           "unrelated": 7501
         },
         "2025": {
           "examined": 13888,
-          "confirmed": 4938,
-          "links": 4938,
-          "ambiguous": 1303,
+          "confirmed": 4950,
+          "links": 4950,
+          "ambiguous": 1291,
           "conflict": 0,
           "excluded": 779,
           "unrelated": 6868
         },
         "2026": {
           "examined": 13496,
-          "confirmed": 4863,
-          "links": 4863,
-          "ambiguous": 1270,
+          "confirmed": 4875,
+          "links": 4875,
+          "ambiguous": 1258,
           "conflict": 0,
           "excluded": 827,
           "unrelated": 6536
@@ -14913,17 +14913,17 @@
         "select-2",
         "select-7"
       ],
-      "bytes": 112404
+      "bytes": 112239
     },
     "applied-science/applied-physics/2024": {
       "requirementId": "applied-physics-24",
-      "sha256": "eac7c21b30fbd7bbb44decb38c49a99cab5a233bec0ccfe4d376e2ba586d8ff4",
+      "sha256": "74e39aa2f8d29e4e07f6227b484248a2b47a6174b66ebbaf6b815cc3346d1692",
       "page": "66",
       "map": "2024/応用理工学類_engineering-sciences-c.pdf",
       "commonMap": "2024/学群教養教育_liberal-arts-education-c.pdf",
       "review": "unsupported",
       "issues": [
-        "主専攻開設区分・輪講番号・学類長除外指定一覧、旧番号・同一授業・語学・単位互換・早期卒業・移行前取得の読替・超過振替・厳密な欄間配分・実験／卒研開始時点・独立レビューが未完了",
+        "旧番号・同一授業・語学・単位互換・早期卒業・移行前取得の読替・超過振替・厳密な欄間配分・実験／卒研開始時点・独立レビューが未完了",
         "否定条件の対象範囲未確認"
       ],
       "conditions": "35-39/21-26/1-5/12-16",
@@ -14934,7 +14934,7 @@
       ],
       "categories": {
         "compulsory": 2265,
-        "specialized": 445,
+        "specialized": 481,
         "specializedFoundation": 405,
         "common": 1440,
         "related": 10478
@@ -14972,7 +14972,7 @@
       "select": [
         33,
         77,
-        335,
+        371,
         33,
         372,
         181,
@@ -14984,27 +14984,27 @@
       "years": {
         "2024": {
           "examined": 14822,
-          "confirmed": 5035,
-          "links": 5035,
-          "ambiguous": 1259,
+          "confirmed": 5047,
+          "links": 5047,
+          "ambiguous": 1247,
           "conflict": 0,
           "excluded": 1027,
           "unrelated": 7501
         },
         "2025": {
           "examined": 13888,
-          "confirmed": 5036,
-          "links": 5036,
-          "ambiguous": 1205,
+          "confirmed": 5048,
+          "links": 5048,
+          "ambiguous": 1193,
           "conflict": 0,
           "excluded": 779,
           "unrelated": 6868
         },
         "2026": {
           "examined": 13496,
-          "confirmed": 4962,
-          "links": 4962,
-          "ambiguous": 1171,
+          "confirmed": 4974,
+          "links": 4974,
+          "ambiguous": 1159,
           "conflict": 0,
           "excluded": 827,
           "unrelated": 6536
@@ -15019,17 +15019,17 @@
         "select-2",
         "select-8"
       ],
-      "bytes": 76657
+      "bytes": 76516
     },
     "applied-science/applied-physics/2025": {
       "requirementId": "applied-physics-24",
-      "sha256": "603c5c52c8a333721c4c5aca3dfbd4692640768704127b4aa8104d6abbeb9719",
+      "sha256": "de0c057d0a1c2f62a3c3e27820bcc54290a141de88fffe21b74af60d4cf13b4b",
       "page": "67",
       "map": "2025/応用理工学類_engineering-sciences-c.pdf",
       "commonMap": "2025/学群教養教育_liberal-arts-education-c.pdf",
       "review": "unsupported",
       "issues": [
-        "主専攻開設区分・輪講番号・学類長除外指定一覧、旧番号・同一授業・語学・単位互換・早期卒業・移行前取得の読替・超過振替・厳密な欄間配分・実験／卒研開始時点・独立レビューが未完了",
+        "旧番号・同一授業・語学・単位互換・早期卒業・移行前取得の読替・超過振替・厳密な欄間配分・実験／卒研開始時点・独立レビューが未完了",
         "否定条件の対象範囲未確認"
       ],
       "conditions": "?/21-26/?/?",
@@ -15040,7 +15040,7 @@
       ],
       "categories": {
         "compulsory": 1511,
-        "specialized": 300,
+        "specialized": 324,
         "specializedFoundation": 268,
         "common": 956,
         "related": 6957
@@ -15078,7 +15078,7 @@
       "select": [
         22,
         52,
-        226,
+        250,
         22,
         246,
         123,
@@ -15090,18 +15090,18 @@
       "years": {
         "2025": {
           "examined": 13888,
-          "confirmed": 5032,
-          "links": 5032,
-          "ambiguous": 1209,
+          "confirmed": 5044,
+          "links": 5044,
+          "ambiguous": 1197,
           "conflict": 0,
           "excluded": 779,
           "unrelated": 6868
         },
         "2026": {
           "examined": 13496,
-          "confirmed": 4960,
-          "links": 4960,
-          "ambiguous": 1173,
+          "confirmed": 4972,
+          "links": 4972,
+          "ambiguous": 1161,
           "conflict": 0,
           "excluded": 827,
           "unrelated": 6536
@@ -15116,17 +15116,17 @@
         "select-2",
         "select-8"
       ],
-      "bytes": 49847
+      "bytes": 49730
     },
     "applied-science/applied-physics/2026": {
       "requirementId": "applied-physics-24",
-      "sha256": "b1ca6ea4339794f1f34a44ab2585e03bb61cc2952319721b1e3d2a34f2bbb2db",
+      "sha256": "c74cf4cb50ba3489ed2fd7ef39b1d128fb99984966a1eaed094239385c32ca9c",
       "page": "66",
       "map": "2026/応用理工学類_engineering-sciences-c.pdf",
       "commonMap": "2026/学群教養教育_liberal-arts-education-c.pdf",
       "review": "unsupported",
       "issues": [
-        "主専攻開設区分・輪講番号・学類長除外指定一覧、旧番号・同一授業・語学・単位互換・早期卒業・移行前取得の読替・超過振替・厳密な欄間配分・実験／卒研開始時点・独立レビューが未完了",
+        "旧番号・同一授業・語学・単位互換・早期卒業・移行前取得の読替・超過振替・厳密な欄間配分・実験／卒研開始時点・独立レビューが未完了",
         "否定条件の対象範囲未確認"
       ],
       "conditions": "35-39/21-26/1-5/12-16",
@@ -15137,7 +15137,7 @@
       ],
       "categories": {
         "compulsory": 758,
-        "specialized": 155,
+        "specialized": 167,
         "specializedFoundation": 134,
         "common": 475,
         "related": 3431
@@ -15175,7 +15175,7 @@
       "select": [
         11,
         27,
-        117,
+        129,
         11,
         123,
         65,
@@ -15187,9 +15187,9 @@
       "years": {
         "2026": {
           "examined": 13496,
-          "confirmed": 4953,
-          "links": 4953,
-          "ambiguous": 1180,
+          "confirmed": 4965,
+          "links": 4965,
+          "ambiguous": 1168,
           "conflict": 0,
           "excluded": 827,
           "unrelated": 6536
@@ -15204,17 +15204,17 @@
         "select-2",
         "select-8"
       ],
-      "bytes": 25420
+      "bytes": 25327
     },
     "applied-science/applied-electron/2023": {
       "requirementId": "applied-electron-23",
-      "sha256": "92f8a2ab5ea5a5116b47d18cb245c1fa8b59fad1ca18d682271523a2130f9428",
+      "sha256": "d4e29585c8299bcd21330ab49773a202165bd1ad05b08bedc220196dff1c68aa",
       "page": "66",
       "map": "2023/応用理工学類_ug-curriculum-17.pdf",
       "commonMap": "2023/学群教養教育_ug-curriculum-1.pdf",
       "review": "unsupported",
       "issues": [
-        "主専攻開設区分・輪講番号・学類長除外指定一覧、旧番号・同一授業・語学・単位互換・早期卒業・移行前取得の読替・超過振替・厳密な欄間配分・実験／卒研開始時点・独立レビューが未完了",
+        "旧番号・同一授業・語学・単位互換・早期卒業・移行前取得の読替・超過振替・厳密な欄間配分・実験／卒研開始時点・独立レビューが未完了",
         "否定条件の対象範囲未確認"
       ],
       "conditions": "35-39/6-9/1-5/12-16",
@@ -15225,7 +15225,7 @@
       ],
       "categories": {
         "compulsory": 3156,
-        "specialized": 590,
+        "specialized": 638,
         "specializedFoundation": 44,
         "common": 1931,
         "related": 14181
@@ -15280,7 +15280,7 @@
       "select": [
         44,
         122,
-        424,
+        472,
         44,
         238,
         1540,
@@ -15291,36 +15291,36 @@
       "years": {
         "2023": {
           "examined": 15943,
-          "confirmed": 5164,
-          "links": 5164,
-          "ambiguous": 1329,
+          "confirmed": 5176,
+          "links": 5176,
+          "ambiguous": 1317,
           "conflict": 0,
           "excluded": 1226,
           "unrelated": 8224
         },
         "2024": {
           "examined": 14822,
-          "confirmed": 4937,
-          "links": 4937,
-          "ambiguous": 1357,
+          "confirmed": 4949,
+          "links": 4949,
+          "ambiguous": 1345,
           "conflict": 0,
           "excluded": 1027,
           "unrelated": 7501
         },
         "2025": {
           "examined": 13888,
-          "confirmed": 4938,
-          "links": 4938,
-          "ambiguous": 1303,
+          "confirmed": 4950,
+          "links": 4950,
+          "ambiguous": 1291,
           "conflict": 0,
           "excluded": 779,
           "unrelated": 6868
         },
         "2026": {
           "examined": 13496,
-          "confirmed": 4863,
-          "links": 4863,
-          "ambiguous": 1270,
+          "confirmed": 4875,
+          "links": 4875,
+          "ambiguous": 1258,
           "conflict": 0,
           "excluded": 827,
           "unrelated": 6536
@@ -15335,17 +15335,17 @@
         "select-2",
         "select-7"
       ],
-      "bytes": 112406
+      "bytes": 112241
     },
     "applied-science/applied-electron/2024": {
       "requirementId": "applied-electron-24",
-      "sha256": "921a895116856119aa6afce46b65766f4e5b9f24acd85bd6e2c0f8e6ee910871",
+      "sha256": "fbe478609bbe64de17d14a92cd887c809083bb9a62ecbd95a7ff5fd59bd2f9e8",
       "page": "67",
       "map": "2024/応用理工学類_engineering-sciences-c.pdf",
       "commonMap": "2024/学群教養教育_liberal-arts-education-c.pdf",
       "review": "unsupported",
       "issues": [
-        "主専攻開設区分・輪講番号・学類長除外指定一覧、旧番号・同一授業・語学・単位互換・早期卒業・移行前取得の読替・超過振替・厳密な欄間配分・実験／卒研開始時点・独立レビューが未完了",
+        "旧番号・同一授業・語学・単位互換・早期卒業・移行前取得の読替・超過振替・厳密な欄間配分・実験／卒研開始時点・独立レビューが未完了",
         "否定条件の対象範囲未確認"
       ],
       "conditions": "35-39/21-26/1-5/12-16",
@@ -15356,7 +15356,7 @@
       ],
       "categories": {
         "compulsory": 2265,
-        "specialized": 445,
+        "specialized": 481,
         "specializedFoundation": 405,
         "common": 1440,
         "related": 10478
@@ -15394,7 +15394,7 @@
       "select": [
         33,
         92,
-        320,
+        356,
         33,
         372,
         181,
@@ -15406,27 +15406,27 @@
       "years": {
         "2024": {
           "examined": 14822,
-          "confirmed": 5035,
-          "links": 5035,
-          "ambiguous": 1259,
+          "confirmed": 5047,
+          "links": 5047,
+          "ambiguous": 1247,
           "conflict": 0,
           "excluded": 1027,
           "unrelated": 7501
         },
         "2025": {
           "examined": 13888,
-          "confirmed": 5036,
-          "links": 5036,
-          "ambiguous": 1205,
+          "confirmed": 5048,
+          "links": 5048,
+          "ambiguous": 1193,
           "conflict": 0,
           "excluded": 779,
           "unrelated": 6868
         },
         "2026": {
           "examined": 13496,
-          "confirmed": 4962,
-          "links": 4962,
-          "ambiguous": 1171,
+          "confirmed": 4974,
+          "links": 4974,
+          "ambiguous": 1159,
           "conflict": 0,
           "excluded": 827,
           "unrelated": 6536
@@ -15441,17 +15441,17 @@
         "select-2",
         "select-8"
       ],
-      "bytes": 76659
+      "bytes": 76518
     },
     "applied-science/applied-electron/2025": {
       "requirementId": "applied-electron-24",
-      "sha256": "776952932e72e5fe3924af1b10295871b920781c6cb2f533a13d3b0a9fd5c173",
+      "sha256": "21f720bd8a2c91afd21dd82404796c8eba3db1b39b1af877490412a01c982ce2",
       "page": "68",
       "map": "2025/応用理工学類_engineering-sciences-c.pdf",
       "commonMap": "2025/学群教養教育_liberal-arts-education-c.pdf",
       "review": "unsupported",
       "issues": [
-        "主専攻開設区分・輪講番号・学類長除外指定一覧、旧番号・同一授業・語学・単位互換・早期卒業・移行前取得の読替・超過振替・厳密な欄間配分・実験／卒研開始時点・独立レビューが未完了",
+        "旧番号・同一授業・語学・単位互換・早期卒業・移行前取得の読替・超過振替・厳密な欄間配分・実験／卒研開始時点・独立レビューが未完了",
         "否定条件の対象範囲未確認"
       ],
       "conditions": "?/21-26/?/?",
@@ -15462,7 +15462,7 @@
       ],
       "categories": {
         "compulsory": 1511,
-        "specialized": 300,
+        "specialized": 324,
         "specializedFoundation": 268,
         "common": 956,
         "related": 6957
@@ -15500,7 +15500,7 @@
       "select": [
         22,
         62,
-        216,
+        240,
         22,
         246,
         123,
@@ -15512,18 +15512,18 @@
       "years": {
         "2025": {
           "examined": 13888,
-          "confirmed": 5032,
-          "links": 5032,
-          "ambiguous": 1209,
+          "confirmed": 5044,
+          "links": 5044,
+          "ambiguous": 1197,
           "conflict": 0,
           "excluded": 779,
           "unrelated": 6868
         },
         "2026": {
           "examined": 13496,
-          "confirmed": 4960,
-          "links": 4960,
-          "ambiguous": 1173,
+          "confirmed": 4972,
+          "links": 4972,
+          "ambiguous": 1161,
           "conflict": 0,
           "excluded": 827,
           "unrelated": 6536
@@ -15538,17 +15538,17 @@
         "select-2",
         "select-8"
       ],
-      "bytes": 49849
+      "bytes": 49732
     },
     "applied-science/applied-electron/2026": {
       "requirementId": "applied-electron-24",
-      "sha256": "10e0dbda4534fa5183cc4d6706b0bfbe9a9098fc45471b6e7640e911f5bee452",
+      "sha256": "e58c0c9bf4d4ee26b8e94d0d53122603ad64557b529e47c906c4c90f9a028396",
       "page": "67",
       "map": "2026/応用理工学類_engineering-sciences-c.pdf",
       "commonMap": "2026/学群教養教育_liberal-arts-education-c.pdf",
       "review": "unsupported",
       "issues": [
-        "主専攻開設区分・輪講番号・学類長除外指定一覧、旧番号・同一授業・語学・単位互換・早期卒業・移行前取得の読替・超過振替・厳密な欄間配分・実験／卒研開始時点・独立レビューが未完了",
+        "旧番号・同一授業・語学・単位互換・早期卒業・移行前取得の読替・超過振替・厳密な欄間配分・実験／卒研開始時点・独立レビューが未完了",
         "否定条件の対象範囲未確認"
       ],
       "conditions": "35-39/21-26/1-5/12-16",
@@ -15559,7 +15559,7 @@
       ],
       "categories": {
         "compulsory": 758,
-        "specialized": 155,
+        "specialized": 167,
         "specializedFoundation": 134,
         "common": 475,
         "related": 3431
@@ -15597,7 +15597,7 @@
       "select": [
         11,
         32,
-        112,
+        124,
         11,
         123,
         65,
@@ -15609,9 +15609,9 @@
       "years": {
         "2026": {
           "examined": 13496,
-          "confirmed": 4953,
-          "links": 4953,
-          "ambiguous": 1180,
+          "confirmed": 4965,
+          "links": 4965,
+          "ambiguous": 1168,
           "conflict": 0,
           "excluded": 827,
           "unrelated": 6536
@@ -15626,17 +15626,17 @@
         "select-2",
         "select-8"
       ],
-      "bytes": 25422
+      "bytes": 25329
     },
     "applied-science/applied-materials/2023": {
       "requirementId": "applied-materials-23",
-      "sha256": "9fa3f413bc9f53979cb704938d470b56950a0039874ba8ce603010b46e9ed362",
+      "sha256": "9b1da988b32a6bff114434445da2599ce51f66ed501fcb5e5e4808792ccda0eb",
       "page": "67",
       "map": "2023/応用理工学類_ug-curriculum-17.pdf",
       "commonMap": "2023/学群教養教育_ug-curriculum-1.pdf",
       "review": "unsupported",
       "issues": [
-        "主専攻開設区分・輪講番号・学類長除外指定一覧、旧番号・同一授業・語学・単位互換・早期卒業・移行前取得の読替・超過振替・厳密な欄間配分・実験／卒研開始時点・独立レビューが未完了",
+        "旧番号・同一授業・語学・単位互換・早期卒業・移行前取得の読替・超過振替・厳密な欄間配分・実験／卒研開始時点・独立レビューが未完了",
         "否定条件の対象範囲未確認"
       ],
       "conditions": "35-39/6-9/1-5/12-16",
@@ -15647,7 +15647,7 @@
       ],
       "categories": {
         "compulsory": 3156,
-        "specialized": 590,
+        "specialized": 638,
         "specializedFoundation": 44,
         "common": 1931,
         "related": 14181
@@ -15702,7 +15702,7 @@
       "select": [
         44,
         99,
-        447,
+        495,
         44,
         238,
         1540,
@@ -15713,36 +15713,36 @@
       "years": {
         "2023": {
           "examined": 15943,
-          "confirmed": 5164,
-          "links": 5164,
-          "ambiguous": 1329,
+          "confirmed": 5176,
+          "links": 5176,
+          "ambiguous": 1317,
           "conflict": 0,
           "excluded": 1226,
           "unrelated": 8224
         },
         "2024": {
           "examined": 14822,
-          "confirmed": 4937,
-          "links": 4937,
-          "ambiguous": 1357,
+          "confirmed": 4949,
+          "links": 4949,
+          "ambiguous": 1345,
           "conflict": 0,
           "excluded": 1027,
           "unrelated": 7501
         },
         "2025": {
           "examined": 13888,
-          "confirmed": 4938,
-          "links": 4938,
-          "ambiguous": 1303,
+          "confirmed": 4950,
+          "links": 4950,
+          "ambiguous": 1291,
           "conflict": 0,
           "excluded": 779,
           "unrelated": 6868
         },
         "2026": {
           "examined": 13496,
-          "confirmed": 4863,
-          "links": 4863,
-          "ambiguous": 1270,
+          "confirmed": 4875,
+          "links": 4875,
+          "ambiguous": 1258,
           "conflict": 0,
           "excluded": 827,
           "unrelated": 6536
@@ -15757,17 +15757,17 @@
         "select-2",
         "select-7"
       ],
-      "bytes": 112408
+      "bytes": 112243
     },
     "applied-science/applied-materials/2024": {
       "requirementId": "applied-materials-24",
-      "sha256": "5a898c63b9df0d19cfbc45614332ecd2d268a0077a3f2e282b6de42080757b5a",
+      "sha256": "2b45699c97c742fb7e26d6576bf7a4ebcb88c68e9e9cb62e9d9331e1768b8037",
       "page": "68",
       "map": "2024/応用理工学類_engineering-sciences-c.pdf",
       "commonMap": "2024/学群教養教育_liberal-arts-education-c.pdf",
       "review": "unsupported",
       "issues": [
-        "主専攻開設区分・輪講番号・学類長除外指定一覧、旧番号・同一授業・語学・単位互換・早期卒業・移行前取得の読替・超過振替・厳密な欄間配分・実験／卒研開始時点・独立レビューが未完了",
+        "旧番号・同一授業・語学・単位互換・早期卒業・移行前取得の読替・超過振替・厳密な欄間配分・実験／卒研開始時点・独立レビューが未完了",
         "否定条件の対象範囲未確認"
       ],
       "conditions": "35-39/21-26/1-5/12-16",
@@ -15778,7 +15778,7 @@
       ],
       "categories": {
         "compulsory": 2265,
-        "specialized": 445,
+        "specialized": 481,
         "specializedFoundation": 405,
         "common": 1440,
         "related": 10478
@@ -15816,7 +15816,7 @@
       "select": [
         33,
         75,
-        337,
+        373,
         33,
         372,
         181,
@@ -15828,27 +15828,27 @@
       "years": {
         "2024": {
           "examined": 14822,
-          "confirmed": 5035,
-          "links": 5035,
-          "ambiguous": 1259,
+          "confirmed": 5047,
+          "links": 5047,
+          "ambiguous": 1247,
           "conflict": 0,
           "excluded": 1027,
           "unrelated": 7501
         },
         "2025": {
           "examined": 13888,
-          "confirmed": 5036,
-          "links": 5036,
-          "ambiguous": 1205,
+          "confirmed": 5048,
+          "links": 5048,
+          "ambiguous": 1193,
           "conflict": 0,
           "excluded": 779,
           "unrelated": 6868
         },
         "2026": {
           "examined": 13496,
-          "confirmed": 4962,
-          "links": 4962,
-          "ambiguous": 1171,
+          "confirmed": 4974,
+          "links": 4974,
+          "ambiguous": 1159,
           "conflict": 0,
           "excluded": 827,
           "unrelated": 6536
@@ -15863,17 +15863,17 @@
         "select-2",
         "select-8"
       ],
-      "bytes": 76661
+      "bytes": 76520
     },
     "applied-science/applied-materials/2025": {
       "requirementId": "applied-materials-24",
-      "sha256": "546dbb6daf042288e6271d5eb875eb16f1cbf318aa2d8054f1bbe57e3fb8de7e",
+      "sha256": "75f47817c188648a7f55e51255c651d5099db4a56f183a69d957e9e640ddd73a",
       "page": "69",
       "map": "2025/応用理工学類_engineering-sciences-c.pdf",
       "commonMap": "2025/学群教養教育_liberal-arts-education-c.pdf",
       "review": "unsupported",
       "issues": [
-        "主専攻開設区分・輪講番号・学類長除外指定一覧、旧番号・同一授業・語学・単位互換・早期卒業・移行前取得の読替・超過振替・厳密な欄間配分・実験／卒研開始時点・独立レビューが未完了",
+        "旧番号・同一授業・語学・単位互換・早期卒業・移行前取得の読替・超過振替・厳密な欄間配分・実験／卒研開始時点・独立レビューが未完了",
         "否定条件の対象範囲未確認"
       ],
       "conditions": "?/21-26/?/?",
@@ -15884,7 +15884,7 @@
       ],
       "categories": {
         "compulsory": 1511,
-        "specialized": 300,
+        "specialized": 324,
         "specializedFoundation": 268,
         "common": 956,
         "related": 6957
@@ -15922,7 +15922,7 @@
       "select": [
         22,
         51,
-        227,
+        251,
         22,
         246,
         123,
@@ -15934,18 +15934,18 @@
       "years": {
         "2025": {
           "examined": 13888,
-          "confirmed": 5032,
-          "links": 5032,
-          "ambiguous": 1209,
+          "confirmed": 5044,
+          "links": 5044,
+          "ambiguous": 1197,
           "conflict": 0,
           "excluded": 779,
           "unrelated": 6868
         },
         "2026": {
           "examined": 13496,
-          "confirmed": 4960,
-          "links": 4960,
-          "ambiguous": 1173,
+          "confirmed": 4972,
+          "links": 4972,
+          "ambiguous": 1161,
           "conflict": 0,
           "excluded": 827,
           "unrelated": 6536
@@ -15960,17 +15960,17 @@
         "select-2",
         "select-8"
       ],
-      "bytes": 49851
+      "bytes": 49734
     },
     "applied-science/applied-materials/2026": {
       "requirementId": "applied-materials-24",
-      "sha256": "4fc2cfeb8ee4399e71801ec5dd75aea6391c9d6d19736b10bf18825cdf5a2ba5",
+      "sha256": "fb08bfcf90346d2ae67f79d1f83d4fe35af5931c4a22906dc1c982c4c8c62f3f",
       "page": "68",
       "map": "2026/応用理工学類_engineering-sciences-c.pdf",
       "commonMap": "2026/学群教養教育_liberal-arts-education-c.pdf",
       "review": "unsupported",
       "issues": [
-        "主専攻開設区分・輪講番号・学類長除外指定一覧、旧番号・同一授業・語学・単位互換・早期卒業・移行前取得の読替・超過振替・厳密な欄間配分・実験／卒研開始時点・独立レビューが未完了",
+        "旧番号・同一授業・語学・単位互換・早期卒業・移行前取得の読替・超過振替・厳密な欄間配分・実験／卒研開始時点・独立レビューが未完了",
         "否定条件の対象範囲未確認"
       ],
       "conditions": "35-39/21-26/1-5/12-16",
@@ -15981,7 +15981,7 @@
       ],
       "categories": {
         "compulsory": 758,
-        "specialized": 155,
+        "specialized": 167,
         "specializedFoundation": 134,
         "common": 475,
         "related": 3431
@@ -16019,7 +16019,7 @@
       "select": [
         11,
         27,
-        117,
+        129,
         11,
         123,
         65,
@@ -16031,9 +16031,9 @@
       "years": {
         "2026": {
           "examined": 13496,
-          "confirmed": 4953,
-          "links": 4953,
-          "ambiguous": 1180,
+          "confirmed": 4965,
+          "links": 4965,
+          "ambiguous": 1168,
           "conflict": 0,
           "excluded": 827,
           "unrelated": 6536
@@ -16048,17 +16048,17 @@
         "select-2",
         "select-8"
       ],
-      "bytes": 25424
+      "bytes": 25331
     },
     "applied-science/applied-molecule/2023": {
       "requirementId": "applied-molecule-23",
-      "sha256": "3808b8f1c62d36481437c879df38335856e564e924929b58539df6fa3e624c47",
+      "sha256": "d7044833e0fd5c4155a118499dc404712fda00d5ba66129d6b3b90ceeecdb063",
       "page": "68",
       "map": "2023/応用理工学類_ug-curriculum-17.pdf",
       "commonMap": "2023/学群教養教育_ug-curriculum-1.pdf",
       "review": "unsupported",
       "issues": [
-        "主専攻開設区分・輪講番号・学類長除外指定一覧、旧番号・同一授業・語学・単位互換・早期卒業・移行前取得の読替・超過振替・厳密な欄間配分・実験／卒研開始時点・独立レビューが未完了",
+        "旧番号・同一授業・語学・単位互換・早期卒業・移行前取得の読替・超過振替・厳密な欄間配分・実験／卒研開始時点・独立レビューが未完了",
         "否定条件の対象範囲未確認"
       ],
       "conditions": "35-39/6-9/1-5/12-16",
@@ -16069,7 +16069,7 @@
       ],
       "categories": {
         "compulsory": 3156,
-        "specialized": 590,
+        "specialized": 638,
         "specializedFoundation": 44,
         "common": 1931,
         "related": 14181
@@ -16124,7 +16124,7 @@
       "select": [
         44,
         135,
-        411,
+        459,
         44,
         238,
         1540,
@@ -16135,36 +16135,36 @@
       "years": {
         "2023": {
           "examined": 15943,
-          "confirmed": 5164,
-          "links": 5164,
-          "ambiguous": 1329,
+          "confirmed": 5176,
+          "links": 5176,
+          "ambiguous": 1317,
           "conflict": 0,
           "excluded": 1226,
           "unrelated": 8224
         },
         "2024": {
           "examined": 14822,
-          "confirmed": 4937,
-          "links": 4937,
-          "ambiguous": 1357,
+          "confirmed": 4949,
+          "links": 4949,
+          "ambiguous": 1345,
           "conflict": 0,
           "excluded": 1027,
           "unrelated": 7501
         },
         "2025": {
           "examined": 13888,
-          "confirmed": 4938,
-          "links": 4938,
-          "ambiguous": 1303,
+          "confirmed": 4950,
+          "links": 4950,
+          "ambiguous": 1291,
           "conflict": 0,
           "excluded": 779,
           "unrelated": 6868
         },
         "2026": {
           "examined": 13496,
-          "confirmed": 4863,
-          "links": 4863,
-          "ambiguous": 1270,
+          "confirmed": 4875,
+          "links": 4875,
+          "ambiguous": 1258,
           "conflict": 0,
           "excluded": 827,
           "unrelated": 6536
@@ -16179,17 +16179,17 @@
         "select-2",
         "select-7"
       ],
-      "bytes": 112454
+      "bytes": 112241
     },
     "applied-science/applied-molecule/2024": {
       "requirementId": "applied-molecule-24",
-      "sha256": "a1969d56c612b56881e773acdc44a135bd40e35e37fdb259016c64902ca6af46",
+      "sha256": "80b50a0dba654f70872750db1a03e8a6737d2871cee205e06d945ca4459b859f",
       "page": "69",
       "map": "2024/応用理工学類_engineering-sciences-c.pdf",
       "commonMap": "2024/学群教養教育_liberal-arts-education-c.pdf",
       "review": "unsupported",
       "issues": [
-        "主専攻開設区分・輪講番号・学類長除外指定一覧、旧番号・同一授業・語学・単位互換・早期卒業・移行前取得の読替・超過振替・厳密な欄間配分・実験／卒研開始時点・独立レビューが未完了",
+        "旧番号・同一授業・語学・単位互換・早期卒業・移行前取得の読替・超過振替・厳密な欄間配分・実験／卒研開始時点・独立レビューが未完了",
         "否定条件の対象範囲未確認"
       ],
       "conditions": "35-39/21-26/1-5/12-16",
@@ -16200,7 +16200,7 @@
       ],
       "categories": {
         "compulsory": 2265,
-        "specialized": 445,
+        "specialized": 481,
         "specializedFoundation": 405,
         "common": 1440,
         "related": 10478
@@ -16238,7 +16238,7 @@
       "select": [
         33,
         102,
-        310,
+        346,
         33,
         372,
         181,
@@ -16250,27 +16250,27 @@
       "years": {
         "2024": {
           "examined": 14822,
-          "confirmed": 5035,
-          "links": 5035,
-          "ambiguous": 1259,
+          "confirmed": 5047,
+          "links": 5047,
+          "ambiguous": 1247,
           "conflict": 0,
           "excluded": 1027,
           "unrelated": 7501
         },
         "2025": {
           "examined": 13888,
-          "confirmed": 5036,
-          "links": 5036,
-          "ambiguous": 1205,
+          "confirmed": 5048,
+          "links": 5048,
+          "ambiguous": 1193,
           "conflict": 0,
           "excluded": 779,
           "unrelated": 6868
         },
         "2026": {
           "examined": 13496,
-          "confirmed": 4962,
-          "links": 4962,
-          "ambiguous": 1171,
+          "confirmed": 4974,
+          "links": 4974,
+          "ambiguous": 1159,
           "conflict": 0,
           "excluded": 827,
           "unrelated": 6536
@@ -16285,17 +16285,17 @@
         "select-2",
         "select-8"
       ],
-      "bytes": 76695
+      "bytes": 76518
     },
     "applied-science/applied-molecule/2025": {
       "requirementId": "applied-molecule-24",
-      "sha256": "4fc59c8125cdc7cfba93cf551fe641152cc8299224439ff02f15b1ac55f9f029",
+      "sha256": "49b2aaeec282455ac56b52beb2cc5916bae14e1fa299e14d6637fc2c8d9f30dd",
       "page": "70",
       "map": "2025/応用理工学類_engineering-sciences-c.pdf",
       "commonMap": "2025/学群教養教育_liberal-arts-education-c.pdf",
       "review": "unsupported",
       "issues": [
-        "主専攻開設区分・輪講番号・学類長除外指定一覧、旧番号・同一授業・語学・単位互換・早期卒業・移行前取得の読替・超過振替・厳密な欄間配分・実験／卒研開始時点・独立レビューが未完了",
+        "旧番号・同一授業・語学・単位互換・早期卒業・移行前取得の読替・超過振替・厳密な欄間配分・実験／卒研開始時点・独立レビューが未完了",
         "否定条件の対象範囲未確認"
       ],
       "conditions": "?/21-26/?/?",
@@ -16306,7 +16306,7 @@
       ],
       "categories": {
         "compulsory": 1511,
-        "specialized": 300,
+        "specialized": 324,
         "specializedFoundation": 268,
         "common": 956,
         "related": 6957
@@ -16344,7 +16344,7 @@
       "select": [
         22,
         69,
-        209,
+        233,
         22,
         246,
         123,
@@ -16356,18 +16356,18 @@
       "years": {
         "2025": {
           "examined": 13888,
-          "confirmed": 5032,
-          "links": 5032,
-          "ambiguous": 1209,
+          "confirmed": 5044,
+          "links": 5044,
+          "ambiguous": 1197,
           "conflict": 0,
           "excluded": 779,
           "unrelated": 6868
         },
         "2026": {
           "examined": 13496,
-          "confirmed": 4960,
-          "links": 4960,
-          "ambiguous": 1173,
+          "confirmed": 4972,
+          "links": 4972,
+          "ambiguous": 1161,
           "conflict": 0,
           "excluded": 827,
           "unrelated": 6536
@@ -16382,17 +16382,17 @@
         "select-2",
         "select-8"
       ],
-      "bytes": 49873
+      "bytes": 49732
     },
     "applied-science/applied-molecule/2026": {
       "requirementId": "applied-molecule-24",
-      "sha256": "5db4d135a4c039633d43a1add4520df6158f66a816bb18132f74a4417f4f3575",
+      "sha256": "4a5982f3171a428c2951c0ff82e3bfcc37767b3099475117556669c0ee068f5f",
       "page": "69",
       "map": "2026/応用理工学類_engineering-sciences-c.pdf",
       "commonMap": "2026/学群教養教育_liberal-arts-education-c.pdf",
       "review": "unsupported",
       "issues": [
-        "主専攻開設区分・輪講番号・学類長除外指定一覧、旧番号・同一授業・語学・単位互換・早期卒業・移行前取得の読替・超過振替・厳密な欄間配分・実験／卒研開始時点・独立レビューが未完了",
+        "旧番号・同一授業・語学・単位互換・早期卒業・移行前取得の読替・超過振替・厳密な欄間配分・実験／卒研開始時点・独立レビューが未完了",
         "否定条件の対象範囲未確認"
       ],
       "conditions": "35-39/21-26/1-5/12-16",
@@ -16403,7 +16403,7 @@
       ],
       "categories": {
         "compulsory": 758,
-        "specialized": 155,
+        "specialized": 167,
         "specializedFoundation": 134,
         "common": 475,
         "related": 3431
@@ -16441,7 +16441,7 @@
       "select": [
         11,
         36,
-        108,
+        120,
         11,
         123,
         65,
@@ -16453,9 +16453,9 @@
       "years": {
         "2026": {
           "examined": 13496,
-          "confirmed": 4953,
-          "links": 4953,
-          "ambiguous": 1180,
+          "confirmed": 4965,
+          "links": 4965,
+          "ambiguous": 1168,
           "conflict": 0,
           "excluded": 827,
           "unrelated": 6536
@@ -16470,7 +16470,7 @@
         "select-2",
         "select-8"
       ],
-      "bytes": 25434
+      "bytes": 25329
     },
     "policy/policy-economics/2023": {
       "requirementId": "policy-economics-23",
@@ -18541,7 +18541,7 @@
       "bytes": 23818
     }
   },
-  "bytes": 14255869,
+  "bytes": 14253685,
   "totals": {
     "departments": 25,
     "majors": 49,
@@ -18555,9 +18555,9 @@
       "total": 1774
     },
     "examined": 7074157,
-    "confirmed": 2323898,
-    "links": 2425119,
-    "ambiguous": 769718,
+    "confirmed": 2324408,
+    "links": 2425629,
+    "ambiguous": 769208,
     "conflict": 0,
     "excluded": 444859,
     "unrelated": 3535682

@@ -416,9 +416,22 @@ test("MASTのGC27701は専門基礎、GB22621の同一開講は専門・関連�
   expect(units(duplicate)).toEqual([0, 2, 2, 0, 0]);
   expect(duplicate.summary.prospectiveUnits).toBe(4);
   expect(duplicate.details.uncountedCourses.map(c => c.id)).toEqual(["GB22621"]);
+});
 
-  const math = await run("mast", 2024, ["GA15321", "GA15121", "GA15241"], 2024);
-  expect(math.details.uncountedCourses.map(c => c.id)).toEqual(["GA15321", "GA15121", "GA15241"]);
+test("MASTの数学3科目はKdBの別開講番号も必修へ算入し、同じ必修枠を重複計上しない", async () => {
+  const codes = ["GA15321", "GA15121", "GA15241"];
+  const math = await run("mast", 2024, codes, 2024);
+  expect(units(math)).toEqual([6, 0, 0, 0, 0]);
+  expect(math.details.allocationTraces.map(t => t.assigned)).toEqual([
+    { kind: "compulsory", label: "微分積分A" },
+    { kind: "compulsory", label: "情報数学A" },
+    { kind: "compulsory", label: "線形代数A" },
+  ]);
+  expect(math.details.uncountedCourses).toEqual([]);
+
+  const duplicate = await run("mast", 2024, [...codes, "GA15331", "GA15131", "GA15231"], 2024);
+  expect(units(duplicate)).toEqual([6, 0, 0, 0, 0]);
+  expect(duplicate.details.allocationTraces.filter(t => t.status === "excluded")).toHaveLength(3);
 });
 
 test("工シス指定17件、建築士とGB2・GB4の指定番号を全対象年度で確認", async () => {
@@ -437,10 +450,19 @@ test("工シス指定17件、建築士とGB2・GB4の指定番号を全対象年
   }
 });
 
-test("応用理工の指定特論4件と対象外の特別研究を区別", async () => {
-  const report = await run("applied-physics", 2026, ["FF22001", "FF32201", "FF42001", "FF52101", "FF00208"]);
+test("応用理工のFF特論を算入し、シラバス備考による制限とFA45除外を維持する", async () => {
+  const blocked = ["FF00208", "FF00308", "FF00408", "FF30113", "FA45224"];
+  const report = await run("applied-physics", 2026, ["FF22001", "FF32201", "FF42001", "FF52101", ...blocked]);
   expect(units(report)).toEqual([0, 4, 0, 0, 0]);
-  expect(report.details.uncountedCourses.map(c => c.id)).toContain("FF00208");
+  expect(report.details.uncountedCourses.map(c => c.id)).toEqual(blocked);
+});
+
+test("応用理工のFFを必修・専門基礎・専門の各枠に一度だけ割り当てる", async () => {
+  const report = await run("applied-physics", 2026, ["FF29928", "FF18804", "FF15504", "FF25001", "FF16111", "FF39928"]);
+  expect(units(report)).toEqual([6, 10, 2, 0, 0]);
+  expect(report.details.allocationTraces.map(t => t.assigned.kind === "select" ? t.assigned.ruleIndex : t.assigned.kind))
+    .toEqual(["compulsory", "compulsory", 3, 0, 1, 2]);
+  expect(report.details.uncountedCourses).toEqual([]);
 });
 
 test("医学のM5とIV換算、化学卒研の同名14単位版と10単位版を区別", async () => {

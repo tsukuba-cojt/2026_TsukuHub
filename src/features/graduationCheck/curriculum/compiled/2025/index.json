@@ -7,28 +7,28 @@
       "fileName": "applied-science/applied-electron.json",
       "requirementId": "applied-electron-24",
       "publishable": false,
-      "sha256": "a1c9b3d77e22f731447ea8a11f878030f39b15a1601256bbc572bb3e0433da24"
+      "sha256": "2274c658ba304785e601031469bed07882c713bffa8579ba941d7df16449d1d6"
     },
     {
       "snapshotId": "applied-science/applied-materials/2025",
       "fileName": "applied-science/applied-materials.json",
       "requirementId": "applied-materials-24",
       "publishable": false,
-      "sha256": "6082df290e4385093d4eb762701d06f4fca4b2b8cea3f76e134094c7730f8a33"
+      "sha256": "9fdd751d4ff7d47b28dcc402d34e64123fbee79e4efefc9b3cba6d611c6565ff"
     },
     {
       "snapshotId": "applied-science/applied-molecule/2025",
       "fileName": "applied-science/applied-molecule.json",
       "requirementId": "applied-molecule-24",
       "publishable": false,
-      "sha256": "ba3233ec981b3a38d580d990adfee5ae49983f841d034ce38c825d170ddd9ef7"
+      "sha256": "945b7a9c5c1c7b8181c2019c434c34b48bc55de2dc7030b0af66bba1d810ec7b"
     },
     {
       "snapshotId": "applied-science/applied-physics/2025",
       "fileName": "applied-science/applied-physics.json",
       "requirementId": "applied-physics-24",
       "publishable": false,
-      "sha256": "f17d22c5c6e4765db086e4b35343d7d98b3352387d0bbd4d701544b193bc7537"
+      "sha256": "c9c254512c3c64cf98951241817b79245cc3732edb4b49a1d4059b4015ea5efc"
     },
     {
       "snapshotId": "art/art-studies/2025",

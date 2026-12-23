@@ -52,15 +52,15 @@ test("専門12と23の不足を詳細で判定し、5分類では小区分不足
   }
 });
 
-test("FF全体を実習枠へ含めず、明記実習・他主専攻と基礎を分ける", () => {
+test("既存の専門枠とFF15を優先し、その他のFFを実習等の専門枠に算入する", () => {
   const id = resolveRequirementId("applied-science", majors[0], 2026)!;
-  const allowed = [course("FF13103", "インターンシップI", 1), course("FF35001", "他主専攻", 1), course("FA00011", "科学技術倫理", 1)];
-  const unresolved = [course("FF18001", "未確認FF基礎", 1), course("FF29001", "自専攻の未確認専門", 1)];
+  const allowed = [course("FF13103", "インターンシップI", 1), course("FF35001", "他主専攻", 1),
+    course("FF29001", "その他のFF科目", 1), course("FA00011", "科学技術倫理", 1)];
   const foundation = course("FF15001", "専門基礎", 6);
-  const report = checkGraduation([...allowed, ...unresolved, foundation], id);
+  const report = checkGraduation([...allowed, foundation], id);
   expect(collectCategoryCourses(report).specialized).toEqual(allowed);
   expect(collectCategoryCourses(report).specializedFoundation).toEqual([foundation]);
-  expect(report.details.uncountedCourses).toEqual(unresolved);
+  expect(report.details.uncountedCourses).toEqual([]);
 });
 
 test("関連主枠12を資格等で代替せず、特設例外8・FA45除外と5区分上限を守る", () => {

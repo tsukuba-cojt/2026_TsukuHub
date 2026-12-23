@@ -170,6 +170,8 @@ const directCodeRules = {
   graduationThesisAllowed: {
     "japanese-culture": /^AE10[DE]/,
     "comparative-culture": /^AC67/,
+    // 応用理工のFFは取得単位を専門に算入する。備考の対象制限・算入禁止は先に判定する。
+    "applied-science": /^FF/,
   },
 };
 function parseEraYear(token) {

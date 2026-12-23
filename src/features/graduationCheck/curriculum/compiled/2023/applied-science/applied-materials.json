@@ -26,8 +26,8 @@
       "label": "物性工学主専攻"
     },
     "requirementId": "applied-materials-23",
-    "ruleSemanticSha256": "1f6bb738b1d8797a02c3ea5ce5066369f25b326a84130069f2d950e4e11fb90a",
-    "snapshotSha256": "9fa3f413bc9f53979cb704938d470b56950a0039874ba8ce603010b46e9ed362",
+    "ruleSemanticSha256": "18c749962959be59b984936c991e45d5d074c3c4dd64a4ff836f026e31669a39",
+    "snapshotSha256": "9b1da988b32a6bff114434445da2599ce51f66ed501fcb5e5e4808792ccda0eb",
     "review": {
       "status": "unsupported",
       "humanReviewIds": [
@@ -37,7 +37,7 @@
         "tsukuba-graduation-requirements-2023"
       ],
       "blockingIssues": [
-        "主専攻開設区分・輪講番号・学類長除外指定一覧、旧番号・同一授業・語学・単位互換・早期卒業・移行前取得の読替・超過振替・厳密な欄間配分・実験／卒研開始時点・独立レビューが未完了"
+        "旧番号・同一授業・語学・単位互換・早期卒業・移行前取得の読替・超過振替・厳密な欄間配分・実験／卒研開始時点・独立レビューが未完了"
       ]
     },
     "publishable": false,
@@ -120,21 +120,8 @@
           ],
           [
             [
-              "FF25",
-              "FF26",
-              "FF35",
-              "FF36",
-              "FF55",
-              "FF56",
-              "FA00",
-              "FF13103",
-              "FF13203",
-              "FF14003",
-              "FF14103",
-              "FF22001",
-              "FF32201",
-              "FF42001",
-              "FF52101"
+              "FF",
+              "FA00"
             ],
             0,
             4,
@@ -144,6 +131,12 @@
             {
               "includeCourseNames": [
                 "物性工学輪講"
+              ],
+              "excludeCodes": [
+                "FF45",
+                "FF16",
+                "FF46",
+                "FF15"
               ]
             }
           ],

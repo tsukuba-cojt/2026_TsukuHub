@@ -26,8 +26,8 @@
       "label": "物質・分子工学主専攻"
     },
     "requirementId": "applied-molecule-23",
-    "ruleSemanticSha256": "4f0ac11b7e845eaed051b89643feff466e517bbec45c63d6fccb5810f66ad0f4",
-    "snapshotSha256": "3808b8f1c62d36481437c879df38335856e564e924929b58539df6fa3e624c47",
+    "ruleSemanticSha256": "59d30f9736cc497e49918941955a7c3bc1cc5d648f6cab6e72e2e83c70bb7d20",
+    "snapshotSha256": "d7044833e0fd5c4155a118499dc404712fda00d5ba66129d6b3b90ceeecdb063",
     "review": {
       "status": "unsupported",
       "humanReviewIds": [
@@ -37,7 +37,7 @@
         "tsukuba-graduation-requirements-2023"
       ],
       "blockingIssues": [
-        "主専攻開設区分・輪講番号・学類長除外指定一覧、旧番号・同一授業・語学・単位互換・早期卒業・移行前取得の読替・超過振替・厳密な欄間配分・実験／卒研開始時点・独立レビューが未完了"
+        "旧番号・同一授業・語学・単位互換・早期卒業・移行前取得の読替・超過振替・厳密な欄間配分・実験／卒研開始時点・独立レビューが未完了"
       ]
     },
     "publishable": false,
@@ -120,21 +120,8 @@
           ],
           [
             [
-              "FF25",
-              "FF26",
-              "FF35",
-              "FF36",
-              "FF45",
-              "FF46",
-              "FA00",
-              "FF13103",
-              "FF13203",
-              "FF14003",
-              "FF14103",
-              "FF22001",
-              "FF32201",
-              "FF42001",
-              "FF52101"
+              "FF",
+              "FA00"
             ],
             0,
             4,
@@ -144,6 +131,12 @@
             {
               "includeCourseNames": [
                 "物質・分子工学輪講"
+              ],
+              "excludeCodes": [
+                "FF55",
+                "FF16",
+                "FF56",
+                "FF15"
               ]
             }
           ],

@@ -26,8 +26,8 @@
       "label": "応用物理主専攻"
     },
     "requirementId": "applied-physics-24",
-    "ruleSemanticSha256": "914335e6e0b45ca5745ea91efa8548b8cb65aedfe5c64364503c02f77643b380",
-    "snapshotSha256": "eac7c21b30fbd7bbb44decb38c49a99cab5a233bec0ccfe4d376e2ba586d8ff4",
+    "ruleSemanticSha256": "f9e569b22c11d7bee7552bd94ffcf567f14ff1c16535ca2cd44698a49a643a98",
+    "snapshotSha256": "74e39aa2f8d29e4e07f6227b484248a2b47a6174b66ebbaf6b815cc3346d1692",
     "review": {
       "status": "unsupported",
       "humanReviewIds": [
@@ -37,7 +37,7 @@
         "tsukuba-graduation-requirements-2024"
       ],
       "blockingIssues": [
-        "主専攻開設区分・輪講番号・学類長除外指定一覧、旧番号・同一授業・語学・単位互換・早期卒業・移行前取得の読替・超過振替・厳密な欄間配分・実験／卒研開始時点・独立レビューが未完了"
+        "旧番号・同一授業・語学・単位互換・早期卒業・移行前取得の読替・超過振替・厳密な欄間配分・実験／卒研開始時点・独立レビューが未完了"
       ]
     },
     "publishable": false,
@@ -103,21 +103,8 @@
           ],
           [
             [
-              "FF35",
-              "FF36",
-              "FF45",
-              "FF46",
-              "FF55",
-              "FF56",
-              "FA00",
-              "FF13103",
-              "FF13203",
-              "FF14003",
-              "FF14103",
-              "FF22001",
-              "FF32201",
-              "FF42001",
-              "FF52101"
+              "FF",
+              "FA00"
             ],
             0,
             4,
@@ -127,6 +114,12 @@
             {
               "includeCourseNames": [
                 "応用物理学輪講"
+              ],
+              "excludeCodes": [
+                "FF25",
+                "FF16",
+                "FF26",
+                "FF15"
               ]
             }
           ],
