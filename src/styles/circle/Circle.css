@@ -8,6 +8,7 @@
   justify-content: space-between;
   align-items: center;
   gap: 8px 16px;
+  margin-bottom: 16px; /* 「サークル管理者」ボタンと下の検索パネルの間をあける */
 }
 
 .circleManagementLink {
