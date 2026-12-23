@@ -41,7 +41,7 @@ export type CircleBoardPost = {
   schedules?: CircleBoardScheduleSlot[];
   onlineUrl?: string; // オンライン開催のときの URL
   detail?: string;
-  relatedUrl?: string; // 申込フォームや SNS など
+  relatedUrls?: string[]; // 申込フォームや SNS など（複数可）
   applicationDeadline?: string; // ISO 日付。新歓・メンバー募集のみ
 };
 

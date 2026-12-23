@@ -9,6 +9,7 @@ import CircleBoardPostCard from "../components/circle/CircleBoardPostCard";
 import { circleBoardCategories, type CircleBoardCategory } from "../components/circle/mockCircleBoardPosts";
 import ScheduleRowsInput from "../components/circle/boardPostForm/ScheduleRowsInput";
 import ThumbnailInput from "../components/circle/boardPostForm/ThumbnailInput";
+import RelatedUrlsInput from "../components/circle/boardPostForm/RelatedUrlsInput";
 import LeaveConfirmModal from "../components/timetableShare/LeaveConfirmModal";
 import { useLeaveConfirm } from "../components/timetableShare/useLeaveConfirm";
 import {
@@ -50,6 +51,7 @@ function CircleBoardPostForm() {
   const [values, setValues] = useState<BoardPostFormValues>(initialValues);
   const [thumbnail, setThumbnail] = useState<Thumbnail | null>(null);
   const [touched, setTouched] = useState<Set<FieldKey>>(() => new Set());
+  // 日時・関連リンクの行ごとに「離れたか」を記録する（行 id は両者で重ならない）
   const [touchedRows, setTouchedRows] = useState<Set<string>>(() => new Set());
   const [submitAttempted, setSubmitAttempted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
@@ -69,11 +71,14 @@ function CircleBoardPostForm() {
   // 入力欄から離れたとき・送信を押したときだけエラーを出す
   const fieldError = (key: FieldKey) =>
     submitAttempted || touched.has(key) ? errors[key] : undefined;
-  const rowErrors = Object.fromEntries(
-    Object.entries(errors.scheduleRows ?? {}).filter(
-      ([id]) => submitAttempted || touchedRows.has(id),
-    ),
-  );
+  const visibleRowErrors = (rowErrorMap: Record<string, string> | undefined) =>
+    Object.fromEntries(
+      Object.entries(rowErrorMap ?? {}).filter(([id]) => submitAttempted || touchedRows.has(id)),
+    );
+  const rowErrors = visibleRowErrors(errors.scheduleRows);
+  const relatedUrlRowErrors = visibleRowErrors(errors.relatedUrlRows);
+  const touchRow = (id: string) =>
+    setTouchedRows((prev) => (prev.has(id) ? prev : new Set(prev).add(id)));
 
   const touch = (key: FieldKey) =>
     setTouched((prev) => (prev.has(key) ? prev : new Set(prev).add(key)));
@@ -145,7 +150,6 @@ function CircleBoardPostForm() {
   const titleError = fieldError("title");
   const placeError = fieldError("place");
   const orgError = fieldError("organizationName");
-  const relatedUrlError = fieldError("relatedUrl");
   const detailError = fieldError("detail");
 
   return (
@@ -226,7 +230,7 @@ function CircleBoardPostForm() {
               <ScheduleRowsInput
                 rows={values.schedules}
                 onChange={(rows) => update("schedules", rows)}
-                onRowBlur={(id) => setTouchedRows((prev) => (prev.has(id) ? prev : new Set(prev).add(id)))}
+                onRowBlur={touchRow}
                 onRemove={() => touch("schedules")}
                 allowEmpty={optional}
                 rowErrors={rowErrors}
@@ -293,27 +297,6 @@ function CircleBoardPostForm() {
                 {orgError && <p className="reviewFormError">{orgError}</p>}
               </div>
 
-              <div className="reviewFormField">
-                <label className="reviewFormLabel" htmlFor="boardPostRelatedUrl">
-                  関連リンク
-                  {requiredBadge(true)}
-                </label>
-                <div className="reviewFormSelectWrap">
-                  <Link2 className="reviewFormSelectIcon" aria-hidden="true" />
-                  <input
-                    id="boardPostRelatedUrl"
-                    type="url"
-                    className={`boardPostInput hasIcon${relatedUrlError ? " isInvalid" : ""}`}
-                    placeholder="申込フォームや SNS の URL"
-                    aria-invalid={Boolean(relatedUrlError)}
-                    value={values.relatedUrl}
-                    onChange={(e) => update("relatedUrl", e.target.value)}
-                    onBlur={() => touch("relatedUrl")}
-                  />
-                </div>
-                {relatedUrlError && <p className="reviewFormError">{relatedUrlError}</p>}
-              </div>
-
               {showDeadline && (
                 <div className="reviewFormField">
                   <label className="reviewFormLabel" htmlFor="boardPostDeadline">
@@ -332,6 +315,20 @@ function CircleBoardPostForm() {
                   </div>
                 </div>
               )}
+            </div>
+
+            {/* 関連リンク（グリッドの次の行。複数追加できる） */}
+            <div className="reviewFormField">
+              <label className="reviewFormLabel" htmlFor="boardPostRelatedUrl">
+                関連リンク
+                {requiredBadge(true)}
+              </label>
+              <RelatedUrlsInput
+                rows={values.relatedUrls}
+                onChange={(rows) => update("relatedUrls", rows)}
+                onRowBlur={touchRow}
+                rowErrors={relatedUrlRowErrors}
+              />
             </div>
 
             {/* 詳細 */}

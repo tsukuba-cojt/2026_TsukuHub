@@ -41,7 +41,7 @@ export default function ThumbnailInput({ previewUrl, onSelect, onRemove }: Props
   return (
     <div>
       <div className="boardPostThumbField">
-        {previewUrl ? (
+        {previewUrl && (
           <div className="boardPostThumbPreview">
             <img src={previewUrl} alt="選択したサムネイル画像" />
             <button
@@ -56,9 +56,6 @@ export default function ThumbnailInput({ previewUrl, onSelect, onRemove }: Props
               <X aria-hidden="true" />
             </button>
           </div>
-        ) : (
-          // 未設定のときは掲示板カードと同じグレーのプレースホルダー
-          <div className="boardPostThumbPreview isPlaceholder" aria-hidden="true" />
         )}
         <div
           className={`boardPostThumbDrop${isDragOver ? " isDragOver" : ""}`}

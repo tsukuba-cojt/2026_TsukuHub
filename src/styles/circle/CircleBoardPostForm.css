@@ -357,3 +357,9 @@
     max-width: none;
   }
 }
+
+/* ── 関連リンクの行（日時の行と同じ並び。入力欄は日時 1 行分の幅まで） ── */
+.boardPostLinkInput {
+  flex: 1 1 auto;
+  max-width: 640px;
+}

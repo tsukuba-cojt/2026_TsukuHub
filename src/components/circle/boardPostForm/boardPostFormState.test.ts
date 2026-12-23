@@ -47,8 +47,14 @@ describe("validateBoardPost", () => {
   });
 
   it("URL の形式をチェックする", () => {
-    expect(validateBoardPost(filled({ relatedUrl: "example.com" })).relatedUrl).toBeDefined();
-    expect(validateBoardPost(filled({ relatedUrl: "https://example.com/form" })).relatedUrl).toBeUndefined();
+    const errors = validateBoardPost(filled({
+      relatedUrls: [
+        { id: "u1", url: "https://example.com/form" },
+        { id: "u2", url: "example.com" },
+        { id: "u3", url: "" },
+      ],
+    }));
+    expect(Object.keys(errors.relatedUrlRows ?? {})).toEqual(["u2"]);
     expect(validateBoardPost(filled({ online: true, onlineUrl: "zoom" })).place).toBeDefined();
   });
 });
@@ -74,6 +80,14 @@ describe("日程の保存形式", () => {
 });
 
 describe("buildBoardPost", () => {
+  it("関連リンクは空の行を除いて配列で保存する", () => {
+    const post = buildBoardPost(
+      { ...filled({ relatedUrls: [{ id: "a", url: " https://a.example " }, { id: "b", url: "" }] }), genre: "live" },
+      { id: "x", imageUrl: null },
+    );
+    expect(post.relatedUrls).toEqual(["https://a.example"]);
+  });
+
   it("お知らせで日時・場所が空なら schedule / place を省略する", () => {
     const post = buildBoardPost(
       { ...filled({ genre: "notice", schedules: [], place: "" }), genre: "notice" },

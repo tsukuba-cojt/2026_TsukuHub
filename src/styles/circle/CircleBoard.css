@@ -13,8 +13,9 @@
 /* ── 投稿ボタン（見出しの右端・白パネルの内側） ── */
 .circleBoardPostBtn {
   position: relative;
+  top: 10px;
   flex-shrink: 0;
-  margin: -17px 0; /* 見出し行の高さを広げない（パネルの上余白 26px の内側に収まる） */
+  margin: -17px 0;
   padding: 0;
   border: 0;
   background: none;

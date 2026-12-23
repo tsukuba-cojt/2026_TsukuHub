@@ -13,12 +13,19 @@ export const TITLE_MAX = 40;
 export const DETAIL_MAX = 1000;
 // サムネイル画像の上限（アップロード先が決まるまでの仮の値）
 export const THUMBNAIL_MAX_BYTES = 5 * 1024 * 1024;
+// 関連リンクの上限件数（仮の値）
+export const RELATED_URL_MAX = 5;
 
 export type ScheduleRow = {
   id: string;
   date: string;
   startTime: string;
   endTime: string;
+};
+
+export type RelatedUrlRow = {
+  id: string;
+  url: string;
 };
 
 export type BoardPostFormValues = {
@@ -30,7 +37,7 @@ export type BoardPostFormValues = {
   onlineUrl: string;
   organizationName: string;
   detail: string;
-  relatedUrl: string;
+  relatedUrls: RelatedUrlRow[];
   applicationDeadline: string;
 };
 
@@ -40,18 +47,25 @@ export type FieldKey =
   | "schedules"
   | "place"
   | "organizationName"
-  | "detail"
-  | "relatedUrl";
+  | "detail";
 
 export type BoardPostFormErrors = Partial<Record<FieldKey, string>> & {
   // 日時の行ごとのエラー（行 id → メッセージ）
   scheduleRows?: Record<string, string>;
+  // 関連リンクの行ごとのエラー（行 id → メッセージ）
+  relatedUrlRows?: Record<string, string>;
 };
 
 let rowSeq = 0;
 export function createScheduleRow(): ScheduleRow {
   rowSeq += 1;
   return { id: `schedule-${rowSeq}`, date: "", startTime: "", endTime: "" };
+}
+
+let linkSeq = 0;
+export function createRelatedUrlRow(): RelatedUrlRow {
+  linkSeq += 1;
+  return { id: `related-url-${linkSeq}`, url: "" };
 }
 
 export function createInitialValues(organizationName = ""): BoardPostFormValues {
@@ -64,7 +78,7 @@ export function createInitialValues(organizationName = ""): BoardPostFormValues 
     onlineUrl: "",
     organizationName,
     detail: "",
-    relatedUrl: "",
+    relatedUrls: [createRelatedUrlRow()],
     applicationDeadline: "",
   };
 }
@@ -125,17 +139,22 @@ export function validateBoardPost(values: BoardPostFormValues): BoardPostFormErr
     errors.detail = `詳細は${DETAIL_MAX}字以内で入力してください`;
   }
 
-  const relatedUrl = values.relatedUrl.trim();
-  if (relatedUrl && !isValidHttpUrl(relatedUrl)) {
-    errors.relatedUrl = "URL の形式が正しくありません（https:// から入力してください）";
+  const urlRowErrors: Record<string, string> = {};
+  for (const row of values.relatedUrls) {
+    const url = row.url.trim();
+    if (url && !isValidHttpUrl(url)) {
+      urlRowErrors[row.id] = "URL の形式が正しくありません（https:// から入力してください）";
+    }
   }
+  if (Object.keys(urlRowErrors).length > 0) errors.relatedUrlRows = urlRowErrors;
 
   return errors;
 }
 
 export const hasErrors = (errors: BoardPostFormErrors) =>
-  Object.keys(errors).some((key) => key !== "scheduleRows") ||
-  Object.keys(errors.scheduleRows ?? {}).length > 0;
+  Object.keys(errors).some((key) => key !== "scheduleRows" && key !== "relatedUrlRows") ||
+  Object.keys(errors.scheduleRows ?? {}).length > 0 ||
+  Object.keys(errors.relatedUrlRows ?? {}).length > 0;
 
 // 「投稿する」を押せるか：必須項目がそろっているか（形式のチェックは送信時に行う）
 export function isRequiredFilled(values: BoardPostFormValues) {
@@ -151,8 +170,9 @@ export function isRequiredFilled(values: BoardPostFormValues) {
 export function isDirty(values: BoardPostFormValues, initial: BoardPostFormValues, hasThumbnail: boolean) {
   if (hasThumbnail) return true;
   if (values.genre !== initial.genre || values.online !== initial.online) return true;
-  const textKeys = ["title", "place", "onlineUrl", "organizationName", "detail", "relatedUrl", "applicationDeadline"] as const;
+  const textKeys = ["title", "place", "onlineUrl", "organizationName", "detail", "applicationDeadline"] as const;
   if (textKeys.some((key) => values[key].trim() !== initial[key].trim())) return true;
+  if (values.relatedUrls.some((row) => row.url.trim())) return true;
   return values.schedules.some((row) => row.date || row.startTime || row.endTime);
 }
 
@@ -202,7 +222,7 @@ export function buildBoardPost(
   const onlineUrl = values.online ? values.onlineUrl.trim() : "";
   const place = values.online ? (onlineUrl ? "オンライン" : "") : values.place.trim();
   const detail = values.detail.trim();
-  const relatedUrl = values.relatedUrl.trim();
+  const relatedUrls = values.relatedUrls.map((row) => row.url.trim()).filter(Boolean);
   const deadline = hasApplicationDeadline(values.genre) ? values.applicationDeadline : "";
 
   return {
@@ -219,7 +239,7 @@ export function buildBoardPost(
     ...(slots.length > 0 ? { schedules: slots } : {}),
     ...(onlineUrl ? { onlineUrl } : {}),
     ...(detail ? { detail } : {}),
-    ...(relatedUrl ? { relatedUrl } : {}),
+    ...(relatedUrls.length > 0 ? { relatedUrls } : {}),
     ...(deadline ? { applicationDeadline: deadline } : {}),
   };
 }
