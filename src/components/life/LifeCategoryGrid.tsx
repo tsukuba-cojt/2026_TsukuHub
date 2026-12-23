@@ -7,10 +7,6 @@ import "../../styles/class/ClassTop.css";
 import "../../styles/life/Life.css";
 
 // 生活・便利情報の3機能カード（CareerCategoryGrid と同じ構造・スタイル）。
-// /life/housing は未実装のため App.tsx に未登録。
-// クリック時は InternalLinkGuard が遷移を止め「準備中」トーストを出す。
-// ページ実装時に App.tsx と comingSoon.ts の KNOWN_STATIC_PATHS へ登録すれば導線が有効になる。
-// 譲り合い（/life/sharing）は comingSoon.ts の COMING_SOON_PATHS で準備中扱い。
 const categories = [
   {
     icon: CookingPot,
@@ -30,8 +26,8 @@ const categories = [
   },
   {
     icon: HandHeart,
-    title: "譲り合い",
-    description: "不要になったものを学生同士で譲り合い",
+    title: "教科書ゆずり合い",
+    description: "使わなくなった教科書を、同じ大学の学生へ",
     to: "/life/sharing",
     ctaLabel: "譲り合いを見る",
     className: "isPink",

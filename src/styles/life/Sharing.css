@@ -1,0 +1,564 @@
+.sharing {
+  --sharing-accent: #9d2754;
+  --sharing-tint: #fff1f5;
+  --sharing-line: #e4dbe2;
+  --sharing-muted: #5c5868;
+  padding-bottom: 56px;
+  color: var(--color-text-primary);
+}
+
+.sharingHero,
+.sharingDemo,
+.sharingBookTop,
+.sharingBookBottom,
+.sharingDetailHeading,
+.sharingRows li,
+.sharingContactRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.sharingHero {
+  padding: clamp(20px, 4vw, 40px);
+  border: 1px solid var(--sharing-line);
+  border-radius: 22px;
+  background: linear-gradient(120deg, #fff 10%, #fce3ec 100%);
+}
+
+.sharingHero h1 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  font-size: clamp(22px, 4vw, 36px);
+}
+
+.sharingHero h1 svg {
+  flex: 0 0 auto;
+  width: 1.15em;
+  height: 1.15em;
+  color: var(--sharing-accent);
+}
+
+.sharingHero p {
+  margin: 8px 0 0;
+  color: var(--sharing-muted);
+}
+
+.sharingDemo {
+  margin: 16px 0;
+  padding: 10px 16px;
+  border: 1px solid var(--sharing-line);
+  border-radius: 12px;
+  background: #fff;
+  font-size: 0.875rem;
+}
+
+.sharingDemo p,
+.sharingRows p {
+  margin: 0;
+}
+
+.sharingDemo label,
+.sharingActions,
+.sharingNav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sharingNav {
+  border-bottom: 1px solid var(--sharing-line);
+  margin-bottom: 24px;
+}
+
+.sharingNav a,
+.sharingBack {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px;
+  color: var(--sharing-muted);
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.sharingNav a.active {
+  box-shadow: inset 0 -2px var(--sharing-accent);
+  color: var(--sharing-accent);
+}
+
+.sharing svg {
+  flex-shrink: 0;
+}
+
+.sharingNav svg,
+.sharingBack svg,
+.sharingButton svg {
+  width: 17px;
+  height: 17px;
+}
+
+.sharingCount,
+.sharingBadge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 3px 9px;
+  background: #f1eef1;
+  color: #4f4651;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.sharingCount,
+.sharingBadge-open {
+  background: var(--sharing-tint);
+  color: var(--sharing-accent);
+}
+
+.sharing h2,
+.sharing h3 {
+  margin: 0 0 12px;
+  overflow-wrap: anywhere;
+}
+
+.sharingMuted,
+.sharingBook p,
+.sharingBookBottom span {
+  color: var(--sharing-muted);
+}
+
+.sharingPanel,
+.sharingBook {
+  padding: clamp(14px, 3vw, 24px);
+  border: 1px solid var(--sharing-line);
+  border-radius: 16px;
+  background: #fff;
+  overflow-wrap: anywhere;
+}
+
+.sharingPanel > :last-child,
+.sharingStack > p,
+.sharingBook h3,
+.sharingBook p,
+.sharingDetailHeading h2 {
+  margin: 0;
+}
+
+.sharingFilters {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.sharingFilters label,
+.sharingForm label,
+.sharingGenderField {
+  display: grid;
+  gap: 5px;
+  font-weight: 700;
+}
+
+.sharing input,
+.sharing select,
+.sharing textarea {
+  min-width: 0;
+  min-height: 40px;
+  padding: 8px 10px;
+  border: 1px solid #a99daa;
+  border-radius: 8px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  font-weight: 400;
+}
+
+.sharing textarea {
+  resize: vertical;
+}
+
+.sharingGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sharingBook {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 100%;
+  box-sizing: border-box;
+  color: inherit;
+  text-decoration: none;
+}
+
+.sharingBook:hover,
+.sharingButton:hover:not(:disabled) {
+  border-color: var(--sharing-accent);
+}
+
+.sharingBookBottom {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--sharing-line);
+  font-size: 0.875rem;
+}
+
+.sharingBookBottom span {
+  display: block;
+}
+
+.sharingIcon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--sharing-tint);
+  color: var(--sharing-accent);
+}
+
+.sharingListingTitle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.sharingListingTitle > span:last-child {
+  min-width: 0;
+}
+
+.sharingButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 8px 14px;
+  border: 1px solid var(--sharing-line);
+  border-radius: 9px;
+  background: #fff;
+  color: var(--sharing-accent);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.sharingPrimary {
+  background: var(--sharing-accent);
+  color: #fff;
+  border-color: var(--sharing-accent);
+}
+
+.sharingButton:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.sharing :focus-visible {
+  outline: 2px solid var(--sharing-accent);
+  outline-offset: 3px;
+}
+
+.sharingNarrow {
+  max-width: 760px;
+  margin-inline: auto;
+}
+
+.sharingStack,
+.sharingForm {
+  display: grid;
+  gap: 14px;
+}
+
+.sharingStack > .sharingButton,
+.sharingForm > .sharingButton {
+  justify-self: start;
+}
+
+.sharingSetupForm {
+  padding: 16px;
+  border: 1px solid var(--sharing-line);
+  border-radius: 12px;
+  background: #faf7f9;
+}
+
+.sharingSetupForm h3,
+.sharingSetupForm p {
+  margin: 0;
+}
+
+.sharingAgreementTerms {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding-inline-start: 1.35em;
+}
+
+.sharingForm .sharingAgreementCheck {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.sharingAgreementCheck input[type="checkbox"] {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  min-height: 0;
+  margin: 0;
+  accent-color: var(--sharing-accent);
+}
+
+.sharingPanel > .sharingContactSettings {
+  margin-top: 18px;
+}
+
+.sharingContactSettings summary {
+  color: var(--sharing-accent);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.sharingContactSettings .sharingSetupForm {
+  margin-top: 8px;
+}
+
+.sharingPhotoField,
+.sharingCourseField {
+  min-width: 0;
+  margin: 0;
+  padding: 12px;
+  border: 1px solid var(--sharing-line);
+  border-radius: 12px;
+}
+
+.sharingPhotoField legend,
+.sharingCourseField legend {
+  padding-inline: 6px;
+  font-weight: 700;
+}
+
+.sharingCourseField {
+  display: grid;
+  gap: 12px;
+}
+
+.sharingCoursePicker summary {
+  color: var(--sharing-accent);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.sharingCoursePicker summary svg,
+.sharingCourseLink svg {
+  width: 16px;
+  height: 16px;
+  margin-inline: 4px;
+  vertical-align: text-bottom;
+}
+
+.sharingCourseSearch {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.sharingCourseMatches {
+  display: grid;
+  gap: 6px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sharingCourseMatches button {
+  display: grid;
+  gap: 3px;
+  width: 100%;
+  padding: 10px;
+  border: 1px solid var(--sharing-line);
+  border-radius: 8px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.sharingCourseMatches button:hover {
+  border-color: var(--sharing-accent);
+  background: var(--sharing-tint);
+}
+
+.sharingCourseMatches span,
+.sharingCourseSelection span {
+  color: var(--sharing-muted);
+  font-size: 0.875rem;
+}
+
+.sharingCourseSelection {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sharingCourseLink {
+  color: var(--sharing-accent);
+  font-weight: 700;
+}
+
+.sharingPhotoField p {
+  margin: 0 0 10px;
+}
+
+.sharingPhotoField .sharingFeedback {
+  margin: 10px 0 0;
+}
+
+.sharingPhotoPreview {
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.sharingPhoto {
+  display: block;
+  width: 100%;
+  max-height: 360px;
+  object-fit: contain;
+  border-radius: 10px;
+  background: #faf7f9;
+}
+
+.sharingBookPhoto {
+  aspect-ratio: 4 / 3;
+  max-height: 180px;
+}
+
+.sharingDetailPhoto {
+  margin-block: 14px;
+}
+
+.sharingPhotoCamera {
+  box-sizing: border-box;
+  width: min(560px, calc(100% - 24px));
+  max-height: calc(100% - 24px);
+  padding: clamp(14px, 3vw, 24px);
+  border: 1px solid var(--sharing-line);
+  border-radius: 16px;
+  color: var(--color-text-primary);
+}
+
+.sharingPhotoCamera::backdrop {
+  background: rgb(8 28 66 / 65%);
+}
+
+.sharingPhotoCamera video:not([hidden]) {
+  display: block;
+  width: 100%;
+  max-height: 55dvh;
+  margin-bottom: 12px;
+  border-radius: 10px;
+  background: #19121b;
+}
+
+.sharingBack {
+  padding: 0;
+  margin-bottom: 14px;
+}
+
+.sharingFacts,
+.sharingRows,
+.sharingContactResult dl {
+  margin: 12px 0;
+  padding: 0;
+}
+
+.sharingFacts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.sharingFacts dt,
+.sharingContactRow dt {
+  color: var(--sharing-muted);
+  font-size: 0.875rem;
+}
+
+.sharingFacts dd,
+.sharingContactRow dd {
+  margin: 0;
+}
+
+.sharingNote {
+  padding: 12px;
+  border-radius: 8px;
+  background: #faf7f9;
+  white-space: pre-wrap;
+}
+
+.sharingRows li,
+.sharingContactRow {
+  padding: 12px 0;
+  border-top: 1px solid var(--sharing-line);
+}
+
+.sharingRows a {
+  color: var(--sharing-accent);
+  font-weight: 700;
+}
+
+.sharingContactResult {
+  border-color: #e3b6c7;
+  background: var(--sharing-tint);
+}
+
+.sharingFeedback {
+  margin: 8px 0 0;
+  color: var(--sharing-accent);
+}
+
+.sharingFeedback:empty {
+  margin: 0;
+}
+
+@media (max-width: 600px) {
+  .sharingHero,
+  .sharingDemo {
+    flex-wrap: wrap;
+  }
+
+  .sharingFilters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sharingFilters label:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .sharingRows li {
+    flex-wrap: wrap;
+  }
+}

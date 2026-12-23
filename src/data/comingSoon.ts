@@ -17,7 +17,7 @@ export const COMING_SOON_NOTICE = "準備中です";
 
 /** 未実装のためリンクを無効化するパス */
 const COMING_SOON_PATHS: ReadonlySet<string> = new Set([
-  "/life/sharing", // 生活・便利情報 > 譲り合い（/life の機能カード）
+  ...(!import.meta.env.DEV ? ["/life/sharing"] : []),
   "/global", // 留学・国際交流（グロナビ・カテゴリカード）
 ]);
 
@@ -79,9 +79,12 @@ const KNOWN_STATIC_PATHS: ReadonlySet<string> = new Set([
   "/career/stories",
   "/circles",
   "/circles/search",
+  "/circles/manage",
   "/circles/board/new",
   "/life",
   "/life/cafeteria",
+  "/life/housing",
+  ...(import.meta.env.DEV ? ["/life/sharing"] : []),
   "/cafeteria-staff",
   "/admin",
   "/admin/internships",
@@ -100,9 +103,11 @@ const KNOWN_DYNAMIC_PATHS: readonly RegExp[] = [
   /^\/career\/internships\/[^/]+$/,
   /^\/career\/alumni\/[^/]+$/,
   /^\/circles\/[^/]+$/,
+  /^\/circles\/[^/]+\/edit$/,
   /^\/circles\/[^/]+\/notices$/,
   /^\/circles\/[^/]+\/reviews$/,
   /^\/life\/cafeteria\/[^/]+\/review$/,
+  ...(import.meta.env.DEV ? [/^\/life\/sharing\/[^/]+$/] : []),
   /^\/admin\/internships\/[^/]+\/edit$/,
   /^\/admin\/applications\/[^/]+$/,
 ];

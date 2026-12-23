@@ -1,11 +1,12 @@
 import { Link } from "react-router-dom";
 import { Calendar, ChevronRight, User } from "lucide-react";
 import { useUniversity } from "../university/universityContextValue";
-import { circleCategoryClass, type Circle } from "./mockCircles";
+import { circleCategoryClass, type CircleListItem } from "./circleDisplay";
+import CircleJacket from "./CircleJacket";
 import "../../styles/circle/CircleCard.css";
 
 type CircleCardProps = {
-  circle: Circle;
+  circle: CircleListItem;
 };
 
 function CircleCard({ circle }: CircleCardProps) {
@@ -17,12 +18,13 @@ function CircleCard({ circle }: CircleCardProps) {
       <article className="circleCard">
         <div className="circleCardBody">
           <div className="circleCardImage">
-            {circle.image && <img src={circle.image} alt="" />}
+            <CircleJacket src={circle.image} loading="lazy" />
           </div>
           <div className="circleCardMain">
             <span className={`circleCategoryBadge ${circleCategoryClass[circle.category]}`}>
               {circle.category}
             </span>
+            {circle.isDraft && <span className="circleCategoryBadge">下書き</span>}
             <h2>{circle.name}</h2>
             <p className="circleCardDescription">{circle.description}</p>
             <div className="circleCardTags">

@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import {
   ChevronDown,
@@ -26,7 +26,7 @@ import {
 } from "../features/graduationCheck";
 import {
   buildTimetableHistoriesFromGraduationReport,
-  saveTimetableHistories,
+  saveGraduationTimetables,
 } from "../services/timetableService";
 import type {
   SupportedDepartment,
@@ -34,6 +34,8 @@ import type {
 } from "../features/graduationCheck";
 import "../styles/class/GraduationCheck.css";
 import { useUniversity } from "../components/university/universityContextValue";
+import { newId } from "../features/analytics/browserIdentity";
+import { trackGraduationStep } from "../features/analytics/collector";
 
 // 学類・専攻・入学年度の選択肢は
 // features/graduationCheck/data/supportedDepartments.ts に集約。
@@ -56,6 +58,10 @@ function GraduationCheck() {
   const { user } = useAuth();
   const dropzoneRef = useRef<CsvDropzoneHandle>(null);
   const processingRef = useRef(false);
+  const [analyticsFlowId] = useState(newId);
+  useEffect(() => {
+    trackGraduationStep("graduation_open", analyticsFlowId);
+  }, [analyticsFlowId]);
 
   const [departmentKey, setDepartmentKey] = useState("");
   const [majorKey, setMajorKey] = useState("");
@@ -128,6 +134,7 @@ function GraduationCheck() {
   const openFilePicker = () => dropzoneRef.current?.openFilePicker();
 
   const handleFileSelect = (selected: File) => {
+    trackGraduationStep("graduation_csv_selected", analyticsFlowId);
     setFile(selected);
     setCsvError(null);
   };
@@ -137,8 +144,9 @@ function GraduationCheck() {
   //
   // 行単位のパースエラーがあっても中断せず、読めた科目だけで判定して結果を出す。
   // エラーは結果ページへ渡し、警告として表示させる（1件も読めなかった場合のみ中断）。
-  const handleStart = async (agreedStats: boolean) => {
+  const handleStart = async (sharePublic: boolean) => {
     if (!file || requirementId === null || processingRef.current) return;
+    trackGraduationStep("graduation_check_started", analyticsFlowId);
     processingRef.current = true;
     setIsProcessing(true);
     try {
@@ -162,37 +170,28 @@ function GraduationCheck() {
         department: departmentLabel,
         major: majorLabel,
         admissionYear: Number(admissionYear),
-        sharePublic: agreedStats,
+        sharePublic,
         ownerId: user?.id,
         universityId: university?.id ?? "",
       });
 
-      let timetableSaveStatus: "saved" | "guest" | "failed" = user
-        ? "saved"
-        : "guest";
-      if (user) {
-        try {
-          await saveTimetableHistories(
-            timetableHistories,
-            user.id,
-            university?.id ?? ""
-          );
-        } catch {
-          timetableSaveStatus = "failed";
-        }
-      }
+      const timetableSaveResults = await saveGraduationTimetables(
+        timetableHistories,
+        university?.id ?? "",
+        user?.id,
+      );
 
       navigate(path("/graduation-checker/result"), {
         state: {
+          analyticsFlowId,
           fileName: file.name,
           department: departmentLabel,
           major: majorLabel,
           admissionYear,
-          agreedStats,
           csvErrors: errors,
           report,
           timetableHistories,
-          timetableSaveStatus,
+          timetableSaveResults,
         },
       });
     } catch (error) {
@@ -380,6 +379,7 @@ function GraduationCheck() {
       {/* B：データ取り扱い確認ポップアップ */}
       {isConsentOpen && (
         <GraduationCheckConsentModal
+          guest={!user}
           fileName={file?.name ?? "成績データ.csv"}
           isProcessing={isProcessing}
           onClose={() => setIsConsentOpen(false)}

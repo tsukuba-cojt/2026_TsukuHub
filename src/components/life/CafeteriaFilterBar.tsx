@@ -6,7 +6,7 @@ import type {
   CafeteriaPaymentFilter,
   CafeteriaSortKey,
 } from "../../lib/cafeteriaSearch";
-import "../../styles/circle/CircleSearchPanel.css";
+import "../../styles/life/LifeInfo.css";
 import "../../styles/life/Cafeteria.css";
 
 const CATEGORY_OPTIONS: { value: CafeteriaCategoryFilter; label: string }[] = [
@@ -29,14 +29,14 @@ function CafeteriaFilterBar({ filters, onChange }: CafeteriaFilterBarProps) {
   const update = (patch: Partial<CafeteriaFilters>) => onChange({ ...filters, ...patch });
 
   return (
-    <section className="cafeteriaFilterBar" aria-label="絞り込み・並べ替え">
-      <div className="cafeteriaFilterChips" role="group" aria-label="カテゴリ">
+    <section className="lifeInfoFilterBar" aria-label="絞り込み・並べ替え">
+      <div className="lifeInfoFilterChips" role="group" aria-label="カテゴリ">
         {CATEGORY_OPTIONS.map((option) => {
           const selected = filters.category === option.value;
           return (
             <button
               type="button"
-              className={`circleTagChip cafeteriaFilterChip${selected ? " isSelected" : ""}`}
+              className="lifeInfoFilterChip"
               aria-pressed={selected}
               onClick={() => update({ category: option.value })}
               key={option.value}

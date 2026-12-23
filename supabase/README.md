@@ -1,5 +1,71 @@
 # Supabase setup
 
+## サークル用の既存マイグレーション
+
+ユーザーが実行済みの2本のSQLを、コミット `9730661`（`feature/connect_db`）から内容を変えずにこのブランチへ追加しました。
+既存の学食関連マイグレーションと日時が衝突するため、ファイル名だけ変更しています。
+
+| 元のファイル名 | このブランチでのファイル名 | 内容 |
+| --- | --- | --- |
+| `20261124090000_circle_management.sql` | [20261124092000_circle_management.sql](migrations/20261124092000_circle_management.sql) | 8テーブル、整合性制約、トリガー、RLS |
+| `20261124100000_circle_editor_persistence.sql` | [20261124093000_circle_editor_persistence.sql](migrations/20261124093000_circle_editor_persistence.sql) | 編集保存RPC、画像用Storageバケット・ポリシー |
+
+**元の2本を実行済みのDBでは、名前を変えたファイルを再実行しないでください。**
+このブランチへの追加は定義を確認できるようにするためで、DBへの追加適用は行っていません。
+新規DBへ適用する場合は、既存の大学・認証のマイグレーション適用後に、上表の順で実行します。
+
+元の2本には `circle_initial_research`、`circles.research_key`、`circles.activity_status`、代表者確認用カラムは含まれません。
+元のサークル用マイグレーションではownerが最低1件必要でした。追補のowner任意化マイグレーション適用後は、ownerなしで情報を登録できます。
+学年別人数は0人の10行が自動作成され、子行の変更でも親のversionが進みます。
+今回の追加分との違いは、[サークル設計書](../docs/circle-data-model.md#既存dbの定義と今回の追加)を参照してください。
+
+## サークル用アカウントの発行と情報登録
+
+### DBとEdge Functionの切り替え
+
+1. サークル関連の既存マイグレーションを確認し、Supabase Dashboard の **SQL Editor** で [20261218100000_circle_management_credentials.sql](migrations/20261218100000_circle_management_credentials.sql) を `postgres` として実行します。元の2本を旧名で適用済みなら、冒頭の対応表に従います。旧方式で発行され、対象団体に紐付いた有効なアカウントは、対応するbcrypt形式の場合にIDとパスワードを引き継ぎます。
+2. **Edge Functions → Deploy a new function → Via Editor** で `circle-management-auth` を作成し、[index.ts](functions/circle-management-auth/index.ts) の全文を貼り付けてデプロイします。関数の **Details** にあるレガシーJWT検証をオフにします。サーバー用キーは関数内でSupabaseの環境変数から取得します。
+3. Webアプリをデプロイします。新しいSQLの適用時に旧Auth経由の編集権限と旧発行RPCのサービスロール権限が失効するため、Webアプリの更新と同じタイミングで切り替えます。旧 `provision-circle-account` をデプロイ済みの場合は、その関数を削除し、以後は下のSQLで発行します。
+
+### 発行と再設定
+
+管理画面からサークル情報の編集を利用するには、[編集接続のマイグレーション](migrations/20261218120000_circle_management_editor.sql) を適用し、`circle-management-auth` を最新の [index.ts](functions/circle-management-auth/index.ts) で再デプロイしてから、Webアプリを更新します。担当団体の名前が確認できたら「編集画面へ」を開きます。
+
+[初期パスワードを12文字にするマイグレーション](migrations/20261218110000_circle_management_short_passwords.sql) を、認証用テーブルのマイグレーションの後にSQL Editorで適用します。新規発行と個別再設定に適用されます。
+
+筑波大学で複数団体を発行する場合は、SQL Editorで [発行状況の確認SQL](imports/preview_circle_management_accounts.sql) を実行します。筑波大学の団体の `research_key` と発行状況が表示されます。その後 [一括発行SQL](imports/issue_circle_management_accounts.sql) を実行します。筑波大学が有効な状態で、調査キーがある未発行の団体が対象です。1回に最大25件を発行し、各回の結果に表示されるIDと初期パスワードを保存してから、発行結果が0件になるまで同じSQLを繰り返します。発行済みのパスワードは変更しません。1回の件数を抑えるのは [SQL Editorの実行時間制限](https://supabase.com/docs/guides/database/postgres/timeouts) に対応するためです。
+
+対象団体が未登録であれば、先に [登録用SQL](imports/tsukuba_circles_2026.sql) を実行します。SQL Editor で大学スラッグと調査キーを指定します。
+
+```sql
+select * from public.issue_circle_management_account('tsukuba', 'tsukuba-01002');
+```
+
+結果の `account_name` と `initial_password` を対象団体に渡します。初期パスワードは小文字と数字の12文字で、発行結果に一度だけ表示されます。DBにはハッシュが保存されます。既発行の団体には `circle_account_already_exists` が返ります。
+
+パスワードを紛失した場合や担当交代に伴い変更する場合は、第3引数を `true` にします。ログインIDを引き継ぎ、対象アカウントの全セッションを失効させます。
+
+```sql
+select * from public.issue_circle_management_account('tsukuba', 'tsukuba-01002', true);
+```
+
+サークル検索の「サークル管理者」で、発行したIDとパスワードを入力し、担当団体が表示されることを確認します。
+
+移行対象外の旧発行済みアカウントは、次の読み取り専用SQLで確認できます。有効な大学・登録済みのサークルで、利用を認める団体に発行SQLを実行します。
+
+```sql
+select u.slug, p.research_key, p.account_name
+from public.circle_account_provisions p
+join public.universities u on u.id = p.university_id
+left join public.circles c on c.university_id = u.id and c.research_key = p.research_key
+left join circle_auth.accounts a on a.circle_id = c.id
+where p.user_id is not null and a.circle_id is null;
+```
+
+詳細は [サークル設計書](../docs/circle-data-model.md#アカウント名とパスワード)を参照してください。
+
+## 既存DBのセットアップ
+
 Supabase Dashboard の SQL Editor で、`migrations` 内のSQLをファイル名順に実行します。
 
 1. `20260729090000_career_platform.sql`

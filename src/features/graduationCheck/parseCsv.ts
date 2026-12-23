@@ -5,7 +5,7 @@
  * https://github.com/Mimori256/Graduation-Checker, MPL-2.0）。
  * 1行目はヘッダーとしてスキップする。
  *
- * 列位置: [2]=科目番号 / [3]=科目名 / [4]=単位数 / [7]=総合評価 / [9]=開講年度
+ * 列位置: [2]=科目番号 / [3]=科目名 / [4]=単位数 / [7]=総合評価 / [8]=科目区分 / [9]=開講年度
  */
 
 import Papa from "papaparse";
@@ -15,6 +15,7 @@ const COL_ID = 2;
 const COL_NAME = 3;
 const COL_UNIT = 4;
 const COL_GRADE = 7;
+const COL_COURSE_CATEGORY = 8;
 const COL_YEAR = 9;
 const MIN_COLUMNS = 10;
 
@@ -69,6 +70,7 @@ export const parseGradesCsv = (csvText: string): ParseCsvResult => {
     const name = row[COL_NAME].trim();
     const unitText = row[COL_UNIT].replaceAll(" ", "");
     const gradeText = row[COL_GRADE].trim();
+    const transcriptCourseCategory = row[COL_COURSE_CATEGORY].trim();
     const yearText = row[COL_YEAR].trim();
 
     if (name === "") {
@@ -97,7 +99,10 @@ export const parseGradesCsv = (csvText: string): ParseCsvResult => {
       return;
     }
 
-    courses.push({ id, name, unit, grade: gradeText, year });
+    courses.push({
+      id, name, unit, grade: gradeText, year,
+      ...(transcriptCourseCategory && transcriptCourseCategory !== "-" ? { transcriptCourseCategory } : {}),
+    });
   });
 
   return { courses, errors };

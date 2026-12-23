@@ -1,0 +1,36 @@
+.circleManagementBack {
+  color: #126943;
+  text-underline-offset: 3px;
+}
+
+.circleManagementEdit {
+  display: block;
+  padding: 16px;
+  margin-block: 18px;
+  background: #126943;
+  color: white;
+  font-weight: bold;
+  text-align: center;
+}
+
+.circleManagementList {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+}
+
+.circleManagementList li {
+  border-top: 1px solid #d7e5de;
+  padding-block: 14px;
+}
+
+.circleManagementList h3,
+.circleManagementList p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.circleManagementList p {
+  color: #52685d;
+  font-size: .9em;
+}

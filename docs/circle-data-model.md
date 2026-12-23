@@ -1,167 +1,59 @@
-# サークル情報のデータ構造
+# サークル情報と専用アカウントのDB構造
 
-2026年11月20日決定。既存のSupabaseに将来接続する際の保存契約を定める。今回の成果物は設計書と `src/types/circle.ts` の型定義であり、マイグレーションの作成・適用、データ移行、画面の保存先変更は行わない。
+2026年12月18日改訂。運営が公開情報からサークル情報を登録し、後日必要に応じて各団体用アカウントを発行する。再調査・再同期は基本行わず、以後の情報管理は各サークルに任せる。
 
-## 基本方針
+## 既存DBの定義と今回の追加
 
-サークル本体と、複数登録できる分布・タグ・リンク・お知らせを分ける。所属人数は整数で保存し、「約」「名」は表示時に付ける。学類・院コースの選択肢は大学別マスタで管理し、表示名と独立したUUIDを参照する。編集できるユーザーは掲載上の所属人数とは別に管理する。
+実行済みの元SQLはコミット `9730661` の2本。このブランチでは内容を変えず改名した。元の2本を実行済みなら再実行しない。
 
-DBカラムと将来の保存APIはsnake_case、現在の画面用モデルへの変換はサービス層が担当する。各テーブルに記載したNULL許可以外のカラムはNOT NULL。新規レコードのIDはDB側でUUIDを生成し、日時はDB側で設定する。
+- [20261124092000_circle_management.sql](../supabase/migrations/20261124092000_circle_management.sql)：元は20261124090000。8テーブル、整合性制約、トリガー、RLS。
+- [20261124093000_circle_editor_persistence.sql](../supabase/migrations/20261124093000_circle_editor_persistence.sql)：元は20261124100000。保存RPC、画像用Storage。
 
-## テーブルの関係
+旧方式の発行対応表を追加したのは [20261209100000_circle_account_provisioning.sql](../supabase/migrations/20261209100000_circle_account_provisioning.sql)。
 
-```mermaid
-erDiagram
-    universities ||--o{ circles : contains
-    universities ||--o{ academic_affiliations : defines
-    circles ||--o{ circle_grade_members : has
-    circles ||--o{ circle_affiliation_ratios : has
-    academic_affiliations o|--o{ circle_affiliation_ratios : identifies
-    circles ||--o{ circle_tags : has
-    circles ||--o{ circle_links : has
-    circles ||--o{ circle_notices : publishes
-    circles ||--o{ circle_editors : authorizes
-    auth_users ||--o{ circle_editors : edits
-```
+owner必須を解除する追補は [20261211100000_circle_owner_optional.sql](../supabase/migrations/20261211100000_circle_owner_optional.sql)。既存のサークル関連マイグレーション適用後に一度だけ適用する。
 
-`universities` と `auth.users` は既存のテーブルを使う。下記の8テーブルを追加する構成とする。
+| 項目 | 追加SQL適用後 |
+| --- | --- |
+| カテゴリ・公認区分・紹介文・人数 | NULLを許可。公認区分の初期値を非公認からNULLへ変更 |
+| research_key | 大学内で一意。旧データはNULL。専用アカウントとの対応に使用 |
+| activity_status | active / paused / disbanded / unknown、初期値unknown |
+| owner | 任意。初回情報登録時は0件でよく、専用アカウントの発行後に紐付けられる |
+| 学年別人数 | 学部6・院4の10行を維持。新規の未確認人数はNULL。既存の0は変更しない |
+| 保存RPCの新規作成 | 既存サークルの編集には認証済み編集権限を使用。owner登録は必須にしない |
+| 専用アカウント | 非公開の専用テーブルにログインIDとパスワードハッシュを保存 |
 
-## サークル本体 circles
+代表者確認カラム、引き渡し日時カラム、circle_initial_researchは追加しない。初回調査の元JSON・報告書はファイルで保管する。型定義はsrc/types/circle.ts。
 
-| カラム | DB型 | 内容・制約 |
-| --- | --- | --- |
-| id | uuid | 主キー |
-| university_id | uuid | universities.idへの外部キー |
-| name | text | 必須、前後空白を除き1〜50文字 |
-| category | text | culture / sports / academic / volunteer |
-| organization_type | text | recognized / unrecognized。公認・非公認 |
-| description | text | 必須、前後空白を除き1〜300文字 |
-| members_count | integer | 必須、0以上。学年分布から計算しない |
-| activity_days | text NULL | 自由記述、50文字まで |
-| activity_time | text NULL | 自由記述、100文字まで。未定はNULL |
-| activity_place | text NULL | 50文字まで |
-| fee_description | text NULL | 料金・徴収周期などの表示文。300文字まで |
-| image_storage_path | text NULL | Storage内のオブジェクトパス。data URLや署名付きURLは保存しない |
-| atmosphere_description | text NULL | 雰囲気の説明、500文字まで |
-| additional_info | text NULL | 追加情報、1000文字まで |
-| status | text | draft / published / archived。新規はdraft |
-| version | integer | 初期値1、更新ごとに加算。競合検出用 |
-| created_at / updated_at | timestamptz | 作成・更新日時 |
+## アカウント名とパスワード
 
-categoryの表示名は順に文化系・体育系・学術系・ボランティア系。DBには翻訳に依存しないコードを保存する。`frequency` は活動日の表示と重複するため保存せず、一覧にも `activity_days` を使う。
+サークル管理画面 `/:universitySlug/circles/manage` は、IDとパスワードを Edge Function `circle-management-auth` に送る。関数はサービスロールで専用RPCを呼ぶ。DBが大学とIDを照合し、bcryptでパスワードを検証する。15分以内の失敗が5回に達すると、その時点から15分間ログインを受け付けない。
 
-## 学類と院コース academic_affiliations
+| テーブル | 保持する情報 |
+| --- | --- |
+| `circle_auth.accounts` | サークルID、ログインID、パスワードハッシュ、認証失敗回数と制限時刻 |
+| `circle_auth.sessions` | セッショントークンのSHA-256ハッシュ、サークルID、有効期限 |
 
-| カラム | DB型 | 内容・制約 |
-| --- | --- | --- |
-| id | uuid | 主キー。改称しても維持 |
-| university_id | uuid | universities.idへの外部キー |
-| program | text | undergraduate / graduate |
-| code | text | 大学・区分内で一意の固定コード。名称から都度生成しない |
-| group_name | text | 学群・研究群など、プルダウンのグループ名 |
-| name | text | 学類・学位プログラム・専攻の表示名 |
-| is_active | boolean | 新規選択できるか。初期値true |
-| source_url | text NULL | 確認元の公式ページ |
-| checked_at | timestamptz NULL | 公式情報を確認した日時 |
-| created_at / updated_at | timestamptz | 作成・更新日時 |
+ブラウザは受け取ったセッショントークンをタブ内のセッションストレージに保存する。トークンは8時間で失効する。担当団体の取得時は、DBがセッションと大学を照合する。ログアウトは現在のセッションを、パスワード再設定はその団体の全セッションを失効させる。専用テーブルは非公開で、認証・照会・ログアウトのRPCの実行権限はサービスロールに限定する。
 
-一意制約は `(university_id, program, code)`。改称は同一IDの名称更新、統廃合は旧項目を無効化して新IDを追加する。既に参照されている選択肢は削除しない。現在の `circleAcademicOptions.ts` を初期マスタ投入元として使い、IDとコードは移行時に固定する。
+1団体に1アカウントを割り当て、団体の削除時にはアカウントとセッションも削除する。運営は SQL Editor で発行と再設定を行う。[運用手順](../supabase/README.md#サークル用アカウントの発行と情報登録)
 
-## 学年分布 circle_grade_members
+## 旧方式からの移行
 
-| カラム | DB型 | 内容・制約 |
-| --- | --- | --- |
-| circle_id | uuid | circles.idへの外部キー |
-| program | text | undergraduate / graduate |
-| grade | smallint | undergraduateは1〜6、graduateは1〜4 |
-| count | integer | 0以上、初期値0 |
+旧発行対応表 `circle_account_provisions` と `circle_editors` で担当サークルに紐付いている有効な旧アカウントのうち、対応するbcrypt形式のIDとハッシュを移行する。対象外の団体は運営が必要に応じて発行する。旧Authセッション経由でサークル編集権限が残らないよう、既存の直接書き込み権限は全体管理者に限定する。
 
-主キーは `(circle_id, program, grade)`。保存APIは10学年すべてを受け取り、入力欄の空欄を0に正規化する。新規作成時も10行を0で用意する。現在の仕様では「未入力」と「0人」を区別しない。表示では0人の学年を省く。
+管理画面の「編集画面へ」から、専用セッションで担当団体の情報を取得・保存できる。DBは取得と保存の両方でセッションと団体・大学の対応を照合する。保存は全体管理者向けRPCと同じトランザクション処理を使い、バージョンが古い場合は更新競合を返す。公開状態や調査キーは全体管理者が管理する。
 
-分布は任意であり、一部学年だけの入力を許すため、合計が `members_count` と一致することは必須にしない。
+## 保存と取込
 
-## 所属の割合 circle_affiliation_ratios
+本体・子テーブルの文字数、割合合計100以下、タグ各10個、大学・区分の整合性などは既存制約を維持する。任意テキストは前後空白を除き、空文字ならNULL。口コミは団体編集データに含めない。
 
-| カラム | DB型 | 内容・制約 |
-| --- | --- | --- |
-| id | uuid | 主キー |
-| circle_id | uuid | circles.idへの外部キー |
-| affiliation_id | uuid NULL | academic_affiliations.idへの外部キー |
-| program | text | undergraduate / graduate |
-| name_snapshot | text | 選択時の表示名、1〜100文字 |
-| percent | numeric(5,2) | 0〜100、小数第2位まで |
-| position | integer | 0から始まる表示順 |
+サークルのジャケット画像は Supabase Storage の `circle-images` に保存し、DBの `public.circles.image_storage_path` で団体ごとに参照する。編集画面で「デフォルト画像に戻す」を選んで保存すると参照欄がNULLになる。画像が未設定の場合や読み込めない場合は、一覧・詳細・編集画面で[共通ジャケット画像](../public/images/circle-default-jacket.webp)を表示する。
 
-学類と院を合わせて割合の合計は100以下。未入力分があれば残りを灰色で表示する。所属人数や学年人数から割合を自動計算しない。
+保存処理は、全体管理者または担当団体の専用セッションと、大学・expected_versionを検証し、1トランザクションで保存する。新規作成は全体管理者が行う。専用アカウントは団体情報の登録後に発行する。ownerを用意せずに新規作成する運用は、初回登録SQLで対応する。子行の変更でも親のversionが進むため、未編集でもversionは1より大きくなる。
 
-同一サークルで同じ `affiliation_id` を重複登録できない。一意制約は `(circle_id, affiliation_id)`、`(circle_id, program, name_snapshot)`、`(circle_id, position)`。参照先の大学・区分がサークル・行の区分と一致することをサーバー側で検証する。
+学年別人数はNULLと0を区別する。既存の0を未確認と推測して書き換えない。割合とmembers_countを自動計算で補完しない。NULL対応は画面接続時にも必要。
 
-「その他」や既存の自由入力名称は `affiliation_id = NULL` とし、`program` と `name_snapshot` を保存する。マスタにない名称を勝手にマスタへ追加しない。改称後も既存の表示はsnapshotを維持し、編集時に選び直した場合に更新する。
+初回JSONはschema_version 2。2026年12月4日調査の290団体は人数不明164、公認不明37、カテゴリ不明3。登録SQLはアカウント発行やowner登録なしでサークル情報を登録する。同じ大学・research_keyの再実行では全データをスキップし、別キーで同名なら重複候補として停止する。
 
-## タグ circle_tags
-
-| カラム | DB型 | 内容・制約 |
-| --- | --- | --- |
-| circle_id | uuid | circles.idへの外部キー |
-| kind | text | feature（サークルのタグ）/ atmosphere（雰囲気のタグ） |
-| name | text | 自由入力、1〜30 Unicode文字 |
-| position | integer | 種類ごとの表示順、0から開始 |
-
-主キーは `(circle_id, kind, name)`、表示順は `(circle_id, kind, position)` で一意。各種類10個まで。同じ語を異なる種類に使うことは許す。全サークル共通の固定タグマスタは作らない。
-
-保存するnameには先頭の `#` を含めない。空白・カンマ・全角の読点・ハッシュ記号で単語に分割し、空要素と完全一致の重複を除く。文字数はUnicodeコードポイントで数える。英字の大文字小文字や全角半角の表記は維持する。入力中で未確定の単語も、保存時には確定済みタグと同じ検証を行う。
-
-## 外部リンク circle_links
-
-| カラム | DB型 | 内容・制約 |
-| --- | --- | --- |
-| id | uuid | 主キー |
-| circle_id | uuid | circles.idへの外部キー |
-| label | text | リンク名、1〜100文字 |
-| url | text | http/httpsの有効な絶対URL |
-| position | integer | 0から始まる表示順 |
-
-`(circle_id, position)` は一意。リンク名とURLはセットで必須、両方空の行は保存しない。現在の `text` は廃止し、表示文字列にはURLを使う。同じURLを異なる名前で登録することは許す。
-
-## お知らせ circle_notices
-
-| カラム | DB型 | 内容・制約 |
-| --- | --- | --- |
-| id | uuid | 主キー |
-| circle_id | uuid | circles.idへの外部キー |
-| notice_date | date | お知らせの日付 |
-| title | text | 1〜50文字 |
-| body | text NULL | 500文字まで |
-| created_at / updated_at | timestamptz | 作成・更新日時 |
-
-DB/APIでは日付を `YYYY-MM-DD` とし、画面で `YYYY/MM/DD` に整形する。表示順はnotice_date降順、同日の場合はcreated_at降順とID順で固定する。お知らせの同一性を日付やタイトルで判断しない。
-
-## 編集アカウント circle_editors
-
-| カラム | DB型 | 内容・制約 |
-| --- | --- | --- |
-| circle_id | uuid | circles.idへの外部キー |
-| user_id | uuid | auth.users.idへの外部キー |
-| role | text | owner / editor |
-| created_at | timestamptz | 権限付与日時 |
-
-主キーは `(circle_id, user_id)`。所属人数分の会員アカウントを登録する必要はない。ownerは複数可、最後のownerの削除・降格は拒否する。サークル作成と最初のowner登録は同一トランザクションで行う。ownerは編集者管理、ownerとeditorはサークル情報の編集が可能。権限付与時に対象ユーザーがその大学へのアクセス権を持つことを検証する。公認状態の変更と公開状態の変更は全体管理者の操作とし、通常の編集保存には含めない。
-
-## DB接続時の保存とアクセス契約
-
-- 任意テキストは前後空白を除き、空ならNULL。複数項目は空配列、学年人数の空欄だけは0とする。
-- `CircleSaveInput` にサークル本体の編集項目と全子配列を送る。配列省略はエラー、空配列はその種類の全削除を意味する。お知らせは既存IDを保持、新規はidをNULLとしてDBで発番する。他サークルのお知らせIDを混ぜた保存は拒否する。
-- 画面全体の保存は1トランザクションで実行する。子配列の置換・お知らせ更新・version加算をまとめ、失敗時はすべて戻す。親行をロックし、expected_version不一致は競合として返す。配列の一部だけ保存される状態を作らない。
-- 単一行のCHECKで表現できる値域・文字数はDB制約とする。割合合計、タグ個数、学年の10行、参照先の大学・区分、最後のownerの維持は、保存処理と制約トリガーで検証する。行置換の途中ではなくトランザクション終了時の状態を検証し、直接の子行更新でも制約を迂回できない実装にする。
-- 大学別の閲覧可否は既存の大学アクセス判定に揃える。publishedは大学へのアクセスがある利用者、draft/archivedは編集者と全体管理者のみ閲覧可。編集者の一覧は編集者と全体管理者だけが閲覧可。
-- RLSでサークル単位の編集権限を検証する。university_id、認証ユーザー、編集権限をクライアント申告だけで決めない。子テーブルは親サークル経由で同じ権限を適用する。公開時点でRLSとStorageポリシーを必須とする。
-- 子テーブルのcircle_idはON DELETE CASCADE、所属マスタへの参照はRESTRICT。大学・ユーザーの削除はRESTRICTとして明示的な整理を必要とする。通常の掲載終了はstatusをarchivedにする。
-- 一覧用にcircles(university_id, status, category)、編集者検索にcircle_editors(user_id, circle_id)、お知らせにcircle_notices(circle_id, notice_date DESC)のインデックスを用意する。各子テーブルのcircle_idは主キー・一意制約または専用インデックスで検索できるようにする。
-
-## 現在のデータからの移行
-
-現在の `c1` などのデモIDと本番UUIDの対応表は移行処理で作る。membersの「約15名」はmembers_countの15へ変換する。画像のdata URLはStorageへ移し、保存したパスに置き換える。activityTimeなどの任意文字列が空ならNULLとする。
-
-programを持たない既存の学年・所属割合はundergraduateとして取り込む。マスタ名称と一致した所属割合には固定IDを設定し、「その他」や一覧外の既存名称にはNULLを設定する。現在の割合入力には小数精度の上限がないため、DB接続時は小数第2位までに入力を揃え、既存値の精度超過は移行エラーとして確認する。
-
-サークル口コミは利用者の投稿であり、サークル管理者が編集する本体データには含めない。既存の `circleReviewService.ts` のDB接続は別作業とし、将来の口コミは上記circles.idを参照する。
+出典・別名・調査メモは元JSONとして保管し、公開文へ転記しない。登録・削除SQLの手順と対象制限は [imports README](../supabase/imports/README.md) を参照。

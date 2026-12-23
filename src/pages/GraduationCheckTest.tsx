@@ -131,7 +131,7 @@ function GraduationCheckTest() {
   //
   // 行単位のパースエラーがあっても中断せず、読めた科目だけで判定して結果を出す。
   // エラーは結果ページへ渡し、警告として表示させる（1件も読めなかった場合のみ中断）。
-  const handleStart = async (agreedStats: boolean) => {
+  const handleStart = async () => {
     if (!file || requirementId === null || processingRef.current) return;
     processingRef.current = true;
     setIsProcessing(true);
@@ -157,7 +157,6 @@ function GraduationCheckTest() {
           department: departmentLabel,
           major: majorLabel,
           admissionYear,
-          agreedStats,
           csvErrors: errors,
           report,
           testMode: true,

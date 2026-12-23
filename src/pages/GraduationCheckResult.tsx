@@ -1,4 +1,5 @@
 import { graduationCheckTestEnabled } from "../features/graduationCheck/testMode";
+import { useAuth } from "../components/auth/authContextValue";
 import { useEffect, useState } from "react";
 import type { ReactNode } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
@@ -43,9 +44,11 @@ import type {
 import type { TimetableHistory, TimetableModuleKey } from "../types/timetable";
 import { timetableModuleLabels, timetableModuleOrder } from "../types/timetable";
 import { saveClassCategorize } from "../services/classCategorizeService";
+import type { GraduationTimetableSaveResult } from "../services/timetableService";
 import "../styles/class/GraduationCheck.css";
 import "../styles/class/GraduationCheckResult.css";
 import { useUniversity } from "../components/university/universityContextValue";
+import { trackGraduationStep } from "../features/analytics/collector";
 
 const supportedSummary = supportedDepartments
   .map((department) => {
@@ -57,17 +60,17 @@ const supportedSummary = supportedDepartments
 // アップロードページから遷移時に受け取るデータ（永続化しない）
 type GraduationCheckResultState = {
   testMode?: boolean;
+  analyticsFlowId?: string;
   fileName: string;
   department?: string;
   major: string;
   admissionYear: string;
-  agreedStats: boolean;
   /** CSVの行単位パースエラー（0件でない場合は警告トーストを出す） */
   csvErrors: CsvRowError[];
   /** アップロードページで判定済みの結果（features/graduationCheck） */
   report: GraduationCheckReport;
   timetableHistories?: TimetableHistory[];
-  timetableSaveStatus?: "saved" | "guest" | "failed";
+  timetableSaveResults?: GraduationTimetableSaveResult[];
 } | null;
 
 // サマリーカード（取得済み単位 / 不足単位 / GPA）
@@ -206,6 +209,7 @@ function RequirementRow({
 // 遷移時の history state をマウント時にメモリへ退避して即座に消去するため、
 // リロードやブラウザバックで再訪しても結果は残らない（永続化しない仕様）。
 function GraduationCheckResult() {
+  const { user } = useAuth();
   const { path } = useUniversity();
   const location = useLocation();
   const navigate = useNavigate();
@@ -215,6 +219,9 @@ function GraduationCheckResult() {
   const [report, setReport] = useState<GraduationCheckReport | null>(
     () => result?.report ?? null,
   );
+  const failedTimetableSaves = result?.timetableSaveResults?.filter(
+    ({ status }) => status === "failed",
+  ) ?? [];
   // 詳細画面は同一ページ内のビュー切替にする。
   // 別ルートへ遷移すると、下の useEffect で history state を消しているぶん
   // 判定結果を引き継げず破棄されてしまうため。
@@ -246,6 +253,12 @@ function GraduationCheckResult() {
       navigate(path("/graduation-checker/result"), { replace: true, state: null });
     }
   }, [location.state, navigate, path]);
+
+  useEffect(() => {
+    if (result?.report && !result.testMode && result.analyticsFlowId) {
+      trackGraduationStep("graduation_result_viewed", result.analyticsFlowId);
+    }
+  }, [result]);
 
   const openDetail = () => {
     setView("detail");
@@ -288,7 +301,7 @@ function GraduationCheckResult() {
     // DB保存に失敗しても、利用者が行った画面内の分類と再集計は維持する。
     setReport(nextReport);
     setClassificationSaveError(null);
-    if (graduationCheckTestEnabled || result?.testMode) return;
+    if (!user || graduationCheckTestEnabled || result?.testMode) return;
     void Promise.allSettled(
       appliedSelections.map(({ course, classification }) =>
         saveClassCategorize({
@@ -495,6 +508,7 @@ function GraduationCheckResult() {
             </section>
 
             <UnclassifiedCourseFeedback
+              guest={!user}
               report={report}
               onClassify={classifyAndSave}
               disableDatabase={graduationCheckTestEnabled || result?.testMode === true}
@@ -504,14 +518,14 @@ function GraduationCheckResult() {
               <section className="gradResultTimetableSection">
                 <div className="gradResultReqHead">
                   <span>過去の時間割</span>
-                  <span className="gradResultReqHeadStatus">
-                    {result?.timetableSaveStatus === "saved"
-                      ? "本人履歴として保存済み"
-                      : result?.timetableSaveStatus === "failed"
-                        ? "保存に失敗しました（画面内表示のみ）"
-                        : "未ログインのため画面内表示のみ"}
-                  </span>
                 </div>
+                {failedTimetableSaves.length > 0 && (
+                  <ul className="gradResultReqHeadStatus" aria-label="時間割の保存エラー">
+                    {failedTimetableSaves.map(({ academicYear }) => (
+                      <li key={academicYear}>{academicYear}年度の保存に失敗しました</li>
+                    ))}
+                  </ul>
+                )}
                 <div className="timetableResultsScroller">
                   {result?.timetableHistories?.map((history) => {
                     const module =
@@ -561,7 +575,7 @@ function GraduationCheckResult() {
                 </Link>
               </div>
               <p className="gradResultLeaveNote">
-                未ログインの場合、ページを離れると時間割表示は破棄されます
+                未ログインの場合、ページを離れるとこの結果を再表示できません。
               </p>
             </div>
           </div>

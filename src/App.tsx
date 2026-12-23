@@ -14,6 +14,7 @@ import RequireUniversityAccess from "./components/auth/RequireUniversityAccess";
 import Confirm from "./components/auth/Confirm";
 import FeatureGate from "./components/university/FeatureGate";
 import UniversityProvider from "./components/university/UniversityProvider";
+import AnalyticsTracker from "./features/analytics/AnalyticsTracker";
 import RequireActiveUniversity from "./components/university/RequireActiveUniversity";
 import UniversityLanding from "./pages/UniversityLanding";
 import Login from "./pages/Login";
@@ -27,10 +28,11 @@ import ClassDetail from "./pages/ClassDetail";
 import ClassReviewForm from "./pages/ClassReviewForm";
 import Circle from "./pages/Circle";
 import CircleDetail from "./pages/CircleDetail";
+import CircleManagement from "./pages/CircleManagement";
+import CircleEdit from "./pages/CircleEdit";
 import CircleNoticeList from "./pages/CircleNoticeList";
 import CircleReviewList from "./pages/CircleReviewList";
 import CircleReviewForm from "./pages/CircleReviewForm";
-import CircleEdit from "./pages/CircleEdit";
 import CircleBoardPostForm from "./pages/CircleBoardPostForm";
 import GraduationCheck from "./pages/GraduationCheck";
 import GraduationCheckTest from "./pages/GraduationCheckTest";
@@ -53,7 +55,12 @@ import CareerArticleDetail from "./pages/CareerArticleDetail";
 import Life from "./pages/Life";
 import CircleTop from "./pages/CircleTop";
 import LifeCafeteria from "./pages/LifeCafeteria";
+import LifeHousing from "./pages/LifeHousing";
 import CafeteriaReviewForm from "./pages/CafeteriaReviewForm";
+import SharingLayout from "./features/textbookSharing/SharingLayout";
+import { SharingBrowse, SharingNew } from "./features/textbookSharing/SharingListings";
+import SharingDetail from "./features/textbookSharing/SharingDetail";
+import { SharingActivity } from "./features/textbookSharing/SharingAccount";
 import CafeteriaStaff from "./pages/CafeteriaStaff";
 import AdminCafeteriaStaff from "./pages/admin/AdminCafeteriaStaff";
 import MyApplications from "./pages/MyApplications";
@@ -65,6 +72,7 @@ import AdminApplicationDetail from "./pages/admin/AdminApplicationDetail";
 import AdminCareerContent from "./pages/admin/AdminCareerContent";
 import AdminClassManagement from "./pages/admin/AdminClassManagement";
 import AdminClassGuides from "./pages/admin/AdminClassGuides";
+import { lazy, Suspense } from "react";
 import AdminLogin from "./pages/admin/AdminLogin";
 import AdminUniversities from "./pages/admin/AdminUniversities";
 import AdminNews from "./pages/admin/AdminNews";
@@ -73,6 +81,8 @@ import CompanyLogin from "./pages/company/CompanyLogin";
 import CompanyDashboard from "./pages/company/CompanyDashboard";
 import CompanyApplicationDetail from "./pages/company/CompanyApplicationDetail";
 import "./styles/responsive.css";
+
+const AdminAnalytics = lazy(() => import("./pages/admin/AdminAnalytics"));
 
 function UniversityLayout() {
   const isDefaultLanding = useMatch(defaultUniversityPath);
@@ -84,6 +94,7 @@ function UniversityLayout() {
   }
   return (
     <div className="universityAppShell">
+      <AnalyticsTracker />
       <InternalLinkGuard />
       <Header />
       <Outlet />
@@ -123,6 +134,7 @@ function App() {
           <Route path="/admin/career-content" element={<ProtectedAdmin><AdminCareerContent /></ProtectedAdmin>} />
           <Route path="/admin/class-management" element={<ProtectedAdmin><AdminClassManagement /></ProtectedAdmin>} />
           <Route path="/admin/class-guides" element={<ProtectedAdmin><AdminClassGuides /></ProtectedAdmin>} />
+          <Route path="/admin/analytics" element={<ProtectedAdmin><Suspense fallback={<main className="careerState">アクセス解析を読み込んでいます…</main>}><AdminAnalytics /></Suspense></ProtectedAdmin>} />
 
           <Route path="/:accountSlug/auth/forgot-password" element={<RequestPasswordReset />} />
           <Route path="/:accountSlug/auth/reset-password" element={<ResetPassword />} />
@@ -134,6 +146,8 @@ function App() {
           <Route path="/:universitySlug" element={<UniversityProvider><UniversityLayout /></UniversityProvider>}>
             <Route index element={<UniversityLanding />} />
             <Route element={<RequireActiveUniversity />}>
+              <Route path="circles/manage" element={<CircleManagement />} />
+              <Route path="circles/:circleId/edit" element={<CircleEdit />} />
               <Route path="login" element={<Login />} />
               <Route path="signup" element={<Signup />} />
               <Route path="auth/confirm" element={<Confirm />} />
@@ -148,7 +162,17 @@ function App() {
               <Route path="career" element={<Career />} />
               <Route path="life" element={<Life />} />
               <Route path="life/cafeteria" element={<LifeCafeteria />} />
+              <Route path="life/housing" element={<LifeHousing />} />
               <Route path="life/cafeteria/:cafeteriaId/review" element={<CafeteriaReviewForm />} />
+              {import.meta.env.DEV && (
+                <Route path="life/sharing" element={<SharingLayout />}>
+                  <Route index element={<SharingBrowse />} />
+                  <Route path="new" element={<SharingNew />} />
+                  <Route path="activity" element={<SharingActivity />} />
+                  <Route path="contacts" element={<Navigate to="../new" replace />} />
+                  <Route path=":listingId" element={<SharingDetail />} />
+                </Route>
+              )}
               <Route path="circles" element={<CircleTop />} />
               <Route path="circles/search" element={<Circle />} />
               <Route path="circles/board/new" element={<CircleBoardPostForm />} />
@@ -156,8 +180,6 @@ function App() {
               <Route path="circles/:circleId/notices" element={<CircleNoticeList />} />
               <Route path="circles/:circleId/reviews" element={<CircleReviewList />} />
               <Route path="circles/:circleId/review" element={<CircleReviewForm />} />
-              {/* TODO: 団体責任者のみアクセス可（権限制御は後日実装） */}
-              <Route path="circles/:circleId/edit" element={<CircleEdit />} />
 
               <Route element={<FeatureGate feature="news" />}>
                 <Route path="news" element={<NewsList />} />
@@ -185,15 +207,15 @@ function App() {
               <Route element={<FeatureGate feature="class_reviews" />}>
                 <Route path="class/:courseCode/review" element={<ClassReviewForm />} />
               </Route>
+              <Route element={<FeatureGate feature="graduation_checker" />}>
+                <Route path="graduation-checker" element={graduationCheckTestEnabled ? <GraduationCheckTest /> : <GraduationCheck />} />
+                <Route path="graduation-checker/result" element={<GraduationCheckResult />} />
+              </Route>
             </Route>
 
             <Route element={<RequireUniversityAccess />}>
               <Route element={<FeatureGate feature="internships" />}>
                 <Route path="career/internships/:internshipId" element={<CareerInternshipDetail />} />
-              </Route>
-              <Route element={<FeatureGate feature="graduation_checker" />}>
-                <Route path="graduation-checker" element={graduationCheckTestEnabled ? <GraduationCheckTest /> : <GraduationCheck />} />
-                <Route path="graduation-checker/result" element={<GraduationCheckResult />} />
               </Route>
               <Route element={<FeatureGate feature="timetable" />}>
                 <Route path="timetable" element={<Timetable />} />
