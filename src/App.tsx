@@ -31,6 +31,7 @@ import CircleNoticeList from "./pages/CircleNoticeList";
 import CircleReviewList from "./pages/CircleReviewList";
 import CircleReviewForm from "./pages/CircleReviewForm";
 import CircleEdit from "./pages/CircleEdit";
+import CircleBoardPostForm from "./pages/CircleBoardPostForm";
 import GraduationCheck from "./pages/GraduationCheck";
 import GraduationCheckTest from "./pages/GraduationCheckTest";
 import { graduationCheckTestEnabled } from "./features/graduationCheck/testMode";
@@ -150,6 +151,7 @@ function App() {
               <Route path="life/cafeteria/:cafeteriaId/review" element={<CafeteriaReviewForm />} />
               <Route path="circles" element={<CircleTop />} />
               <Route path="circles/search" element={<Circle />} />
+              <Route path="circles/board/new" element={<CircleBoardPostForm />} />
               <Route path="circles/:circleId" element={<CircleDetail />} />
               <Route path="circles/:circleId/notices" element={<CircleNoticeList />} />
               <Route path="circles/:circleId/reviews" element={<CircleReviewList />} />

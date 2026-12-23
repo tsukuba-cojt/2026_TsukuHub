@@ -28,16 +28,23 @@ export default function CircleBoardPostCard({ post, bookmarked, onToggleBookmark
           {circleBoardCategoryLabel[post.category]}
         </span>
         <h3 className="circleBoardCardTitle">{post.title}</h3>
-        <p className="circleBoardCardMeta">
-          <span>
-            <CalendarDays aria-hidden="true" />
-            {post.schedule}
-          </span>
-          <span>
-            <MapPin aria-hidden="true" />
-            {post.place}
-          </span>
-        </p>
+        {/* お知らせは日時・場所なしで投稿できるため、空の項目は出さない */}
+        {(post.schedule || post.place) && (
+          <p className="circleBoardCardMeta">
+            {post.schedule && (
+              <span>
+                <CalendarDays aria-hidden="true" />
+                {post.schedule}
+              </span>
+            )}
+            {post.place && (
+              <span>
+                <MapPin aria-hidden="true" />
+                {post.place}
+              </span>
+            )}
+          </p>
+        )}
         <p className="circleBoardCardOrg">
           <span className="circleBoardCardOrgAvatar" style={{ background: avatar.background }} aria-hidden="true" />
           {post.organizationName}

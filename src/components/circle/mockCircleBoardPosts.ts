@@ -18,16 +18,31 @@ export const circleBoardCategoryLabel: Record<CircleBoardCategory, string> = Obj
   circleBoardCategories.map(({ value, label }) => [value, label]),
 ) as Record<CircleBoardCategory, string>;
 
+// 投稿の日程 1 件分（投稿ページで入力する。日付順に並べて保存する）
+export type CircleBoardScheduleSlot = {
+  date: string; // ISO 日付（YYYY-MM-DD）
+  startTime?: string; // HH:mm
+  endTime?: string; // HH:mm
+};
+
 export type CircleBoardPost = {
   id: string;
   category: CircleBoardCategory;
   title: string;
-  schedule: string; // 表示用の日程（例: 12/19（土）〜12/20（日））
-  place: string;
+  // 表示用の日程（例: 12/19（土）〜12/20（日））。お知らせは日時なしで投稿できるため省略可
+  schedule?: string;
+  // 場所。お知らせは場所なしで投稿できるため省略可（オンラインのときは「オンライン」）
+  place?: string;
   organizationName: string;
   organizationColor: AvatarColor; // 団体アバターの色（lib/userProfile の AVATAR_COLORS）
   imageUrl: string | null; // null のときはグレーのプレースホルダー
   postedAt: string; // ISO 日付
+  // ── 以下は投稿ページ（/circles/board/new）で追加した項目。既存の投稿にはないため省略可 ──
+  schedules?: CircleBoardScheduleSlot[];
+  onlineUrl?: string; // オンライン開催のときの URL
+  detail?: string;
+  relatedUrl?: string; // 申込フォームや SNS など
+  applicationDeadline?: string; // ISO 日付。新歓・メンバー募集のみ
 };
 
 export const mockCircleBoardPosts: CircleBoardPost[] = [

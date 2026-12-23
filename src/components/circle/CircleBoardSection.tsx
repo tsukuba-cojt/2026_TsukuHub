@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { ChevronDown, Megaphone, SquarePen } from "lucide-react";
 import CircleBoardPostCard from "./CircleBoardPostCard";
 import {
@@ -6,6 +7,7 @@ import {
   mockCircleBoardPosts,
   type CircleBoardCategory,
 } from "./mockCircleBoardPosts";
+import { useUniversity } from "../university/universityContextValue";
 import "../../styles/utility/ComingSoon.css";
 import "../../styles/class/ClassGuide.css";
 import "../../styles/circle/CircleBoard.css";
@@ -21,6 +23,8 @@ const filterOptions: { value: FilterValue; label: string }[] = [
 // サークル・課外活動トップの「サークル掲示板」セクション。
 // 枠と見出しはキャリアトップの基礎知識セクションと同じ classGuidePanel を使う。
 export default function CircleBoardSection() {
+  const navigate = useNavigate();
+  const { path } = useUniversity();
   const [filter, setFilter] = useState<FilterValue>("all");
   const [sortOrder, setSortOrder] = useState<SortOrder>("newest");
   // TODO: ブックマーク機能ができたら保存処理につなぐ（現状はローカル state のみ）
@@ -51,8 +55,12 @@ export default function CircleBoardSection() {
             <Megaphone aria-hidden="true" />
             サークル掲示板
           </h2>
-          {/* TODO: 投稿ページができたらリンクに置き換える（現状は見た目のみ） */}
-          <button type="button" className="circleBoardPostBtn" aria-label="掲示板に投稿する">
+          <button
+            type="button"
+            className="circleBoardPostBtn"
+            aria-label="掲示板に投稿する"
+            onClick={() => navigate(path("/circles/board/new"))}
+          >
             <span className="comingSoonTip circleBoardPostLabel" aria-hidden="true">投稿する</span>
             <span className="circleBoardPostIcon">
               <SquarePen aria-hidden="true" />

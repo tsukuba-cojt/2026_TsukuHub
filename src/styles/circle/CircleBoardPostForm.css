@@ -1,0 +1,359 @@
+/* サークル掲示板のイベント投稿ページ（/circles/board/new）
+   パネル・ラベル・バッジ・テキストエリア・ボタンは口コミ投稿ページの ClassReviewForm.css をそのまま使い、
+   ここではテキスト入力・日時の行・ジャンルのチップ・サムネイルなど、このページにしかない部品だけ定義する。
+   色はサークルの緑（--color-label-club）。Figma はトークン失効で取得できないため、既存の実装値に合わせている。 */
+
+.boardPostPanel {
+  margin-top: 8px;
+}
+
+/* 見出し（口コミ投稿ページの h2 と同じ見た目。このページでは h1） */
+.boardPostPanel .reviewFormHeading h1 {
+  margin: 0;
+  color: var(--color-text-primary);
+  font-size: 20px;
+  font-weight: 900;
+}
+
+.boardPostHeadingIcon {
+  width: 26px;
+  height: 26px;
+  color: var(--color-label-club);
+}
+
+/* 入力欄内のアイコンはサークルの緑 */
+.boardPostPage .reviewFormSelectIcon {
+  color: var(--color-label-club);
+}
+
+/* ── テキスト入力（.reviewFormSelect と同じ枠・余白・文字） ── */
+.boardPostInput {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 40px;
+  padding: 10px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--color-text-primary);
+  font-size: 13px;
+  font-weight: 700;
+  font-family: inherit;
+}
+
+.boardPostInput.hasIcon {
+  padding-left: 40px;
+}
+
+.boardPostInput::placeholder {
+  color: var(--color-text-placeholder);
+  font-weight: 500;
+}
+
+/* 日付・時刻が未入力のときは「年/月/日」などの表示をプレースホルダーの色にする */
+.boardPostInput.isEmpty {
+  color: var(--color-text-placeholder);
+}
+
+.boardPostInput:focus,
+.boardPostPage .reviewFormTextarea:focus {
+  outline: none;
+  border-color: var(--color-label-club);
+}
+
+.boardPostInput.isInvalid,
+.boardPostPage .reviewFormTextarea[aria-invalid="true"] {
+  border-color: #e5484d; /* .reviewFormError と同じ赤 */
+}
+
+/* ── ジャンル（単一選択のチップ）
+   未選択は掲示板のフィルターチップ（.circleBoardChip）、選択中はバッジ（.circleBoardBadge.is-*）の色 ── */
+.boardPostGenres {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.circleBoardChip.boardPostGenreChip {
+  width: auto;
+  height: 32px;
+  padding: 0 16px;
+  font-size: 12px;
+  line-height: 1;
+  font-family: inherit;
+}
+
+.circleBoardChip.boardPostGenreChip.circleBoardBadge {
+  font-weight: 700;
+}
+
+.circleBoardChip.boardPostGenreChip:focus-visible {
+  outline: 2px solid var(--color-label-club);
+  outline-offset: 2px;
+}
+
+/* ── 日時の行 ── */
+.boardPostSchedules {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.boardPostScheduleRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.boardPostScheduleDate {
+  flex: 1 1 220px;
+  max-width: 260px;
+}
+
+.boardPostScheduleTime {
+  flex: 1 1 140px;
+  max-width: 170px;
+}
+
+.boardPostScheduleTilde {
+  color: var(--color-text-secondary);
+  font-size: 13px;
+}
+
+.boardPostIconBtn,
+.boardPostIconBtnSpacer {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+}
+
+.boardPostIconBtn {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+
+.boardPostIconBtn:hover {
+  color: #e5484d;
+}
+
+.boardPostIconBtn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.boardPostAddBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  width: fit-content;
+  padding: 4px 2px;
+  border: 0;
+  background: none;
+  color: var(--color-label-club);
+  font-size: 13px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.boardPostAddBtn svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* ── 場所のラベル行（右にオンラインのチェック） ── */
+.boardPostLabelRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.boardPostLabelRow .reviewFormLabel {
+  margin-bottom: 0;
+}
+
+.boardPostCheck {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--color-text-primary);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.boardPostCheck input {
+  accent-color: var(--color-label-club);
+}
+
+/* ── サムネイル画像 ── */
+.boardPostThumbField {
+  display: flex;
+  align-items: stretch;
+  gap: 16px;
+}
+
+/* 掲示板カードのサムネイル（.circleBoardThumb）と同じグレー・角丸 */
+.boardPostThumbPreview {
+  position: relative;
+  flex-shrink: 0;
+  width: 160px;
+  height: 104px;
+  border-radius: 6px;
+  background: #e3e3e3;
+  overflow: hidden;
+}
+
+.boardPostThumbPreview img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.boardPostThumbRemove {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(8, 28, 66, 0.6);
+  color: #fff;
+  cursor: pointer;
+}
+
+.boardPostThumbRemove svg {
+  width: 14px;
+  height: 14px;
+}
+
+.boardPostThumbDrop {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 12px;
+  border: 1px dashed var(--color-border);
+  border-radius: 8px;
+  background: #fff;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.boardPostThumbDrop.isDragOver {
+  border-color: var(--color-label-club);
+  background: color-mix(in srgb, var(--color-label-club) 8%, #fff);
+}
+
+.boardPostThumbPick {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border: 1px solid var(--color-label-club);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--color-label-club);
+  font-size: 13px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.boardPostThumbPick svg {
+  width: 16px;
+  height: 16px;
+}
+
+.boardPostNote {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 12px;
+}
+
+/* ── プレビュー（掲示板の 2 カラムの 1 枚分の幅） ── */
+.boardPostPreview {
+  max-width: 480px;
+}
+
+/* ── ボタン（キャンセル＝枠線、投稿する＝緑の塗り） ── */
+.boardPostActions {
+  margin-top: 20px;
+}
+
+.boardPostPage .reviewFormCancelBtn {
+  border-color: var(--color-label-club);
+  color: var(--color-label-club);
+}
+
+.boardPostPage .reviewFormSubmitBtn {
+  background: var(--color-label-club);
+  text-decoration: none;
+}
+
+.boardPostPage .reviewFormSubmitBtn:hover:not(:disabled) {
+  background: var(--color-label-club);
+  filter: brightness(0.95);
+}
+
+/* ── レスポンシブ（グリッドの 1 列化は ClassReviewForm.css の 1100px で行われる） ── */
+@media (max-width: 720px) {
+  .boardPostPanel {
+    padding: 22px 18px 24px;
+  }
+
+  .boardPostScheduleRow {
+    flex-wrap: wrap;
+  }
+
+  .boardPostScheduleDate {
+    flex: 1 1 calc(100% - 42px);
+    max-width: none;
+  }
+
+  .boardPostScheduleTime {
+    flex: 1 1 0;
+    max-width: none;
+  }
+
+  .boardPostScheduleRow .boardPostIconBtn,
+  .boardPostScheduleRow .boardPostIconBtnSpacer {
+    order: 1;
+  }
+
+  .boardPostScheduleDate {
+    order: 0;
+  }
+
+  .boardPostScheduleTime,
+  .boardPostScheduleTilde {
+    order: 2;
+  }
+
+  .boardPostThumbField {
+    flex-direction: column;
+  }
+
+  .boardPostThumbPreview {
+    width: 100%;
+    height: 160px;
+  }
+
+  .boardPostPreview {
+    max-width: none;
+  }
+}
