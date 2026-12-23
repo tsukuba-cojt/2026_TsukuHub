@@ -59,38 +59,61 @@ export async function checkGraduationWithCatalog(
   if (universitySlug !== "tsukuba") throw new GraduationCatalogError("対象大学の対応表がありません。");
   const requirement = gradRequirementData[requirementId];
   const prepared = await attachCatalogEquivalencies(courses, universitySlug);
-  const { matches, sections, revisions, auditStatus, issues, review, reviewRequirementIds, minimumCourses, conditionalRequired } = await loadAnnualLinks(prepared.courses, requirementId, admissionYear, requirement);
-  const allocation = allocateLinks(matches, requirement, studentContext, minimumCourses, revisions);
-  const sectionNotices = allocation.allocationTraces.flatMap(({ course, assigned }) => {
-    if (assigned.kind === "uncounted" || isFailed(course.grade)) return [];
-    const section = sections.get(course);
-    if (!section && assigned.label !== "比較文化第一専門外国語") return [];
-    return [`${course.year}年度 ${course.id} ${course.name} → ${assigned.label}。\n${section ?? "学類の掲示で所属班を確認してください。"}`];
-  });
-  for (const i of conditionalRequired ?? []) allocation.compulsoryResults[i].conditional = true;
-  const progress = calculateGraduationProgress(requirement, allocation.compulsoryResults,
-    allocation.selectResults, "five-category", reviewRequirementIds);
-  if (csvErrorCount) issues.push(`CSVの${csvErrorCount}行を集計できませんでした。`);
-  const needsReview = csvErrorCount > 0 || review || sectionNotices.length > 0 || allocation.uncountedCourses.length > 0 ||
-    progress.requirementItems.some(item =>
-      requirementItemStatus(item) === "unknown" || requirementItemStatus(item, true) === "unknown");
+  const source = await loadAnnualLinks(prepared.courses, requirementId, admissionYear, requirement);
+  if (csvErrorCount) {
+    source.issues.push("CSVの" + csvErrorCount + "行を集計できませんでした。");
+    source.review = true;
+  }
   const gpa = calcGpa(courses);
   return {
     evaluationMode: "five-category",
     studentContext,
-    needsReview,
-    auditStatus,
-    reviewReasons: issues,
-    sectionNotices,
-    reviewRequirementIds,
+    allocationSource: source,
+    ...evaluateAllocation(source, requirementId, admissionYear, studentContext),
     requirement: { id: requirementId, ...requirement.header, enrollYear: admissionYear },
     catalogVerification: prepared.verification,
+    gpa: { value: gpa.value, max: GPA_MAX, targetUnits: gpa.targetUnits, aRatePercent: calcARatePercent(courses) },
+  };
+}
+
+export function evaluateAllocation(source: NonNullable<GraduationCheckReport["allocationSource"]>,
+  requirementId: RequirementId, admissionYear: number, studentContext?: GraduationStudentContext) {
+  const { matches, sections, revisions, minimumCourses, conditionalRequired } = source;
+  const requirement = gradRequirementData[requirementId];
+  const allocation = allocateLinks(matches, requirement, studentContext, minimumCourses, revisions, admissionYear);
+  const pending = new Set(source.reviewRequirementIds);
+  const sectionNotices = allocation.allocationTraces.flatMap(item => {
+    const { course, assigned } = item;
+    if (assigned.kind === "uncounted" || isFailed(course.grade)) return [];
+    const section = sections.get(course) ?? (assigned.label === "比較文化第一専門外国語"
+      ? "学類の掲示で所属班を確認してください。" : undefined);
+    item.notice = [section, item.notice].filter(Boolean).join(" ") || undefined;
+    const link = matches.get(course);
+    if (item.status === "provisional" || assigned.label === "比較文化第一専門外国語" ||
+      (typeof link === "object" && (link.condition && studentContext?.[link.condition] === undefined ||
+        link.designatedTrack && !studentContext?.courseKey))) {
+      if (assigned.kind === "select") pending.add("select-" + assigned.ruleIndex);
+      else for (const option of item.requiredCandidates ?? []) pending.add("compulsory-" + option.slot);
+    }
+    if (!item.notice) return [];
+    if (item.status === "confirmed") item.status = "personal";
+    return [course.year + "年度 " + course.id + " " + course.name + " → " + assigned.label + "。\n" + item.notice];
+  });
+  for (const i of conditionalRequired ?? []) allocation.compulsoryResults[i].conditional = true;
+  const reviewRequirementIds = [...pending];
+  const progress = calculateGraduationProgress(requirement, allocation.compulsoryResults,
+    allocation.selectResults, "five-category", reviewRequirementIds);
+  const needsReview = source.review || sectionNotices.length > 0 || allocation.uncountedCourses.length > 0 ||
+    allocation.allocationTraces.some(t => t.status === "provisional") ||
+    progress.requirementItems.some(item =>
+      requirementItemStatus(item) === "unknown" || requirementItemStatus(item, true) === "unknown");
+  return {
+    needsReview, sectionNotices, reviewRequirementIds, auditStatus: source.auditStatus, reviewReasons: source.issues,
     summary: {
       ...progress.summary,
       isSatisfied: !needsReview && progress.summary.isSatisfied,
       isProspectivelySatisfied: !needsReview && progress.summary.isProspectivelySatisfied,
     },
-    gpa: { value: gpa.value, max: GPA_MAX, targetUnits: gpa.targetUnits, aRatePercent: calcARatePercent(courses) },
     categories: progress.categories,
     details: { ...allocation, requirementItems: progress.requirementItems, unmappedGroupUnits: progress.unmappedGroupUnits },
   };

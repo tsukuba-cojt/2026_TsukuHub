@@ -75,7 +75,7 @@ function UnclassifiedCourseFeedback({ report, onClassify, disableDatabase = fals
   return (
     <section className="gradClassificationSection">
       <div className="gradResultReqHead">
-        <span>未分類科目の分類</span>
+        <span>未分類・算入対象外の科目</span>
       </div>
       {!guest && (
         <div className="gradClassificationToolbar">
@@ -96,6 +96,7 @@ function UnclassifiedCourseFeedback({ report, onClassify, disableDatabase = fals
       )}
       <div className="gradClassificationList">
         {courses.map((course, index) => {
+          const trace = report.details.allocationTraces.find(t => t.course === course);
           const classification = answers.get(course) ?? "";
           return (
             <div
@@ -104,6 +105,7 @@ function UnclassifiedCourseFeedback({ report, onClassify, disableDatabase = fals
             >
               <div className="gradClassificationCourse">
                 <strong>{course.name}</strong>
+                <span>{trace?.status === "excluded" ? "算入対象外" : "未分類"} {trace?.notice}</span>
                 <span>
                   {course.id || "科目番号なし"}・{course.unit}単位・{course.grade}
                 </span>

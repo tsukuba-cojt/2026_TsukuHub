@@ -47,7 +47,17 @@ export type Course = {
   catalogBioresourcesCore?: true;
 };
 
-export type GraduationStudentContext = { courseKey?: string };
+export type GraduationStudentContext = {
+  courseKey?: string;
+  transition?: boolean;
+  transfer?: boolean;
+  autumn?: boolean;
+  autumnSeminar?: string;
+  englishPe?: boolean;
+  nativeJapanese?: boolean;
+  firstLanguage?: string;
+  approvedLanguage?: string;
+};
 export type StudentCourseOption = { key: string; label: string; codes: string[] };
 
 /** CSVのパースに失敗した行（UIがエラー表示できる形で返す） */
@@ -145,7 +155,7 @@ export type GradRequirement = {
     /** true のとき、選択小区分ごとの最低単位も区分進捗に反映する */
     enforceSelectMinimums?: boolean;
     studentCourseOptions?: StudentCourseOption[];
-    aggregateRequirements?: { group: number; sourceGroups: number[]; minimum: number; label: string }[];
+    aggregateRequirements?: { group: number; sourceGroups: number[]; minimum: number; maximum?: number; label: string }[];
     /** 単位合計とは独立した、選択科目の科目数条件。 */
     courseCountRequirements?: {
       label: string;
@@ -333,6 +343,9 @@ export type CompulsoryResult = {
 
 /** 選択要件1件の判定結果 */
 export type SelectResult = {
+  languageBuckets?: Record<string, Course[]>;
+  approvedLanguage?: string;
+
   mapped?: boolean;
   countCourses?: Course[][];
   minimumCourseCount?: number;
@@ -368,6 +381,12 @@ export type SelectAllocationCandidate = {
 };
 
 export type AllocationTrace = {
+  status?: "confirmed" | "personal" | "provisional" | "unclassified" | "excluded";
+  requiredCandidates?: { slot: number; label: string }[];
+  evidence?: string;
+  notice?: string;
+  decision?: string;
+  manual?: boolean;
   reason?: import("./annualLinks").Missing;
   course: Course;
   assigned:
@@ -466,6 +485,8 @@ export type CategoryResult = UnitProgress & {
 // ── 最終的な判定結果オブジェクト ──
 
 export type GraduationCheckReport = {
+  /** ページ内の再配分にだけ使う。関数を含めず履歴のstructured cloneに対応。 */
+  allocationSource?: Awaited<ReturnType<typeof import("./annualLinks").loadAnnualLinks>>;
   needsReview?: boolean;
   auditStatus?: "approved" | "needs_review" | "unsupported";
   reviewReasons?: string[];

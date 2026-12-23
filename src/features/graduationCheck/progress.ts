@@ -103,14 +103,28 @@ const compulsoryRequirementItems = (
     };
   });
 
+// 関連Cの上限は単一科目にも5区分全体にも同じ言語別集計を使う。
+export function selectCredits(result: SelectResult, taking: boolean, courses = result.courses) {
+  if (!result.languageBuckets) return { units: sumUnits(courses, taking), met: true };
+  const eligible = new Set(courses);
+  let units = 0, met = false;
+  for (const [key, rows] of Object.entries(result.languageBuckets)) {
+    const credits = Math.min(4, sumUnits(rows.filter(c => eligible.has(c)), taking));
+    units += credits;
+    if (credits >= 4 && (key === "31" || key === result.approvedLanguage)) met = true;
+  }
+  return { units, met };
+}
+
 const selectRequirementItems = (
   selectResults: SelectResult[],
   categoryByGroup: Map<number, Exclude<CategoryKey, "compulsory">>
 ): RequirementItemProgress[] =>
   selectResults.flatMap((result, index) => {
-    const earnedUnits = Math.min(sumUnits(result.courses, false), result.maximum);
+    const earned = selectCredits(result, false), projected = selectCredits(result, true);
+    const earnedUnits = Math.min(earned.units, result.maximum);
     const prospectiveUnits = Math.min(
-      sumUnits(result.courses, true),
+      projected.units,
       result.maximum
     );
     const minimumCount = result.minimumCourseCount ?? 0;
@@ -125,8 +139,8 @@ const selectRequirementItems = (
       maximumUnits: result.maximum,
       earnedUnits,
       prospectiveUnits,
-      isSatisfied: earnedUnits >= result.minimum && passed >= minimumCount,
-      isProspectivelySatisfied: prospectiveUnits >= result.minimum && prospective >= minimumCount,
+      isSatisfied: earned.met && earnedUnits >= result.minimum && passed >= minimumCount,
+      isProspectivelySatisfied: projected.met && prospectiveUnits >= result.minimum && prospective >= minimumCount,
       ...(minimumCount ? { courseCount: {
         minimum: minimumCount, earned: passed, prospective, unknown: 0, prospectiveUnknown: 0,
         status: passed >= minimumCount ? "satisfied" as const : "unsatisfied" as const,
@@ -198,7 +212,7 @@ export const calculateGraduationProgress = (
     const count = (includeTaking: boolean) => {
       const units = results.map((result) => ({
         minimum: result.minimum,
-        units: Math.min(sumUnits(result.courses, includeTaking), result.maximum),
+        units: Math.min(selectCredits(result, includeTaking).units, result.maximum),
         isManualClassification: result.isManualClassification === true,
       }));
       const total = units.reduce((sum, result) => sum + result.units, 0);
@@ -241,7 +255,9 @@ export const calculateGraduationProgress = (
     requirementItems.push({
       id: `aggregate-${index}`, kind: "select", label: constraint.label,
       category: categoriesByGroup.get(constraint.group) ?? null,
-      minimumUnits: constraint.minimum, maximumUnits: null, earnedUnits: earned, prospectiveUnits: prospective,
+      minimumUnits: constraint.minimum, maximumUnits: constraint.maximum ?? null,
+      earnedUnits: Math.min(earned, constraint.maximum ?? Infinity),
+      prospectiveUnits: Math.min(prospective, constraint.maximum ?? Infinity),
       isSatisfied: earned >= constraint.minimum, isProspectivelySatisfied: prospective >= constraint.minimum,
       courses: selectResults.filter((result) => constraint.sourceGroups.includes(result.group)).flatMap((result) => result.courses),
       isManualClassification: false,
@@ -398,7 +414,7 @@ const calculateFiveCategoryProgress = (
           seen.add(course);
           return true;
         });
-        const units = sumUnits(unique, includeTaking);
+        const units = selectCredits(result, includeTaking, unique).units;
         const capped = result.mapped || requirement.courses.cappedSelectGroups?.includes(result.group) ||
           requirement.courses.overflowTags?.some((tag) => result.codes.includes("*" + tag));
         total += capped ? Math.min(units, result.maximum) : units;
@@ -417,6 +433,17 @@ const calculateFiveCategoryProgress = (
       ...counts,
     };
   });
+  // 個別の最低単位を確保し、合同上限の超過分だけを対象区分から除く。
+  for (const rule of requirement.courses.aggregateRequirements ?? []) {
+    if (rule.maximum === undefined) continue;
+    const inScope = new Set(groups.filter(g => rule.sourceGroups.includes(g.groupNo)).map(g => g.category));
+    const target = categories.find(c => groups.some(g => g.groupNo === rule.group && g.category === c.category));
+    if (!target) continue;
+    const rest = categories.filter(c => c !== target && c.category !== "compulsory" && inScope.has(c.category));
+    const cap = (field: "earnedUnits" | "prospectiveUnits") =>
+      Math.min(target[field], Math.max(target.requiredUnits, rule.maximum! - rest.reduce((n, c) => n + c[field], 0)));
+    Object.assign(target, makeProgress(target.requiredUnits, cap("earnedUnits"), cap("prospectiveUnits")));
+  }
   const required = requirement.courses.compulsorySumUnit + requirement.courses.selectMinimumUnit;
   const totals = (prospective: boolean) => {
     const field = prospective ? "prospectiveUnits" : "earnedUnits";

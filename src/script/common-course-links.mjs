@@ -68,7 +68,13 @@ export function commonCourseLinks(reg, offering, grouped, electives) {
     if (japaneseArt) {
       if (id === "3920832") return required(slots.get("日本芸術専門日本語"));
       if (/^39208[124]2$/.test(id)) return "excluded";
-      if (japanExpert(id, offering)) return required(slots.get("日本語"));
+      if (japanExpert(id, offering)) {
+        const advanced = id.startsWith("391") || id[5] === (offering === 2023 ? "2" : "4");
+        return required(slots.get("日本語"), {
+          plan: (offering === 2023 ? "旧" : "新") + (advanced ? "上級" : "中上級"),
+          member: Number(id[4]) + (id.startsWith("391") ? 10 : 0),
+        });
+      }
     }
     if (!language || interdisciplinary) return;
     // 人間学群の同一言語の追加履修は細則で「選択した以外」の解釈が未確定。
@@ -77,14 +83,15 @@ export function commonCourseLinks(reg, offering, grouped, electives) {
     }
     const code = id.slice(0, 3);
     if (english.get(code) === title && units === 1) {
-      return required(language, { member: [...english.keys()].indexOf(code) });
+      return required(language, { member: [...english.keys()].indexOf(code),
+        ...(reg.audit === "humanities" ? { language: "英語", languageCount: 2, choices: electives(c, "*外国語") } : {}) });
     }
     if (language.units < 7) return;
     const match = introductory(c, language.units);
     if (match) {
       const choices = electives(c, "*外国語");
       if (!choices.length) return "ambiguous";
-      return required(language, { ...match, choices });
+      return required(language, { ...match, choices, languageCount: reg.audit === "humanities" ? 2 : 1 });
     }
   };
 }

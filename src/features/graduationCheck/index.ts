@@ -39,7 +39,7 @@ export type {
 } from "./data/supportedDepartments";
 export { collectCategoryCourses } from "./categoryCourses";
 export type { CategoryCourses } from "./categoryCourses";
-export { classifyUncountedCourse } from "./manualClassification";
+export { classifyUncountedCourse, reclassifyProvisional } from "./manualClassification";
 export {
   assessCurriculumCompilation,
   isSupportedNormalizedAdmissionYear,

@@ -1,3 +1,4 @@
+import { evaluateAllocation } from "./checkGraduation";
 import { gradRequirementData } from "./data/requirementDefinitions";
 import { calculateGraduationProgress } from "./progress";
 import { listRequirementGroups } from "./requirementGroups";
@@ -95,8 +96,31 @@ export const classifyUncountedCourse = (
       ),
       unmappedGroupUnits: progress.unmappedGroupUnits,
       allocationTraces: report.details.allocationTraces.map((trace) =>
-        trace.course === course ? { ...trace, assigned } : trace,
+        trace.course === course ? { ...trace, assigned, manual: true, status: "confirmed", reason: undefined, notice: undefined, decision: undefined } : trace,
       ),
     },
   };
 };
+
+// 手動分を自動配分から外して再探索し、既存の手動操作を順に復元する。
+export function reclassifyProvisional(report: GraduationCheckReport,
+  course: import("./types").Course, classification: CategoryKey): GraduationCheckReport {
+  const source = report.allocationSource;
+  const traces = report.details.allocationTraces;
+  if (!source || !traces.some(t => t.course === course && t.status === "provisional")) return report;
+  const matches = new Map(source.matches);
+  const edits = new Map<typeof course, CategoryKey>();
+  for (const t of traces) if (t.manual && t.assigned.kind !== "uncounted") {
+    const category = t.assigned.kind === "compulsory" ? "compulsory" : t.assigned.category;
+    if (category) edits.set(t.course, category);
+  }
+  edits.set(course, classification);
+  for (const row of edits.keys()) matches.set(row, "ambiguous");
+  let next: GraduationCheckReport = {
+    ...report, ...evaluateAllocation({ ...source, matches }, report.requirement.id,
+      Number(report.requirement.enrollYear), report.studentContext),
+  };
+  for (const [row, category] of edits)
+    next = classifyUncountedCourse(next, next.details.uncountedCourses.indexOf(row), category);
+  return next;
+}

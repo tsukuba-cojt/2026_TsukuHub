@@ -1,3 +1,5 @@
+import GraduationAttributes from "../components/class/GraduationAttributes";
+import type { GraduationStudentContext } from "../features/graduationCheck/types";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import {
@@ -94,6 +96,7 @@ function GraduationCheck() {
     () => resolveRequirementId(departmentKey, majorKey, admissionYear),
     [departmentKey, majorKey, admissionYear]
   );
+  const [attributes, setAttributes] = useState<GraduationStudentContext>({});
   const courseOptions = listStudentCourseOptions(requirementId);
   const selectedCourse = courseOptions.find(option => option.key === courseKey);
   const isUnsupported =
@@ -123,12 +126,16 @@ function GraduationCheck() {
     const nextDepartment = findDepartment(nextDepartmentKey);
     const majors = nextDepartment?.majors ?? [];
     const nextMajor = majors.length === 1 ? majors[0] : undefined;
+    setAttributes({});
+    setCourseKey("");
     setDepartmentKey(nextDepartmentKey);
     setMajorKey(nextMajor?.key ?? "");
     keepAdmissionYearIfSupported(nextDepartment, nextMajor);
   };
 
   const handleMajorChange = (nextMajorKey: string) => {
+    setAttributes({});
+    setCourseKey("");
     setMajorKey(nextMajorKey);
     keepAdmissionYearIfSupported(
       department,
@@ -168,14 +175,14 @@ function GraduationCheck() {
         requirementId,
         university?.slug ?? "tsukuba",
         Number(admissionYear),
-        selectedCourse ? { courseKey: selectedCourse.key } : undefined,
+        { ...attributes, courseKey: selectedCourse?.key },
         errors.length,
       );
       const departmentLabel = department?.label ?? "";
       const majorLabel = major?.label ?? departmentLabel;
       const timetableHistories = await buildTimetableHistoriesFromGraduationReport({
         // 卒業判定用に選択したコースを共有時間割の表示名へ追加しない。
-        report: { ...report, studentContext: undefined },
+        report: { ...report, studentContext: undefined, allocationSource: undefined },
         department: departmentLabel,
         major: majorLabel,
         admissionYear: Number(admissionYear),
@@ -318,7 +325,7 @@ function GraduationCheck() {
                     className={`gradCheckSelect${admissionYear === "" ? " isPlaceholder" : ""}`}
                     value={admissionYear}
                     disabled={admissionYearOptions.length === 0}
-                    onChange={(e) => setAdmissionYear(e.target.value)}
+                    onChange={(e) => { setAttributes({}); setAdmissionYear(e.target.value); }}
                   >
                     <option value="" disabled>
                       -- 選択する --
@@ -334,6 +341,7 @@ function GraduationCheck() {
               </div>
             </div>
 
+            <GraduationAttributes value={attributes} onChange={setAttributes} major={major?.key} year={Number(admissionYear)} />
             {courseOptions.length > 0 && (
               <div className="gradCheckField">
                 <label className="gradCheckFieldLabel" htmlFor="grad-check-course">所属コース（任意）</label>

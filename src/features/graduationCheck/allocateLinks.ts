@@ -12,97 +12,104 @@ const rank = (c: Course) => isPassed(c.grade) ? 0 : isFailed(c.grade) ? 2 : 1;
 const compare = (a: Course, b: Course) => rank(a) - rank(b) || b.unit - a.unit ||
   a.year - b.year || a.id.localeCompare(b.id) || a.grade.localeCompare(b.grade);
 
-// Only explicitly interchangeable, disjoint credit buckets in the same group
-// are emitted as choices. Retain one witness for every reachable capped vector.
-export function distribute(candidates: Candidate[], results: SelectResult[], groups?: GroupTuple[]) {
+// 単独候補を先に固定。分岐する科目だけを探索し、上限到達後の等価な状態をまとめる。
+// 選択欄の末尾に探索専用の必修欄を置き、実際の要件IDには書き込まない。
+export function distribute(candidates: Candidate[], results: SelectResult[], groups?: GroupTuple[],
+  requiredStart = results.length, rules?: GradRequirement["courses"]["select"], context?: GraduationStudentContext) {
   const assigned = new Map<Course, Choice>();
-  const variable = candidates.filter(c => c.choices.length > 1);
-  const keys = [...new Set(variable.flatMap(c => c.choices.map(x => x.index)))]
-    .sort((a, b) => results[a].message.localeCompare(results[b].message));
-  const keySet = new Set(keys);
-  const base = keys.map(() => 0);
-  const fixedEarnedByRule = new Map<number, number>();
-  const fixedProspectiveByRule = new Map<number, number>();
+  const variable = candidates.filter(c => c.choices.length > 1)
+    .sort((a, b) => compare(a.course, b.course));
+  const keys = [...new Set(variable.flatMap(c => c.choices.map(x => x.index)))].sort((a, b) => a - b);
+  const included = new Map<string, number>(), limits = new Map<string, number>();
+  const caps = results.map(r => r.maximum);
+  for (const k of keys) {
+    results[k].minimumIncludedResults?.forEach(({ minimum }, i) => {
+      included.set(k + "/" + i, caps.length);
+      caps.push(minimum);
+    });
+    rules?.[k]?.[6]?.maximumIncludedCourses?.forEach(({ maximum }, i) => {
+      limits.set(k + "/" + i, caps.length);
+      caps.push(maximum);
+    });
+  }
   const add = (units: number[], choice: Choice, course: Course) => {
-    const pos = keys.indexOf(choice.index);
-    if (pos >= 0 && !isFailed(course.grade)) {
-      units[pos] = Math.min(results[choice.index].maximum, units[pos] + course.unit);
+    if (isFailed(course.grade)) return;
+    const { index } = choice;
+    const counters = choice.limits.map(i => limits.get(index + "/" + i)).filter(i => i !== undefined);
+    if (counters.some(i => units[i] >= caps[i])) return;
+    for (const i of counters) units[i]++;
+    units[index] = Math.min(caps[index], units[index] + course.unit);
+    for (const j of choice.included) {
+      const condition = rules?.[index]?.[6]?.minimumIncludedUnits?.[j];
+      if (condition?.studentCourse && (!context?.courseKey || !choice.tracks.includes(context.courseKey))) continue;
+      if (condition?.instructionMethods && (!course.catalogInstructionMethod ||
+          !condition.instructionMethods.includes(course.catalogInstructionMethod))) continue;
+      if (condition?.bioresourcesCore && !course.catalogBioresourcesCore) continue;
+      const i = included.get(index + "/" + j);
+      if (i !== undefined) units[i] = Math.min(caps[i], units[i] + course.unit);
     }
   };
-  const addFixed = (target: Map<number, number>, index: number, course: Course) => {
-    if (!keySet.has(index) && !isFailed(course.grade)) {
-      target.set(index, Math.min(results[index].maximum, (target.get(index) ?? 0) + course.unit));
-    }
-  };
+  const earned = caps.map(() => 0), projected = [...earned];
   for (const { course, choices } of candidates) {
     if (choices.length !== 1) continue;
     assigned.set(course, choices[0]);
-    if (isPassed(course.grade)) {
-      add(base, choices[0], course);
-      addFixed(fixedEarnedByRule, choices[0].index, course);
-    }
-    addFixed(fixedProspectiveByRule, choices[0].index, course);
+    if (isPassed(course.grade)) add(earned, choices[0], course);
+    add(projected, choices[0], course);
   }
   if (!variable.length) return assigned;
-  const pending = [...base];
-  for (const [c, choice] of assigned) if (!isPassed(c.grade)) add(pending, choice, c);
-  const fixedGroupSum = (byRule: Map<number, number>) => {
+  const metrics = (units: number[]) => {
+    let required = 0, individual = 0, group = 0, total = 0;
     const byGroup = new Map<number, number>();
-    for (const [idx, u] of byRule) {
-      const g = results[idx].group;
-      byGroup.set(g, (byGroup.get(g) ?? 0) + u);
+    results.forEach((r, i) => {
+      const deficit = Math.max(0, r.minimum - units[i]);
+      if (i >= requiredStart) required += deficit;
+      else {
+        individual += deficit;
+        byGroup.set(r.group, (byGroup.get(r.group) ?? 0) + units[i]);
+        if (!groups?.length) total += units[i];
+      }
+    });
+    for (const [id, min, max] of groups ?? []) {
+      const n = Math.min(max, byGroup.get(id) ?? 0);
+      group += Math.max(0, min - n);
+      total += n;
     }
-    return byGroup;
+    for (const i of included.values()) individual += caps[i] - units[i];
+    return [required, group, individual, -total];
   };
-  const fixedEarnedByGroup = fixedGroupSum(fixedEarnedByRule);
-  const fixedProspectiveByGroup = fixedGroupSum(fixedProspectiveByRule);
-  type State = { earned: number[]; prospective: number[]; path: Choice[] };
-  let states: State[] = [{ earned: base, prospective: pending, path: [] }];
+  type Path = { option: Choice; previous?: Path };
+  type State = { earned: number[]; projected: number[]; path?: Path; strength: number; score?: number[] };
+  const score = (s: State) => s.score ??= [...metrics(s.earned), ...metrics(s.projected), -s.strength];
+  const priority = (a: State, b: State) => {
+    const x = score(a), y = score(b);
+    for (let i = 0; i < x.length; i++) if (x[i] !== y[i]) return x[i] - y[i];
+    return 0;
+  };
+  let states: State[] = [{ earned, projected, strength: 0 }];
   for (const { course, choices } of variable) {
     const next = new Map<string, State>();
-    for (const state of states) for (const choice of [...choices].sort((a, b) =>
-      keys.indexOf(a.index) - keys.indexOf(b.index))) {
-      const earned = [...state.earned], prospective = [...state.prospective];
-      if (isPassed(course.grade)) add(earned, choice, course);
-      add(prospective, choice, course);
-      const key = earned.join() + "/" + prospective.join();
-      if (!next.has(key)) next.set(key, { earned, prospective, path: [...state.path, choice] });
+    const ordered = [...choices].sort((a, b) => a.index - b.index);
+    for (const state of states) for (const option of ordered) {
+      const e = [...state.earned], p = [...state.projected];
+      if (isPassed(course.grade)) add(e, option, course);
+      add(p, option, course);
+      const key = e.join() + "/" + p.join();
+      const strength = state.strength + (option.strength ?? 0);
+      if ((next.get(key)?.strength ?? -Infinity) < strength)
+        next.set(key, { earned: e, projected: p, path: { option, previous: state.path }, strength });
     }
     states = [...next.values()];
+    if (states.length > 512) states = states.sort(priority).slice(0, 512);
   }
-  const deficit = (units: number[]) => units.reduce((s, u, i) => s + Math.max(0, results[keys[i]].minimum - u), 0);
-  const groupMetrics = (units: number[], fixedByGroup: Map<number, number>) => {
-    if (!groups?.length) return { groupDeficit: 0, totalUnits: units.reduce((s, u) => s + u, 0) };
-    let groupDeficit = 0;
-    let totalUnits = 0;
-    for (const [groupNo, groupMin, groupMax] of groups) {
-      const variableSum = keys.reduce((s, k, i) => results[k].group === groupNo ? s + units[i] : s, 0);
-      const capped = Math.min(groupMax, (fixedByGroup.get(groupNo) ?? 0) + variableSum);
-      groupDeficit += Math.max(0, groupMin - capped);
-      totalUnits += capped;
-    }
-    return { groupDeficit, totalUnits };
-  };
-  const best = states.sort((a, b) => {
-    const da = deficit(a.earned), db = deficit(b.earned);
-    if (da !== db) return da - db;
-    const ga = groupMetrics(a.earned, fixedEarnedByGroup), gb = groupMetrics(b.earned, fixedEarnedByGroup);
-    if (ga.groupDeficit !== gb.groupDeficit) return ga.groupDeficit - gb.groupDeficit;
-    if (ga.totalUnits !== gb.totalUnits) return gb.totalUnits - ga.totalUnits;
-    const pda = deficit(a.prospective), pdb = deficit(b.prospective);
-    if (pda !== pdb) return pda - pdb;
-    const pga = groupMetrics(a.prospective, fixedProspectiveByGroup);
-    const pgb = groupMetrics(b.prospective, fixedProspectiveByGroup);
-    if (pga.groupDeficit !== pgb.groupDeficit) return pga.groupDeficit - pgb.groupDeficit;
-    return pgb.totalUnits - pga.totalUnits;
-  })[0];
-  variable.forEach(({ course }, i) => assigned.set(course, best.path[i]));
+  let path = states.sort(priority)[0].path;
+  for (let i = variable.length - 1; i >= 0 && path; i--, path = path.previous)
+    assigned.set(variable[i].course, path.option);
   return assigned;
 }
 
 export function allocateLinks(matches: Map<Course, Link | Missing>, requirement: GradRequirement,
   context?: GraduationStudentContext, minimumCourses?: Record<number, number>,
-  revisions?: ReadonlyMap<number, Record<string, number>>) {
+  revisions?: ReadonlyMap<number, Record<string, number>>, admissionYear?: number) {
   const def = requirement.courses;
   const categories = categoryByGroup(requirement);
   const compulsoryResults = def.compulsory.map((entry): CompulsoryResult => {
@@ -122,19 +129,64 @@ export function allocateLinks(matches: Map<Course, Link | Missing>, requirement:
   const candidates: Candidate[] = [];
   const uncountedCourses: Course[] = [];
   const links = new Map<Course, Link>();
-  for (const [course, link] of matches) {
+  const reject = (course: Course, reason: Missing, notice?: string) => {
+    Object.assign(trace.get(course)!, { reason, notice, status: reason === "excluded" ? "excluded" : "unclassified" });
+    uncountedCourses.push(course);
+  };
+  for (const [course, source] of matches) {
     const item: AllocationTrace = { course, assigned: { kind: "uncounted" }, selectCandidates: [] };
     trace.set(course, item);
-    if (typeof link === "string" || (link.courseKey && link.courseKey !== context?.courseKey)) {
-      item.reason = typeof link === "string" ? link : "ambiguous";
-      uncountedCourses.push(course);
-    } else {
-      links.set(course, link);
-      item.selectCandidates = link.choices.map(({ index }) => {
-        const { group, message } = selectResults[index];
-        return { ruleIndex: index, group, label: message, category: categories.get(group) ?? null };
-      });
+    if (typeof source === "string") { reject(course, source); continue; }
+    let link = source;
+    item.evidence = link.evidence;
+    if (link.courseKey && link.courseKey !== context?.courseKey) {
+      reject(course, "ambiguous", "所属コースの指定を確認してください。");
+      continue;
     }
+    if (link.previous && [...matches.keys()].some(row =>
+      row.id.trim() === link.previous && isPassed(row.grade) && row.year < course.year)) {
+      reject(course, "excluded", "旧科目 " + link.previous + " の修得者は新科目を履修できません。");
+      continue;
+    }
+    if (link.substituteLanguage) {
+      if (context?.nativeJapanese && context.firstLanguage === link.substituteLanguage) {
+        link = { ...link, choices: [] };
+      } else if (link.choices.length && (!context?.nativeJapanese || context.firstLanguage)) {
+        link = { choices: link.choices };
+      } else {
+        reject(course, "ambiguous", link.notice);
+        continue;
+      }
+    } else if (link.nativeAlternative && context?.nativeJapanese) {
+      reject(course, "ambiguous", "代替履修時の日本語の算入先を確認してください。");
+      continue;
+    }
+    if ((link.condition && context?.[link.condition] === false) ||
+        (link.admissionOnly && admissionYear !== undefined && course.year !== admissionYear) ||
+        (link.designatedTrack && context?.courseKey && context.courseKey !== link.designatedTrack)) {
+      reject(course, "excluded", link.notice);
+      continue;
+    }
+    if (link.designatedSeminar && context?.autumnSeminar !== course.id.trim()) {
+      reject(course, context?.autumnSeminar ? "excluded" : "ambiguous", link.notice);
+      continue;
+    }
+    if (link.condition && context?.[link.condition] === undefined) {
+      item.notice = link.notice ?? "対象者の条件を確認してください。";
+      if (link.condition === "englishPe" || link.admissionOnly) {
+        reject(course, "ambiguous", item.notice);
+        continue;
+      }
+    } else if (!link.condition && (!link.designatedTrack || !context?.courseKey)) {
+      item.notice = link.notice;
+    }
+    links.set(course, link);
+    item.requiredCandidates = (link.slot === undefined ? link.replace ?? [] : [link.slot, ...link.alternativeSlots ?? []])
+      .map(slot => ({ slot, label: compulsoryResults[slot].name }));
+    item.selectCandidates = link.choices.map(({ index }) => {
+      const { group, message } = selectResults[index];
+      return { ruleIndex: index, group, label: message, category: categories.get(group) ?? null };
+    });
   }
   // Only automatic matches participate. Reused numbers have distinct KdB revisions.
   const kept: Course[] = [];
@@ -156,31 +208,69 @@ export function allocateLinks(matches: Map<Course, Link | Missing>, requirement:
     return labels.has(compulsoryResults[slot].name) || members.every(name => labels.has(name));
   };
   const replacements: Course[] = [];
-  // 初修外国語は1言語でそろえる。取得済みの種類数、次に履修中を含む種類数で選ぶ。
-  const languages = new Map<string, { earned: Set<number>; prospective: Set<number> }>();
+  // 構成の種類数は別班で増やさない。言語枠は必修要件ごとに独立させる。
+  kept.sort(compare);
+  const plans = new Map<string, Map<string, Course[]>>();
   for (const course of kept) {
-    const { language, member } = links.get(course)!;
-    if (!language || member === undefined || isFailed(course.grade)) continue;
-    const units = languages.get(language) ?? { earned: new Set<number>(), prospective: new Set<number>() };
-    if (isPassed(course.grade)) units.earned.add(member);
-    units.prospective.add(member);
-    languages.set(language, units);
+    const { slot, language, plan, activity } = links.get(course)!;
+    const key = language ?? plan ?? activity;
+    if (!key || isFailed(course.grade)) continue;
+    const options = plans.get(String(slot)) ?? new Map<string, Course[]>();
+    const list = options.get(key) ?? [];
+    list.push(course);
+    options.set(key, list);
+    plans.set(String(slot), options);
   }
-  const chosenLanguage = [...languages].sort(([a, first], [b, second]) =>
-    second.earned.size - first.earned.size || second.prospective.size - first.prospective.size || a.localeCompare(b))[0]?.[0];
+  const selected = new Set<Course>();
+  for (const options of plans.values()) {
+    const ranked = [...options].map(([key, rows]) => {
+      const members = new Set<number>();
+      const distinct = rows.filter(c => {
+        const { member, activity } = links.get(c)!;
+        if (activity === "intensive") return true;
+        if (member === undefined) return true;
+        if (members.has(member)) return false;
+        members.add(member);
+        return true;
+      });
+      const { activity, languageCount } = links.get(rows[0])!;
+      const usable = activity ? distinct.slice(0, activity === "full" ? 1 : 2) : distinct;
+      return { key, rows: activity ? usable : rows, languageCount,
+        earned: sumUnits(usable, false), projected: sumUnits(usable, true) };
+    }).sort((a, b) => b.earned - a.earned || b.projected - a.projected || a.key.localeCompare(b.key));
+    for (const option of ranked.slice(0, ranked[0].languageCount ?? 1))
+      for (const c of option.rows) selected.add(c);
+  }
+  const offset = selectResults.length;
+  const optionForSlot = (i: number): Choice => ({ index: offset + i, included: [], limits: [], counts: [], tracks: [] });
   const overflowBuckets = new Map<number, Course[]>();
   const seen = new Set<string>();
-  for (const course of kept.sort(compare)) {
+  for (const course of kept) {
     const { slot, choices, label, replace, member, language } = links.get(course)!;
-    if (language && language !== chosenLanguage) {
-      candidates.push({ course, choices });
+    const { activity, plan, alternativeSlots, overflowOnly } = links.get(course)!;
+    if ((language || plan || activity) && !selected.has(course) && !isFailed(course.grade)) {
+      if (language && choices.length) candidates.push({ course, choices });
+      else reject(course, "ambiguous", plan ? "レベル・新旧体系をまたぐ読替の確認が必要です。"
+        : "発展体育の組合せまたは超過分を確認してください。");
       continue;
     }
-    if (member !== undefined && !isFailed(course.grade)) {
+    if (slot !== undefined && (alternativeSlots?.length || choices.length && !overflowOnly)) {
+      candidates.push({ course, choices: [...[slot, ...alternativeSlots ?? []].map(optionForSlot), ...choices] });
+      continue;
+    }
+    if (member !== undefined && activity !== "intensive" && !isFailed(course.grade)) {
       const key = slot !== undefined
-        ? "slot-member/" + slot + "/" + member
+        ? "slot-member/" + slot + "/" + (language ?? "") + "/" + member
         : "select-member/" + choices.map(c => c.index).join(",") + "/" + member;
-      if (seen.has(key)) { trace.delete(course); continue; }
+      if (seen.has(key)) {
+        if (label === "体育" && choices.length) candidates.push({ course, choices });
+        else {
+          const item = trace.get(course)!;
+          item.reason = "excluded";
+          item.notice = "同じ構成科目の別班・同時期の重複です。";
+        }
+        continue;
+      }
       seen.add(key);
     }
     if (replace) {
@@ -211,7 +301,7 @@ export function allocateLinks(matches: Map<Course, Link | Missing>, requirement:
   }
   for (const [slot, bucket] of overflowBuckets) {
     const result = compulsoryResults[slot];
-    const chosen = new Set(selectMinimumOverflowSubset(bucket, result.minimumUnit!));
+    const chosen = new Set(selectMinimumOverflowSubset(bucket, Math.max(0, result.minimumUnit! - sumUnits(result.courses, true))));
     for (const course of bucket) {
       if (chosen.has(course)) {
         result.courses.push(course);
@@ -245,25 +335,50 @@ export function allocateLinks(matches: Map<Course, Link | Missing>, requirement:
     result.passed = true;
     item.assigned = { kind: "compulsory", label: result.name };
   }
-  const assigned = distribute(candidates, selectResults, def.groups);
+  const mixed = candidates.some(row => row.choices.some(c => c.index >= offset));
+  const search = [...candidates];
+  const targets = [...selectResults];
+  if (mixed) {
+    compulsoryResults.forEach((r, slot) => {
+      const minimum = r.minimumUnit ?? 1;
+      targets.push({ courses: [], codes: [], isExcludeRequirement: false, group: -1, message: r.name, minimum, maximum: minimum });
+      for (const course of r.courses) search.push({ course, choices: [optionForSlot(slot)] });
+    });
+  }
+  const assigned = distribute(search, targets, def.groups, offset, def.select, context);
   const used = new Map<string, number>();
   for (const { course } of candidates) {
     const choice = assigned.get(course)!;
     const { index, limits, included, tracks, counts } = choice;
+    if (index >= offset) {
+      const result = compulsoryResults[index - offset];
+      result.courses.push(course);
+      result.passed = sumUnits(result.courses, true) >= (result.minimumUnit ?? 1);
+      trace.get(course)!.assigned = { kind: "compulsory", label: result.name };
+      continue;
+    }
     const opts = def.select[index][6];
     const result = selectResults[index];
     const item = trace.get(course)!;
-    if (limits.some(i => (used.get(index + "/" + i) ?? 0) >= opts!.maximumIncludedCourses![i].maximum)) {
+    if (!isFailed(course.grade) && limits.some(i => (used.get(index + "/" + i) ?? 0) >= opts!.maximumIncludedCourses![i].maximum)) {
       item.reason = "excluded";
       uncountedCourses.push(course);
       continue;
     }
-    for (const i of limits) used.set(index + "/" + i, (used.get(index + "/" + i) ?? 0) + 1);
+    if (!isFailed(course.grade)) for (const i of limits) used.set(index + "/" + i, (used.get(index + "/" + i) ?? 0) + 1);
     for (const i of counts) {
       const lists = result.countCourses ??= [];
       (lists[i] ??= []).push(course);
     }
     result.courses.push(course);
+    const language = links.get(course)!.creditLanguage;
+    if (language) {
+      const buckets = result.languageBuckets ??= {};
+      (buckets[language] ??= []).push(course);
+      result.approvedLanguage = context?.approvedLanguage;
+      if (language !== "31" && context?.approvedLanguage !== language)
+        item.notice = "関連Cの必須外国語は原則英語です。他言語で満たすには認定が必要です。";
+    }
     item.assigned = { kind: "select", ...item.selectCandidates.find(r => r.ruleIndex === index)! };
     for (const i of included) {
       const sub = opts!.minimumIncludedUnits![i];
@@ -275,6 +390,36 @@ export function allocateLinks(matches: Map<Course, Link | Missing>, requirement:
       if ((sub.studentCourse && !track) || (sub.instructionMethods && !course.catalogInstructionMethod) ||
         (sub.bioresourcesCore && !course.catalogBioresourcesCore)) child.unknownCourses!.push(course);
       else child.courses.push(course);
+    }
+  }
+  for (const item of trace.values()) {
+    const link = links.get(item.course);
+    if (item.assigned.kind === "uncounted") {
+      item.status = item.reason === "excluded" ? "excluded" : "unclassified";
+      continue;
+    }
+    if (link?.label === "体育" && !isFailed(item.course.grade) && link.activity &&
+        (admissionYear === undefined || item.course.year < admissionYear + 2)) {
+      item.notice = "発展体育の履修開始は原則3年次以降です。履修年次や例外の適用を確認してください。";
+    }
+    if (link?.label === "体育" && !isFailed(item.course.grade) && link.member !== undefined &&
+        link.member % 2 && !context?.autumn && !kept.some(c =>
+          links.get(c)?.slot === link.slot && links.get(c)?.member === link.member! - 1 &&
+          isPassed(c.grade) && c.year <= item.course.year)) {
+      item.notice = "春の修得後に秋を履修します。秋入学等の例外や取得時期を確認してください。";
+    }
+    const multiple = link && (link.alternativeSlots?.length || (link.choices.length > 1 &&
+      (!link.overflowOnly || item.assigned.kind === "select")) ||
+      (link.slot !== undefined && link.choices.length && !link.overflowOnly));
+    item.status = multiple ? "provisional" : item.notice ? "personal" : "confirmed";
+    if (multiple) {
+      if (item.assigned.kind === "compulsory") {
+        item.decision = "「" + item.assigned.label + "」の必修不足を優先し、取得済み単位と履修見込みを比較しました。";
+      } else {
+        const target = selectResults[item.assigned.ruleIndex];
+        const range = target.minimum === target.maximum ? target.minimum : target.minimum + "〜" + target.maximum;
+        item.decision = "この枠は" + range + "単位です。全科目の不足・内数条件・上限を比較し、同点時は根拠と要件順で選びました。";
+      }
     }
   }
   return { compulsoryResults, selectResults, allocationTraces: [...trace.values()], uncountedCourses };

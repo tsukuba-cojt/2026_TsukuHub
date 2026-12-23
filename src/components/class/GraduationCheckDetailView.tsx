@@ -257,7 +257,7 @@ function GraduationCheckDetailView({ report, onBack, disableDatabase = false }: 
             {conditionMessage && <p className="gradResultNotes">{conditionMessage}</p>}
             {hasManualClassification && (
               <p className="gradDetailManualClassificationNote" role="note">
-                この区分には、ご自身で分類した未分類科目の単位が含まれています。
+                この区分には、ご自身で分類した科目の単位が含まれています。
                 卒業要件上この区分への分類が正しいか、履修細則などでご確認ください。
               </p>
             )}
@@ -298,29 +298,22 @@ function GraduationCheckDetailView({ report, onBack, disableDatabase = false }: 
         );
       })}
 
-      <section className="gradDetailSection gradDetailUnclassifiedSection">
-        <div className="gradDetailSectionHeader isUnclassified">
-          <span
-            className="gradDetailUnclassifiedBadge"
-            aria-hidden="true"
-          >
-            ？
-          </span>
-          <h3 className="gradDetailSectionTitle">未分類科目</h3>
-          <p className="gradDetailUnclassifiedCount">
-            <span className="gradResultNumFont">
-              {report.details.uncountedCourses.length}
-            </span>{" "}
-            科目
-          </p>
-        </div>
-        <CourseTable
-          courses={report.details.uncountedCourses}
-          reviewedCodes={reviewedCodes}
-          onRequestLeave={setPendingPath}
-          emptyMessage="未分類の科目はありません"
-        />
-      </section>
+      {(["未分類", "算入対象外"] as const).map(label => {
+        const excluded = new Set(report.details.allocationTraces.filter(t => t.status === "excluded").map(t => t.course));
+        const courses = report.details.uncountedCourses.filter(c => excluded.has(c) === (label === "算入対象外"));
+        if (!courses.length && label === "算入対象外") return null;
+        return <section key={label} className="gradDetailSection gradDetailUnclassifiedSection">
+          <div className="gradDetailSectionHeader isUnclassified">
+            <span className="gradDetailUnclassifiedBadge" aria-hidden="true">？</span>
+            <h3 className="gradDetailSectionTitle">{label}科目</h3>
+            <p className="gradDetailUnclassifiedCount">
+              <span className="gradResultNumFont">{courses.length}</span> 科目
+            </p>
+          </div>
+          <CourseTable courses={courses} reviewedCodes={reviewedCodes} onRequestLeave={setPendingPath}
+            emptyMessage="未分類の科目はありません" />
+        </section>;
+      })}
 
       {pendingPath !== null && (
         <GraduationCheckLeaveConfirmModal

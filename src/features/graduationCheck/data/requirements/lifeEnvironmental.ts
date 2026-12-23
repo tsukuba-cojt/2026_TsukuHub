@@ -34,7 +34,7 @@ const commonIntro = [
 // 別表第1の基礎選択合計は旧18〜40、新22〜44。共通は総合1＋体育2〜4。
 const biologyLanguages: GradRequirement["courses"]["select"] = [
   [["31", "32", "33", "34", "35", "36", "37", "39"], 4, 26, false,
-    "関連科目C・外国語（原則英語、同一言語4単位・要確認）", 3],
+    "関連科目C・外国語（原則英語、同一言語4単位）", 3],
 ];
 
 const biologySpecializedCodes = [
@@ -128,6 +128,9 @@ const biologyRequirement = (revised: boolean): GradRequirement => ({
         3,
       ],
     ],
+    ...(revised ? { aggregateRequirements: [
+      { group: 3, sourceGroups: [2, 3], minimum: 22, maximum: 44, label: "共通・関連選択合計（22〜44単位）" },
+    ] } : {}),
     selectMinimumUnit: revised ? 84 : 80,
     enforceSelectMinimums: true,
     courseCountRequirements: [

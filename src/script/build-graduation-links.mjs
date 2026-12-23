@@ -1,3 +1,4 @@
+import { componentLinks } from "./component-links.mjs";
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -58,7 +59,7 @@ for (const year of read(root + "/curriculum/compiled/manifest.json").years.map(x
     assert(id && id === id.trim());
     return {
       id, name: row.course_name, title: normalize(row.course_name), units: Number(row.credits),
-      equivalentCourseIds: equivalents.get(id), remarks: row.remarks,
+      equivalentCourseIds: equivalents.get(id), remarks: row.remarks, semester: row.semester,
       closed: row.remarks.includes(year + "年度開講せず")
     };
   }).sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
@@ -559,12 +560,11 @@ function classifier(snapshot, route, year) {
     if (member < 0 || c.units !== 3) return "ambiguous";
     return { ...result, member };
   };
-  return c => {
+  const classifyBase = c => {
     const { id, title } = c;
     if (c.closed || !Number.isFinite(c.units) || c.units <= 0) return "excluded";
     if (/^[1-6]/.test(id)) {
-      // 許可者向け英語体育は通常の選択体育にも自動振替しない。
-      if (/^(2161403|22613[4-9]3)$/.test(id)) return "ambiguous";
+
       const link = commonLink(c);
       if (link) return link;
     }
@@ -622,7 +622,7 @@ function classifier(snapshot, route, year) {
         (id.startsWith("22") && title.startsWith("応用体育")))) ||
         (inMap && compText.includes(title) && !general[name])) required.set(i, name);
     }
-    if (required.size > 1 || required.size && expected.size && !expected.has("compulsory")) return "conflict";
+    if (required.size && expected.size && !expected.has("compulsory")) return "conflict";
     if (required.size) {
       const [slot, label] = [...required][0];
       const overflow = def.overflowTags?.includes(label) ? rules.filter(({ rule }) =>
@@ -632,6 +632,7 @@ function classifier(snapshot, route, year) {
       const member = alternative ? 0 : distinct.length > 1 ? distinct.indexOf(title) : -1;
       return {
         ...(member >= 0 ? { member } : {}),
+        ...(required.size > 1 ? { alternativeSlots: [...required.keys()].slice(1) } : {}),
         slot, label, choices: overflow.map(r => detail(def, r.index, c)),
       };
     }
@@ -641,9 +642,9 @@ function classifier(snapshot, route, year) {
     if (selection) {
       // 母集団内でどの欄にも該当しない科目も ambiguous（unrelated にしない）。
       const selected = selection[0](c);
-      if (selected.length > 1) return "conflict";
-      if (!selected.length || (expected.size && !expected.has(selected[0].cat))) return "ambiguous";
-      return withMember({ choices: [detail(def, selected[0].index, c)] }, c);
+      const valid = selected.filter(x => !expected.size || expected.has(x.cat));
+      if (!valid.length) return "ambiguous";
+      return withMember({ choices: valid.map(x => detail(def, x.index, c)) }, c);
     }
     let choices = [];
     let candidate = false;
@@ -700,9 +701,9 @@ function classifier(snapshot, route, year) {
     }
     if (!choices.length) return candidate || expected.size ? "ambiguous" : "unrelated";
     if (isIneligibleForSelection(c, route, year)) return "ambiguous";
-    if (choices.length > 1 && !(medicine && choices.every(i => rules[i].cat === "related"))) return "conflict";
     return withMember({ choices: choices.map(i => detail(def, i, c)) }, c);
   };
+  return componentLinks(reg, year, def, classifyBase);
 }
 
 for (const dep of supportedDepartments) for (const major of dep.majors) for (const entry of major.requirements) {
@@ -782,6 +783,11 @@ for (const dep of supportedDepartments) for (const major of dep.majors) for (con
           } else if (result.slot !== undefined) {
             assert(def.compulsory[result.slot]);
             stats.required[result.slot]++;
+            for (const slot of result.alternativeSlots ?? []) {
+              assert(def.compulsory[slot]);
+              stats.required[slot]++;
+              counts.links++;
+            }
             stats.categories.compulsory++;
             counts.links++;
           } else stats.categories[groups.get(def.select[result.choices[0].index][5])]++;
@@ -816,9 +822,7 @@ for (const dep of supportedDepartments) for (const major of dep.majors) for (con
     ];
     // A numbered candidate does not settle a disputed designation or an unpublished list.
     def.compulsory.forEach((entry, i) => {
-      if ((reg.audit === "humanities" && entry === "外国語::8") ||
-          (reg.major === "日本芸術主専攻" && entry === "日本語::14") ||
-          entry.startsWith("比較文化第一専門外国語::") || entry.includes("指定候補") ||
+      if (entry.includes("指定候補") ||
           (reg.audit === "international" && /^国際学(?:I{1,3}|IV)$/.test(entry)))
         data.reviewRequirementIds.push("compulsory-" + i);
     });

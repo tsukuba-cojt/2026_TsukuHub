@@ -5,6 +5,7 @@ import { serializeRequirement } from "./requirementVersion";
 import type { Course, GradRequirement, RequirementId } from "./types";
 
 export type Choice = {
+  strength?: number;
   index: number;
   included: number[];
   limits: number[];
@@ -12,6 +13,21 @@ export type Choice = {
   tracks: string[];
 };
 export type Link = {
+  alternativeSlots?: number[];
+  overflowOnly?: boolean;
+  evidence?: string;
+  notice?: string;
+  plan?: string;
+  previous?: string;
+  nativeAlternative?: boolean;
+  activity?: "annual" | "intensive" | "full";
+  languageCount?: number;
+  creditLanguage?: string;
+  designatedTrack?: string;
+  condition?: "transition" | "transfer" | "autumn" | "englishPe";
+  admissionOnly?: boolean;
+  designatedSeminar?: boolean;
+  substituteLanguage?: string;
   courseKey?: string;
   member?: number;
   language?: string;
@@ -96,6 +112,7 @@ export async function loadAnnualLinks(
     const links: (Link | Missing)[] = [];
     for (const [link, runs] of data.blocks) {
       if (typeof link !== "string") {
+        if (link.alternativeSlots) validate(link.slot !== undefined && link.alternativeSlots.every(i => def.compulsory[i]));
         if (link.courseKey) validate(def.studentCourseOptions?.some(option => option.key === link.courseKey));
         if (link.replace) validate(link.replace.length && link.replace.every(slot => def.compulsory[slot]));
         else validate(link.slot !== undefined ? def.compulsory[link.slot] : link.choices.length);
@@ -122,7 +139,7 @@ export async function loadAnnualLinks(
       if (typeof link !== "string" && pos !== undefined && dict.credits[pos] !== c.unit) {
         issues.add(`${offering}年度 ${code} の単位数がKdBと一致しません（成績 ${c.unit}、KdB ${dict.credits[pos] ?? "不明"}）。`);
         if (link.slot !== undefined) reviewIds.add("compulsory-" + link.slot);
-        for (const slot of link.replace ?? []) reviewIds.add("compulsory-" + slot);
+        for (const slot of link.replace ?? link.alternativeSlots ?? []) reviewIds.add("compulsory-" + slot);
         for (const choice of link.choices) reviewIds.add("select-" + choice.index);
       }
       if (dep.key === "international" && typeof link !== "string") {
